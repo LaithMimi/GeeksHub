@@ -131,6 +131,19 @@ export const unassignLecturerCourse = (lecturerId: string, courseId: string) =>
 export const listCourseLecturers = (courseId: string) =>
     api<Lecturer[]>(`/directory/courses/${courseId}/lecturers`);
 
+/** Courses with no assigned lecturer: students can't upload to them. */
+export interface UnstaffedCourse {
+    id: string;
+    code: string;
+    name: string;
+    major_id: string;
+    year_id: number;
+    semester: number;
+}
+
+export const listUnstaffedCourses = () =>
+    api<UnstaffedCourse[]>("/directory/courses/unstaffed");
+
 // -- Courses -------------------------------------------------------------------
 
 export const createCourse = (data: CourseInput) =>
