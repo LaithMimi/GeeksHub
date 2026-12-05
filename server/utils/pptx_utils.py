@@ -2,6 +2,8 @@ import io
 from google.auth import default
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseUpload, MediaIoBaseDownload
+import logging
+logger = logging.getLogger("geekshub.pptx_utils")
 
 _DRIVE_SCOPES = ["https://www.googleapis.com/auth/drive.file"]
 _drive_service = None
@@ -54,4 +56,4 @@ def convert_pptx_to_pdf(pptx_bytes: bytes) -> bytes:
         try:
             service.files().delete(fileId=file_id).execute()
         except Exception as e:
-            print(f"[PPTX] Warning: failed to delete temp Drive file {file_id}: {e}")
+            logger.exception(f"[PPTX] Warning: failed to delete temp Drive file {file_id}: {e}")

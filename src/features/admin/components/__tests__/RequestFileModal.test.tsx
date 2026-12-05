@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 import RequestFileModal from '../RequestFileModal';
@@ -64,7 +64,7 @@ describe('RequestFileModal', () => {
         expect(nextBtn).toBeDisabled(); // Year not selected yet
 
         await user.click(screen.getByRole('button', { name: '1st Year' }));
-        expect(nextBtn).not.toBeDisabled();
+        await waitFor(() => expect(nextBtn).not.toBeDisabled());
         await user.click(nextBtn);
 
         // --- Step 2: Course ---
@@ -72,10 +72,11 @@ describe('RequestFileModal', () => {
         nextBtn = screen.getByRole('button', { name: 'Next' });
         expect(nextBtn).toBeDisabled(); // disabled until course is selected
 
+        await user.click(screen.getByRole('button', { name: 'Semester A' })); // semester is required
         await user.click(screen.getByText('Select a course...'));
         await user.click(screen.getByText('CS101 — Intro'));
 
-        expect(nextBtn).not.toBeDisabled();
+        await waitFor(() => expect(nextBtn).not.toBeDisabled());
 
         // --- Test Cascade: Go back to Step 1 and change Year ---
         await user.click(screen.getByRole('button', { name: 'Back' }));
@@ -87,6 +88,7 @@ describe('RequestFileModal', () => {
         expect(nextBtn).toBeDisabled();
 
         // Select Course again to proceed
+        await user.click(screen.getByRole('button', { name: 'Semester A' })); // semester is required
         await user.click(screen.getByText('Select a course...'));
         await user.click(screen.getByText('CS101 — Intro'));
         await user.click(nextBtn);
@@ -113,7 +115,10 @@ describe('RequestFileModal', () => {
         await user.click(screen.getByText('Year').closest('button')!);
         await user.click(screen.getByText('2023'));
 
-        expect(nextBtn).not.toBeDisabled();
+        // Description is required
+        await user.type(screen.getByPlaceholderText(/Week 5 Lecture Slides/), 'Chapter 3 summary');
+
+        await waitFor(() => expect(nextBtn).not.toBeDisabled());
         await user.click(nextBtn);
 
         // --- Step 4: Upload ---
@@ -163,5 +168,5 @@ describe('RequestFileModal', () => {
             }),
             expect.any(Object)
         );
-    });
+    }, 20000); // long multi-step userEvent flow
 });

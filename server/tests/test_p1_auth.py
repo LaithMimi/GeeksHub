@@ -150,8 +150,8 @@ def test_auth_009_production_cookie_flags(client, seed, monkeypatch):
     assert "auth_token=" in set_cookie
     assert "httponly" in set_cookie
     assert "secure" in set_cookie
-    # Documented accepted-risk (DEF-002): samesite=none in production.
-    assert "samesite=none" in set_cookie
+    # PRA-008: same-origin proxy -> lax by default; COOKIE_SAMESITE overrides.
+    assert "samesite=lax" in set_cookie
 
 
 # --- AUTH-010 (P1) — /me rejects missing and garbage tokens ---

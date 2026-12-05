@@ -1,0 +1,39 @@
+# Render Blueprint for the GeeksHub API (FastAPI). The SPA stays on Vercel and
+# proxies /api/v1/* here (see vercel.ts).
+# Database: Neon Postgres + pgvector (external); migrations run on boot.
+# Secrets are `sync: false`: Render asks for their values when the Blueprint is
+# first applied, and they never live in git.
+services:
+  - type: web
+    name: geekshub-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.backend
+    dockerContext: .
+    region: frankfurt
+    plan: starter            # 0.5 CPU / 512 MB; free plan sleeps and kills background embedding jobs
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: FRONTEND_URL
+        value: https://geekshub.questagency.ai
+      - key: DATABASE_URL     # Neon pooled connection string (postgresql://...?sslmode=require)
+        sync: false
+      - key: AUTH0_DOMAIN
+        sync: false
+      - key: AUTH0_AUDIENCE
+        sync: false
+      - key: AUTH0_M2M_ID
+        sync: false
+      - key: AUTH0_M2M_SECRET
+        sync: false
+      - key: BUCKET_NAME
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GCP_KEY_JSON
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+

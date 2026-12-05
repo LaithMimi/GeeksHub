@@ -8,6 +8,7 @@ Exposes /api/v1/directory/*. Role hierarchy: STUDENT < ADMIN < MODERATOR.
   junction model — no new table.
 """
 
+import logging
 import re
 from datetime import datetime, timezone, timedelta
 from uuid import UUID
@@ -54,6 +55,7 @@ from schemas import (
 )
 from utils.auth_utils import get_admin_user, get_moderator_user
 
+logger = logging.getLogger("geekshub.directory")
 router = APIRouter(prefix="/api/v1/directory", tags=["Directory"])
 
 
@@ -275,10 +277,9 @@ def delete_user(
                 try:
                     bucket.blob(path).delete()
                 except Exception as e:
-                    print(f"GCS Delete failed for {path}: {e}")
+                    logger.exception(f"GCS Delete failed for {path}: {e}")
         except Exception as e:
-            print(f"GCS cleanup skipped: {e}")
-
+            logger.exception(f"GCS cleanup skipped: {e}")
     return Response(status_code=204)
 
 
@@ -395,7 +396,7 @@ def list_lecturers(
             for lec, count in rows
         ]
     except Exception as e:
-        print("Error fetching lecturers:", e)
+        logger.exception(f"Error fetching lecturers: {e}")
         raise HTTPException(status_code=500, detail="We couldn't load the lecturers right now. Please try again.")
 
 

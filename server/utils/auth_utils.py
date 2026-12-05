@@ -9,6 +9,8 @@ from sqlmodel import Session, select
 from sqlalchemy import delete
 from models import User, RevokedToken
 from database import get_session
+import logging
+logger = logging.getLogger("geekshub.auth_utils")
 
 token_auth_scheme = HTTPBearer()
 
@@ -92,7 +94,7 @@ def get_verified_user(request: Request,
         # the client as-is, not be masked as a generic "Authentication failed".
         raise
     except Exception as e:
-        print(f"JWT verification failed: {e}")  # Keep for server logs
+        logger.exception(f"JWT verification failed: {e}")  # Keep for server logs
         raise HTTPException(status_code=401, detail="Authentication failed.")
     
 def get_admin_user(current_user: User = Depends(get_verified_user)):

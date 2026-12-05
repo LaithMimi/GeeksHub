@@ -10,6 +10,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 import logging
+import threading
+import sentry_sdk
 import traceback
 from pathlib import Path
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -21,8 +23,13 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 from sqlmodel import Session, select
 from contextlib import asynccontextmanager
-from database import get_session, init_db
+from database import get_session
+from observability import configure_logging, init_sentry, RequestIdMiddleware
 from routers import auth, catalog, files, admin, gamification, activity, viewer, ai, tasks, settings, pinned_courses, notifications, directory, feedback
+
+configure_logging()
+init_sentry()
+logger = logging.getLogger("geekshub")
 
 limiter = Limiter(key_func=get_remote_address)
 # Resolve GCP key path relative to this file so it works from any CWD
@@ -35,10 +42,14 @@ if not Path(_gcp_cred).is_absolute():
 # --- App Setup & Lifespan ---
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    print("Starting up: Initializing Neon Database...")
-    init_db()
-    yield 
-    print("Shutting down...")
+    # Schema is managed by Alembic (`alembic upgrade head` runs in start.sh).
+    logger.info("Starting up GeeksHub API")
+    # Resume embedding jobs interrupted by the previous shutdown/crash (PRA-009).
+    # Runs in a daemon thread so it never delays the healthcheck.
+    if os.getenv("ENVIRONMENT", "development") == "production":
+        threading.Thread(target=admin.requeue_stale_embeddings, daemon=True).start()
+    yield
+    logger.info("Shutting down GeeksHub API")
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
@@ -55,7 +66,6 @@ app = FastAPI(title="GeeksHub API", lifespan=lifespan)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
-logger = logging.getLogger("geekshub")
 
 
 # Catch-all safety net: any exception a route forgot to handle would otherwise
@@ -72,6 +82,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
         exc,
         "".join(traceback.format_exception(type(exc), exc, exc.__traceback__)),
     )
+    sentry_sdk.capture_exception(exc)  # no-op unless SENTRY_DSN is set
     return JSONResponse(
         status_code=500,
         content={
@@ -80,6 +91,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     )
 
 app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(RequestIdMiddleware)
 
 # --- CORS ---
 app.add_middleware(
@@ -113,4 +125,5 @@ def health_check(session: Session = Depends(get_session)):
         session.exec(select(1)).first()
         return {"status": "online", "database": "connected"}
     except Exception:
-        return {"status": "online", "database": "disconnected"}
+        # 503 so Render's health check marks the instance unhealthy and restarts it.
+        return JSONResponse(status_code=503, content={"status": "degraded", "database": "disconnected"})

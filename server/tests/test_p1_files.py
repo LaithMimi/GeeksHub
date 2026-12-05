@@ -25,6 +25,7 @@ def _upload(client, seed, *, filename="notes.pdf", content=PDF_BYTES,
             "material_year": 2025,
             "type_id": str(seed.type_id),
             "lecturer_id": str(seed.lecturer_id),
+            "notes": "Week 1 summary",  # description is required (Form(...))
         },
         files={"file": (filename, io.BytesIO(content), content_type)},
     )
@@ -58,11 +59,11 @@ def test_file_003_unsupported_extension_rejected(client, seed, as_user):
     assert "Invalid file extension" in r.json()["detail"]
 
 
-# --- FILE-005 (P1) — 10 uploads/hour cap ---
+# --- FILE-005 (P1) — 30 uploads/hour cap (raised from 10 in 72a4105) ---
 def test_file_005_upload_rate_limit(client, seed, as_user, db):
     as_user(seed.student_a_id)
     now = datetime.datetime.now(datetime.timezone.utc)
-    for i in range(10):
+    for i in range(30):
         db.add(FileRequest(
             user_id=seed.student_a_id, course_id=seed.course_id,
             type_id=seed.type_id, lecturer_id=seed.lecturer_id,

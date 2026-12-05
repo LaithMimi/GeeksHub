@@ -1,7 +1,7 @@
-# Backend image for the GeeksHub FastAPI service (deployed on Railway).
+# Backend image for the GeeksHub FastAPI service (deployed on Render).
 #
-# The repo root also has a frontend Dockerfile (node -> nginx). Railway is
-# pointed here explicitly via railway.toml `dockerfilePath`, so it builds the
+# The repo root also has a frontend Dockerfile (node -> nginx). Render is
+# pointed here explicitly via render.yaml `dockerfilePath`, so it builds the
 # Python backend instead of the SPA.
 FROM python:3.12-slim
 
@@ -20,5 +20,5 @@ COPY server ./server
 COPY start.sh ./start.sh
 
 # start.sh materializes the GCP key from $GCP_KEY_JSON, then execs
-# `uvicorn main:app --app-dir server` on Railway's $PORT.
+# `uvicorn main:app --app-dir server` on the platform's $PORT.
 CMD ["bash", "start.sh"]

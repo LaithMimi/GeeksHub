@@ -13,6 +13,8 @@ from database import get_session
 from models import User
 from schemas import UserSignUp, UserSignIn, ForgotPassword
 from utils.auth_utils import get_verified_user, revoke_token
+import logging
+logger = logging.getLogger("geekshub.auth")
 
 limiter = Limiter(key_func=get_remote_address)
 
@@ -48,7 +50,7 @@ def get_auth0_admin():
         return _auth0_admin
         
     except Exception as e:
-        print(f"Auth0 Admin Error: {e}")
+        logger.exception(f"Auth0 Admin Error: {e}")
         return None
 
 @router.post("/api/v1/signup")
@@ -101,10 +103,10 @@ def sign_up(request: Request, payload: UserSignUp, session: Session = Depends(ge
     except Exception as e:
         # ROLLBACK: If we created the Auth0 user but the DB failed, delete the Auth0 user
         if auth0_id:
-            print(f"Rolling back: Deleting Auth0 user {auth0_id} due to DB error.")
+            logger.warning(f"Rolling back: Deleting Auth0 user {auth0_id} due to DB error.")
             admin.users.delete(auth0_id)
             
-        print(f"Registration error: {e}")  # Keep for server logs
+        logger.exception(f"Registration error: {e}")  # Keep for server logs
         raise HTTPException(status_code=400, detail="Registration failed. Please try again later.")
 
 @router.post("/api/v1/signin")
@@ -155,7 +157,7 @@ def sign_in(request: Request, payload: UserSignIn, response: Response, session: 
             value = access_token,
             httponly=True,  # Prevents JS from reading the token
             secure=is_production,    # Only send cookie over HTTPS
-            samesite="lax" if not is_production else "none", # CSRF protection
+            samesite=_cookie_samesite(is_production),  # CSRF protection
             max_age=cookie_lifespan # 24 hours
         )
         return {"user": user}
@@ -165,8 +167,22 @@ def sign_in(request: Request, payload: UserSignIn, response: Response, session: 
         # as-is, not be masked as a wrong-password 401 by the handler below.
         raise
     except Exception as e:
-        print(f"Auth0 Login Error: {e}")  # Keep for server logs
+        logger.exception(f"Auth0 Login Error: {e}")  # Keep for server logs
         raise HTTPException(status_code=401, detail="Invalid email or password.")
+
+def _cookie_samesite(is_production: bool) -> str:
+    """SameSite policy for the auth cookie.
+
+    The SPA calls the API through Vercel's same-origin `/api/v1` rewrite, so
+    `lax` is enough and closes the CSRF exposure of `none` (PRA-008). `none` is
+    only needed if the frontend calls the API's own domain directly (i.e. the
+    Vercel build sets VITE_API_URL to it). Override with COOKIE_SAMESITE.
+    """
+    if not is_production:
+        return "lax"
+    value = os.getenv("COOKIE_SAMESITE", "lax").lower()
+    return value if value in ("lax", "strict", "none") else "lax"
+
 
 @router.post("/api/v1/signout")
 def sign_out(request: Request, response: Response, session: Session = Depends(get_session)):
@@ -200,7 +216,7 @@ def sign_out(request: Request, response: Response, session: Session = Depends(ge
         "auth_token",
         httponly=True,
         secure=is_production,
-        samesite="lax" if not is_production else "none",
+        samesite=_cookie_samesite(is_production),
     )
     return {"message": "Logged out successfully"}
 

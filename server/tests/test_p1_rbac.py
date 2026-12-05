@@ -25,7 +25,7 @@ def test_rbac_001_student_blocked_from_privileged_endpoints(client, seed, as_use
 
     r = client.get("/api/v1/admin/requests")
     assert r.status_code == 403
-    assert r.json()["detail"] == "Admin privileges required. Your role: STUDENT"
+    assert r.json()["detail"] == "You don't have permission to do this. Admin access is required."
 
     r = client.post(f"/api/v1/admin/requests/{uuid4()}/approve")
     assert r.status_code == 403

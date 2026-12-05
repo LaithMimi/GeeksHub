@@ -25,6 +25,9 @@ import ErrorBoundary from "@/shared/components/ErrorBoundary"
 import { ApiError } from "@/lib/apiClient"
 import { MouseGlow } from "@/shared/components/MouseGlow"
 import { Analytics } from '@vercel/analytics/react'
+import { initSentry } from "@/lib/sentry"
+
+initSentry()
 
 const queryClient = new QueryClient({
     defaultOptions: {

@@ -1,6 +1,7 @@
 import { Component, type ReactNode, type ErrorInfo } from "react";
 import { AlertTriangle, RefreshCw } from "lucide-react";
 import { logger } from "@/lib/logger";
+import { reportError } from "@/lib/sentry";
 
 interface Props {
     children: ReactNode;
@@ -24,6 +25,7 @@ export default class ErrorBoundary extends Component<Props, State> {
     componentDidCatch(error: Error, info: ErrorInfo) {
         // Developer-only — silent in production so internals never leak to DevTools.
         logger.error("[ErrorBoundary]", error, info.componentStack);
+        reportError(error, info.componentStack);
     }
 
     handleReset = () => {

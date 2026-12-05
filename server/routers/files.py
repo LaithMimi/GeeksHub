@@ -15,6 +15,8 @@ from schemas import FileRequestEnriched, MaterialRequestCreate, MaterialUpdatePa
 from utils.auth_utils import get_verified_user, get_admin_user
 from utils.upload_utils import validate_uploaded_file
 from utils.shared import storage_client, BUCKET_NAME
+import logging
+logger = logging.getLogger("geekshub.files")
 
 router = APIRouter(tags=["Files & Requests"])
 
@@ -39,7 +41,7 @@ async def upload_to_gcs(file: UploadFile, destination_blob_name: str):
         return destination_blob_name
         
     except Exception as e:
-        print(f"FATAL GCS ERROR: {e}")
+        logger.exception(f"FATAL GCS ERROR: {e}")
         raise HTTPException(status_code=500, detail="Failed to upload file to cloud storage.")
 
 def sanitize_like(value: str) -> str:
@@ -115,7 +117,7 @@ def get_single_file(
             method="GET",
         )
     except Exception as e:
-        print(f"GCS Error: {e}")
+        logger.exception(f"GCS Error: {e}")
         download_url = None # Fallback if GCS isn't wired up locally yet
 
     # We merge the database object with the newly generated secure URL
@@ -148,7 +150,7 @@ def stream_file(
     except HTTPException:
         raise
     except Exception as e:
-        print(f"GCS Stream Error: {e}")
+        logger.exception(f"GCS Stream Error: {e}")
         raise HTTPException(status_code=500, detail="Failed to stream file.")
 
 @router.put("/api/v1/files/{file_id}")
@@ -206,8 +208,7 @@ def delete_file_admin(
         bucket = storage_client.bucket(BUCKET_NAME)
         bucket.blob(material.file_url).delete()
     except Exception as e:
-        print(f"GCS Delete failed: {e}")
-        
+        logger.exception(f"GCS Delete failed: {e}")
     session.delete(material)
     
     # Audit log
@@ -412,8 +413,7 @@ def withdraw_request(
         bucket = storage_client.bucket(BUCKET_NAME)
         bucket.blob(request.file_url).delete()
     except Exception as e:
-        print(f"GCS Delete failed: {e}")
-
+        logger.exception(f"GCS Delete failed: {e}")
     session.delete(request)
     session.commit()
     return {"message": "Request withdrawn successfully."}
