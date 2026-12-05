@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import {
-    BookOpen, Plus, Pencil, Trash2, ChevronRight, ChevronDown, Loader2, Search,
+    BookOpen, Plus, Pencil, Trash2, ChevronRight, ChevronDown, Loader2, Search, AlertTriangle,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,7 @@ import { useCourses, useMajors } from "@/features/courses/hooks/useCatalog";
 import { AssignmentManager } from "@/features/directory/components/AssignmentManager";
 import {
     useCreateCourse, useUpdateCourse, useDeleteCourse, useCourseLecturers,
-    useDirectoryLecturers, useAssignLecturerCourse, useUnassignLecturerCourse,
+    useDirectoryLecturers, useAssignLecturerCourse, useUnassignLecturerCourse, useUnstaffedCourses,
 } from "@/features/directory/hooks/useDirectory";
 import type { CourseInput, LecturerWithCount } from "@/features/directory/api/directoryService";
 import type { Course, Lecturer } from "@/types/domain";
@@ -30,16 +30,20 @@ export default function CoursesPage() {
     const [showForm, setShowForm] = useState(false);
     const [editing, setEditing] = useState<Course | null>(null);
     const [deleting, setDeleting] = useState<Course | null>(null);
+    const [onlyUnstaffed, setOnlyUnstaffed] = useState(false);
 
     const { data: courses = [], isLoading } = useCourses({});
     const { data: majors = [] } = useMajors();
     const deleteCourse = useDeleteCourse();
+    const { data: unstaffed = [] } = useUnstaffedCourses();
+    const unstaffedIds = useMemo(() => new Set(unstaffed.map((c) => c.id)), [unstaffed]);
 
     const majorName = (id: string) => majors.find((m) => m.id === id)?.name ?? "—";
 
     const filtered = courses.filter((c) =>
-        c.name.toLowerCase().includes(search.toLowerCase()) ||
-        c.code.toLowerCase().includes(search.toLowerCase())
+        (!onlyUnstaffed || unstaffedIds.has(c.id)) &&
+        (c.name.toLowerCase().includes(search.toLowerCase()) ||
+         c.code.toLowerCase().includes(search.toLowerCase()))
     );
 
     const openCreate = () => { setEditing(null); setShowForm(true); };
@@ -58,6 +62,32 @@ export default function CoursesPage() {
                     Create and maintain the course catalog. Expand a row to assign lecturers.
                 </p>
             </div>
+
+            {/* Needs attention: courses nobody can upload to yet */}
+            {unstaffed.length > 0 && (
+                <div
+                    role="alert"
+                    className="mb-5 flex items-start gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3"
+                >
+                    <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+                    <div className="flex-1 text-[13px]">
+                        <p className="font-semibold text-foreground">
+                            {unstaffed.length} {unstaffed.length === 1 ? "course has" : "courses have"} no lecturer
+                        </p>
+                        <p className="text-muted-foreground">
+                            Students can't upload files to these courses until a lecturer is assigned. Expand a course to assign one.
+                        </p>
+                    </div>
+                    <Button
+                        size="sm"
+                        variant={onlyUnstaffed ? "default" : "outline"}
+                        onClick={() => setOnlyUnstaffed((v) => !v)}
+                        aria-pressed={onlyUnstaffed}
+                    >
+                        {onlyUnstaffed ? "Show all" : "Show these"}
+                    </Button>
+                </div>
+            )}
 
             {/* Toolbar */}
             <div className="flex gap-3 mb-5">
@@ -98,6 +128,11 @@ export default function CoursesPage() {
                                 <div className="flex-1 min-w-0">
                                     <span className="text-[14px] font-semibold text-foreground">{course.name}</span>
                                     <span className="ml-2 text-[12px] text-muted-foreground">{course.code}</span>
+                                    {unstaffedIds.has(course.id) && (
+                                        <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-400">
+                                            <AlertTriangle className="h-3 w-3" /> No lecturer
+                                        </span>
+                                    )}
                                 </div>
                                 <span className="text-[11px] text-muted-foreground/60 shrink-0 hidden sm:inline">
                                     {majorName(course.majorId)} · Year {course.yearId} · {SEMESTER_LABELS[course.semester ?? 0] ?? "—"}

@@ -30,6 +30,7 @@ import {
     assignLecturerCourse,
     unassignLecturerCourse,
     listCourseLecturers,
+    listUnstaffedCourses,
     createCourse,
     updateCourse,
     deleteCourse,
@@ -187,6 +188,10 @@ export const useCourseLecturers = (courseId?: string) =>
         enabled: !!courseId,
     });
 
+/** Courses with no lecturer, for the admin "needs attention" flag. */
+export const useUnstaffedCourses = () =>
+    useQuery({ queryKey: k.unstaffedCourses(), queryFn: listUnstaffedCourses });
+
 /** Refresh both sides of an assignment plus lecturer course counts. */
 const invalidateAssignment = (
     qc: ReturnType<typeof useQueryClient>,
@@ -196,6 +201,7 @@ const invalidateAssignment = (
     qc.invalidateQueries({ queryKey: k.lecturerCourses(lecturerId) });
     qc.invalidateQueries({ queryKey: k.courseLecturers(courseId) });
     qc.invalidateQueries({ queryKey: k.lecturers() });
+    qc.invalidateQueries({ queryKey: k.unstaffedCourses() });
 };
 
 export const useAssignLecturerCourse = () => {
@@ -256,6 +262,7 @@ export const useDeleteCourse = () => {
         onSuccess: () => {
             qc.invalidateQueries({ queryKey: k.stats() });
             qc.invalidateQueries({ queryKey: k.courses() });
+            qc.invalidateQueries({ queryKey: k.unstaffedCourses() });
             toast.success("Course deleted");
         },
         onError: (err) => toast.error(errMessage(err, "Failed to delete course")),

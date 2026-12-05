@@ -44,6 +44,7 @@ export const queryKeys = {
         lecturers:       () => ["directory", "lecturers"] as const,
         lecturerCourses: (id?: string) => ["directory", "lecturer", id, "courses"] as const,
         courseLecturers: (id?: string) => ["directory", "course", id, "lecturers"] as const,
+        unstaffedCourses: () => ["directory", "course", "unstaffed"] as const, // under the "course" prefix so course mutations refresh it
         courses:         () => ["courses"] as const, // catalog course lists (shared root)
     },
     feedback:   {
