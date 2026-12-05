@@ -1,14 +1,14 @@
 import os
 import datetime
-import traceback
+import logging
 from uuid import UUID
 from typing import List, Optional
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends, Query, Response
 from fastapi.responses import StreamingResponse
 from sqlmodel import Session, select, func
-from sqlalchemy import update, or_
+from sqlalchemy import update, delete, or_, and_
 from database import get_session, engine
-from models import FileRequest, Course, Material, PointsTransaction, User, AuditLog, Lecturer, MaterialType, UserNotification, MaterialRequest
+from models import FileRequest, Course, Material, MaterialChunk, PointsTransaction, User, AuditLog, Lecturer, MaterialType, UserNotification, MaterialRequest
 from schemas import AdminRejectPayload, AdminRequestUpdatePayload, BulkActionPayload, BulkRejectPayload
 from utils.auth_utils import get_admin_user
 from utils.shared import storage_client, BUCKET_NAME
@@ -16,6 +16,7 @@ from utils.ai_utils import process_and_embed_pdf
 from utils.pptx_utils import convert_pptx_to_pdf
 
 router = APIRouter(tags=["Admin Moderation"])
+logger = logging.getLogger("geekshub.admin")
 
 # --- Setup ---
 XP_UPLOAD_APPROVAL = 25
@@ -27,38 +28,120 @@ XP_REQUESTED_UPLOAD_BONUS = 25  # extra XP when an approved upload fulfills a st
 # request-scoped session before any BackgroundTask runs.
 # ---------------------------------------------------------------------------
 
-def embed_single(material_id: str, gcs_path: str) -> None:
-    """Downloads one file from GCS and generates Gemini embeddings."""
-    print(f"[BG] embed_single started: material={material_id}, path={gcs_path}")
+EMBED_MAX_ATTEMPTS = 5
+EMBED_STALE_AFTER = datetime.timedelta(minutes=15)
+
+
+def _run_embedding(material_id: str, gcs_path: str, bg_session: Session) -> None:
+    """Embeds one material and records the outcome on Material.embedding_status.
+
+    Status flow: pending -> processing -> done | empty | failed. A crash or
+    redeploy mid-run leaves the row in pending/processing, which
+    requeue_stale_embeddings() picks up again (PRA-009).
+    """
+    material = bg_session.get(Material, UUID(material_id))
+    if not material:
+        logger.warning("embed: material %s no longer exists, skipping", material_id)
+        return
+    material.embedding_status = "processing"
+    material.embedding_attempts = (material.embedding_attempts or 0) + 1
+    material.embedding_updated_at = datetime.datetime.now(datetime.timezone.utc)
+    bg_session.add(material)
+    bg_session.commit()
+
     try:
-        print(f"[BG] Downloading from GCS: {gcs_path}")
         blob = storage_client.bucket(BUCKET_NAME).blob(gcs_path)
         file_bytes = blob.download_as_bytes()
-        print(f"[BG] Download OK: {len(file_bytes):,} bytes")
-        with Session(engine) as bg_session:
-            process_and_embed_pdf(file_bytes, material_id, bg_session)
-        print(f"[BG] ✅ embed_single complete: {material_id}")
+        # Retries must not duplicate chunks from an earlier partial/complete run.
+        bg_session.exec(delete(MaterialChunk).where(MaterialChunk.material_id == material.id))
+        chunk_count = process_and_embed_pdf(file_bytes, material_id, bg_session)
+        material.embedding_status = "done" if chunk_count else "empty"
+        material.embedding_error = None
+        logger.info("embed: %s finished (%s chunks)", material_id, chunk_count or 0)
     except Exception as e:
-        print(f"[BG] ❌ embed_single FAILED for {material_id}: {type(e).__name__}: {e}")
-        traceback.print_exc()
+        bg_session.rollback()
+        material = bg_session.get(Material, UUID(material_id))
+        material.embedding_status = "failed"
+        material.embedding_error = f"{type(e).__name__}: {e}"[:500]
+        logger.exception("embed: %s failed", material_id)
+    material.embedding_updated_at = datetime.datetime.now(datetime.timezone.utc)
+    bg_session.add(material)
+    bg_session.commit()
+
+
+def embed_single(material_id: str, gcs_path: str) -> None:
+    """Background task: embed one approved material (opens its own Session)."""
+    with Session(engine) as bg_session:
+        _run_embedding(material_id, gcs_path, bg_session)
 
 
 def embed_batch(approved_materials: list[tuple[str, str]]) -> None:
-    """Downloads and embeds each file in the approved batch sequentially."""
-    print(f"[BG] embed_batch started for {len(approved_materials)} files")
+    """Background task: embed a batch sequentially to stay under Gemini's RPM."""
     with Session(engine) as bg_session:
         for material_id, gcs_path in approved_materials:
-            print(f"[BG] Processing: material={material_id}, path={gcs_path}")
-            try:
-                print(f"[BG] Downloading from GCS: {gcs_path}")
-                blob = storage_client.bucket(BUCKET_NAME).blob(gcs_path)
-                file_bytes = blob.download_as_bytes()
-                print(f"[BG] Download OK: {len(file_bytes):,} bytes")
-                process_and_embed_pdf(file_bytes, material_id, bg_session)
-                print(f"[BG] ✅ embed_batch item complete: {material_id}")
-            except Exception as e:
-                print(f"[BG] ❌ embed_batch item FAILED for {material_id}: {type(e).__name__}: {e}")
-                traceback.print_exc()
+            _run_embedding(material_id, gcs_path, bg_session)
+
+
+def find_embeddings_to_retry(session: Session, limit: int = 10) -> list[tuple[str, str]]:
+    """Failed jobs, plus pending/processing jobs that stalled (crash, redeploy)."""
+    stale_before = datetime.datetime.now(datetime.timezone.utc) - EMBED_STALE_AFTER
+    rows = session.exec(
+        select(Material).where(
+            Material.embedding_attempts < EMBED_MAX_ATTEMPTS,
+            or_(
+                Material.embedding_status == "failed",
+                and_(
+                    Material.embedding_status.in_(["pending", "processing"]),
+                    or_(Material.embedding_updated_at == None,  # noqa: E711
+                        Material.embedding_updated_at < stale_before),
+                ),
+            ),
+        ).order_by(Material.created_at).limit(limit)
+    ).all()
+    return [(str(m.id), m.file_url) for m in rows]
+
+
+def requeue_stale_embeddings() -> None:
+    """Called once at startup: resume embedding jobs interrupted by a restart."""
+    try:
+        with Session(engine) as session:
+            batch = find_embeddings_to_retry(session)
+        if batch:
+            logger.info("embed: resuming %d stalled/failed embedding jobs", len(batch))
+            embed_batch(batch)
+    except Exception:
+        logger.exception("embed: startup requeue failed")
+
+
+# ---------------------------------------------------------------------------
+# GCS staging helpers (PRA-006)
+# The approved file is COPIED to its final path first; the pending original is
+# only deleted after the DB commit succeeds. If the commit fails we delete the
+# copy instead, so storage and DB never disagree.
+# ---------------------------------------------------------------------------
+
+def _stage_approved_file(bucket, request: FileRequest, safe_course_name: str) -> str:
+    """Writes the final blob (PPTX converted to PDF) without touching the source."""
+    filename = request.file_url.split('/')[-1]
+    if filename.lower().endswith('.pptx'):
+        logger.info("approve: converting PPTX to PDF: %s", filename)
+        pptx_bytes = bucket.blob(request.file_url).download_as_bytes()
+        pdf_bytes = convert_pptx_to_pdf(pptx_bytes)
+        final_gcs_path = f"{safe_course_name}/{filename[:-5]}.pdf"
+        bucket.blob(final_gcs_path).upload_from_string(pdf_bytes, content_type='application/pdf')
+    else:
+        final_gcs_path = f"{safe_course_name}/{filename}"
+        bucket.copy_blob(bucket.blob(request.file_url), bucket, final_gcs_path)
+    return final_gcs_path
+
+
+def _delete_blobs_quietly(bucket, paths: list[str], context: str) -> None:
+    for path in paths:
+        try:
+            bucket.blob(path).delete()
+        except Exception:
+            logger.exception("%s: could not delete gs://%s/%s", context, BUCKET_NAME, path)
+
 
 # --- Endpoints ---
 
@@ -122,34 +205,25 @@ def approve_file(
     safe_course_name = course.name.replace(" ", "_")
 
     filename = request.file_url.split('/')[-1]
+    source_path = request.file_url
     bucket = storage_client.bucket(BUCKET_NAME)
 
     try:
-        if filename.lower().endswith('.pptx'):
-            # Convert to PDF: download → convert → upload PDF → delete PPTX
-            print(f"[APPROVE] Converting PPTX to PDF: {filename}")
-            pptx_bytes = bucket.blob(request.file_url).download_as_bytes()
-            pdf_bytes = convert_pptx_to_pdf(pptx_bytes)
-            pdf_filename = filename[:-5] + '.pdf'
-            final_gcs_path = f"{safe_course_name}/{pdf_filename}"
-            bucket.blob(final_gcs_path).upload_from_string(pdf_bytes, content_type='application/pdf')
-            bucket.blob(request.file_url).delete()
-            print(f"[APPROVE] PPTX converted and stored as PDF: {final_gcs_path}")
-        else:
-            final_gcs_path = f"{safe_course_name}/{filename}"
-            bucket.rename_blob(bucket.blob(request.file_url), final_gcs_path)
-    except RuntimeError as e:
-        print(f"PPTX conversion failed: {e}")
+        final_gcs_path = _stage_approved_file(bucket, request, safe_course_name)
+    except RuntimeError:
+        logger.exception("approve: PPTX conversion failed for %s", request.id)
         raise HTTPException(status_code=500, detail="We couldn't process that presentation file. Please try uploading it again, or convert it to PDF first.")
-    except Exception as e:
-        print(f"GCS Move failed: {e}")
+    except Exception:
+        logger.exception("approve: GCS staging failed for %s", request.id)
         raise HTTPException(status_code=500, detail="Cloud storage error.")
 
     new_material = Material(
         id=request.id,
         title=request.title, academic_year=request.academic_year, material_year=request.material_year, 
         course_id=request.course_id, lecturer_id=request.lecturer_id, type_id=request.type_id,
-        uploader_id=request.user_id, notes=request.notes, file_url=final_gcs_path
+        uploader_id=request.user_id, notes=request.notes, file_url=final_gcs_path,
+        embedding_status="pending",
+        embedding_updated_at=datetime.datetime.now(datetime.timezone.utc),
     )
     session.add(new_material)
 
@@ -220,13 +294,58 @@ def approve_file(
         message=f'Your upload "{request.title}" has been approved and is now live.',
     ))
 
-    session.commit()
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        _delete_blobs_quietly(bucket, [final_gcs_path], "approve rollback")
+        logger.exception("approve: DB commit failed for %s", request_id)
+        raise HTTPException(status_code=500, detail="Approval failed — nothing was changed. Please try again.")
 
-    # Fire-and-forget: admin gets an instant response; embedding runs in the background.
-    # embed_single opens its own Session — the request session is already closed here.
-    background_tasks.add_task(embed_single, str(new_material.id), final_gcs_path)
+    # Commit succeeded: now it's safe to remove the pending original.
+    _delete_blobs_quietly(bucket, [source_path], "approve cleanup")
+
+    # Admin gets an instant response; embedding runs in the background and its
+    # outcome is tracked on Material.embedding_status (retryable).
+    background_tasks.add_task(embed_single, str(request_id), final_gcs_path)
 
     return {"message": "File approved!"}
+
+@router.get("/api/v1/admin/embeddings/status")
+def embedding_status_summary(
+    session: Session = Depends(get_session),
+    admin: User = Depends(get_admin_user)
+):
+    """Counts of materials per embedding status, plus the most recent failures."""
+    counts = dict(session.exec(
+        select(Material.embedding_status, func.count()).group_by(Material.embedding_status)
+    ).all())
+    failures = session.exec(
+        select(Material).where(Material.embedding_status == "failed")
+        .order_by(Material.embedding_updated_at.desc()).limit(20)
+    ).all()
+    return {
+        "counts": counts,
+        "failed": [
+            {"id": str(m.id), "title": m.title, "attempts": m.embedding_attempts,
+             "error": m.embedding_error, "updated_at": m.embedding_updated_at}
+            for m in failures
+        ],
+    }
+
+
+@router.post("/api/v1/admin/embeddings/retry")
+def retry_embeddings(
+    background_tasks: BackgroundTasks,
+    session: Session = Depends(get_session),
+    admin: User = Depends(get_admin_user)
+):
+    """Re-queues failed and stalled embedding jobs (max 10 per call — Gemini RPM)."""
+    batch = find_embeddings_to_retry(session, limit=BULK_APPROVE_LIMIT)
+    if batch:
+        background_tasks.add_task(embed_batch, batch)
+    return {"queued": len(batch)}
+
 
 @router.post("/api/v1/admin/requests/{request_id}/reject")
 def reject_request(
@@ -260,8 +379,7 @@ def reject_request(
         # Update the database so it knows the new location!
         request.file_url = trash_path 
     except Exception as e:
-        print(f"GCS Move to trash failed: {e}")
-
+        logger.exception(f"GCS Move to trash failed: {e}")
     request.status = "rejected" 
     if payload and payload.note:
         request.admin_note = payload.note
@@ -362,6 +480,8 @@ def bulk_approve_requests(
     approved_count = 0
     bucket = storage_client.bucket(BUCKET_NAME)
     approved_materials: list[tuple[str, str]] = []  # (material_id, final_gcs_path)
+    staged_paths: list[str] = []   # new blobs written this request
+    source_paths: list[str] = []   # pending originals, deleted only after commit
 
     # Bulk-fetch all requested records upfront — avoids N+1 round-trips
     all_requests = session.exec(
@@ -380,32 +500,24 @@ def bulk_approve_requests(
             continue
         safe_course_name = course.name.replace(" ", "_")
 
-        # MOVE FILE IN GOOGLE CLOUD STORAGE (convert PPTX to PDF if needed)
-        filename = request.file_url.split('/')[-1]
+        # STAGE FILE IN GOOGLE CLOUD STORAGE (copy / convert; source kept until commit)
         try:
-            if filename.lower().endswith('.pptx'):
-                print(f"[BULK-APPROVE] Converting PPTX to PDF: {filename}")
-                pptx_bytes = bucket.blob(request.file_url).download_as_bytes()
-                pdf_bytes = convert_pptx_to_pdf(pptx_bytes)
-                pdf_filename = filename[:-5] + '.pdf'
-                final_gcs_path = f"{safe_course_name}/{pdf_filename}"
-                bucket.blob(final_gcs_path).upload_from_string(pdf_bytes, content_type='application/pdf')
-                bucket.blob(request.file_url).delete()
-                print(f"[BULK-APPROVE] Converted and stored as PDF: {final_gcs_path}")
-            else:
-                final_gcs_path = f"{safe_course_name}/{filename}"
-                bucket.rename_blob(bucket.blob(request.file_url), final_gcs_path)
-        except Exception as e:
-            print(f"GCS move/conversion failed for request {request.id}: {e}")
-            # If the cloud move or conversion fails, skip — don't award XP for a broken file.
+            final_gcs_path = _stage_approved_file(bucket, request, safe_course_name)
+        except Exception:
+            logger.exception("bulk-approve: GCS staging failed for %s", request.id)
+            # Skip — don't award XP for a broken file.
             continue
+        staged_paths.append(final_gcs_path)
+        source_paths.append(request.file_url)
 
         # CREATE THE OFFICIAL CATALOG ENTRY
         new_material = Material(
             id=request.id,
             title=request.title, academic_year=request.academic_year, material_year=request.material_year,
             course_id=request.course_id, lecturer_id=request.lecturer_id, type_id=request.type_id,
-            uploader_id=request.user_id, notes=request.notes, file_url=final_gcs_path
+            uploader_id=request.user_id, notes=request.notes, file_url=final_gcs_path,
+            embedding_status="pending",
+            embedding_updated_at=datetime.datetime.now(datetime.timezone.utc),
         )
         session.add(new_material)
         
@@ -440,9 +552,17 @@ def bulk_approve_requests(
         )
         session.add(audit)
 
-    session.commit()
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        _delete_blobs_quietly(bucket, staged_paths, "bulk-approve rollback")
+        logger.exception("bulk-approve: DB commit failed")
+        raise HTTPException(status_code=500, detail="Bulk approval failed — nothing was changed. Please try again.")
 
-    # Fire-and-forget: register ONE background task for the entire batch.
+    _delete_blobs_quietly(bucket, source_paths, "bulk-approve cleanup")
+
+    # Register ONE background task for the entire batch.
     # embed_batch opens its own Session and processes files sequentially
     # so we never exceed ~10 RPM even for a full 10-file batch.
     if approved_materials:
@@ -483,8 +603,7 @@ def bulk_reject_requests(
             bucket.rename_blob(temp_blob, trash_path)
             request.file_url = trash_path
         except Exception as e:
-            print(f"GCS Move failed for {request.id}: {e}")
-            
+            logger.exception(f"GCS Move failed for {request.id}: {e}")
         request.status = "rejected"
         if payload.reason:
             request.admin_note = payload.reason
@@ -554,7 +673,7 @@ def undo_approve(
             bucket.rename_blob(bucket.blob(material.file_url), pending_path)
             request.file_url = pending_path
         except Exception as e:
-            print(f"GCS move back to pending failed: {e}")
+            logger.exception(f"GCS move back to pending failed: {e}")
         session.delete(material)
 
     # 4. Change status back to PENDING
@@ -595,9 +714,7 @@ def undo_reject(
         # Update the database back to the pending location
         request.file_url = pending_path 
     except Exception as e:
-        print(f"GCS Rescue failed: {e}")
-
-    # Flip the status and clear the rejection note
+        logger.exception(f"GCS Rescue failed: {e}")  # Flip the status and clear the rejection note
     request.status = "pending"
     request.admin_note = None 
 
@@ -739,7 +856,7 @@ def get_admin_request_preview_url(
         return {"url": download_url}
         
     except Exception as e:
-        print(f"GCS Admin Preview Error: {e}")
+        logger.exception(f"GCS Admin Preview Error: {e}")
         raise HTTPException(status_code=500, detail="Failed to generate secure preview link.")
 
 @router.get("/api/v1/admin/requests/{request_id}/preview")
@@ -759,5 +876,5 @@ def proxy_admin_request_preview(
                     yield chunk
         return StreamingResponse(iter_blob(), media_type="application/pdf")
     except Exception as e:
-        print(f"GCS Admin Preview Proxy Error: {e}")
+        logger.exception(f"GCS Admin Preview Proxy Error: {e}")
         raise HTTPException(status_code=500, detail="Failed to fetch preview.")

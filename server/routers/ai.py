@@ -5,7 +5,6 @@ from google.genai import types
 from tenacity import retry, wait_exponential, stop_after_attempt, retry_if_exception
 from fastapi import APIRouter, Depends, HTTPException, Request
 import time
-import traceback
 from slowapi import Limiter
 from cachetools import TTLCache
 from slowapi.util import get_remote_address
@@ -14,6 +13,8 @@ from database import engine, get_session
 from models import User, Material, MaterialChunk
 from utils.auth_utils import get_verified_user
 from utils.ai_utils import client, search_material_context
+import logging
+logger = logging.getLogger("geekshub.ai")
 
 router = APIRouter(tags=["AI Study Companion"])
 limiter = Limiter(key_func=get_remote_address)
@@ -165,9 +166,7 @@ You have access to the `search_course_knowledge` tool which can search across AL
                         cache_name = new_cache.name
                         _active_document_caches[mat_id] = (cache_name, time.time() + 3500)
                     except Exception as e:
-                        print(f"Cache creation skipped/failed: {e}")
-
-        # 6. Create the Agent with the Tool enabled
+                        logger.exception(f"Cache creation skipped/failed: {e}")  # 6. Create the Agent with the Tool enabled
         if cache_name:
             chat = client.chats.create(
                 model=CHAT_MODEL,
@@ -201,8 +200,7 @@ You have access to the `search_course_knowledge` tool which can search across AL
         raise  # Re-raise 404s and auth errors as-is
 
     except Exception as e:
-        print(f"[AI CHAT ERROR] {type(e).__name__}: {e}")
-        traceback.print_exc()
+        logger.exception(f"[AI CHAT ERROR] {type(e).__name__}: {e}")
         raise HTTPException(
             status_code=503, 
             detail="The AI Tutor is currently helping a lot of students! Please take a deep breath and try again in a few seconds."

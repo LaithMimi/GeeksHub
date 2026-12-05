@@ -80,6 +80,12 @@ class Material(SQLModel, table=True):
     
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
+    # RAG embedding job tracking (PRA-009): pending -> processing -> done | empty | failed
+    embedding_status: str = Field(default="pending", index=True)
+    embedding_attempts: int = Field(default=0)
+    embedding_error: str | None = None
+    embedding_updated_at: datetime | None = None
+
 # Community Contributions
 class FileRequest(SQLModel, table=True):
     """

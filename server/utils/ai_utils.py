@@ -8,6 +8,8 @@ from google.cloud import vision as gcloud_vision
 from sqlmodel import Session, select
 from models import MaterialChunk
 from tenacity import retry, wait_exponential, stop_after_attempt, retry_if_exception
+import logging
+logger = logging.getLogger("geekshub.ai_utils")
 
 # Initialize the Gemini Client
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
@@ -50,17 +52,16 @@ def _ocr_page(page_png_bytes: bytes) -> str:
     return annotations[0].description if annotations else ""
 
 
-def process_and_embed_pdf(file_content: bytes, material_id: str, session: Session):
-    print(f"[EMBED] ▶ Starting embedding for material: {material_id}")
-    print(f"[EMBED] File size: {len(file_content):,} bytes")
-
-    # 1. Parse PDF and gather all text
-    print(f"[EMBED] Step 1: Parsing PDF...")
+def process_and_embed_pdf(file_content: bytes, material_id: str, session: Session) -> int:
+    """Chunks + embeds a PDF into material_chunks. Returns the number of chunks written."""
+    logger.info(f"[EMBED] ▶ Starting embedding for material: {material_id}")
+    logger.info(f"[EMBED] File size: {len(file_content):,} bytes")  # 1. Parse PDF and gather all text
+    logger.info(f"[EMBED] Step 1: Parsing PDF...")
     try:
         reader = PdfReader(BytesIO(file_content))
-        print(f"[EMBED] PDF has {len(reader.pages)} pages")
+        logger.info(f"[EMBED] PDF has {len(reader.pages)} pages")
     except Exception as e:
-        print(f"[EMBED] ❌ Step 1 FAILED — could not parse PDF: {type(e).__name__}: {e}")
+        logger.exception(f"[EMBED] ❌ Step 1 FAILED — could not parse PDF: {type(e).__name__}: {e}")
         raise
 
     # Open with pypdfium2 so we can render image-heavy pages for OCR
@@ -73,7 +74,7 @@ def process_and_embed_pdf(file_content: bytes, material_id: str, session: Sessio
         try:
             text = page.extract_text() or ""
         except Exception as e:
-            print(f"[EMBED] ⚠️  Could not extract text from page {i+1}: {type(e).__name__}: {e}")
+            logger.exception(f"[EMBED] ⚠️  Could not extract text from page {i+1}: {type(e).__name__}: {e}")
             text = ""
 
         # OCR fallback: page has zero selectable text (embedded image, scanned page, photo slide)
@@ -86,26 +87,23 @@ def process_and_embed_pdf(file_content: bytes, material_id: str, session: Sessio
                 pil_image.save(buf, format="PNG")
                 ocr_text = _ocr_page(buf.getvalue())
                 if ocr_text.strip():
-                    print(f"[EMBED] 🔍 Page {i+1}: OCR found {len(ocr_text)} chars (pypdf got {len(text.strip())})")
+                    logger.info(f"[EMBED] 🔍 Page {i+1}: OCR found {len(ocr_text)} chars (pypdf got {len(text.strip())})")
                     text = ocr_text
                     ocr_page_count += 1
             except Exception as e:
-                print(f"[EMBED] ⚠️  OCR failed for page {i+1}: {type(e).__name__}: {e}")
-
+                logger.exception(f"[EMBED] ⚠️  OCR failed for page {i+1}: {type(e).__name__}: {e}")
         if text.strip():
             full_text += text + "\n"
             page_map.append((len(full_text), i + 1))
 
     pdf_doc.close()
-    print(f"[EMBED] Extracted {len(full_text):,} characters from {len(page_map)} text-bearing pages ({ocr_page_count} via OCR)")
-
-    # 2. Bail out if no text found
+    logger.info(f"[EMBED] Extracted {len(full_text):,} characters from {len(page_map)} text-bearing pages ({ocr_page_count} via OCR)")  # 2. Bail out if no text found
     if not full_text.strip():
-        print(f"[EMBED] ⚠️  No extractable text in material {material_id}, skipping embedding (likely a scanned image PDF).")
-        return
+        logger.warning(f"[EMBED] ⚠️  No extractable text in material {material_id}, skipping embedding (likely a scanned image PDF).")
+        return 0
 
     # 3. Create overlapping semantic chunks
-    print(f"[EMBED] Step 2: Creating overlapping chunks (size=1000, overlap=200)...")
+    logger.info(f"[EMBED] Step 2: Creating overlapping chunks (size=1000, overlap=200)...")
     chunk_size = 1000
     overlap = 200
     all_chunks = []
@@ -122,10 +120,8 @@ def process_and_embed_pdf(file_content: bytes, material_id: str, session: Sessio
             all_chunks.append((page_num, chunk_text))
         start += (chunk_size - overlap)
 
-    print(f"[EMBED] Created {len(all_chunks)} chunks")
-
-    # 4. Embed in mini-batches of 100
-    print(f"[EMBED] Step 3: Sending to Gemini embedding API in batches of 100...")
+    logger.info(f"[EMBED] Created {len(all_chunks)} chunks")  # 4. Embed in mini-batches of 100
+    logger.info(f"[EMBED] Step 3: Sending to Gemini embedding API in batches of 100...")
     texts_to_embed = [chunk[1] for chunk in all_chunks]
     EMBED_BATCH_SIZE = 100
     all_embeddings = []
@@ -133,16 +129,16 @@ def process_and_embed_pdf(file_content: bytes, material_id: str, session: Sessio
     for batch_start in range(0, len(texts_to_embed), EMBED_BATCH_SIZE):
         batch = texts_to_embed[batch_start : batch_start + EMBED_BATCH_SIZE]
         batch_end = batch_start + len(batch)
-        print(f"[EMBED]   Calling API: chunks {batch_start + 1}–{batch_end} of {len(texts_to_embed)}...")
+        logger.info(f"[EMBED]   Calling API: chunks {batch_start + 1}–{batch_end} of {len(texts_to_embed)}...")
         try:
             result = _embed_content_with_retry(batch)
             all_embeddings.extend(result.embeddings)
-            print(f"[EMBED]   ✅ Batch {batch_start + 1}–{batch_end} OK — got {len(result.embeddings)} embeddings")
+            logger.info(f"[EMBED]   ✅ Batch {batch_start + 1}–{batch_end} OK — got {len(result.embeddings)} embeddings")
         except Exception as e:
-            print(f"[EMBED]   ❌ Batch {batch_start + 1}–{batch_end} FAILED after all retries: {type(e).__name__}: {e}")
+            logger.exception(f"[EMBED]   ❌ Batch {batch_start + 1}–{batch_end} FAILED after all retries: {type(e).__name__}: {e}")
             raise
 
-    print(f"[EMBED] Step 4: Writing {len(all_embeddings)} chunks to database...")
+    logger.info(f"[EMBED] Step 4: Writing {len(all_embeddings)} chunks to database...")
     try:
         for i, embedding_data in enumerate(all_embeddings):
             page_num = all_chunks[i][0]
@@ -155,9 +151,10 @@ def process_and_embed_pdf(file_content: bytes, material_id: str, session: Sessio
             )
             session.add(db_chunk)
         session.commit()
-        print(f"[EMBED] ✅ Done! Embedded material: {material_id} ({len(all_embeddings)} chunks saved)")
+        logger.info(f"[EMBED] ✅ Done! Embedded material: {material_id} ({len(all_embeddings)} chunks saved)")
+        return len(all_embeddings)
     except Exception as e:
-        print(f"[EMBED] ❌ Step 4 FAILED — database write error: {type(e).__name__}: {e}")
+        logger.exception(f"[EMBED] ❌ Step 4 FAILED — database write error: {type(e).__name__}: {e}")
         raise
 
 # RAG search function

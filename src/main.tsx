@@ -24,6 +24,9 @@ import { AuthProvider } from "@/features/auth/context/AuthContext"
 import ErrorBoundary from "@/shared/components/ErrorBoundary"
 import { ApiError } from "@/lib/apiClient"
 import { MouseGlow } from "@/shared/components/MouseGlow"
+import { initSentry } from "@/lib/sentry"
+
+initSentry()
 
 const queryClient = new QueryClient({
     defaultOptions: {
