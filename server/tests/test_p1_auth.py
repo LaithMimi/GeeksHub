@@ -185,3 +185,32 @@ def test_signup_rate_limited_after_5(client, seed, mock_auth0_admin):
             SIGNUP, json=_payload(seed, email=f"ratelimit.{i}@post.jce.ac.il")).status_code)
     assert statuses[:5] == [200] * 5, statuses
     assert statuses[5] == 429, f"6th signup should be 429, got {statuses[5]}"
+
+
+# --- Signup when the email already exists in Auth0 but not in the DB ---
+class _Conflict(Exception):
+    status_code = 409
+
+
+def test_signup_adopts_existing_auth0_account_with_correct_password(client, seed, db, mock_auth0_admin, monkeypatch):
+    mock_auth0_admin.users.create.side_effect = _Conflict("The user already exists.")
+    monkeypatch.setattr(auth_module, "_auth0_id_if_password_valid", lambda e, p: "auth0|existing-user")
+
+    r = client.post(SIGNUP, json=_payload(seed, email="returning@post.jce.ac.il"))
+
+    assert r.status_code == 200
+    user = db.exec(select(User).where(User.email == "returning@post.jce.ac.il")).first()
+    assert user is not None and user.auth0_id == "auth0|existing-user" and user.role == "STUDENT"
+    mock_auth0_admin.users.delete.assert_not_called()  # never delete someone's existing identity
+
+
+def test_signup_existing_auth0_account_wrong_password_is_rejected(client, seed, db, mock_auth0_admin, monkeypatch):
+    mock_auth0_admin.users.create.side_effect = _Conflict("The user already exists.")
+    monkeypatch.setattr(auth_module, "_auth0_id_if_password_valid", lambda e, p: None)
+
+    r = client.post(SIGNUP, json=_payload(seed, email="returning2@post.jce.ac.il"))
+
+    assert r.status_code == 400
+    assert "already exists" in r.json()["detail"]
+    assert db.exec(select(User).where(User.email == "returning2@post.jce.ac.il")).first() is None
+    mock_auth0_admin.users.delete.assert_not_called()
