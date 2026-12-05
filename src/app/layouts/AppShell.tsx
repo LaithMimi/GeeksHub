@@ -33,6 +33,7 @@
 
 import { useEffect, useState } from "react";
 import { useAuth, useHasAiAccess } from "@/features/auth/context/AuthContext";
+import { ProUpgradeDialog } from "@/features/assistant/components/ProUpgradeDialog";
 import {
     Home, History, Settings, BookOpen, Upload,
     Bell, Search, Sparkles,
@@ -143,6 +144,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
     const location = useLocation();
     const { user, signOut } = useAuth();
     const hasAiAccess = useHasAiAccess();
+    const [upgradeOpen, setUpgradeOpen] = useState(false);
     const { openFeedbackForm } = useFeedbackWidget();
 
     const isActive = (path: string) =>
@@ -320,8 +322,11 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                                     <span className="text-[11px] font-display font-bold text-blue-400 uppercase tracking-[0.15em]">Pro</span>
                                 </div>
                                 <p className="text-[14px] font-display font-semibold text-foreground leading-tight">Unlock AI Learning</p>
-                                <p className="text-[11px] text-muted-foreground leading-relaxed">Personalized paths, unlimited files & AI assistant.</p>
-                                <button className="w-full h-8 rounded-lg bg-blue-600 hover:bg-blue-500 text-foreground text-[12px] font-display font-semibold transition-all">
+                                <p className="text-[11px] text-muted-foreground leading-relaxed">An AI study assistant beside every course file.</p>
+                                <button
+                                    onClick={() => setUpgradeOpen(true)}
+                                    className="w-full h-8 rounded-lg bg-blue-600 hover:bg-blue-500 text-foreground text-[12px] font-display font-semibold transition-all"
+                                >
                                     Activate Pro
                                 </button>
                             </div>
@@ -331,13 +336,19 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                         {!hasAiAccess && collapsed && (
                             <Tooltip>
                                 <TooltipTrigger asChild>
-                                    <button className="w-10 h-10 mx-auto rounded-xl gradient-bg flex items-center justify-center glow-blue-soft hover:opacity-90 transition-opacity">
+                                    <button
+                                        onClick={() => setUpgradeOpen(true)}
+                                        aria-label="Unlock Pro"
+                                        className="w-10 h-10 mx-auto rounded-xl gradient-bg flex items-center justify-center glow-blue-soft hover:opacity-90 transition-opacity"
+                                    >
                                         <Sparkles className="h-4 w-4 text-foreground" />
                                     </button>
                                 </TooltipTrigger>
                                 <TooltipContent side="right" className="text-xs">Unlock Pro</TooltipContent>
                             </Tooltip>
                         )}
+
+                        {!hasAiAccess && <ProUpgradeDialog open={upgradeOpen} onOpenChange={setUpgradeOpen} />}
 
                         {/* User profile */}
                         <DropdownMenu>

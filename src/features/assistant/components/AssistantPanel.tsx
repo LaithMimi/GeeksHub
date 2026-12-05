@@ -12,12 +12,13 @@
  */
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Bot, MessageCircle, StickyNote, ChevronLeft, ChevronRight } from "lucide-react";
+import { Bot, MessageCircle, StickyNote, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { useState, useRef, forwardRef, useImperativeHandle } from "react";
 
 import { AssistantChat } from "./AssistantChat";
 import { NotesBoard } from "./NotesBoard";
 import { useHasAiAccess } from "@/features/auth/context/AuthContext";
+import { ProUpgradeDialog } from "./ProUpgradeDialog";
 import type { NotesBoardRef } from "./NotesBoard";
 
 export interface AssistantPanelRef {
@@ -46,6 +47,7 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
     const hasAiAccess = useHasAiAccess();
     const [selectedTab, setActiveTab] = useState(hasAiAccess ? "chat" : "notes");
     const activeTab = hasAiAccess ? selectedTab : "notes";
+    const [upgradeOpen, setUpgradeOpen] = useState(false);
     const [noteCount, setNoteCount] = useState(0);
     const notesBoardRef = useRef<NotesBoardRef>(null);
 
@@ -118,6 +120,18 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                         </button>
                     </div>
 
+                    {!hasAiAccess && (
+                        <button
+                            onClick={() => setUpgradeOpen(true)}
+                            className="flex w-full items-center gap-2 px-3 py-2 border-b border-border text-left text-[12px]
+                                       text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors shrink-0"
+                        >
+                            <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-400" />
+                            <span className="flex-1">AI assistant for this file is available with Pro</span>
+                            <span className="font-medium text-blue-400">Learn more</span>
+                        </button>
+                    )}
+
                     {hasAiAccess && (
                         <TabsContent forceMount value="chat" className="data-[state=active]:flex hidden flex-1 flex-col m-0 p-0 overflow-hidden min-h-0">
                             <AssistantChat
@@ -142,6 +156,7 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                     </TabsContent>
                 </Tabs>
             </div>
+            {!hasAiAccess && <ProUpgradeDialog open={upgradeOpen} onOpenChange={setUpgradeOpen} />}
         </div>
     );
 });
