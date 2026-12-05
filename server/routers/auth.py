@@ -78,14 +78,34 @@ def sign_up(request: Request, payload: UserSignUp, session: Session = Depends(ge
     auth0_id = None # Track this for the rollback
     
     try:
-        # 2. Create user in Auth0
-        auth0_user = admin.users.create(
-            email=clean_email,
-            password=payload.password,
-            name=payload.username,
-            connection="Username-Password-Authentication"
-        )
-        auth0_id = auth0_user.user_id
+        # 2. Create user in Auth0 -- or adopt an existing Auth0 account. The DB can
+        # be empty while Auth0 still has the identity (e.g. a fresh production DB),
+        # so a 409 is not fatal: if the submitted password logs in, the person owns
+        # that Auth0 account and we just create the missing DB row for it.
+        try:
+            auth0_user = admin.users.create(
+                email=clean_email,
+                password=payload.password,
+                name=payload.username,
+                connection="Username-Password-Authentication"
+            )
+            auth0_id = auth0_user.user_id
+        except Exception as create_err:
+            if getattr(create_err, "status_code", None) != 409:
+                raise
+            existing_id = _auth0_id_if_password_valid(clean_email, payload.password)
+            if not existing_id:
+                raise HTTPException(
+                    status_code=400,
+                    detail="An account with this email already exists. Use the same password you registered with, or reset it via 'Forgot password'.",
+                )
+            logger.info("Signup adopted existing Auth0 account %s", existing_id)
+            new_user = User(auth0_id=existing_id, email=clean_email, name=payload.username,
+                            role="STUDENT", major_id=payload.major_id)
+            session.add(new_user)
+            session.commit()
+            session.refresh(new_user)
+            return new_user
         
         # 3. Save to Neon DB
         new_user = User(
@@ -100,6 +120,8 @@ def sign_up(request: Request, payload: UserSignUp, session: Session = Depends(ge
         session.refresh(new_user)
         return new_user
 
+    except HTTPException:
+        raise
     except Exception as e:
         # ROLLBACK: If we created the Auth0 user but the DB failed, delete the Auth0 user
         if auth0_id:
@@ -108,6 +130,21 @@ def sign_up(request: Request, payload: UserSignUp, session: Session = Depends(ge
             
         logger.exception(f"Registration error: {e}")  # Keep for server logs
         raise HTTPException(status_code=400, detail="Registration failed. Please try again later.")
+
+def _auth0_id_if_password_valid(email: str, password: str):
+    """Return the Auth0 user id if email/password log in to Auth0, else None."""
+    try:
+        get_token = GetToken(os.getenv("AUTH0_DOMAIN"), os.getenv("AUTH0_M2M_ID"),
+                             client_secret=os.getenv("AUTH0_M2M_SECRET"))
+        resp = get_token.login(
+            username=email, password=password, scope="openid",
+            audience=os.getenv("AUTH0_AUDIENCE"), realm="Username-Password-Authentication",
+        )
+        token = resp.get("id_token") or resp.get("access_token")
+        return jwt.decode(token, options={"verify_signature": False}).get("sub")
+    except Exception:
+        return None
+
 
 @router.post("/api/v1/signin")
 @limiter.limit("10/minute")  # Rate limit to prevent brute-force attacks
