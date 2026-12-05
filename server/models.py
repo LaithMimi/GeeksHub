@@ -21,6 +21,7 @@ class User(SQLModel, table=True):
     role: str = Field(default="STUDENT") # Default role is student
     major_id: Optional[UUID] = Field(default=None, foreign_key="majors.id", index=True) # Foreign key linking users to their selected major
     total_points: int = Field(default=0, index=True) # Total reputation points accumulated by the user
+    is_subscribed: bool = Field(default=False) # Grants AI features. Set by moderators today; by the payment webhook later.
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc)) # Timestamp of user creation
 
 class Major(SQLModel, table=True):

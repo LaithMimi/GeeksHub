@@ -85,7 +85,7 @@ def test_ai_001_assistant_requires_auth(client, seed):
 
 # --- AI-002 (P2) — input validation on the assistant payload ---
 def test_ai_002_assistant_input_validation(client, seed, as_user):
-    as_user(seed.student_a_id)
+    as_user(seed.subscriber_id)  # AI is subscription-gated; see test_p1_subscription.py
 
     # Oversized message (>2000 chars) must be a 422 before any LLM call.
     r_long = client.post("/api/v1/assistant/chat",

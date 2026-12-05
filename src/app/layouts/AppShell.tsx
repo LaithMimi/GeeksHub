@@ -32,7 +32,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { useAuth } from "@/features/auth/context/AuthContext";
+import { useAuth, useHasAiAccess } from "@/features/auth/context/AuthContext";
 import {
     Home, History, Settings, BookOpen, Upload,
     Bell, Search, Sparkles,
@@ -142,6 +142,7 @@ const Breadcrumbs = () => {
 function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
     const location = useLocation();
     const { user, signOut } = useAuth();
+    const hasAiAccess = useHasAiAccess();
     const { openFeedbackForm } = useFeedbackWidget();
 
     const isActive = (path: string) =>
@@ -311,8 +312,8 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                     {/* Bottom section */}
                     <div className="mt-auto pt-5 space-y-3">
 
-                        {/* Pro card only when expanded */}
-                        {!collapsed && (
+                        {/* Pro upsell: only for users without AI access (future payment entry point) */}
+                        {!hasAiAccess && !collapsed && (
                             <div className="liquid-glass-subtle rounded-xl p-4 space-y-3">
                                 <div className="flex items-center gap-2">
                                     <Sparkles className="h-3.5 w-3.5 text-blue-400" />
@@ -327,7 +328,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                         )}
 
                         {/* Pro icon when collapsed */}
-                        {collapsed && (
+                        {!hasAiAccess && collapsed && (
                             <Tooltip>
                                 <TooltipTrigger asChild>
                                     <button className="w-10 h-10 mx-auto rounded-xl gradient-bg flex items-center justify-center glow-blue-soft hover:opacity-90 transition-opacity">

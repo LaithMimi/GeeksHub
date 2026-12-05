@@ -180,6 +180,7 @@ class ModeratorUserUpdate(BaseModel):
     name: Optional[str] = Field(default=None, min_length=1, max_length=120)
     majorId: Optional[UUID] = None
     role: Optional[Literal["STUDENT", "MODERATOR", "ADMIN"]] = None
+    isSubscribed: Optional[bool] = None
 
 class LecturerCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
@@ -374,6 +375,7 @@ class ModeratorUserUpdate(BaseModel):
     name: Optional[str] = Field(default=None, min_length=1, max_length=120)
     majorId: Optional[UUID] = None
     role: Optional[Literal["STUDENT", "MODERATOR", "ADMIN"]] = None
+    isSubscribed: Optional[bool] = None
 
 class LecturerCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)

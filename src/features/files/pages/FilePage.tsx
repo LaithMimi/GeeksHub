@@ -4,10 +4,12 @@ import { useFile } from "@/features/files/hooks/useFiles";
 import FileViewer from "@/features/files/components/FileViewer";
 import AssistantPanel from "@/features/assistant/components/AssistantPanel";
 import type { AssistantPanelRef } from "@/features/assistant/components/AssistantPanel";
+import { useHasAiAccess } from "@/features/auth/context/AuthContext";
 
 export default function FilePage() {
     const { fileId } = useParams();
     const { data: file } = useFile(fileId ?? "");
+    const hasAiAccess = useHasAiAccess();
 
     // ── Bridge: PDF text selection → AI assistant ────────────────────────────
     // FileViewer sets this when the user clicks "Ask AI" on selected text.
@@ -31,7 +33,7 @@ export default function FilePage() {
             {/* File viewer — takes remaining width after assistant panel */}
             <div className="flex-1 min-w-0 overflow-hidden">
                 <FileViewer
-                    onTextSelect={handleTextSelect}
+                    onTextSelect={hasAiAccess ? handleTextSelect : undefined}
                     onPinToNotes={(text) => assistantRef.current?.pinToNotes(text)}
                 />
             </div>

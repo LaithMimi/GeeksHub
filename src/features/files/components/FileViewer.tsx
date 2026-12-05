@@ -333,7 +333,7 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                 <SelectionPopup
                     containerRef={containerRef}
                     onPinToNotes={(text) => onPinToNotes?.(text)}
-                    onAskAI={(text) => onTextSelect?.(text)}
+                    onAskAI={onTextSelect}
                 />
 
                 <Document

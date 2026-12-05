@@ -11,7 +11,7 @@ from slowapi.util import get_remote_address
 from sqlmodel import Session, select
 from database import engine, get_session
 from models import User, Material, MaterialChunk
-from utils.auth_utils import get_verified_user
+from utils.auth_utils import get_subscribed_user
 from utils.ai_utils import client, search_material_context
 import logging
 logger = logging.getLogger("geekshub.ai")
@@ -59,7 +59,7 @@ def ask_ai_tutor(
     request: Request,
     payload: AIChatRequest,
     session: Session = Depends(get_session),
-    current_user: User = Depends(get_verified_user)
+    current_user: User = Depends(get_subscribed_user)
 ):
     try:
         # 1. Look up the Material to get course_id (frontend only sends fileId)

@@ -17,6 +17,7 @@ import { useState, useRef, forwardRef, useImperativeHandle } from "react";
 
 import { AssistantChat } from "./AssistantChat";
 import { NotesBoard } from "./NotesBoard";
+import { useHasAiAccess } from "@/features/auth/context/AuthContext";
 import type { NotesBoardRef } from "./NotesBoard";
 
 export interface AssistantPanelRef {
@@ -41,7 +42,10 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
     onOpen,
     onClose,
 }, ref) {
-    const [activeTab, setActiveTab] = useState("chat");
+    // Without a subscription the panel is Notes-only: the AI chat isn't rendered at all.
+    const hasAiAccess = useHasAiAccess();
+    const [selectedTab, setActiveTab] = useState(hasAiAccess ? "chat" : "notes");
+    const activeTab = hasAiAccess ? selectedTab : "notes";
     const [noteCount, setNoteCount] = useState(0);
     const notesBoardRef = useRef<NotesBoardRef>(null);
 
@@ -59,18 +63,20 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                     onClick={onOpen}
                     className="absolute inset-0 w-full flex flex-col items-center justify-center gap-3
                                bg-transparent hover:bg-foreground/5 transition-colors"
-                    title="Open AI Assistant"
+                    title={hasAiAccess ? "Open AI Assistant" : "Open Notes"}
                 >
                     <div className="flex h-8 w-8 items-center justify-center rounded-xl
                                     bg-blue-600
                                     shadow-lg shadow-blue-500/20">
-                        <Bot className="h-4 w-4 text-foreground" />
+                        {hasAiAccess
+                            ? <Bot className="h-4 w-4 text-foreground" />
+                            : <StickyNote className="h-4 w-4 text-foreground" />}
                     </div>
                     <span
                         className="text-[11px] font-medium text-muted-foreground select-none uppercase tracking-widest"
                         style={{ writingMode: "vertical-rl" }}
                     >
-                        AI Assistant
+                        {hasAiAccess ? "AI Assistant" : "Notes"}
                     </span>
                     <ChevronLeft className="h-4 w-4 text-muted-foreground" />
                 </button>
@@ -82,12 +88,14 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
             >
                 <Tabs value={activeTab} onValueChange={setActiveTab} className="flex flex-col h-full overflow-hidden">
                     <div className="flex items-center gap-2 px-3 py-3 border-b border-border bg-foreground/5 shrink-0">
-                        <TabsList className="flex-1 grid grid-cols-2 p-1">
-                            <TabsTrigger value="chat"
-                                className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
-                            >
-                                <MessageCircle className="h-3.5 w-3.5" />Chat
-                            </TabsTrigger>
+                        <TabsList className={`flex-1 grid p-1 ${hasAiAccess ? "grid-cols-2" : "grid-cols-1"}`}>
+                            {hasAiAccess && (
+                                <TabsTrigger value="chat"
+                                    className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
+                                >
+                                    <MessageCircle className="h-3.5 w-3.5" />Chat
+                                </TabsTrigger>
+                            )}
                             <TabsTrigger value="notes"
                                 className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
                             >
@@ -110,17 +118,19 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                         </button>
                     </div>
 
-                    <TabsContent forceMount value="chat" className="data-[state=active]:flex hidden flex-1 flex-col m-0 p-0 overflow-hidden min-h-0">
-                        <AssistantChat
-                            fileId={fileId}
-                            fileTitle={fileTitle}
-                            selectedText={selectedText}
-                            pinToNotes={(content) => {
-                                notesBoardRef.current?.pinNote(content);
-                                setActiveTab("notes");
-                            }}
-                        />
-                    </TabsContent>
+                    {hasAiAccess && (
+                        <TabsContent forceMount value="chat" className="data-[state=active]:flex hidden flex-1 flex-col m-0 p-0 overflow-hidden min-h-0">
+                            <AssistantChat
+                                fileId={fileId}
+                                fileTitle={fileTitle}
+                                selectedText={selectedText}
+                                pinToNotes={(content) => {
+                                    notesBoardRef.current?.pinNote(content);
+                                    setActiveTab("notes");
+                                }}
+                            />
+                        </TabsContent>
+                    )}
 
                     <TabsContent forceMount value="notes" className="data-[state=active]:flex hidden flex-1 flex-col m-0 p-0 overflow-hidden min-h-0">
                         <NotesBoard

@@ -8,10 +8,7 @@
 import { useState, useMemo } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { formatDate } from "@/lib/formatDate";
-import {
-    FileSearch, Search, Filter, CheckCircle2, XCircle, Undo2,
-    Pencil, Trash2, Settings2, ShieldCheck,
-} from "lucide-react";
+import { FileSearch, Search, Filter, CheckCircle2, XCircle, Undo2, Pencil, Trash2, Settings2, ShieldCheck, Sparkles, Ban } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
@@ -42,6 +39,8 @@ const actionConfig: Record<string, {
     rename:       { label: "Renamed",       icon: Pencil,       color: "text-blue-400",    bgColor: "bg-blue-500/15",    badgeVariant: "secondary" },
     Update:       { label: "Updated",       icon: Settings2,    color: "text-blue-400",    bgColor: "bg-blue-500/15",    badgeVariant: "secondary" },
     Delete:       { label: "Deleted",       icon: Trash2,       color: "text-red-400",     bgColor: "bg-red-500/15",     badgeVariant: "destructive" },
+    grant_subscription:  { label: "Subscription Granted", icon: Sparkles, color: "text-violet-400", bgColor: "bg-violet-500/15", badgeVariant: "secondary" },
+    revoke_subscription: { label: "Subscription Revoked", icon: Ban,      color: "text-slate-400",  bgColor: "bg-slate-500/15",  badgeVariant: "outline" },
 };
 
 const fallbackConfig = { label: "Action", icon: ShieldCheck, color: "text-muted-foreground", bgColor: "bg-muted/50", badgeVariant: "outline" as const };
@@ -79,6 +78,10 @@ function buildDescription(log: AuditLogEntry): string {
             return meta.from && meta.to
                 ? `${actor} renamed "${meta.from}" → "${meta.to}"`
                 : `${actor} renamed "${target}"`;
+        case "grant_subscription":
+            return `${actor} granted an AI subscription to ${meta.targetName ?? "a user"}`;
+        case "revoke_subscription":
+            return `${actor} revoked the AI subscription of ${meta.targetName ?? "a user"}`;
         default:
             // "Update", "Delete", or unknown
             return `${actor} ${log.action.toLowerCase()}d "${target}"`;

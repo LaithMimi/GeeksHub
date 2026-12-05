@@ -15,6 +15,8 @@ interface AuthContextValue extends AuthState {
     signIn: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
     signUp: (name: string, email: string, password: string, confirmPassword: string, majorId: string) => Promise<void>;
     signOut: () => void;
+    /** Re-fetch /me, e.g. after the server reports the subscription changed. */
+    refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -29,6 +31,7 @@ function mapUser(dto: AuthUserDTO): User {
         avatarInitials: dto.name.charAt(0).toUpperCase(),
         majorId: dto.majorId,
         totalPoints: dto.totalPoints,
+        isSubscribed: dto.isSubscribed ?? false,
         createdAt: dto.createdAt,
     };
 }
@@ -150,8 +153,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
     }, []);
 
+    const refreshUser = useCallback(async () => {
+        try {
+            const verified = mapUser(await authService.getMe());
+            persistUser(verified);
+            setState((s) => ({ ...s, user: verified }));
+        } catch (err) {
+            logger.warn("Failed to refresh user", err);
+        }
+    }, []);
+
     return (
-        <AuthContext.Provider value={{ ...state, signIn, signUp, signOut }}>
+        <AuthContext.Provider value={{ ...state, signIn, signUp, signOut, refreshUser }}>
             {children}
         </AuthContext.Provider>
     );
@@ -167,6 +180,16 @@ export function useAuth(): AuthContextValue {
 export function useIsAdmin(): boolean {
     const { user } = useAuth();
     return user?.role === "ADMIN" || user?.role === "MODERATOR";
+}
+
+/**
+ * AI features (assistant chat, "Ask AI"). Mirrors has_ai_access() in
+ * server/utils/auth_utils.py: staff always, everyone else needs a subscription.
+ * UI-only — the server enforces the same rule with a 402.
+ */
+export function useHasAiAccess(): boolean {
+    const { user } = useAuth();
+    return user?.role === "ADMIN" || user?.role === "MODERATOR" || user?.isSubscribed === true;
 }
 
 /** Moderator-only privileges (the top role). */
