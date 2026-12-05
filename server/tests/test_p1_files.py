@@ -25,6 +25,7 @@ def _upload(client, seed, *, filename="notes.pdf", content=PDF_BYTES,
             "material_year": 2025,
             "type_id": str(seed.type_id),
             "lecturer_id": str(seed.lecturer_id),
+            "notes": "Week 1 summary",  # description is required (Form(...))
         },
         files={"file": (filename, io.BytesIO(content), content_type)},
     )
