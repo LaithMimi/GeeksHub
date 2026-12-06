@@ -48,12 +48,12 @@ export default function CourseShell() {
             <div className="relative overflow-hidden rounded-xl liquid-glass p-6 mb-6">
                 {/* Colored accent bar — echoes the course-card accent (only when a course color is set) */}
                 {course.color && (
-                    <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${course.color} opacity-70`} />
+                    <div className={`absolute top-0 start-0 end-0 h-[3px] bg-gradient-to-r ${course.color} opacity-70`} />
                 )}
                 <div className="relative z-10">
                     <div className="flex items-center gap-2 mb-2">
                         <Badge variant="secondary" className="bg-blue-500/10 text-blue-500 border border-blue-500/20">
-                            <GraduationCap className="h-3 w-3 mr-1" />
+                            <GraduationCap className="h-3 w-3 me-1" />
                             {course.code}
                         </Badge>
                         {course.term && <span className="text-muted-foreground text-sm">{course.term}</span>}

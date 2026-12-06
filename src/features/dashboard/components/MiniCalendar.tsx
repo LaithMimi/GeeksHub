@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useDateLocale } from "@/i18n/dateLocale";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
     startOfMonth,
@@ -19,6 +21,8 @@ export interface MiniCalendarProps {
 }
 
 export default function MiniCalendar({ taskDates, selectedDate, onSelectDate }: MiniCalendarProps) {
+    const { t } = useTranslation();
+    const locale = useDateLocale();
     const [currentMonth, setCurrentMonth] = useState(new Date());
 
     const monthStart = startOfMonth(currentMonth);
@@ -32,28 +36,28 @@ export default function MiniCalendar({ taskDates, selectedDate, onSelectDate }: 
         <div className="liquid-glass rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
                 <h3 className="text-[15px] font-display font-bold text-foreground">
-                    {format(currentMonth, "MMMM yyyy")}
+                    {format(currentMonth, "LLLL yyyy", { locale })}
                 </h3>
                 <div className="flex items-center gap-1">
                     <button
                         onClick={() => setCurrentMonth(prev => subMonths(prev, 1))}
                         className="w-11 h-11 lg:w-7 lg:h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-all"
-                        aria-label="Previous month"
+                        aria-label={t("dashboard.calendar.prev")}
                     >
                         <ChevronLeft className="h-5 w-5 lg:h-3.5 lg:w-3.5" />
                     </button>
                     <button
                         onClick={() => setCurrentMonth(prev => addMonths(prev, 1))}
                         className="w-11 h-11 lg:w-7 lg:h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-all"
-                        aria-label="Next month"
+                        aria-label={t("dashboard.calendar.next")}
                     >
                         <ChevronRight className="h-5 w-5 lg:h-3.5 lg:w-3.5" />
                     </button>
                 </div>
             </div>
             <div className="grid grid-cols-7 gap-0.5 text-center">
-                {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map(d => (
-                    <div key={d} className="text-[10px] font-display font-semibold text-muted-foreground/50 py-1">{d}</div>
+                {[0, 1, 2, 3, 4, 5, 6].map(i => t(`dashboard.daysShort.${i}`)).map((d, i) => (
+                    <div key={i} className="text-[10px] font-display font-semibold text-muted-foreground/50 py-1">{d}</div>
                 ))}
             </div>
             <div className="grid grid-cols-7 gap-0.5">
@@ -79,7 +83,7 @@ export default function MiniCalendar({ taskDates, selectedDate, onSelectDate }: 
                         >
                             {format(day, "d")}
                             {hasTask && !isSelected && (
-                                <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-blue-400" />
+                                <span className="absolute bottom-0.5 inset-x-0 mx-auto w-1 h-1 rounded-full bg-blue-400" />
                             )}
                         </button>
                     );

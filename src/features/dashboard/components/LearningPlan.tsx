@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight, Check } from "lucide-react";
 import { format, isToday, addDays } from "date-fns";
+import { useTranslation } from "react-i18next";
+import { useDateLocale } from "@/i18n/dateLocale";
 import type { Task } from "@/features/dashboard/hooks/useTasks";
 import { formatHour } from "@/lib/utils";
 import TaskDetailsDialog from "@/features/dashboard/components/TaskDetailsDialog";
@@ -89,6 +91,8 @@ export interface LearningPlanProps {
 }
 
 export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMoveTask }: LearningPlanProps) {
+    const { t, i18n } = useTranslation();
+    const locale = useDateLocale();
     const [dayOffset, setDayOffset] = useState(0);
     const [now, setNow] = useState(new Date());
 
@@ -281,15 +285,15 @@ export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMo
             <div className="flex items-center justify-between px-6 py-4 border-b border-border">
                 <div>
                     <h3 className="text-[18px] font-display font-bold text-foreground">
-                        Learning Plan
+                        {t("dashboard.plan.title")}
                     </h3>
-                    <p className="text-[11px] text-muted-foreground/50 mt-0.5">Drag on a row to add a task — drag a block to move it</p>
+                    <p className="text-[11px] text-muted-foreground/50 mt-0.5">{t("dashboard.plan.hint")}</p>
                 </div>
                 <div className="flex items-center gap-1">
                     <button
                         onClick={() => setDayOffset(p => p - DAYS_VISIBLE)}
                         className="w-11 h-11 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-all"
-                        aria-label="Previous days"
+                        aria-label={t("dashboard.plan.prev")}
                     >
                         <ChevronLeft className="h-5 w-5 sm:h-3.5 sm:w-3.5" />
                     </button>
@@ -297,12 +301,12 @@ export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMo
                         onClick={() => setDayOffset(0)}
                         className="text-[12px] text-muted-foreground hover:text-foreground/70 px-4 py-2 sm:px-2 sm:py-1 min-h-[44px] sm:min-h-0 rounded-md hover:bg-foreground/5 transition-all"
                     >
-                        Today
+                        {t("dashboard.plan.today")}
                     </button>
                     <button
                         onClick={() => setDayOffset(p => p + DAYS_VISIBLE)}
                         className="w-11 h-11 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-all"
-                        aria-label="Next days"
+                        aria-label={t("dashboard.plan.next")}
                     >
                         <ChevronRight className="h-5 w-5 sm:h-3.5 sm:w-3.5" />
                     </button>
@@ -310,14 +314,14 @@ export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMo
             </div>
 
             {/* Schedule Grid */}
-            <div className="p-5 overflow-x-auto">
+            <div className="p-5 overflow-x-auto" dir="ltr">
                 <div className="min-w-[600px]">
                     {/* Time Headers */}
                     <div className="grid gap-0 [grid-template-columns:60px_repeat(15,1fr)]">
                         <div /> {/* Spacer for day label column */}
                         {hours.map(h => (
                             <div key={h} className="text-[11px] text-muted-foreground/50 text-center pb-3 font-medium">
-                                {h === 0 ? "12:00 am" : h < 12 ? `${h}:00 am` : h === 12 ? "12:00 pm" : `${h - 12}:00 pm`}
+                                {new Date(2000, 0, 1, h).toLocaleTimeString(i18n.language, { hour: "numeric", minute: "2-digit" })}
                             </div>
                         ))}
                     </div>
@@ -325,7 +329,7 @@ export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMo
                     {/* Day Rows */}
                     {days.map(day => {
                         const dateStr = format(day, "yyyy-MM-dd");
-                        const dayLabel = format(day, "EEE d");
+                        const dayLabel = format(day, "EEE d", { locale });
                         const dayTasks = tasksByDate.get(dateStr) || [];
                         const isTodayRow = isToday(day);
 
@@ -344,7 +348,7 @@ export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMo
                                 className="grid gap-0 border-t border-border min-h-[52px] [grid-template-columns:60px_repeat(15,1fr)]"
                             >
                                 {/* Day Label */}
-                                <div className={`flex items-center text-[13px] font-medium pr-3 ${isTodayRow ? "text-blue-400" : "text-muted-foreground"
+                                <div className={`flex items-center text-[13px] font-medium pe-3 ${isTodayRow ? "text-blue-400" : "text-muted-foreground"
                                     }`}>
                                     {dayLabel}
                                 </div>
@@ -360,7 +364,7 @@ export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMo
                                     {/* Grid lines */}
                                     <div className="absolute inset-0 grid pointer-events-none [grid-template-columns:repeat(15,1fr)]">
                                         {hours.map(h => (
-                                            <div key={h} className="border-l border-border h-full" />
+                                            <div key={h} className="border-s border-border h-full" />
                                         ))}
                                     </div>
 
@@ -399,7 +403,7 @@ export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMo
                                                 key={task.id}
                                                 className={`absolute top-1.5 bottom-1.5 rounded-lg ${color.bg} ${color.border} ${color.glow} border flex items-center px-2 gap-1.5 overflow-hidden transition-shadow hover:brightness-110 ${task.completed ? 'opacity-50' : ''} ${isBeingMoved ? 'opacity-30 border-dashed pointer-events-none' : 'cursor-grab'}`}
                                                 style={{ '--task-left': `${leftPercent}%`, '--task-width': `${widthPercent}%`, left: 'var(--task-left)', width: 'var(--task-width)' } as React.CSSProperties}
-                                                title={`${task.title} — ${formatHour(task.startHour)} to ${formatHour(endHour)}`}
+                                                title={t("dashboard.plan.blockTitle", { title: task.title, start: formatHour(task.startHour), end: formatHour(endHour) })}
                                                 onMouseDown={(e) => handleTaskMouseDown(e, task)}
                                                 onMouseUp={(e) => { e.stopPropagation(); handleTaskMouseUp(task); }}
                                                 onClick={() => handleTaskClick(task)}
@@ -411,7 +415,7 @@ export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMo
                                                             ? 'bg-white/90 border-white/90'
                                                             : 'border-border/200 hover:border-white/80 hover:bg-foreground/10'
                                                         }`}
-                                                    aria-label={task.completed ? 'Mark incomplete' : 'Mark complete'}
+                                                    aria-label={task.completed ? t("dashboard.plan.markIncomplete") : t("dashboard.plan.markComplete")}
                                                 >
                                                     {task.completed && (
                                                         <Check className="w-2.5 h-2.5 text-black" />

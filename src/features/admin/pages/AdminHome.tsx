@@ -84,11 +84,11 @@ export default function AdminHome() {
                         <ClipboardList className="h-4 w-4" />
                         Start Reviewing
                         {stats?.pending ? (
-                            <span className="ml-1 bg-foreground/20 px-2 py-0.5 rounded-full text-xs">
+                            <span className="ms-1 bg-foreground/20 px-2 py-0.5 rounded-full text-xs">
                                 {stats.pending}
                             </span>
                         ) : null}
-                        <ArrowRight className="h-4 w-4 ml-1" />
+                        <ArrowRight className="h-4 w-4 ms-1" />
                     </Link>
                 </Button>
             </div>

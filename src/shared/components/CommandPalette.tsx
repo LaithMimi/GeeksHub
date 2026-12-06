@@ -54,23 +54,23 @@ export function CommandPalette() {
 
                 <CommandGroup heading="Navigation">
                     <CommandItem onSelect={() => runCommand(() => navigate("/"))}>
-                        <Home className="mr-2 h-4 w-4" />
+                        <Home className="me-2 h-4 w-4" />
                         Dashboard
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/courses"))}>
-                        <BookOpen className="mr-2 h-4 w-4" />
+                        <BookOpen className="me-2 h-4 w-4" />
                         Courses
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/recent"))}>
-                        <History className="mr-2 h-4 w-4" />
+                        <History className="me-2 h-4 w-4" />
                         Recent
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/uploads"))}>
-                        <Upload className="mr-2 h-4 w-4" />
+                        <Upload className="me-2 h-4 w-4" />
                         Uploads
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/settings"))}>
-                        <Settings className="mr-2 h-4 w-4" />
+                        <Settings className="me-2 h-4 w-4" />
                         Settings
                     </CommandItem>
                 </CommandGroup>
@@ -84,7 +84,7 @@ export function CommandPalette() {
                                     key={file.id}
                                     onSelect={() => runCommand(() => navigate(`/courses/${file?.courseId || "unknown"}/files/${file.id}`))}
                                 >
-                                    <FileText className="mr-2 h-4 w-4" />
+                                    <FileText className="me-2 h-4 w-4" />
                                     <div className="flex flex-col">
                                         <span>{file.title}</span>
                                     </div>
@@ -99,18 +99,18 @@ export function CommandPalette() {
                 <CommandGroup heading="Account">
                     {(user?.role === "ADMIN" || user?.role === "MODERATOR") && (
                         <CommandItem onSelect={() => runCommand(() => navigate("/admin"))}>
-                            <Shield className="mr-2 h-4 w-4" />
+                            <Shield className="me-2 h-4 w-4" />
                             Admin Dashboard
                         </CommandItem>
                     )}
                     {user?.role === "MODERATOR" && (
                         <CommandItem onSelect={() => runCommand(() => navigate("/moderator"))}>
-                            <ShieldCheck className="mr-2 h-4 w-4" />
+                            <ShieldCheck className="me-2 h-4 w-4" />
                             Moderator Dashboard
                         </CommandItem>
                     )}
                     <CommandItem onSelect={() => runCommand(() => signOut())}>
-                        <LogOut className="mr-2 h-4 w-4" />
+                        <LogOut className="me-2 h-4 w-4" />
                         Sign Out
                     </CommandItem>
                 </CommandGroup>

@@ -168,13 +168,13 @@ export default function Courses() {
                                         type: ""
                                     });
                                 }}
-                                className={`group relative liquid-glass rounded-xl p-4 text-left hover:glow-blue transition-all duration-200 ${selections.course === course.id
+                                className={`group relative liquid-glass rounded-xl p-4 text-start hover:glow-blue transition-all duration-200 ${selections.course === course.id
                                     ? "bg-blue-500/[0.08]"
                                     : ""
                                     }`}
                             >
                                 {/* Color accent bar */}
-                                <div className={`absolute top-0 left-4 right-4 h-[2px] rounded-b bg-gradient-to-r ${course.color} opacity-60`} />
+                                <div className={`absolute top-0 start-4 end-4 h-[2px] rounded-b bg-gradient-to-r ${course.color} opacity-60`} />
 
                                 <div className="flex items-start justify-between">
                                     <div className="min-w-0 flex-1">
@@ -193,7 +193,7 @@ export default function Courses() {
                                             e.stopPropagation();
                                             togglePin(course.id);
                                         }}
-                                        className="p-1 rounded-md text-amber-400 hover:text-amber-300 hover:bg-amber-400/10 transition-colors shrink-0 ml-2"
+                                        className="p-1 rounded-md text-amber-400 hover:text-amber-300 hover:bg-amber-400/10 transition-colors shrink-0 ms-2"
                                         aria-label={`Unpin course ${course.code}`}
                                     >
                                         <Star className="h-3.5 w-3.5 fill-current" />
@@ -201,7 +201,7 @@ export default function Courses() {
                                 </div>
 
                                 {/* Arrow indicator */}
-                                <div className={`absolute right-3 bottom-3 transition-opacity ${selections.course === course.id ? "opacity-100" : "opacity-0 group-hover:opacity-50"
+                                <div className={`absolute end-3 bottom-3 transition-opacity ${selections.course === course.id ? "opacity-100" : "opacity-0 group-hover:opacity-50"
                                     }`}>
                                     <ChevronRight className="h-3.5 w-3.5 text-blue-400" />
                                 </div>
@@ -322,7 +322,7 @@ export default function Courses() {
                                         className="flex items-center gap-1.5 px-4 py-2 rounded-xl gradient-bg text-[13px] text-foreground font-medium hover:opacity-90 transition-opacity"
                                     >
                                         {file.status === "approved" ? "Open" : "View Details"}
-                                        <ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                                        <ChevronRight className="h-3.5 w-3.5" />
                                     </Link>
                                 </div>
                             ))}
@@ -383,7 +383,7 @@ export default function Courses() {
                                         </div>
                                         <span className="text-[16px] font-display font-bold text-foreground shrink-0 tabular-nums">
                                             {c.points}
-                                            <span className="text-[11px] text-muted-foreground/60 font-normal ml-0.5">pts</span>
+                                            <span className="text-[11px] text-muted-foreground/60 font-normal ms-0.5">pts</span>
                                         </span>
                                     </div>
                                 ))}

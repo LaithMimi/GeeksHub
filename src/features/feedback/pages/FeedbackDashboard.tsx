@@ -158,9 +158,9 @@ export default function FeedbackDashboard() {
                             <div style={{ width: `${pct(stats.promoters, responded)}%` }} className="bg-emerald-500" />
                         </div>
                         <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-muted-foreground">
-                            <span><span className="inline-block h-2 w-2 rounded-full bg-red-500 mr-1.5" />Detractors {stats.detractors}</span>
-                            <span><span className="inline-block h-2 w-2 rounded-full bg-amber-500 mr-1.5" />Passives {stats.passives}</span>
-                            <span><span className="inline-block h-2 w-2 rounded-full bg-emerald-500 mr-1.5" />Promoters {stats.promoters}</span>
+                            <span><span className="inline-block h-2 w-2 rounded-full bg-red-500 me-1.5" />Detractors {stats.detractors}</span>
+                            <span><span className="inline-block h-2 w-2 rounded-full bg-amber-500 me-1.5" />Passives {stats.passives}</span>
+                            <span><span className="inline-block h-2 w-2 rounded-full bg-emerald-500 me-1.5" />Promoters {stats.promoters}</span>
                         </div>
                     </>
                 ) : (

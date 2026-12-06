@@ -64,12 +64,12 @@ export default function MajorsPage() {
 
             <div className="max-w-2xl liquid-glass-subtle rounded-2xl p-2.5 flex flex-col">
                 <div className="relative mb-2.5">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
                     <Input
                         placeholder="Search majors…"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="pl-9 h-10 bg-background/40"
+                        className="ps-9 h-10 bg-background/40"
                     />
                 </div>
 

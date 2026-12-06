@@ -10,6 +10,9 @@
  */
 
 import { useState, useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/shared/hooks/useLanguage";
+import { isSupportedLanguage, type LanguageCode } from "@/i18n";
 import { Monitor, Globe, CheckCircle, Sun, Moon, Laptop, Palette, BookOpen, Bell } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
@@ -17,19 +20,13 @@ import { useTheme } from "@/shared/hooks/useTheme";
 import { useMajors, useYears } from "@/features/courses/hooks/useCatalog";
 import { getSettings, updateSettings, type SettingsPatch } from "../services/settingsService";
 
-// Language Options
-const languages = [
-    { code: "en", name: "English", dir: "ltr" },
-    { code: "ar", name: "العربية", dir: "rtl" },
-    { code: "he", name: "עברית", dir: "rtl" },
-];
-
 export default function Settings() {
+    const { t } = useTranslation();
     const { theme, setTheme } = useTheme();
+    const { language, setLanguage: applyLanguage, languages } = useLanguage();
     const { data: majors = [] } = useMajors();
     const { data: years = [] } = useYears();
 
-    const [language, setLanguage] = useState("en");
     const [defaultMajor, setDefaultMajor] = useState("none");
     const [defaultYear, setDefaultYear] = useState("none");
     const [notifications, setNotifications] = useState({ newMaterials: false, adminUpdates: false });
@@ -53,7 +50,7 @@ export default function Settings() {
         getSettings()
             .then(s => {
                 if (dirtyRef.current) return; // user already edited — don't clobber
-                setLanguage(s.language);
+                if (isSupportedLanguage(s.language)) applyLanguage(s.language);
                 setDefaultMajor(s.defaultMajorId ?? "none");
                 setDefaultYear(s.defaultYearId != null ? String(s.defaultYearId) : "none");
                 setNotifications({ newMaterials: s.notifyNewMaterials, adminUpdates: s.notifyAdminUpdates });
@@ -63,7 +60,6 @@ export default function Settings() {
             .catch(() => {
                 if (dirtyRef.current) return;
                 // Offline / not logged in — keep localStorage defaults
-                setLanguage(localStorage.getItem("language") || "en");
                 setDefaultMajor(localStorage.getItem("geekshub-default-major") || "none");
                 setDefaultYear(localStorage.getItem("geekshub-default-year") || "none");
                 try {
@@ -112,14 +108,6 @@ export default function Settings() {
     }, [compactMode]);
 
     useEffect(() => {
-        const selectedLang = languages.find(l => l.code === language);
-        if (selectedLang) {
-            document.documentElement.lang = selectedLang.code;
-            document.documentElement.dir = selectedLang.dir;
-        }
-    }, [language]);
-
-    useEffect(() => {
         if (notifications.adminUpdates && "Notification" in window && Notification.permission === "default") {
             Notification.requestPermission();
         }
@@ -128,13 +116,13 @@ export default function Settings() {
     const themeOptions = [
         {
             value: "light" as const,
-            label: "Light",
+            label: t("settings.theme.light"),
             icon: Sun,
             preview: (
                 <div className="w-full h-20 rounded-lg bg-gradient-to-br from-[#f8f6ff] to-[#ebe5ff] relative overflow-hidden border border-black/[0.06]">
-                    <div className="absolute top-2 left-2 right-2 h-3 rounded bg-white/80 border border-black/[0.06]" />
-                    <div className="absolute bottom-2 left-2 w-8 h-8 rounded-lg bg-white border border-black/[0.06]" />
-                    <div className="absolute bottom-2 left-12 right-2 space-y-1">
+                    <div className="absolute top-2 start-2 end-2 h-3 rounded bg-white/80 border border-black/[0.06]" />
+                    <div className="absolute bottom-2 start-2 w-8 h-8 rounded-lg bg-white border border-black/[0.06]" />
+                    <div className="absolute bottom-2 start-12 end-2 space-y-1">
                         <div className="h-2 rounded bg-black/[0.08] w-3/4" />
                         <div className="h-2 rounded bg-black/[0.05] w-1/2" />
                     </div>
@@ -143,13 +131,13 @@ export default function Settings() {
         },
         {
             value: "dark" as const,
-            label: "Dark",
+            label: t("settings.theme.dark"),
             icon: Moon,
             preview: (
                 <div className="w-full h-20 rounded-lg bg-gradient-to-br from-[#0c0014] to-[#0d0030] relative overflow-hidden border border-border">
-                    <div className="absolute top-2 left-2 right-2 h-3 rounded bg-foreground/10 border border-border" />
-                    <div className="absolute bottom-2 left-2 w-8 h-8 rounded-lg bg-foreground/10 border border-border" />
-                    <div className="absolute bottom-2 left-12 right-2 space-y-1">
+                    <div className="absolute top-2 start-2 end-2 h-3 rounded bg-foreground/10 border border-border" />
+                    <div className="absolute bottom-2 start-2 w-8 h-8 rounded-lg bg-foreground/10 border border-border" />
+                    <div className="absolute bottom-2 start-12 end-2 space-y-1">
                         <div className="h-2 rounded bg-foreground/10 w-3/4" />
                         <div className="h-2 rounded bg-foreground/5 w-1/2" />
                     </div>
@@ -158,14 +146,14 @@ export default function Settings() {
         },
         {
             value: "system" as const,
-            label: "System",
+            label: t("settings.theme.system"),
             icon: Laptop,
             preview: (
                 <div className="w-full h-20 rounded-lg relative overflow-hidden border border-border">
                     <div className="absolute inset-0 w-1/2 bg-gradient-to-br from-[#f8f6ff] to-[#ebe5ff]" />
                     <div className="absolute inset-0 left-1/2 bg-gradient-to-br from-[#0c0014] to-[#0d0030]" />
-                    <div className="absolute top-2 left-2 right-2 h-3 rounded bg-white/40 border border-black/[0.04]" />
-                    <div className="absolute bottom-2 left-2 right-2 space-y-1">
+                    <div className="absolute top-2 start-2 end-2 h-3 rounded bg-white/40 border border-black/[0.04]" />
+                    <div className="absolute bottom-2 start-2 end-2 space-y-1">
                         <div className="h-2 rounded bg-black/[0.08] w-3/4" />
                         <div className="h-2 rounded bg-black/[0.04] w-1/2" />
                     </div>
@@ -179,14 +167,14 @@ export default function Settings() {
             {/* Header */}
             <div className="top-0 z-20 py-4 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-[28px] font-display font-bold text-foreground tracking-[-0.03em]">Settings</h1>
-                    <p className="text-[13px] text-muted-foreground mt-0.5">Manage your preferences and defaults</p>
+                    <h1 className="text-[28px] font-display font-bold text-foreground tracking-[-0.03em]">{t("settings.title")}</h1>
+                    <p className="text-[13px] text-muted-foreground mt-0.5">{t("settings.subtitle")}</p>
                 </div>
             </div>
 
             <div className="space-y-6">
                 {/* 1. Theme / Appearance — Featured Section */}
-                <GlassSection icon={Palette} iconColor="text-violet-400" title="Theme" desc="Choose how GeeksHub looks for you.">
+                <GlassSection icon={Palette} iconColor="text-violet-400" title={t("settings.theme.title")} desc={t("settings.theme.desc")}>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         {themeOptions.map(option => {
                             const Icon = option.icon;
@@ -195,8 +183,8 @@ export default function Settings() {
                                 <button
                                     key={option.value}
                                     onClick={() => setTheme(option.value)}
-                                    aria-label={`Select ${option.label} theme`}
-                                    className={`relative rounded-xl p-3 text-left transition-all duration-200 border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${isActive
+                                    aria-label={t("settings.theme.select", { theme: option.label })}
+                                    className={`relative rounded-xl p-3 text-start transition-all duration-200 border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${isActive
                                         ? "border-blue-500 bg-blue-500/[0.08] shadow-[0_0_20px_rgba(37,99,235,0.15)]"
                                         : "border-transparent liquid-glass-subtle hover:border-border/50 dark:hover:border-border/50 hover:border-black/[0.12]"
                                         }`}
@@ -214,7 +202,7 @@ export default function Settings() {
 
                                     {/* Active indicator */}
                                     {isActive && (
-                                        <div className="absolute top-2 right-2 h-5 w-5 rounded-full gradient-bg flex items-center justify-center">
+                                        <div className="absolute top-2 end-2 h-5 w-5 rounded-full gradient-bg flex items-center justify-center">
                                             <CheckCircle className="h-3 w-3 text-foreground" />
                                         </div>
                                     )}
@@ -225,18 +213,18 @@ export default function Settings() {
                 </GlassSection>
 
                 {/* 2. Display */}
-                <GlassSection icon={Monitor} iconColor="text-blue-400" title="Display" desc="Customize text size and visual density.">
+                <GlassSection icon={Monitor} iconColor="text-blue-400" title={t("settings.display.title")} desc={t("settings.display.desc")}>
                     {/* Language */}
                     <div className="space-y-3 pb-4 border-b border-border">
                         <div>
-                            <span className="text-[14px] font-medium text-foreground">Language</span>
-                            <p className="text-[12px] text-muted-foreground mt-0.5">Changes the interface language. Course files stay in their original language.</p>
+                            <span className="text-[14px] font-medium text-foreground">{t("settings.language.label")}</span>
+                            <p className="text-[12px] text-muted-foreground mt-0.5">{t("settings.language.desc")}</p>
                         </div>
                         <div className="flex items-center gap-3">
                             <Globe className="h-4 w-4 text-muted-foreground" />
-                            <Select value={language} onValueChange={touch(setLanguage)}>
-                                <SelectTrigger aria-label="Language selection" className="w-[180px] liquid-glass-subtle text-foreground h-10 [&>span]:text-[13px]">
-                                    <SelectValue placeholder="Select Language" />
+                            <Select value={language} onValueChange={touch((v: string) => { if (isSupportedLanguage(v)) applyLanguage(v as LanguageCode); })}>
+                                <SelectTrigger aria-label={t("settings.language.aria")} className="w-[180px] liquid-glass-subtle text-foreground h-10 [&>span]:text-[13px]">
+                                    <SelectValue placeholder={t("settings.language.placeholder")} />
                                 </SelectTrigger>
                                 <SelectContent className="liquid-glass border-border/50">
                                     {languages.map(lang => (
@@ -255,14 +243,16 @@ export default function Settings() {
                     </div>
 
                     <GlassToggle
-                        label="Compact Mode"
-                        desc="Reduce spacing to show more content on screen."
+                        id="compact-mode"
+                        label={t("settings.display.compact")}
+                        desc={t("settings.display.compactDesc")}
                         checked={compactMode}
                         onCheckedChange={touch(setCompactMode)}
                     />
                     <GlassToggle
-                        label="Reduce Motion"
-                        desc="Minimize animations across the app."
+                        id="reduce-motion"
+                        label={t("settings.display.reduceMotion")}
+                        desc={t("settings.display.reduceMotionDesc")}
                         checked={reduceMotion}
                         onCheckedChange={touch(setReduceMotion)}
                     />
@@ -271,40 +261,42 @@ export default function Settings() {
 
 
                 {/* 3. Study Defaults */}
-                <GlassSection icon={BookOpen} iconColor="text-blue-400" title="Study Defaults" desc="Pre-fill your search and browse filters.">
+                <GlassSection icon={BookOpen} iconColor="text-blue-400" title={t("settings.defaults.title")} desc={t("settings.defaults.desc")}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <GlassSelect 
-                            label="Default Major" 
+                            label={t("settings.defaults.major")}
                             value={defaultMajor}
                             onValueChange={touch(setDefaultMajor)}
-                            displayValue={majors.find(m => m.id === defaultMajor)?.name || (defaultMajor === "none" ? "None" : "Loading...")}
+                            displayValue={majors.find(m => m.id === defaultMajor)?.name || (defaultMajor === "none" ? t("common.none") : t("common.loading"))}
                         >
-                            <SelectItem value="none">None</SelectItem>
+                            <SelectItem value="none">{t("common.none")}</SelectItem>
                             {majors.map(m => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
                         </GlassSelect>
                         <GlassSelect 
-                            label="Default Year" 
+                            label={t("settings.defaults.year")}
                             value={defaultYear}
                             onValueChange={touch(setDefaultYear)}
-                            displayValue={years.find(y => y.id.toString() === defaultYear)?.label || (defaultYear === "none" ? "None" : "Loading...")}
+                            displayValue={years.find(y => y.id.toString() === defaultYear)?.label || (defaultYear === "none" ? t("common.none") : t("common.loading"))}
                         >
-                            <SelectItem value="none">None</SelectItem>
+                            <SelectItem value="none">{t("common.none")}</SelectItem>
                             {years.map(y => <SelectItem key={y.id} value={y.id.toString()}>{y.label}</SelectItem>)}
                         </GlassSelect>
                     </div>
                 </GlassSection>
 
                 {/* 4. Notifications */}
-                <GlassSection icon={Bell} iconColor="text-amber-400" title="Notifications" desc="Choose what you want to be alerted about.">
+                <GlassSection icon={Bell} iconColor="text-amber-400" title={t("settings.notifications.title")} desc={t("settings.notifications.desc")}>
                     <GlassToggle
-                        label="New Materials"
-                        desc="Notify when files are added to my courses."
+                        id="notify-new-materials"
+                        label={t("settings.notifications.newMaterials")}
+                        desc={t("settings.notifications.newMaterialsDesc")}
                         checked={notifications.newMaterials}
                         onCheckedChange={touch((v: boolean) => setNotifications(prev => ({ ...prev, newMaterials: v })))}
                     />
                     <GlassToggle
-                        label="Request Updates"
-                        desc="Notify status changes for my uploads."
+                        id="notify-request-updates"
+                        label={t("settings.notifications.requestUpdates")}
+                        desc={t("settings.notifications.requestUpdatesDesc")}
                         checked={notifications.adminUpdates}
                         onCheckedChange={touch((v: boolean) => setNotifications(prev => ({ ...prev, adminUpdates: v })))}
                     />
@@ -339,17 +331,17 @@ function GlassSection({ icon: Icon, iconColor, title, desc, children }: {
     );
 }
 
-function GlassToggle({ label, desc, checked, onCheckedChange, disabled }: {
+function GlassToggle({ id, label, desc, checked, onCheckedChange, disabled }: {
+    id: string;
     label: string;
     desc: string;
     checked: boolean;
     onCheckedChange: (v: boolean) => void;
     disabled?: boolean;
 }) {
-    const id = label.replace(/\s+/g, '-').toLowerCase();
     return (
         <div className="flex flex-row items-center justify-between min-h-[44px] py-1.5 gap-3">
-            <div className="space-y-0.5 flex-1 min-w-0 pr-2">
+            <div className="space-y-0.5 flex-1 min-w-0 pe-2">
                 <div className="flex items-center gap-2">
                     <label htmlFor={id} className={`text-[14px] font-medium cursor-pointer select-none block truncate ${disabled ? 'text-muted-foreground/50' : 'text-foreground'}`}>{label}</label>
                 </div>
@@ -370,7 +362,8 @@ function GlassSelect({ label, value, onValueChange, children, disabled, displayV
     disabled?: boolean;
     displayValue?: string;
 }) {
-    const defaultAriaLabel = `Select ${label}`;
+    const { t } = useTranslation();
+    const defaultAriaLabel = t("common.selectX", { label });
     return (
         <div className="space-y-2">
             <div className="flex items-center gap-2">

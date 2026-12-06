@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
+import { useDateLocale } from "@/i18n/dateLocale";
 import { Link } from "react-router-dom";
 import {
     Clock,
@@ -28,8 +31,7 @@ import { useAuth } from "@/features/auth/context/AuthContext";
 import { useCourses, useMajors } from "@/features/courses/hooks/useCatalog";
 import { useActivitySummary } from "@/features/gamification/hooks/useLearningPath";
 import { useDashboardData, DAY_LABELS } from "@/features/dashboard/hooks/useDashboardData";
-import { getGreeting, formatDeadline } from "@/lib/utils";
-import { formatDistanceToNow, format } from "date-fns";
+import { formatDistanceToNow, format, isToday, isTomorrow, isPast, type Locale } from "date-fns";
 
 
 // ────────────────────────────────────────────
@@ -49,17 +51,34 @@ const progressGlows: Record<string, string> = {
 };
 
 /** Formats total study minutes as a compact label, e.g. 0 → "0h", 45 → "45m", 150 → "2.5h". */
-function formatStudyTime(minutes: number): string {
-    if (!minutes || minutes <= 0) return "0h";
-    if (minutes < 60) return `${minutes}m`;
+function formatStudyTime(minutes: number, t: TFunction): string {
+    if (!minutes || minutes <= 0) return t("dashboard.units.hours", { n: 0 });
+    if (minutes < 60) return t("dashboard.units.minutes", { n: minutes });
     const hours = minutes / 60;
-    return `${Number.isInteger(hours) ? hours : hours.toFixed(1)}h`;
+    return t("dashboard.units.hours", { n: Number.isInteger(hours) ? hours : hours.toFixed(1) });
+}
+
+function greetingKey(hour: number = new Date().getHours()) {
+    if (hour < 12) return "dashboard.greeting.morning";
+    if (hour < 17) return "dashboard.greeting.afternoon";
+    return "dashboard.greeting.evening";
+}
+
+/** Localized task-deadline label (mirrors lib/utils formatDeadline). */
+function formatDeadline(dateStr: string, t: TFunction, locale: Locale): { label: string; urgent: boolean } {
+    const date = new Date(dateStr + "T00:00:00");
+    if (isToday(date)) return { label: t("dashboard.tasks.dueToday"), urgent: true };
+    if (isTomorrow(date)) return { label: t("dashboard.tasks.dueTomorrow"), urgent: true };
+    if (isPast(date)) return { label: t("dashboard.tasks.overdue", { date: format(date, "MMM d", { locale }) }), urgent: true };
+    return { label: format(date, "MMM d, EEEE", { locale }), urgent: false };
 }
 
 // ────────────────────────────────────────────
 // Main Dashboard
 // ────────────────────────────────────────────
 export default function Dashboard() {
+    const { t } = useTranslation();
+    const dateLocale = useDateLocale();
     const { user } = useAuth();
     const { data: recentFiles, isLoading: isLoadingRecent, isError: isErrorRecent } = useRecentFiles();
     const { data: _requests } = useMyRequests();
@@ -85,10 +104,10 @@ export default function Dashboard() {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="glass-card p-12 text-center max-w-md">
                     <AlertCircle className="h-12 w-12 text-red-400 mx-auto mb-4" />
-                    <h2 className="text-xl font-display font-bold text-foreground mb-2">Couldn't load dashboard</h2>
-                    <p className="text-muted-foreground mb-6">Something went wrong. Let's try again.</p>
+                    <h2 className="text-xl font-display font-bold text-foreground mb-2">{t("dashboard.error.title")}</h2>
+                    <p className="text-muted-foreground mb-6">{t("dashboard.error.body")}</p>
                     <Button onClick={() => window.location.reload()} className="gradient-bg border-0 glow-blue-soft">
-                        Try Again
+                        {t("common.tryAgain")}
                     </Button>
                 </div>
             </div>
@@ -107,12 +126,12 @@ export default function Dashboard() {
         : "0%";
 
     const studyHoursValue = activitySummary
-        ? formatStudyTime(activitySummary.totalStudyMinutes)
-        : "0h";
+        ? formatStudyTime(activitySummary.totalStudyMinutes, t)
+        : formatStudyTime(0, t);
 
     const metrics = [
         {
-            label: "Study Hours",
+            label: t("dashboard.metrics.studyHours"),
             value: isLoadingSummary ? <Skeleton className="h-9 w-16 bg-foreground/5" /> : studyHoursValue,
             change: "",
             positive: true,
@@ -122,7 +141,7 @@ export default function Dashboard() {
             iconColor: "text-pink-400"
         },
         {
-            label: "Courses Active",
+            label: t("dashboard.metrics.coursesActive"),
             value: isLoadingSummary ? <Skeleton className="h-9 w-16 bg-foreground/5" /> : (activitySummary ? activitySummary.coursesEngaged.toString() : "0"),
             change: "",
             positive: true,
@@ -132,7 +151,7 @@ export default function Dashboard() {
             iconColor: "text-blue-400"
         },
         {
-            label: "Tasks Done",
+            label: t("dashboard.metrics.tasksDone"),
             value: taskCompletionValue, // Needs backend COURSE PROGRESS endpoint
             change: totalTasks > 0 ? `${completedTasks}/${totalTasks}` : "0/0",
             positive: totalTasks > 0 && completedTasks === totalTasks,
@@ -142,7 +161,7 @@ export default function Dashboard() {
             iconColor: "text-blue-400"
         },
         {
-            label: "XP Earned",
+            label: t("dashboard.metrics.xp"),
             value: isLoadingSummary ? <Skeleton className="h-9 w-16 bg-foreground/5" /> : (activitySummary ? `${activitySummary.totalPoints}` : "0"),
             change: "",
             positive: true,
@@ -171,7 +190,7 @@ export default function Dashboard() {
                         </div>
                         <div className="flex-1 min-w-0">
                             <p className="text-[11px] font-display font-semibold text-blue-400 uppercase tracking-[0.15em] mb-1">
-                                Continue Studying
+                                {t("dashboard.continue.label")}
                             </p>
                             <h2 className="text-[20px] font-display font-bold text-foreground leading-tight truncate group-hover:text-blue-200 transition-colors">
                                 {lastFile.title}
@@ -180,12 +199,12 @@ export default function Dashboard() {
                                 <span className="truncate max-w-[150px]">{lastFileCourse?.name ?? lastFile.courseId}</span>
                                 <span>•</span>
                                 <Clock className="h-3 w-3" />
-                                <span>{formatDistanceToNow(new Date(lastFile.viewedAt), { addSuffix: true })}</span>
+                                <span>{formatDistanceToNow(new Date(lastFile.viewedAt), { addSuffix: true, locale: dateLocale })}</span>
                             </p>
                         </div>
                         <div className="flex items-center gap-2 text-[13px] font-display font-semibold text-blue-400 group-hover:text-blue-300 transition-colors shrink-0">
-                            Resume
-                            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                            {t("dashboard.continue.resume")}
+                            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
                         </div>
                     </div>
                 </Link>
@@ -195,10 +214,10 @@ export default function Dashboard() {
             <div className="flex items-start justify-between">
                 <div>
                     <h1 className="text-[36px] font-display font-bold text-foreground tracking-[-0.04em] leading-none">
-                        Dashboard
+                        {t("dashboard.title")}
                     </h1>
                     <p className="text-[14px] text-muted-foreground mt-2">
-                        {getGreeting()}, {user?.displayName || 'Student'}. Here's your learning overview.
+                        {t("dashboard.subtitle", { greeting: t(greetingKey()), name: user?.displayName || t("dashboard.student") })}
                     </p>
                 </div>
             </div>
@@ -242,10 +261,10 @@ export default function Dashboard() {
                     <div className="space-y-4">
                         <div className="flex items-end justify-between">
                             <h2 className="text-[22px] font-display font-bold text-foreground tracking-[-0.02em]">
-                                Recent Courses
+                                {t("dashboard.recentCourses")}
                             </h2>
                             <Link to="/courses" className="flex items-center gap-1.5 text-[13px] font-display font-medium text-muted-foreground hover:text-foreground/80 transition-colors">
-                                View all
+                                {t("common.viewAll")}
                                 <ArrowRight className="h-3.5 w-3.5" />
                             </Link>
                         </div>
@@ -259,11 +278,11 @@ export default function Dashboard() {
                                 <div className="col-span-1 md:col-span-3">
                                     <EmptyState
                                         icon={BookOpen}
-                                        title="No courses yet"
-                                        description="Browse courses to get started"
+                                        title={t("dashboard.noCourses.title")}
+                                        description={t("dashboard.noCourses.desc")}
                                         action={
                                             <Link to="/courses">
-                                                <Button className="gradient-bg border-0 glow-blue-soft">Browse Courses</Button>
+                                                <Button className="gradient-bg border-0 glow-blue-soft">{t("dashboard.noCourses.cta")}</Button>
                                             </Link>
                                         }
                                     />
@@ -286,7 +305,7 @@ export default function Dashboard() {
                                             {course.lastAccess && (
                                                 <p className="text-[11px] text-muted-foreground/50 flex items-center gap-1.5">
                                                     <Clock className="h-3 w-3" />
-                                                    Opened {formatDistanceToNow(new Date(course.lastAccess), { addSuffix: true })}
+                                                    {t("dashboard.opened", { when: formatDistanceToNow(new Date(course.lastAccess), { addSuffix: true, locale: dateLocale }) })}
                                                 </p>
                                             )}
                                             <div className="space-y-2">
@@ -309,10 +328,10 @@ export default function Dashboard() {
                         <div className="space-y-4">
                             <div className="flex items-end justify-between">
                                 <h2 className="text-[22px] font-display font-bold text-foreground tracking-[-0.02em]">
-                                    Recent Files
+                                    {t("dashboard.recentFiles")}
                                 </h2>
                                 <Link to="/recent" className="flex items-center gap-1.5 text-[13px] font-display font-medium text-muted-foreground hover:text-foreground/80 transition-colors">
-                                    View all
+                                    {t("common.viewAll")}
                                     <ArrowRight className="h-3.5 w-3.5" />
                                 </Link>
                             </div>
@@ -358,8 +377,8 @@ export default function Dashboard() {
                         <div className="flex items-center justify-between px-6 py-4 border-b border-border">
                             <h3 className="text-[16px] font-display font-bold text-foreground">
                                 {selectedDate
-                                    ? `Tasks — ${format(new Date(selectedDate + "T00:00:00"), "MMM d")}`
-                                    : "Upcoming Tasks"
+                                    ? t("dashboard.tasks.onDate", { date: format(new Date(selectedDate + "T00:00:00"), "MMM d", { locale: dateLocale }) })
+                                    : t("dashboard.tasks.upcoming")
                                 }
                             </h3>
                             <div className="flex items-center gap-2">
@@ -368,20 +387,21 @@ export default function Dashboard() {
                                     className={`text-[11px] px-2 py-1.5 rounded-md transition-all ${showCompleted ? "bg-foreground/10 text-foreground" : "text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5"
                                         }`}
                                 >
-                                    {showCompleted ? "Hide Done" : "Show Done"}
+                                    {showCompleted ? t("dashboard.tasks.hideDone") : t("dashboard.tasks.showDone")}
                                 </button>
                                 {selectedDate && (
                                     <button
                                         onClick={() => setSelectedDate(null)}
                                         className="text-[11px] text-muted-foreground hover:text-foreground/70 px-2 py-1 rounded-md hover:bg-foreground/5 transition-all"
                                     >
-                                        Clear
+                                        {t("common.clear")}
                                     </button>
                                 )}
                                 <button
                                     onClick={() => setShowAddTask(true)}
                                     className="min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center text-blue-400 hover:bg-blue-500/15 transition-all"
-                                    title="Add task"
+                                    title={t("dashboard.tasks.add")}
+                                    aria-label={t("dashboard.tasks.add")}
                                 >
                                     <Plus className="h-5 w-5" />
                                 </button>
@@ -392,19 +412,19 @@ export default function Dashboard() {
                             <div className="px-6 py-8 text-center">
                                 <Calendar className="h-8 w-8 text-muted-foreground/30 mx-auto mb-2" />
                                 <p className="text-[13px] text-muted-foreground/50">
-                                    {selectedDate ? "No tasks on this date" : "No tasks yet"}
+                                    {selectedDate ? t("dashboard.tasks.noneOnDate") : t("dashboard.tasks.none")}
                                 </p>
                                 <button
                                     onClick={() => setShowAddTask(true)}
                                     className="text-[12px] text-blue-400 hover:text-blue-300 mt-2 transition-colors"
                                 >
-                                    Add a task
+                                    {t("dashboard.tasks.addOne")}
                                 </button>
                             </div>
                         ) : (
                             <div className="divide-y divide-border">
                                 {displayTasks.slice(0, 6).map((task) => {
-                                    const deadline = formatDeadline(task.date);
+                                    const deadline = formatDeadline(task.date, t, dateLocale);
                                     return (
                                         <div
                                             key={task.id}
@@ -435,7 +455,7 @@ export default function Dashboard() {
                                                 <button
                                                     onClick={() => deleteTask(task.id)}
                                                     className="min-w-[44px] min-h-[44px] rounded-md flex items-center justify-center text-transparent group-hover:text-muted-foreground/50 hover:!text-red-400 hover:bg-red-500/10 transition-all"
-                                                    aria-label={`Delete task: ${task.title}`}
+                                                    aria-label={t("dashboard.tasks.delete", { title: task.title })}
                                                 >
                                                     <Trash2 className="h-3 w-3" />
                                                 </button>
@@ -451,16 +471,16 @@ export default function Dashboard() {
                     <div className="liquid-glass rounded-2xl p-6 space-y-5">
                         <div className="flex items-center justify-between">
                             <h3 className="text-[16px] font-display font-bold text-foreground">
-                                Weekly Activity
+                                {t("dashboard.weekly.title")}
                             </h3>
                             <span className="text-[11px] text-muted-foreground/70 px-3 py-1 rounded-lg border border-border">
-                                This Week
+                                {t("dashboard.weekly.thisWeek")}
                             </span>
                         </div>
                         {!isLoadingRecent && !weeklyActivity.some(d => d.value > 0) ? (
                             <div className="h-[120px] border-b border-border flex items-center justify-center">
                                 <p className="text-[12px] text-muted-foreground/50 text-center">
-                                    No activity recorded this week
+                                    {t("dashboard.weekly.empty")}
                                 </p>
                             </div>
                         ) : (
@@ -469,11 +489,11 @@ export default function Dashboard() {
                                     DAY_LABELS.map((day, i) => (
                                         <div key={day} className="flex-1 flex flex-col items-center justify-end gap-2 h-full">
                                             <Skeleton className="w-full rounded-md bg-foreground/5" style={{ height: `${[40, 70, 30, 80, 50, 90, 60][i]}%` }} />
-                                            <span className="text-[11px] text-muted-foreground/70 opacity-50">{day}</span>
+                                            <span className="text-[11px] text-muted-foreground/70 opacity-50">{t(`dashboard.days.${i}`)}</span>
                                         </div>
                                     ))
                                 ) : (
-                                    weeklyActivity.map((day) => {
+                                    weeklyActivity.map((day, i) => {
                                         const isToday = day.day === format(new Date(), 'EEE');
                                         return (
                                             <div key={day.day} className="flex-1 flex flex-col items-center gap-2">
@@ -484,7 +504,7 @@ export default function Dashboard() {
                                                         }`}
                                                     style={{ height: `${Math.max(day.value, 4)}%` }}
                                                 />
-                                                <span className={`text-[11px] ${isToday ? "text-blue-400 font-semibold" : "text-muted-foreground/70"}`}>{day.day}</span>
+                                                <span className={`text-[11px] ${isToday ? "text-blue-400 font-semibold" : "text-muted-foreground/70"}`}>{t(`dashboard.days.${i}`)}</span>
                                             </div>
                                         );
                                     })

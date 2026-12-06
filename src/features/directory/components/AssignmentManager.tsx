@@ -67,7 +67,7 @@ export function AssignmentManager<A, P>({
                         {assigned.map((item) => (
                             <span
                                 key={assignedId(item)}
-                                className="flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-[13px] text-blue-300"
+                                className="flex items-center gap-1.5 ps-2.5 pe-1.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-[13px] text-blue-300"
                             >
                                 {renderAssigned(item)}
                                 <button
@@ -89,15 +89,15 @@ export function AssignmentManager<A, P>({
                     {addHeading}
                 </p>
                 <div className="relative mb-3 max-w-sm">
-                    <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/40 pointer-events-none" />
+                    <Search className="absolute start-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/40 pointer-events-none" />
                     <Input
                         placeholder={searchPlaceholder}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="pl-8 h-9"
+                        className="ps-8 h-9"
                     />
                 </div>
-                <div className="flex flex-wrap gap-2 max-h-[240px] overflow-auto pr-0.5">
+                <div className="flex flex-wrap gap-2 max-h-[240px] overflow-auto pe-0.5">
                     {pool.length === 0 ? (
                         <p className="text-[13px] text-muted-foreground/50">{emptyPool}</p>
                     ) : available.length === 0 ? (

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authService } from "@/features/auth/api/authService";
@@ -9,6 +10,7 @@ interface ForgotFormProps {
 }
 
 export default function ForgotForm({ onBack }: ForgotFormProps) {
+    const { t } = useTranslation();
     const [isLoading, setIsLoading] = useState(false);
     const [success, setSuccess] = useState(false);
 
@@ -22,7 +24,7 @@ export default function ForgotForm({ onBack }: ForgotFormProps) {
         try {
             await authService.requestPasswordReset(email);
             setSuccess(true);
-        } catch (err) {
+        } catch {
             // In forgot password, we typically don't show errors for security (enumeration)
             setSuccess(true);
         } finally {
@@ -37,13 +39,13 @@ export default function ForgotForm({ onBack }: ForgotFormProps) {
                     <CheckCircle2 className="h-8 w-8" />
                 </div>
                 <div className="space-y-2">
-                    <h3 className="text-2xl font-semibold text-foreground">Check your email</h3>
+                    <h3 className="text-2xl font-semibold text-foreground">{t("auth.forgot.sentTitle")}</h3>
                     <p className="text-muted-foreground text-sm max-w-[280px]">
-                        We've sent a password reset link to your email address.
+                        {t("auth.forgot.sentBody")}
                     </p>
                 </div>
                 <Button variant="outline" onClick={onBack} className="mt-4 rounded-full">
-                    Back to Sign In
+                    {t("auth.forgot.back")}
                 </Button>
             </div>
         )
@@ -51,18 +53,19 @@ export default function ForgotForm({ onBack }: ForgotFormProps) {
 
     return (
         <form onSubmit={handleSubmit} className="flex flex-col items-stretch w-full animate-in fade-in duration-300 auth-focus-glow rounded-xl">
-            <div className="w-full text-left mb-6">
-                <h2 className="text-3xl font-bold mb-2 tracking-tight">Forgot password?</h2>
-                <p className="text-base text-muted-foreground">We'll send a reset link to your Azrieli email.</p>
+            <div className="w-full text-start mb-6">
+                <h2 className="text-3xl font-bold mb-2 tracking-tight">{t("auth.forgot.title")}</h2>
+                <p className="text-base text-muted-foreground">{t("auth.forgot.subtitle")}</p>
             </div>
 
             <div className="w-full space-y-3">
                 <div>
-                    <label htmlFor="forgot-email" className="text-sm font-medium text-foreground mb-1.5 block">Email address</label>
+                    <label htmlFor="forgot-email" className="text-sm font-medium text-foreground mb-1.5 block">{t("auth.fields.email")}</label>
                     <Input
                         id="forgot-email"
                         name="email"
                         type="email"
+                        dir="ltr"
                         placeholder="you@post.jce.ac.il"
                         className="h-11"
                         required
@@ -77,8 +80,8 @@ export default function ForgotForm({ onBack }: ForgotFormProps) {
                 type="submit"
                 disabled={isLoading}
             >
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Send Reset Link
+                {isLoading && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
+                {t("auth.forgot.submit")}
             </Button>
 
             <button
@@ -87,8 +90,8 @@ export default function ForgotForm({ onBack }: ForgotFormProps) {
                 className="flex items-center text-sm text-muted-foreground mt-4 hover:text-primary transition-colors bg-transparent border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={isLoading}
             >
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Sign In
+                <ArrowLeft className="me-2 h-4 w-4" />
+                {t("auth.forgot.back")}
             </button>
         </form>
     );

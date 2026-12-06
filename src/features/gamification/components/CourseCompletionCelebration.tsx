@@ -47,7 +47,7 @@ export default function CourseCompletionCelebration({
                         setShow(false);
                         setTimeout(onClose, 300);
                     }}
-                    className="absolute top-4 right-4 p-2 rounded-full text-muted-foreground hover:bg-foreground/10 hover:text-foreground transition-colors"
+                    className="absolute top-4 end-4 p-2 rounded-full text-muted-foreground hover:bg-foreground/10 hover:text-foreground transition-colors"
                 >
                     <X className="h-5 w-5" />
                 </button>
@@ -81,8 +81,8 @@ export default function CourseCompletionCelebration({
                     {/* Motivational Quote */}
                     {quote && (
                         <div className="mt-8 p-6 rounded-2xl bg-foreground/5 border border-border/50 relative">
-                            <div className="absolute -top-3 left-6 text-4xl text-blue-500/40 leading-none">"</div>
-                            <p className="text-[15px] italic text-foreground/70 font-display text-left relative z-10 pl-2">
+                            <div className="absolute -top-3 start-6 text-4xl text-blue-500/40 leading-none">"</div>
+                            <p className="text-[15px] italic text-foreground/70 font-display text-start relative z-10 ps-2">
                                 {quote}
                             </p>
                         </div>

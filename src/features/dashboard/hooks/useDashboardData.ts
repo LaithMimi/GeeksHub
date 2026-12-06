@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
 import { startOfWeek, endOfWeek, isWithinInterval } from "date-fns";
 import type { Course, Major, FileRequest } from "@/types/domain";
@@ -31,6 +32,7 @@ export function useDashboardData(
     allCourses: Course[] | undefined,
     allMajors: Major[] | undefined,
 ) {
+    const { t } = useTranslation();
     const requestsByCourseId = useMemo(() => {
         const m = new Map<string, { total: number; approved: number }>();
         for (const r of requests ?? []) {
@@ -62,7 +64,7 @@ export function useDashboardData(
             out.push({
                 id: file.courseId,
                 name: course?.name ?? file.courseId,
-                meta: course ? `${course.term || `Semester ${course.semester}`} • ${majorName}` : "Course",
+                meta: course ? `${course.term || t("dashboard.semesterN", { n: course.semester })} • ${majorName}` : t("dashboard.course"),
                 color: ["blue", "green", "red"][out.length % 3],
                 lastAccess: file.viewedAt,
                 progress,
@@ -71,7 +73,7 @@ export function useDashboardData(
             if (out.length >= 3) break;
         }
         return out;
-    }, [recentFiles, requestsByCourseId, allCourses, allMajors]);
+    }, [recentFiles, requestsByCourseId, allCourses, allMajors, t]);
 
     const weeklyActivity = useMemo<WeeklyActivityBar[]>(() => {
         const weekStart = startOfWeek(new Date(), { weekStartsOn: 0 });

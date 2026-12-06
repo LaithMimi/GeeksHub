@@ -51,7 +51,7 @@ function StickyCard({ note, onDelete }: { note: StickyNoteCard; onDelete: (id: s
             >
                 <X className="h-2.5 w-2.5 text-yellow-900" />
             </button>
-            <p className="mt-3 text-[12px] leading-relaxed break-words font-medium text-yellow-900 font-sans max-h-[200px] overflow-y-auto pr-1">
+            <p className="mt-3 text-[12px] leading-relaxed break-words font-medium text-yellow-900 font-sans max-h-[200px] overflow-y-auto pe-1">
                 {note.text}
             </p>
         </div>

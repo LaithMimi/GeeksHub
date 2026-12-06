@@ -402,7 +402,7 @@ export function RequestDetailSheet({
                                 </span>
                             </div>
 
-                            <div className="flex items-center gap-1 pr-8">
+                            <div className="flex items-center gap-1 pe-8">
                                 {/* Page navigation */}
                                 <button
                                     onClick={() => setPageNumber(p => Math.max(1, p - 1))}

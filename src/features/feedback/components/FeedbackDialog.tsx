@@ -145,7 +145,7 @@ export function FeedbackDialog({
                                             onClick={() => setCategory(c.value)}
                                             onKeyDown={(e) => handleRadioKeyDown(e, index)}
                                             className={cn(
-                                                "flex items-center gap-3 rounded-xl border p-3 text-left transition-all",
+                                                "flex items-center gap-3 rounded-xl border p-3 text-start transition-all",
                                                 "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40",
                                                 selected
                                                     ? "border-blue-500/50 bg-blue-500/10 ring-1 ring-blue-500/30"

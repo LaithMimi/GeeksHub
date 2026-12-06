@@ -104,7 +104,7 @@ export default function UserUploads() {
                     to="/"
                     className="text-muted-foreground hover:text-foreground/70 flex items-center gap-2 text-[13px] w-fit transition-colors"
                 >
-                    <ChevronLeft className="h-3.5 w-3.5 rtl:rotate-180" />
+                    <ChevronLeft className="h-3.5 w-3.5" />
                     Back to Dashboard
                 </Link>
                 <div className="flex items-center justify-between">

@@ -179,13 +179,13 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
                                     <div className="flex items-center gap-2 mb-1">
                                         <span className="font-semibold text-[13px] text-foreground/90">GeeksHub AI</span>
                                         <Badge variant="secondary" className="text-[10px] px-1.5 py-0 bg-blue-500/20 text-blue-300 border-none">
-                                            <Sparkles className="h-3 w-3 mr-1" />AI
+                                            <Sparkles className="h-3 w-3 me-1" />AI
                                         </Badge>
                                     </div>
                                 )}
 
                                 <div className={`${msg.role === "user"
-                                    ? "bg-blue-600 text-foreground rounded-2xl rounded-tr-sm ml-auto shadow-lg shadow-blue-500/20"
+                                    ? "bg-blue-600 text-foreground rounded-2xl rounded-tr-sm ms-auto shadow-lg shadow-blue-500/20"
                                     : "bg-foreground/5 border border-border text-foreground/90 rounded-2xl rounded-tl-sm"
                                     } p-4 text-[13px] leading-relaxed backdrop-blur-sm`}
                                 >
@@ -193,7 +193,7 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
                                 </div>
 
                                 {msg.role === "assistant" && msg.id !== "1" && (
-                                    <div className="flex items-center gap-3 pl-1 mt-1">
+                                    <div className="flex items-center gap-3 ps-1 mt-1">
                                         <CopyButton text={msg.content} />
                                         <button onClick={() => pinToNotes(msg.content)}
                                             className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors"
@@ -201,7 +201,7 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
                                             <BookOpen className="h-3 w-3" />Pin to notes
                                         </button>
                                         {msg.agentAction === "tool_used" && (
-                                            <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground/50 ml-auto">
+                                            <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground/50 ms-auto">
                                                 <Search className="h-2.5 w-2.5" />
                                                 searched course files
                                             </span>

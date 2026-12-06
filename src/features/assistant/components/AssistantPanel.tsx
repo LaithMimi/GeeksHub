@@ -53,7 +53,7 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
     }));
 
     return (
-        <div className="relative h-full w-full overflow-hidden border-l border-border liquid-glass-heavy border-y-0 border-r-0">
+        <div className="relative h-full w-full overflow-hidden border-s border-border liquid-glass-heavy border-y-0 border-e-0">
             {!isOpen && (
                 <button
                     onClick={onOpen}
@@ -93,7 +93,7 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                             >
                                 <StickyNote className="h-3.5 w-3.5" />Notes
                                 {noteCount > 0 && (
-                                    <span className="ml-1 text-[10px] bg-yellow-400/80 text-yellow-900 rounded-full px-1.5 font-semibold">
+                                    <span className="ms-1 text-[10px] bg-yellow-400/80 text-yellow-900 rounded-full px-1.5 font-semibold">
                                         {noteCount}
                                     </span>
                                 )}

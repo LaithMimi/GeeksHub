@@ -76,7 +76,7 @@ function StepperBar({ current }: { current: number }) {
                         {/* Chevron arrow divider */}
                         {!isLast && (
                             <div
-                                className="absolute right-0 top-0 bottom-0 z-10"
+                                className="absolute end-0 top-0 bottom-0 z-10"
                                 style={{
                                     width: 0,
                                     height: 0,
