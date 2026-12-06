@@ -88,7 +88,7 @@ export default function ReportsPage() {
                         </div>
                     ))}
                 </div>
-            ) : error ? (
+            ) : error && !reports ? (
                 <p role="alert" className="text-center py-16 text-muted-foreground text-[14px]">
                     {t("reports.loadFailed")}
                 </p>
@@ -109,7 +109,10 @@ export default function ReportsPage() {
                             <Button
                                 variant="outline"
                                 size="sm"
-                                onClick={() => fetchNextPage()}
+                                onClick={() => fetchNextPage().then((r) => {
+                                    // Keep what's loaded; the button stays for a retry.
+                                    if (r.isError) toast.error(t("reports.loadFailed"));
+                                })}
                                 disabled={isFetchingNextPage}
                             >
                                 {isFetchingNextPage ? t("reports.loadingMore") : t("reports.showMore")}
