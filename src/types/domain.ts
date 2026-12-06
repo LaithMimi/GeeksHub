@@ -89,6 +89,11 @@ export interface User {
     /** Grants AI features (staff always have them; see useHasAiAccess). */
     isSubscribed?: boolean;
     createdAt?: string;
+    /**
+     * False for identities without a GeeksHub password (non-`auth0|` logins);
+     * they confirm account deletion by typing their email instead.
+     */
+    hasPassword?: boolean;
 }
 
 // ============================================================================

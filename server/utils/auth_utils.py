@@ -42,6 +42,23 @@ def get_jwks_client():
         _jwks_client = jwt.PyJWKClient(jwks_url, cache_keys=True, lifespan=3600)
     return _jwks_client
 
+# Clock-skew allowance between Auth0's `iat` and our `created_at`.
+TOKEN_ACCOUNT_SKEW_SECONDS = 5
+
+
+def issued_before_account(iat, created_at: datetime | None) -> bool:
+    """True when a token's issue time predates the user row it resolves to."""
+    if iat is None or created_at is None:
+        return False
+    if created_at.tzinfo is None:
+        created_at = created_at.replace(tzinfo=timezone.utc)  # stored as naive UTC
+    try:
+        issued = datetime.fromtimestamp(float(iat), tz=timezone.utc)
+    except (TypeError, ValueError, OverflowError):
+        return False
+    return (created_at - issued).total_seconds() > TOKEN_ACCOUNT_SKEW_SECONDS
+
+
 # Utility function to verify Auth0 JWT and retrieve the corresponding user from the database
 def get_verified_user(request: Request,
     session: Session = Depends(get_session)):
@@ -86,6 +103,12 @@ def get_verified_user(request: Request,
         
         if not user:
             raise HTTPException(status_code=403, detail="User not registered in local database.")
+
+        # 3b. A token issued before this DB row existed belongs to an earlier
+        # account on the same Auth0 identity (deleted via DELETE /me, then
+        # re-adopted at signup). It must not unlock the new account.
+        if issued_before_account(payload.get("iat"), user.created_at):
+            raise HTTPException(status_code=401, detail="Token predates this account.")
 
         return user
 
