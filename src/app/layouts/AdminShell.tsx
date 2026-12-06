@@ -445,7 +445,6 @@ function AdminGlassSidebar({
 
 export default function AdminShell() {
     const { t } = useTranslation();
-    const { isRtl } = useLanguage();
     const [collapsed, setCollapsed] = useState<boolean>(() => {
         return localStorage.getItem("admin_sidebar_collapsed") === "true";
     });
@@ -502,7 +501,7 @@ export default function AdminShell() {
                                 </button>
                             </SheetTrigger>
                             <SheetContent
-                                side={isRtl ? "right" : "left"}
+                                side="left"
                                 className="w-[260px] p-0 border-e border-border liquid-glass-heavy text-foreground"
                             >
                                 <SheetTitle className="sr-only">

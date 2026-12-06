@@ -11,7 +11,6 @@
 import * as React from "react";
 import { safeFormat, useDateLocale } from "@/i18n/dateLocale";
 import { useTranslation } from "react-i18next";
-import { useLanguage } from "@/shared/hooks/useLanguage";
 import { materialTypeLabel } from "@/i18n/labels";
 import { FileText, Calendar, User, BookOpen, Tag, AlertTriangle, CheckCircle2, XCircle, Maximize2, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCw, Pencil, Check, X } from "lucide-react";
 import { Document, Page, pdfjs } from "react-pdf";
@@ -75,7 +74,6 @@ export function RequestDetailSheet({
     isRenaming = false,
 }: RequestDetailSheetProps) {
     const { t, i18n } = useTranslation();
-    const { isRtl } = useLanguage();
     const dateLocale = useDateLocale();
     const { data: previewData, isLoading: isLoadingPreview } = useRequestPreviewUrl(open && request ? request.id : undefined);
 
@@ -153,7 +151,7 @@ export function RequestDetailSheet({
     return (
         <>
             <Sheet open={open} onOpenChange={onOpenChange}>
-                <SheetContent side={isRtl ? "left" : "right"} className="w-full sm:max-w-lg flex flex-col">
+                <SheetContent side="right" className="w-full sm:max-w-lg flex flex-col">
                     <SheetHeader>
                         <div className="flex items-center gap-2">
                             {statusBadge[request.status]}

@@ -378,7 +378,6 @@ function ModeratorGlassSidebar({
 
 export default function ModeratorShell() {
     const { t } = useTranslation();
-    const { isRtl } = useLanguage();
     const [collapsed, setCollapsed] = useState<boolean>(() => {
         return localStorage.getItem("moderator_sidebar_collapsed") === "true";
     });
@@ -435,7 +434,7 @@ export default function ModeratorShell() {
                                 </button>
                             </SheetTrigger>
                             <SheetContent
-                                side={isRtl ? "right" : "left"}
+                                side="left"
                                 className="w-[260px] p-0 border-e border-border liquid-glass-heavy text-foreground"
                             >
                                 <SheetTitle className="sr-only">

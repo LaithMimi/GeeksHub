@@ -453,7 +453,6 @@ function NotificationsMenu() {
 
 export default function AppShell() {
     const { t } = useTranslation();
-    const { isRtl } = useLanguage();
     // Persist collapse state across sessions
     const [collapsed, setCollapsed] = useState<boolean>(() => {
         return localStorage.getItem("sidebar_collapsed") === "true";
@@ -505,7 +504,7 @@ export default function AppShell() {
                                     <Menu className="h-5 w-5" />
                                 </button>
                             </SheetTrigger>
-                            <SheetContent side={isRtl ? "right" : "left"} className="w-[260px] p-0 border-e border-border liquid-glass-heavy text-foreground">
+                            <SheetContent side="left" className="w-[260px] p-0 border-e border-border liquid-glass-heavy text-foreground">
                                 <SheetTitle className="sr-only">{t("shell.mobileNav")}</SheetTitle>
                                 <GlassSidebar collapsed={false} onToggle={() => { }} />
                             </SheetContent>
