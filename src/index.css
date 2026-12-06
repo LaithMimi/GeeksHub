@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+/* Latin: Inter (body) + Space Grotesk (display). Hebrew: Heebo + Rubik. Arabic: IBM Plex Sans Arabic + Readex Pro.
+   Google serves per-script unicode-range subsets, so the Hebrew/Arabic files only download when that script is on screen. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -12,7 +14,10 @@
    ============================================ */
 
 :root {
-  font-family: 'Inter', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  /* Per-glyph fallback: Latin stays Inter/Space Grotesk inside Hebrew and Arabic text (course codes, names). */
+  --font-sans: 'Inter', 'Heebo', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Rubik', 'Readex Pro', 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.6;
   font-weight: 400;
   font-synthesis: none;
@@ -298,7 +303,7 @@ body {
   h4,
   h5,
   h6 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-display);
     letter-spacing: -0.03em;
     line-height: 1.15;
     font-weight: 700;
@@ -791,4 +796,35 @@ body {
 [dir="rtl"] .lucide-chevrons-right,
 [dir="rtl"] .lucide-chevrons-left {
   scale: -1 1;
+}
+
+/* ============================================
+   Hebrew & Arabic typesetting
+   Arabic is a joined script: any tracking breaks the connections between
+   letters, and its tall ascenders/descenders need more leading. Hebrew has no
+   case and narrow letters (ו/ן, ר/ד), so tight display tracking hurts it too.
+   !important is needed to beat Tailwind tracking-* utilities on components.
+   ============================================ */
+:lang(he) *,
+:lang(ar) * {
+  letter-spacing: normal !important;
+}
+
+:root:lang(he) {
+  line-height: 1.65;
+}
+
+:root:lang(ar) {
+  line-height: 1.8;
+  /* Rubik also ships Arabic glyphs, so Readex Pro must come first on Arabic pages. */
+  --font-display: 'Space Grotesk', 'Readex Pro', 'Inter', system-ui, sans-serif;
+}
+
+:lang(he) :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.25;
+}
+
+:lang(ar) :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.45;
+  font-weight: 600;
 }

@@ -5,8 +5,8 @@ export default {
 	theme: {
 		extend: {
 			fontFamily: {
-				sans: ['Inter', 'Noto Sans Arabic', 'system-ui', 'sans-serif'],
-				display: ['Space Grotesk', 'Noto Sans Arabic', 'system-ui', 'sans-serif'],
+				sans: ['var(--font-sans)'],
+				display: ['var(--font-display)'],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
