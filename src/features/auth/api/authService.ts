@@ -22,6 +22,7 @@ export interface AuthUserDTO {
     totalPoints?: number;
     isSubscribed?: boolean;
     createdAt?: string;
+    auth0Id?: string;
 }
 
 export interface SignInResponse {

@@ -33,6 +33,8 @@ function mapUser(dto: AuthUserDTO): User {
         totalPoints: dto.totalPoints,
         isSubscribed: dto.isSubscribed ?? false,
         createdAt: dto.createdAt,
+        // Only database-connection identities can re-confirm with a password.
+        hasPassword: dto.auth0Id ? dto.auth0Id.startsWith("auth0|") : undefined,
     };
 }
 

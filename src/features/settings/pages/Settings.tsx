@@ -13,12 +13,13 @@ import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLanguage } from "@/shared/hooks/useLanguage";
 import { isSupportedLanguage, type LanguageCode } from "@/i18n";
-import { Monitor, Globe, CheckCircle, Sun, Moon, Laptop, Palette, BookOpen, Bell } from "lucide-react";
+import { Monitor, Globe, CheckCircle, Sun, Moon, Laptop, Palette, BookOpen, Bell, ShieldCheck } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { useTheme } from "@/shared/hooks/useTheme";
 import { useMajors, useYears } from "@/features/courses/hooks/useCatalog";
 import { getSettings, updateSettings, type SettingsPatch } from "../services/settingsService";
+import { PrivacySection } from "../components/PrivacySection";
 
 export default function Settings() {
     const { t } = useTranslation();
@@ -300,6 +301,11 @@ export default function Settings() {
                         checked={notifications.adminUpdates}
                         onCheckedChange={touch((v: boolean) => setNotifications(prev => ({ ...prev, adminUpdates: v })))}
                     />
+                </GlassSection>
+
+                {/* 5. Privacy */}
+                <GlassSection icon={ShieldCheck} iconColor="text-emerald-400" title={t("settings.privacy.title")} desc={t("settings.privacy.desc")}>
+                    <PrivacySection />
                 </GlassSection>
             </div>
         </div>

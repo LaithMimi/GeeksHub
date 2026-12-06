@@ -62,6 +62,14 @@ class ResendVerification(BaseModel):
             raise ValueError("Enter a valid email address")
         return v
 
+
+class AccountDeleteConfirm(BaseModel):
+    """Re-confirmation for DELETE /api/v1/me. Password accounts send `password`;
+    accounts without one (non-`auth0|` identities) type their `email` instead.
+    Which one is required is decided server-side from the account."""
+    password: Optional[str] = Field(default=None, max_length=256)
+    email: Optional[str] = Field(default=None, max_length=254)
+
 # --- File Request Payloads ---
 class FileRequestCreate(BaseModel):
     """

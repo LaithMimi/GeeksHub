@@ -113,6 +113,40 @@
       "newMaterialsDesc": "Notify when files are added to my courses.",
       "requestUpdates": "Request Updates",
       "requestUpdatesDesc": "Notify status changes for my uploads."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "desc": "Download a copy of your data or delete your account.",
+      "export": {
+        "label": "Download my data",
+        "desc": "A JSON file with your profile, settings, uploads, requests, notes, tasks, points, notifications and activity.",
+        "button": "Download",
+        "downloading": "Preparing…",
+        "success": "Your data export has been downloaded.",
+        "failed": "Couldn't export your data. Please try again.",
+        "tooMany": "You've exported your data several times recently. Please try again later."
+      },
+      "delete": {
+        "label": "Delete account",
+        "desc": "Permanently delete your account and everything tied to it.",
+        "button": "Delete account",
+        "dialogTitle": "Delete your account?",
+        "dialogDesc": "This permanently deletes your GeeksHub account and signs you out.",
+        "whatGoes": "Your profile, settings, notes, tasks, points, notifications, activity history and every file you uploaded (including pending uploads) will be deleted. This can't be undone.",
+        "exportHint": "Want a copy first? Cancel and use \"Download my data\" before you continue.",
+        "passwordLabel": "Password",
+        "passwordHint": "Enter your password to confirm.",
+        "emailLabel": "Email address",
+        "emailHint": "Your account has no password. Type your email address ({{email}}) to confirm.",
+        "confirm": "Delete my account",
+        "deleting": "Deleting…",
+        "success": "Your account has been deleted.",
+        "wrongPassword": "Incorrect password.",
+        "wrongEmail": "That email address doesn't match your account.",
+        "lastStaff": "You're the last person with your staff role. Give the role to someone else before deleting your account.",
+        "tooMany": "Too many attempts. Please try again later.",
+        "failed": "Couldn't delete your account. Please try again."
+      }
     }
   },
   "auth": {
