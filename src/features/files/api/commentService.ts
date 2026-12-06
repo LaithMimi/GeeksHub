@@ -15,6 +15,8 @@ export interface FileComment {
     body: string | null;
     author: CommentAuthor | null;
     isUploader: boolean;
+    /** author is ADMIN or MODERATOR */
+    isStaff: boolean;
     createdAt: string;
     editedAt: string | null;
     deleted: boolean;

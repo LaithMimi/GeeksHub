@@ -83,6 +83,7 @@ def _serialize(
         body=None if deleted else comment.body,
         author=None if deleted or author is None else CommentAuthor(id=author.id, name=author.name),
         isUploader=not deleted and comment.user_id is not None and comment.user_id == uploader_id,
+        isStaff=not deleted and author is not None and _is_staff(author),
         createdAt=_utc(comment.created_at),
         editedAt=None if deleted else _utc(comment.edited_at),
         deleted=deleted,

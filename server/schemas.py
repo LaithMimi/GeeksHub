@@ -421,6 +421,7 @@ class CommentResponse(BaseModel):
     body: Optional[str]  # None once deleted
     author: Optional[CommentAuthor]  # None once deleted or the account is gone
     isUploader: bool
+    isStaff: bool  # author is ADMIN or MODERATOR
     createdAt: datetime
     editedAt: Optional[datetime]
     deleted: bool

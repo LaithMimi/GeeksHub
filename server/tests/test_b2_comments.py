@@ -70,7 +70,18 @@ def test_post_and_list_top_level_comment(client, seed, as_user, db):
 def test_uploader_is_flagged(client, seed, as_user, db):
     fid = _material(db, seed, uploader_id=seed.student_a_id)
     as_user(seed.student_a_id)
-    assert _post(client, fid).json()["isUploader"] is True
+    c = _post(client, fid).json()
+    assert c["isUploader"] is True and c["isStaff"] is False
+
+
+@pytest.mark.parametrize("who", ["moderator_id", "admin_id"])
+def test_staff_authors_are_flagged(client, seed, as_user, db, who):
+    fid = _material(db, seed)
+    as_user(getattr(seed, who))
+    _post(client, fid)
+    as_user(seed.student_b_id)
+    [listed] = _list(client, fid)
+    assert listed["isStaff"] is True and listed["isUploader"] is False
 
 
 def test_list_orders_oldest_first_and_nests_replies(client, seed, as_user, db):

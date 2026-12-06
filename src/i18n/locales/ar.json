@@ -113,8 +113,8 @@
       "newMaterialsDesc": "تنبيه عند إضافة ملفات إلى مساقاتي.",
       "requestUpdates": "تحديثات الطلبات",
       "requestUpdatesDesc": "تنبيه عند تغيّر حالة ملفاتي المرفوعة.",
-      "comments": "التعليقات والردود",
-      "commentsDesc": "إشعاري عندما يعلّق أحد على ملفاتي أو يرد عليّ."
+      "comments": "الأسئلة والإجابات",
+      "commentsDesc": "إشعاري عندما يسأل أحد عن ملفاتي أو يجيب عن سؤالي."
     },
     "privacy": {
       "title": "الخصوصية",
@@ -1104,7 +1104,7 @@
     "tabs": {
       "chat": "المحادثة",
       "notes": "الملاحظات",
-      "discussion": "النقاش"
+      "discussion": "أسئلة"
     },
     "welcome": "لقد حمّلت **{{title}}**. اسألني أي شيء عنه — يمكنني تلخيص المفاهيم الأساسية أو شرح المواضيع الصعبة أو اختبارك في المادة.",
     "chat": {
@@ -1288,29 +1288,40 @@
     "moderatorDashboard": "لوحة المشرف"
   },
   "discussion": {
-    "loading": "جارٍ تحميل النقاش",
-    "loadError": "تعذّر تحميل النقاش.",
+    "loading": "جارٍ تحميل الأسئلة",
+    "loadError": "تعذّر تحميل الأسئلة.",
     "retry": "حاول مرة أخرى",
-    "emptyTitle": "لا توجد أسئلة بعد",
-    "emptyDesc": "اسأل عن هذا الملف أو شارك نصيحة. يرى النقاشَ كلُّ من يفتح الملف.",
-    "placeholder": "اطرح سؤالًا أو اترك تعليقًا…",
-    "replyPlaceholder": "اكتب ردًا…",
-    "post": "نشر",
-    "reply": "رد",
-    "edit": "تعديل",
+    "askPlaceholder": "اسأل عن هذا الملف…",
+    "answerPlaceholder": "اكتب إجابة…",
+    "ask": "اسأل",
+    "answer": "أجب",
     "save": "حفظ",
+    "edit": "تعديل",
     "delete": "حذف",
     "cancel": "إلغاء",
-    "confirmDelete": "حذف هذا التعليق؟",
+    "moreActions": "إجراءات أخرى",
+    "filterLabel": "عرض الأسئلة",
+    "filterAll": "الكل",
+    "filterUnanswered": "بلا إجابة",
+    "answered": "تمت الإجابة",
+    "unanswered": "بلا إجابة",
+    "emptyTitle": "لا توجد أسئلة بعد",
+    "emptyDesc": "علقت في خطوة، أو لست متأكدًا أن موضوعًا ما زال ضمن المادة؟ اسأل هنا. إجابات صاحب الملف والطاقم مميّزة.",
+    "emptyUnanswered": "كل الأسئلة هنا لها إجابة.",
+    "questionDeleted": "تم حذف هذا السؤال.",
+    "confirmDeleteQuestion": "حذف هذا السؤال؟",
+    "confirmDeleteAnswer": "حذف هذه الإجابة؟",
     "confirmYes": "حذف",
-    "deleted": "تم حذف هذا التعليق.",
     "edited": "معدّل",
     "uploader": "صاحب الملف",
+    "staff": "الطاقم",
     "formerUser": "مستخدم سابق",
-    "commentBy": "تعليق من {{name}}",
+    "questionBy": "سؤال من {{name}}",
+    "answerBy": "إجابة من {{name}}",
+    "shortcutHint": "Ctrl+Enter للإرسال",
     "errors": {
       "rateLimited": "أنت تنشر بسرعة كبيرة. انتظر دقيقة وحاول مرة أخرى.",
-      "gone": "هذا التعليق لم يعد متاحًا.",
+      "gone": "هذا المنشور لم يعد متاحًا.",
       "generic": "حدث خطأ ما. حاول مرة أخرى."
     }
   }

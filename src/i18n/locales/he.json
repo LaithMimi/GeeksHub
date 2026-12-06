@@ -113,8 +113,8 @@
       "newMaterialsDesc": "התראה כשמתווספים קבצים לקורסים שלי.",
       "requestUpdates": "עדכוני בקשות",
       "requestUpdatesDesc": "התראה על שינויי סטטוס בהעלאות שלי.",
-      "comments": "תגובות ותשובות",
-      "commentsDesc": "קבלת התראה כשמישהו מגיב על ההעלאות שלי או עונה לי."
+      "comments": "שאלות ותשובות",
+      "commentsDesc": "קבלת התראה כשמישהו שואל על ההעלאות שלי או עונה לשאלה שלי."
     },
     "privacy": {
       "title": "פרטיות",
@@ -1035,7 +1035,7 @@
     "tabs": {
       "chat": "צ׳אט",
       "notes": "הערות",
-      "discussion": "דיון"
+      "discussion": "שאלות"
     },
     "welcome": "טענתי את **{{title}}**. שאלו אותי כל דבר עליו — אני יכול לסכם מושגי מפתח, להסביר נושאים קשים או לבחון אתכם על החומר.",
     "chat": {
@@ -1216,29 +1216,40 @@
     "moderatorDashboard": "לוח מנחה"
   },
   "discussion": {
-    "loading": "טוען את הדיון",
-    "loadError": "לא הצלחנו לטעון את הדיון.",
+    "loading": "טוען שאלות",
+    "loadError": "לא הצלחנו לטעון את השאלות.",
     "retry": "לנסות שוב",
-    "emptyTitle": "עדיין אין שאלות",
-    "emptyDesc": "שאלו על הקובץ או שתפו טיפ. כל מי שפותח את הקובץ רואה את הדיון.",
-    "placeholder": "שאלו שאלה או השאירו תגובה…",
-    "replyPlaceholder": "כתבו תשובה…",
-    "post": "פרסום",
-    "reply": "תשובה",
-    "edit": "עריכה",
+    "askPlaceholder": "שאלו על הקובץ…",
+    "answerPlaceholder": "כתבו תשובה…",
+    "ask": "שאלה",
+    "answer": "תשובה",
     "save": "שמירה",
+    "edit": "עריכה",
     "delete": "מחיקה",
     "cancel": "ביטול",
-    "confirmDelete": "למחוק את התגובה?",
+    "moreActions": "פעולות נוספות",
+    "filterLabel": "הצגת שאלות",
+    "filterAll": "הכול",
+    "filterUnanswered": "ללא תשובה",
+    "answered": "נענתה",
+    "unanswered": "ללא תשובה",
+    "emptyTitle": "עדיין אין שאלות",
+    "emptyDesc": "נתקעתם בשלב מסוים, או לא בטוחים שנושא עדיין בחומר? שאלו כאן. תשובות של מעלה הקובץ והצוות מודגשות.",
+    "emptyUnanswered": "לכל השאלות כאן יש תשובה.",
+    "questionDeleted": "השאלה נמחקה.",
+    "confirmDeleteQuestion": "למחוק את השאלה?",
+    "confirmDeleteAnswer": "למחוק את התשובה?",
     "confirmYes": "מחיקה",
-    "deleted": "התגובה נמחקה.",
     "edited": "נערך",
     "uploader": "מעלה הקובץ",
+    "staff": "צוות",
     "formerUser": "משתמש/ת לשעבר",
-    "commentBy": "תגובה של {{name}}",
+    "questionBy": "שאלה של {{name}}",
+    "answerBy": "תשובה של {{name}}",
+    "shortcutHint": "Ctrl+Enter לשליחה",
     "errors": {
       "rateLimited": "אתם מפרסמים מהר מדי. המתינו דקה ונסו שוב.",
-      "gone": "התגובה הזו כבר לא זמינה.",
+      "gone": "הפוסט הזה כבר לא זמין.",
       "generic": "משהו השתבש. נסו שוב."
     }
   }

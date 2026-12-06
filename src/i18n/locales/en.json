@@ -113,8 +113,8 @@
       "newMaterialsDesc": "Notify when files are added to my courses.",
       "requestUpdates": "Request Updates",
       "requestUpdatesDesc": "Notify status changes for my uploads.",
-      "comments": "Comments & Replies",
-      "commentsDesc": "Notify when someone comments on my uploads or replies to me."
+      "comments": "Questions & Answers",
+      "commentsDesc": "Notify when someone asks about my uploads or answers my question."
     },
     "privacy": {
       "title": "Privacy",
@@ -1012,7 +1012,7 @@
     "tabs": {
       "chat": "Chat",
       "notes": "Notes",
-      "discussion": "Discussion"
+      "discussion": "Q&A"
     },
     "welcome": "I've loaded **{{title}}**. Ask me anything about it — I can summarize key concepts, explain difficult topics, or quiz you on the material.",
     "chat": {
@@ -1192,29 +1192,40 @@
     "moderatorDashboard": "Moderator Dashboard"
   },
   "discussion": {
-    "loading": "Loading discussion",
-    "loadError": "Couldn't load the discussion.",
+    "loading": "Loading questions",
+    "loadError": "Couldn't load the questions.",
     "retry": "Try again",
-    "emptyTitle": "No questions yet",
-    "emptyDesc": "Ask about this file or share a tip. Everyone who opens it can see the discussion.",
-    "placeholder": "Ask a question or leave a comment…",
-    "replyPlaceholder": "Write a reply…",
-    "post": "Post",
-    "reply": "Reply",
-    "edit": "Edit",
+    "askPlaceholder": "Ask about this file…",
+    "answerPlaceholder": "Write an answer…",
+    "ask": "Ask",
+    "answer": "Answer",
     "save": "Save",
+    "edit": "Edit",
     "delete": "Delete",
     "cancel": "Cancel",
-    "confirmDelete": "Delete this comment?",
+    "moreActions": "More actions",
+    "filterLabel": "Show questions",
+    "filterAll": "All",
+    "filterUnanswered": "Unanswered",
+    "answered": "Answered",
+    "unanswered": "Unanswered",
+    "emptyTitle": "No questions yet",
+    "emptyDesc": "Stuck on a step, or not sure a topic is still in the syllabus? Ask here. Answers from the uploader and staff are highlighted.",
+    "emptyUnanswered": "Every question here has an answer.",
+    "questionDeleted": "This question was deleted.",
+    "confirmDeleteQuestion": "Delete this question?",
+    "confirmDeleteAnswer": "Delete this answer?",
     "confirmYes": "Delete",
-    "deleted": "This comment was deleted.",
     "edited": "edited",
     "uploader": "Uploader",
+    "staff": "Staff",
     "formerUser": "Former user",
-    "commentBy": "Comment by {{name}}",
+    "questionBy": "Question from {{name}}",
+    "answerBy": "Answer from {{name}}",
+    "shortcutHint": "Ctrl+Enter to send",
     "errors": {
       "rateLimited": "You're posting too fast. Wait a minute and try again.",
-      "gone": "That comment is no longer available.",
+      "gone": "That post is no longer available.",
       "generic": "Something went wrong. Please try again."
     }
   }
