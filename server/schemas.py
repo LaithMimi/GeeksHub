@@ -1,8 +1,8 @@
 import re
-from typing import List, Literal, Optional, Self
+from typing import Annotated, List, Literal, Optional, Self
 from uuid import UUID
 from datetime import date, datetime
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, StringConstraints, field_validator, model_validator
 
 # --- Auth Payloads ---
 class UserSignUp(BaseModel):
@@ -395,3 +395,36 @@ class FeedbackStats(BaseModel):
     distribution: dict[int, int]  # score 0–10 → count
     byCategory: dict[str, int]
     trend: List[NpsTrendPoint]
+
+# --- File comments (B2) ---
+COMMENT_MAX_LENGTH = 2000
+CommentBody = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=COMMENT_MAX_LENGTH)]
+
+
+class CommentCreate(BaseModel):
+    body: CommentBody
+    parent_id: Optional[UUID] = None
+
+
+class CommentUpdate(BaseModel):
+    body: CommentBody
+
+
+class CommentAuthor(BaseModel):
+    id: UUID
+    name: str
+
+
+class CommentResponse(BaseModel):
+    id: UUID
+    parentId: Optional[UUID]
+    body: Optional[str]  # None once deleted
+    author: Optional[CommentAuthor]  # None once deleted or the account is gone
+    isUploader: bool
+    isStaff: bool  # author is ADMIN or MODERATOR
+    createdAt: datetime
+    editedAt: Optional[datetime]
+    deleted: bool
+    canEdit: bool
+    canDelete: bool
+    replies: List["CommentResponse"] = []

@@ -112,7 +112,9 @@
       "newMaterials": "חומרים חדשים",
       "newMaterialsDesc": "התראה כשמתווספים קבצים לקורסים שלי.",
       "requestUpdates": "עדכוני בקשות",
-      "requestUpdatesDesc": "התראה על שינויי סטטוס בהעלאות שלי."
+      "requestUpdatesDesc": "התראה על שינויי סטטוס בהעלאות שלי.",
+      "comments": "שאלות ותשובות",
+      "commentsDesc": "קבלת התראה כשמישהו שואל על ההעלאות שלי או עונה לשאלה שלי."
     },
     "privacy": {
       "title": "פרטיות",
@@ -1032,7 +1034,8 @@
     "thisFile": "הקובץ הזה",
     "tabs": {
       "chat": "צ׳אט",
-      "notes": "הערות"
+      "notes": "הערות",
+      "discussion": "שאלות"
     },
     "welcome": "טענתי את **{{title}}**. שאלו אותי כל דבר עליו — אני יכול לסכם מושגי מפתח, להסביר נושאים קשים או לבחון אתכם על החומר.",
     "chat": {
@@ -1087,7 +1090,8 @@
       },
       "payments": "תשלום מקוון יגיע בקרוב. עד אז, בקשו ממנחה (מודרטור) להפעיל Pro בחשבון שלכם.",
       "gotIt": "הבנתי"
-    }
+    },
+    "resize": "שינוי רוחב הלוח (גרירה או מקשי החיצים)"
   },
   "profile": {
     "memberSince": "חבר/ה מאז {{date}}",
@@ -1211,5 +1215,43 @@
     "account": "חשבון",
     "adminDashboard": "לוח ניהול",
     "moderatorDashboard": "לוח מנחה"
+  },
+  "discussion": {
+    "loading": "טוען שאלות",
+    "loadError": "לא הצלחנו לטעון את השאלות.",
+    "retry": "לנסות שוב",
+    "askPlaceholder": "שאלו על הקובץ…",
+    "answerPlaceholder": "כתבו תשובה…",
+    "ask": "שאלה",
+    "answer": "תשובה",
+    "save": "שמירה",
+    "edit": "עריכה",
+    "delete": "מחיקה",
+    "cancel": "ביטול",
+    "moreActions": "פעולות נוספות",
+    "filterLabel": "הצגת שאלות",
+    "filterAll": "הכול",
+    "filterUnanswered": "ללא תשובה",
+    "answered": "נענתה",
+    "unanswered": "ללא תשובה",
+    "emptyTitle": "עדיין אין שאלות",
+    "emptyDesc": "נתקעתם בשלב מסוים, או לא בטוחים שנושא עדיין בחומר? שאלו כאן. תשובות של מעלה הקובץ והצוות מודגשות.",
+    "emptyUnanswered": "לכל השאלות כאן יש תשובה.",
+    "questionDeleted": "השאלה נמחקה.",
+    "confirmDeleteQuestion": "למחוק את השאלה?",
+    "confirmDeleteAnswer": "למחוק את התשובה?",
+    "confirmYes": "מחיקה",
+    "edited": "נערך",
+    "uploader": "מעלה הקובץ",
+    "staff": "צוות",
+    "formerUser": "משתמש/ת לשעבר",
+    "questionBy": "שאלה של {{name}}",
+    "answerBy": "תשובה של {{name}}",
+    "shortcutHint": "Ctrl+Enter לשליחה",
+    "errors": {
+      "rateLimited": "אתם מפרסמים מהר מדי. המתינו דקה ונסו שוב.",
+      "gone": "הפוסט הזה כבר לא זמין.",
+      "generic": "משהו השתבש. נסו שוב."
+    }
   }
 }

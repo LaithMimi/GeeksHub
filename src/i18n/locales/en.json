@@ -112,7 +112,9 @@
       "newMaterials": "New Materials",
       "newMaterialsDesc": "Notify when files are added to my courses.",
       "requestUpdates": "Request Updates",
-      "requestUpdatesDesc": "Notify status changes for my uploads."
+      "requestUpdatesDesc": "Notify status changes for my uploads.",
+      "comments": "Questions & Answers",
+      "commentsDesc": "Notify when someone asks about my uploads or answers my question."
     },
     "privacy": {
       "title": "Privacy",
@@ -1009,7 +1011,8 @@
     "thisFile": "this file",
     "tabs": {
       "chat": "Chat",
-      "notes": "Notes"
+      "notes": "Notes",
+      "discussion": "Q&A"
     },
     "welcome": "I've loaded **{{title}}**. Ask me anything about it — I can summarize key concepts, explain difficult topics, or quiz you on the material.",
     "chat": {
@@ -1064,7 +1067,8 @@
       },
       "payments": "Online payments are coming soon. Until then, ask a moderator to enable Pro on your account.",
       "gotIt": "Got it"
-    }
+    },
+    "resize": "Resize panel (drag, or use arrow keys)"
   },
   "profile": {
     "memberSince": "Member since {{date}}",
@@ -1187,5 +1191,43 @@
     "account": "Account",
     "adminDashboard": "Admin Dashboard",
     "moderatorDashboard": "Moderator Dashboard"
+  },
+  "discussion": {
+    "loading": "Loading questions",
+    "loadError": "Couldn't load the questions.",
+    "retry": "Try again",
+    "askPlaceholder": "Ask about this file…",
+    "answerPlaceholder": "Write an answer…",
+    "ask": "Ask",
+    "answer": "Answer",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "moreActions": "More actions",
+    "filterLabel": "Show questions",
+    "filterAll": "All",
+    "filterUnanswered": "Unanswered",
+    "answered": "Answered",
+    "unanswered": "Unanswered",
+    "emptyTitle": "No questions yet",
+    "emptyDesc": "Stuck on a step, or not sure a topic is still in the syllabus? Ask here. Answers from the uploader and staff are highlighted.",
+    "emptyUnanswered": "Every question here has an answer.",
+    "questionDeleted": "This question was deleted.",
+    "confirmDeleteQuestion": "Delete this question?",
+    "confirmDeleteAnswer": "Delete this answer?",
+    "confirmYes": "Delete",
+    "edited": "edited",
+    "uploader": "Uploader",
+    "staff": "Staff",
+    "formerUser": "Former user",
+    "questionBy": "Question from {{name}}",
+    "answerBy": "Answer from {{name}}",
+    "shortcutHint": "Ctrl+Enter to send",
+    "errors": {
+      "rateLimited": "You're posting too fast. Wait a minute and try again.",
+      "gone": "That post is no longer available.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

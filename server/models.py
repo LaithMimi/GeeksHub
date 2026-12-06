@@ -187,6 +187,27 @@ class UserNote(SQLModel, table=True):
     content: str
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
+class MaterialComment(SQLModel, table=True):
+    """
+    A question or comment on a file (B2). One level of replies: a reply's
+    parent is always a top-level comment on the same material.
+
+    Deleting keeps the row (deleted_at set, body blanked) so replies stay in
+    context; the list hides a deleted comment once it has no replies left.
+    user_id goes NULL when the author's account is deleted.
+    """
+    __tablename__ = "material_comments"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    material_id: UUID = Field(foreign_key="materials.id", index=True, ondelete="CASCADE")
+    user_id: UUID | None = Field(default=None, foreign_key="users.id", index=True, ondelete="SET NULL")
+    parent_id: UUID | None = Field(default=None, foreign_key="material_comments.id", index=True, ondelete="CASCADE")
+    body: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    edited_at: datetime | None = None
+    deleted_at: datetime | None = None
+
+
 class AuditLog(SQLModel, table=True):
     __tablename__ = "audit_logs"
     id: UUID = Field(default_factory=uuid4, primary_key=True)

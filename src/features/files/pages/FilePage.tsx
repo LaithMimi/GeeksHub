@@ -1,10 +1,11 @@
 ﻿import { useState, useCallback, useRef } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { useFile } from "@/features/files/hooks/useFiles";
 import FileViewer from "@/features/files/components/FileViewer";
 import AssistantPanel from "@/features/assistant/components/AssistantPanel";
 import type { AssistantPanelRef } from "@/features/assistant/components/AssistantPanel";
 import { useHasAiAccess } from "@/features/auth/context/AuthContext";
+import { ResizableSidePanel } from "@/features/files/components/ResizableSidePanel";
 
 export default function FilePage() {
     const { fileId } = useParams();
@@ -25,6 +26,16 @@ export default function FilePage() {
     }, []);
 
     const [isAssistantOpen, setIsAssistantOpen] = useState(true);
+    // ?tab=discussion (comment notifications) opens the panel on the thread.
+    const [searchParams] = useSearchParams();
+    const requestedTab = searchParams.get("tab");
+    // Adjusted during render (not in an effect) whenever the link or file changes.
+    const discussionLink = requestedTab === "discussion" ? fileId ?? "" : null;
+    const [seenDiscussionLink, setSeenDiscussionLink] = useState<string | null>(null);
+    if (discussionLink !== seenDiscussionLink) {
+        setSeenDiscussionLink(discussionLink);
+        if (discussionLink !== null) setIsAssistantOpen(true);
+    }
     const assistantRef = useRef<AssistantPanelRef>(null);
 
     return (
@@ -38,8 +49,7 @@ export default function FilePage() {
                 />
             </div>
 
-            {/* AI assistant — manages its own open/collapsed width internally */}
-            <div className={`transition-all duration-300 ease-in-out border-s border-border/20 bg-black/40 backdrop-blur-2xl ${isAssistantOpen ? 'w-[360px]' : 'w-12'}`}>
+            <ResizableSidePanel open={isAssistantOpen}>
                 <AssistantPanel
                     ref={assistantRef}
                     fileId={fileId}
@@ -48,8 +58,9 @@ export default function FilePage() {
                     isOpen={isAssistantOpen}
                     onOpen={() => setIsAssistantOpen(true)}
                     onClose={() => setIsAssistantOpen(false)}
+                    requestedTab={requestedTab}
                 />
-            </div>
+            </ResizableSidePanel>
         </div>
     );
 }

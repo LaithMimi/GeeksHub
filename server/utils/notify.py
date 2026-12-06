@@ -8,10 +8,11 @@ recipient's language) and the user setting that gates the email:
     material_rejected     notify_admin_updates    yes
     request_fulfilled     notify_new_materials    yes
     material_requested    notify_new_materials    no   (cohort broadcast: in-app only)
+    comment_on_upload     notify_comments         yes
+    comment_reply         notify_comments         yes
     general               notify_admin_updates    yes
 
-B2 adds comment_reply (notify_comments) and B3 report_outcome
-(notify_admin_updates) to KINDS.
+B3 adds report_outcome (notify_admin_updates) to KINDS.
 
 The setting gates the email only; the in-app row is always written. A user
 who never opened Settings has no settings row and gets the model defaults.
@@ -73,6 +74,16 @@ KINDS: dict[str, Kind] = {
                "סטודנט/ית ביקש/ה {type_label} לקורס {course}. העלו את שלכם כדי לעזור ולצבור XP!"),
         "ar": ("طلب مواد",
                "طلب أحد الطلاب {type_label} لمساق {course}. ارفع موادك لتساعد وتكسب نقاط XP!"),
+    }),
+    "comment_on_upload": Kind("notify_comments", True, {
+        "en": ("New comment on your upload", '{name} commented on "{title}": {excerpt}'),
+        "he": ("תגובה חדשה על ההעלאה שלך", '{name} הגיב/ה על "{title}": {excerpt}'),
+        "ar": ("تعليق جديد على ملفك", 'علّق {name} على "{title}": {excerpt}'),
+    }),
+    "comment_reply": Kind("notify_comments", True, {
+        "en": ("New reply", '{name} replied in the discussion on "{title}": {excerpt}'),
+        "he": ("תגובה חדשה בדיון", '{name} השיב/ה בדיון על "{title}": {excerpt}'),
+        "ar": ("رد جديد", 'ردّ {name} في النقاش حول "{title}": {excerpt}'),
     }),
     "general": Kind("notify_admin_updates", True, {
         "en": ("{title}", "{body}"),

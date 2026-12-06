@@ -8,16 +8,18 @@
  *  - When open → full tabs UI (h-full w-full, no fixed widths)
  *  - Chat: prompt chips, copy, pin-to-notes, clear chat
  *  - Notes: yellow sticky cards on a dot-grid corkboard, persisted as JSON
+ *  - Discussion: the file's public comments / Q&A (everyone, AI or not)
  * ============================================================================
  */
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Bot, MessageCircle, StickyNote, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { Bot, MessageCircle, MessagesSquare, StickyNote, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { useState, useRef, forwardRef, useImperativeHandle } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AssistantChat } from "./AssistantChat";
 import { NotesBoard } from "./NotesBoard";
+import { DiscussionPanel } from "@/features/files/components/DiscussionPanel";
 import { useHasAiAccess } from "@/features/auth/context/AuthContext";
 import { ProUpgradeDialog } from "./ProUpgradeDialog";
 import type { NotesBoardRef } from "./NotesBoard";
@@ -34,6 +36,8 @@ interface AssistantPanelProps {
     isOpen?: boolean;
     onOpen?: () => void;
     onClose?: () => void;
+    /** Tab to switch to, e.g. "discussion" from a notification's ?tab= link */
+    requestedTab?: string | null;
 }
 
 const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(function AssistantPanel({
@@ -43,16 +47,27 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
     isOpen = true,
     onOpen,
     onClose,
+    requestedTab,
 }, ref) {
     const { t } = useTranslation();
     const fileTitle = fileTitleProp || t("assistant.thisFile");
     // Without a subscription the panel is Notes-only: the AI chat isn't rendered at all.
     const hasAiAccess = useHasAiAccess();
-    const [selectedTab, setActiveTab] = useState(hasAiAccess ? "chat" : "notes");
-    const activeTab = hasAiAccess ? selectedTab : "notes";
+    const [selectedTab, setActiveTab] = useState(requestedTab === "discussion" ? "discussion" : hasAiAccess ? "chat" : "notes");
+    const activeTab = !hasAiAccess && selectedTab === "chat" ? "notes" : selectedTab;
     const [upgradeOpen, setUpgradeOpen] = useState(false);
     const [noteCount, setNoteCount] = useState(0);
     const notesBoardRef = useRef<NotesBoardRef>(null);
+
+    // The panel outlives route changes between files, so follow the link's
+    // tab whenever it (or the file) changes, not only on mount. Adjusted
+    // during render rather than in an effect.
+    const discussionLink = requestedTab === "discussion" ? fileId : null;
+    const [seenDiscussionLink, setSeenDiscussionLink] = useState(discussionLink);
+    if (discussionLink !== seenDiscussionLink) {
+        setSeenDiscussionLink(discussionLink);
+        if (discussionLink !== null) setActiveTab("discussion");
+    }
 
     useImperativeHandle(ref, () => ({
         pinToNotes: (content: string) => {
@@ -94,7 +109,7 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
             >
                 <Tabs value={activeTab} onValueChange={setActiveTab} className="flex flex-col h-full overflow-hidden">
                     <div className="flex items-center gap-2 px-3 py-3 border-b border-border bg-foreground/5 shrink-0">
-                        <TabsList className={`flex-1 grid p-1 ${hasAiAccess ? "grid-cols-2" : "grid-cols-1"}`}>
+                        <TabsList className={`flex-1 grid p-1 ${hasAiAccess ? "grid-cols-3" : "grid-cols-2"}`}>
                             {hasAiAccess && (
                                 <TabsTrigger value="chat"
                                     className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
@@ -111,6 +126,11 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                                         {noteCount}
                                     </span>
                                 )}
+                            </TabsTrigger>
+                            <TabsTrigger value="discussion"
+                                className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
+                            >
+                                <MessagesSquare className="h-3.5 w-3.5" />{t("assistant.tabs.discussion")}
                             </TabsTrigger>
                         </TabsList>
 
@@ -158,6 +178,10 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                             fileTitle={fileTitle}
                             onCountChange={setNoteCount}
                         />
+                    </TabsContent>
+
+                    <TabsContent value="discussion" className="data-[state=active]:flex hidden flex-1 flex-col m-0 p-0 overflow-hidden min-h-0">
+                        {fileId && <DiscussionPanel key={fileId} fileId={fileId} />}
                     </TabsContent>
                 </Tabs>
             </div>
