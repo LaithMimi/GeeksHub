@@ -1,15 +1,17 @@
 import { Link } from "react-router-dom";
-import { ClipboardList, ArrowRight, LayoutDashboard, AlertTriangle } from "lucide-react";
+import { ClipboardList, ArrowRight, LayoutDashboard, AlertTriangle, Flag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRequestStats } from "@/features/files/hooks/useRequests";
 import { useUnstaffedCourses } from "@/features/directory/hooks/useDirectory";
+import { useOpenReportCount } from "@/features/admin/hooks/useReports";
 import { Trans, useTranslation } from "react-i18next";
 
 export default function AdminHome() {
     const { t } = useTranslation();
     const { data: stats, isLoading, error } = useRequestStats();
     const { data: unstaffed = [] } = useUnstaffedCourses();
+    const { data: openReports = 0 } = useOpenReportCount();
 
     return (
         <div className="animate-fade-in max-w-3xl mx-auto pb-20">
@@ -25,6 +27,29 @@ export default function AdminHome() {
                     {t("adminHome.subtitle")}
                 </p>
             </div>
+
+            {/* Needs attention: files students reported */}
+            {openReports > 0 && (
+                <div
+                    role="alert"
+                    className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-4"
+                >
+                    <div className="flex items-center gap-3">
+                        <Flag className="h-5 w-5 text-amber-400 shrink-0" />
+                        <div className="flex-1 min-w-0">
+                            <p className="text-[14px] font-semibold text-foreground">
+                                {t("adminHome.reports.title", { count: openReports })}
+                            </p>
+                            <p className="text-[12px] text-muted-foreground">
+                                {t("adminHome.reports.body")}
+                            </p>
+                        </div>
+                        <Button asChild size="sm" variant="outline" className="shrink-0">
+                            <Link to="/admin/reports">{t("adminHome.reports.cta")}</Link>
+                        </Button>
+                    </div>
+                </div>
+            )}
 
             {/* Needs attention: courses with no lecturer can't receive uploads */}
             {unstaffed.length > 0 && (

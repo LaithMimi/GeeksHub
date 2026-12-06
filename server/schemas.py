@@ -428,3 +428,69 @@ class CommentResponse(BaseModel):
     canEdit: bool
     canDelete: bool
     replies: List["CommentResponse"] = []
+
+
+# ---------------------------------------------------------------------------
+# Reports on a file (B3)
+# ---------------------------------------------------------------------------
+
+REPORT_DETAILS_MAX_LENGTH = 1000
+REPORT_NOTE_MAX_LENGTH = 500
+ReportReason = Literal["wrong", "outdated", "duplicate", "copyright", "other"]
+ReportStatus = Literal["open", "resolved", "dismissed"]
+
+
+def _blank_to_none(v: Optional[str]) -> Optional[str]:
+    if v is not None:
+        v = v.strip()
+    return v or None
+
+
+class ReportCreate(BaseModel):
+    reason: ReportReason
+    details: Optional[str] = Field(default=None, max_length=REPORT_DETAILS_MAX_LENGTH)
+
+    _clean_details = field_validator("details")(classmethod(lambda cls, v: _blank_to_none(v)))
+
+    @model_validator(mode="after")
+    def other_needs_details(self) -> Self:
+        if self.reason == "other" and not self.details:
+            raise ValueError("Tell us what's wrong when the reason is 'other'.")
+        return self
+
+
+class ReportDecision(BaseModel):
+    """Body of resolve / dismiss. delete_file applies to resolve only."""
+    note: Optional[str] = Field(default=None, max_length=REPORT_NOTE_MAX_LENGTH)
+    delete_file: bool = False
+
+    _clean_note = field_validator("note")(classmethod(lambda cls, v: _blank_to_none(v)))
+
+
+class ReportPerson(BaseModel):
+    id: Optional[UUID]
+    name: str
+
+
+class ReportResponse(BaseModel):
+    id: UUID
+    materialId: UUID
+    materialTitle: str
+    courseId: UUID
+    courseName: str
+    uploader: Optional[ReportPerson]
+    reporter: Optional[ReportPerson]  # None once the reporter's account is deleted
+    reason: ReportReason
+    details: Optional[str]
+    status: ReportStatus
+    resolvedBy: Optional[ReportPerson]
+    resolvedAt: Optional[datetime]
+    resolutionNote: Optional[str]
+    createdAt: datetime
+    # Other open reports on the same file (so staff see the pile-up at a glance)
+    openOnFile: int
+
+
+class ReportCreated(BaseModel):
+    id: UUID
+    status: ReportStatus

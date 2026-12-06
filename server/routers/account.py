@@ -25,6 +25,7 @@ from database import get_session
 from models import (
     User,
     Material,
+    MaterialReport,
     FileRequest,
     MaterialRequest,
     PointsTransaction,
@@ -131,6 +132,7 @@ def build_export(session: Session, user: User) -> dict:
         "platformSessions": _rows(session, UserPlatformSession, UserPlatformSession.user_id, uid),
         "viewingSessions": _rows(session, FileViewingSession, FileViewingSession.user_id, uid),
         "feedback": _rows(session, FeedbackSubmission, FeedbackSubmission.user_id, uid),
+        "reports": _rows(session, MaterialReport, MaterialReport.reporter_id, uid),
         "auditLogEntries": _rows(session, AuditLog, AuditLog.actor_id, uid),
     }
 

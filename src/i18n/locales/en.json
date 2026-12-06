@@ -585,7 +585,9 @@
       "Delete": "Deleted",
       "fallback": "Action",
       "grant_subscription": "Subscription Granted",
-      "revoke_subscription": "Subscription Revoked"
+      "revoke_subscription": "Subscription Revoked",
+      "resolve_report": "Report Resolved",
+      "dismiss_report": "Report Dismissed"
     },
     "desc": {
       "approve": "{{actor}} approved \"{{target}}\"",
@@ -602,7 +604,9 @@
       "Delete": "{{actor}} deleted \"{{target}}\"",
       "other": "{{actor}}: {{action}} \"{{target}}\"",
       "grant_subscription": "{{actor}} granted an AI subscription to {{target}}",
-      "revoke_subscription": "{{actor}} revoked the AI subscription of {{target}}"
+      "revoke_subscription": "{{actor}} revoked the AI subscription of {{target}}",
+      "resolve_report": "{{actor}} resolved a report on \"{{target}}\"",
+      "dismiss_report": "{{actor}} dismissed a report on \"{{target}}\""
     },
     "xp_one": "+{{count}} XP",
     "xp_other": "+{{count}} XP",
@@ -685,7 +689,8 @@
     "navigation": "Admin Navigation",
     "modBadge": "Mod",
     "openModMenu": "Open moderator menu",
-    "modNavigation": "Moderator Navigation"
+    "modNavigation": "Moderator Navigation",
+    "reports": "Reports"
   },
   "adminHome": {
     "title": "Admin Dashboard",
@@ -718,6 +723,12 @@
       "approve": "<strong>Approve</strong> files that are relevant and high quality",
       "reject": "<strong>Reject</strong> duplicates, outdated, or incorrect content",
       "reason": "Always provide a reason when rejecting"
+    },
+    "reports": {
+      "title_one": "{{count}} file was reported",
+      "title_other": "{{count}} files were reported",
+      "body": "Students flagged these as wrong, outdated, duplicated or a copyright problem.",
+      "cta": "Review reports"
     }
   },
   "modHome": {
@@ -1228,6 +1239,96 @@
       "rateLimited": "You're posting too fast. Wait a minute and try again.",
       "gone": "That post is no longer available.",
       "generic": "Something went wrong. Please try again."
+    }
+  },
+  "reportFile": {
+    "open": "Report a problem",
+    "title": "Report a problem with this file",
+    "body": "Tell the team what's wrong with \"{{title}}\". They'll check it and let you know.",
+    "reason": "What's wrong?",
+    "reasons": {
+      "wrong": {
+        "label": "Wrong content",
+        "hint": "Mistakes in the answers, wrong course or wrong file."
+      },
+      "outdated": {
+        "label": "Outdated",
+        "hint": "The course or syllabus has changed since."
+      },
+      "duplicate": {
+        "label": "Duplicate",
+        "hint": "The same file is already in the course."
+      },
+      "copyright": {
+        "label": "Copyright",
+        "hint": "Shouldn't be shared, e.g. a scanned textbook."
+      },
+      "other": {
+        "label": "Something else",
+        "hint": "Tell us below."
+      }
+    },
+    "details": "Details",
+    "detailsPlaceholder": "Which page, what's wrong, where the right version is…",
+    "detailsRequired": "Add a few words so the team knows what to look for.",
+    "send": "Send report",
+    "sending": "Sending…",
+    "sent": "Thanks, the team will take a look.",
+    "already": "You already reported this file. The team will get to it.",
+    "tooMany": "You've sent a lot of reports. Try again in a while.",
+    "failed": "Couldn't send the report. Try again."
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Files students flagged. The reporter hears the outcome.",
+    "filterLabel": "Show reports",
+    "filters": {
+      "open": "Open",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed",
+      "all": "All"
+    },
+    "loadFailed": "Couldn't load reports.",
+    "emptyOpen": "No open reports. All clear.",
+    "empty": "No reports here yet.",
+    "pileUp_one": "{{count}} open report on this file",
+    "pileUp_other": "{{count}} open reports on this file",
+    "opensNewTab": "(opens in a new tab)",
+    "uploadedBy": "uploaded by {{name}}",
+    "reportedBy": "Reported by {{name}} {{when}}",
+    "deletedUser": "a deleted account",
+    "closedBy": "Closed by {{name}} {{when}}",
+    "status": {
+      "open": "Open",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed"
+    },
+    "actions": {
+      "dismiss": "Dismiss",
+      "resolve": "Mark resolved",
+      "delete": "Delete file"
+    },
+    "confirm": {
+      "dismiss": "Dismiss this report? The file stays as it is.",
+      "resolve": "Mark this report resolved? Fix the file first; it stays up.",
+      "delete_one": "Delete this file for everyone? This can't be undone.",
+      "delete_other": "Delete this file for everyone? This can't be undone, and it closes all {{count}} open reports on it."
+    },
+    "note": "Note to the reporter",
+    "notePlaceholder": "e.g. We replaced it with the corrected version.",
+    "working": "Working…",
+    "confirmCta": {
+      "dismiss": "Dismiss report",
+      "resolve": "Mark resolved",
+      "delete": "Delete file"
+    },
+    "toast": {
+      "dismissed": "Report dismissed.",
+      "resolved": "Report resolved.",
+      "deleted_one": "File deleted and the report closed.",
+      "deleted_other": "File deleted and {{count}} reports closed.",
+      "alreadyClosed": "Someone already closed this report.",
+      "failed": "Couldn't update the report. Try again."
     }
   }
 }

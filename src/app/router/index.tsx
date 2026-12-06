@@ -102,6 +102,9 @@ const MajorsPage = Loadable(
 const FilesPage = Loadable(
   React.lazy(() => import("@/features/admin/pages/FilesPage")),
 );
+const ReportsPage = Loadable(
+  React.lazy(() => import("@/features/admin/pages/ReportsPage")),
+);
 
 // Moderator Pages
 const ModeratorShell = Loadable(
@@ -226,6 +229,10 @@ export const router = createBrowserRouter([
               {
                 path: "requests",
                 element: <ModerationQueue />,
+              },
+              {
+                path: "reports",
+                element: <ReportsPage />,
               },
               {
                 path: "audit",

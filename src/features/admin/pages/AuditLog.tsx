@@ -11,7 +11,7 @@ import type { TFunction } from "i18next";
 import { safeFormat, safeDistanceToNow, useDateLocale } from "@/i18n/dateLocale";
 import {
     FileSearch, Search, Filter, CheckCircle2, XCircle, Undo2,
-    Pencil, Trash2, Settings2, ShieldCheck, Sparkles, Ban,
+    Pencil, Trash2, Settings2, ShieldCheck, Sparkles, Ban, Flag,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -44,6 +44,8 @@ const actionConfig: Record<string, {
     Delete:       { icon: Trash2,       color: "text-red-400",     bgColor: "bg-red-500/15",     badgeVariant: "destructive" },
     grant_subscription:  { icon: Sparkles, color: "text-violet-400", bgColor: "bg-violet-500/15", badgeVariant: "secondary" },
     revoke_subscription: { icon: Ban,      color: "text-slate-400",  bgColor: "bg-slate-500/15",  badgeVariant: "outline" },
+    resolve_report:      { icon: Flag,     color: "text-emerald-400", bgColor: "bg-emerald-500/15", badgeVariant: "default" },
+    dismiss_report:      { icon: Flag,     color: "text-slate-400",  bgColor: "bg-slate-500/15",  badgeVariant: "outline" },
 };
 
 const fallbackConfig = { icon: ShieldCheck, color: "text-muted-foreground", bgColor: "bg-muted/50", badgeVariant: "outline" as const };
@@ -78,6 +80,8 @@ function buildDescription(t: TFunction, log: AuditLogEntry): string {
         case "undo_reject":
         case "Update":
         case "Delete":
+        case "resolve_report":
+        case "dismiss_report":
             return t(`audit.desc.${log.action}`, opts);
         case "grant_subscription":
         case "revoke_subscription":

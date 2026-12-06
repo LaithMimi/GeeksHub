@@ -205,30 +205,44 @@ def delete_file_admin(
     if not material:
         raise HTTPException(status_code=404, detail="File not found")
 
-    blob_path, title = material.file_url, material.title
+    blob_path = remove_material(session, admin, material)
+    session.commit()
+    delete_blob_quietly(blob_path)
 
-    # Rows hanging off the material (chunks, notes, recents, viewing sessions)
-    # go with it through ON DELETE CASCADE on their foreign keys.
+    return {"message": "File deleted successfully"}
+
+
+def remove_material(session: Session, actor: User, material: Material, meta: dict | None = None) -> str:
+    """
+    Deletes a material and audits it, without committing. Returns the blob
+    path: pass it to delete_blob_quietly once the caller has committed.
+
+    Rows hanging off the material (chunks, notes, recents, viewing sessions,
+    comments, reports) go with it through ON DELETE CASCADE on their keys.
+    """
+    blob_path = material.file_url
     session.delete(material)
     session.add(AuditLog(
-        actor_id=admin.id,
-        actor_name=admin.name,
+        actor_id=actor.id,
+        actor_name=actor.name,
         action="Delete",
         target_type="material",
-        target_ids=[str(file_id)],
-        meta_data={"targetName": title}
+        target_ids=[str(material.id)],
+        meta_data={"targetName": material.title, **(meta or {})},
     ))
-    session.commit()
+    return blob_path
 
-    # Remove the blob only once the DB delete is committed, so a failed commit
-    # never leaves a catalog entry pointing at a missing file. Best effort:
-    # an orphaned blob is harmless, a dangling row is not.
+
+def delete_blob_quietly(blob_path: str) -> None:
+    """
+    Removes a file's blob. Call only after the DB delete is committed, so a
+    failed commit never leaves a catalog entry pointing at a missing file.
+    Best effort: an orphaned blob is harmless, a dangling row is not.
+    """
     try:
         storage_client.bucket(BUCKET_NAME).blob(blob_path).delete()
     except Exception as e:
         logger.exception(f"GCS Delete failed: {e}")
-
-    return {"message": "File deleted successfully"}
 
 @router.get("/api/v1/me/requests", response_model=List[FileRequestEnriched])
 def get_my_requests(
