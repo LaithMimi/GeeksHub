@@ -145,7 +145,7 @@ class UserRecentFile(SQLModel, table=True):
     __tablename__ = "user_recent_files"
     # Using a composite primary key so a user only has ONE recent entry per file
     user_id: UUID = Field(foreign_key="users.id", primary_key=True)
-    file_id: UUID = Field(foreign_key="materials.id", primary_key=True) 
+    file_id: UUID = Field(foreign_key="materials.id", primary_key=True, ondelete="CASCADE")
     viewed_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), index=True)
 
 class UserPlatformSession(SQLModel, table=True):
@@ -169,7 +169,7 @@ class FileViewingSession(SQLModel, table=True):
     
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     user_id: UUID = Field(foreign_key="users.id", index=True)
-    file_id: UUID = Field(foreign_key="materials.id")
+    file_id: UUID = Field(foreign_key="materials.id", ondelete="CASCADE")
     course_id: UUID = Field(foreign_key="courses.id")
     
     started_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -183,7 +183,7 @@ class UserNote(SQLModel, table=True):
     __tablename__ = "user_notes"
     # Composite primary key: A user only has ONE note document per file
     user_id: UUID = Field(foreign_key="users.id", primary_key=True)
-    file_id: UUID = Field(foreign_key="materials.id", primary_key=True)
+    file_id: UUID = Field(foreign_key="materials.id", primary_key=True, ondelete="CASCADE")
     content: str
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
@@ -203,7 +203,7 @@ class MaterialChunk(SQLModel, table=True):
     __tablename__ = "material_chunks"
 
     id: UUID = Field(default_factory=uuid4, primary_key=True)
-    material_id: UUID = Field(foreign_key="materials.id")
+    material_id: UUID = Field(foreign_key="materials.id", ondelete="CASCADE")
     content: str
     # gemini-embedding-001 truncated to 1536 dims (fits under pgvector HNSW 2000-dim limit)
     embedding: list[float] = Field(sa_column=Column(Vector(1536))) 

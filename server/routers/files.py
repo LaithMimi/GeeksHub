@@ -177,11 +177,11 @@ def update_file_metadata(
     
     # Audit log
     session.add(AuditLog(
-        admin_id=admin.id,
+        actor_id=admin.id,
+        actor_name=admin.name,
         action="Update",
-        target_type="Material",
-        target_id=str(material.id),
-        details=f"Admin {admin.name} updated file metadata.",
+        target_type="material",
+        target_ids=[str(material.id)],
         meta_data={"targetName": material.title}
     ))
     
@@ -203,25 +203,30 @@ def delete_file_admin(
     material = session.get(Material, file_id)
     if not material:
         raise HTTPException(status_code=404, detail="File not found")
-        
+
+    blob_path, title = material.file_url, material.title
+
+    # Rows hanging off the material (chunks, notes, recents, viewing sessions)
+    # go with it through ON DELETE CASCADE on their foreign keys.
+    session.delete(material)
+    session.add(AuditLog(
+        actor_id=admin.id,
+        actor_name=admin.name,
+        action="Delete",
+        target_type="material",
+        target_ids=[str(file_id)],
+        meta_data={"targetName": title}
+    ))
+    session.commit()
+
+    # Remove the blob only once the DB delete is committed, so a failed commit
+    # never leaves a catalog entry pointing at a missing file. Best effort:
+    # an orphaned blob is harmless, a dangling row is not.
     try:
-        bucket = storage_client.bucket(BUCKET_NAME)
-        bucket.blob(material.file_url).delete()
+        storage_client.bucket(BUCKET_NAME).blob(blob_path).delete()
     except Exception as e:
         logger.exception(f"GCS Delete failed: {e}")
-    session.delete(material)
-    
-    # Audit log
-    session.add(AuditLog(
-        admin_id=admin.id,
-        action="Delete",
-        target_type="Material",
-        target_id=str(file_id),
-        details=f"Admin {admin.name} deleted file.",
-        meta_data={"targetName": material.title}
-    ))
-    
-    session.commit()
+
     return {"message": "File deleted successfully"}
 
 @router.get("/api/v1/me/requests", response_model=List[FileRequestEnriched])

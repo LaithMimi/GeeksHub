@@ -27,7 +27,6 @@ from models import (
     Lecturer,
     CourseLecturer,
     Material,
-    MaterialChunk,
     FileRequest,
     MaterialRequest,
     PointsTransaction,
@@ -194,9 +193,9 @@ def _purge_user_data(session: Session, user: User) -> set[str]:
     Deletes every row that references the user so the account itself can go:
     uploads (materials + pending requests), points, activity, notes, settings,
     tasks, notifications, pins, and audit entries. Other users' recents/notes/
-    viewing sessions on the deleted uploads are removed too (the material is
-    gone), but their points and fulfilled material-requests are detached, not
-    deleted, so nobody else loses history.
+    viewing sessions on the deleted uploads are removed too (the DB cascades
+    them from the material), but their points and fulfilled material-requests
+    are detached, not deleted, so nobody else loses history.
 
     Returns the GCS blob paths of the user's uploads for post-commit cleanup.
     """
@@ -206,19 +205,11 @@ def _purge_user_data(session: Session, user: User) -> set[str]:
     requests = session.exec(
         select(FileRequest.id, FileRequest.file_url).where(FileRequest.user_id == user.id)
     ).all()
-    material_ids = [m[0] for m in materials]
     request_ids = [r[0] for r in requests]
     blob_paths = {m[1] for m in materials} | {r[1] for r in requests}
 
-    if material_ids:
-        # Any user's rows hanging off the materials being removed
-        for model, col in (
-            (MaterialChunk, MaterialChunk.material_id),
-            (UserRecentFile, UserRecentFile.file_id),
-            (UserNote, UserNote.file_id),
-            (FileViewingSession, FileViewingSession.file_id),
-        ):
-            session.execute(delete(model).where(col.in_(material_ids)))
+    # Other users' chunks/recents/notes/viewing sessions on these materials go
+    # with them through ON DELETE CASCADE (migration 0005).
 
     if request_ids:
         # Detach instead of delete: other users keep their XP history and
