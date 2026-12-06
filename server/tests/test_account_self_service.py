@@ -259,3 +259,84 @@ def test_delete_is_rate_limited(client, seed, as_user, auth0, password_ok):
     codes = [_delete(client, password="Wrong#Pass1").status_code for _ in range(4)]
     assert codes[:3] == [403] * 3
     assert codes[3] == 429
+
+
+# --- review follow-ups ---
+
+def test_auth0_identity_is_deleted_before_the_purge_commits(client, seed, db, as_user, auth0, password_ok):
+    """While Auth0 is being called the row must still be visible (uncommitted
+    delete), so a concurrent signup can't adopt the identity being deleted."""
+    import database
+    from sqlmodel import Session
+    seen = []
+
+    def check(_auth0_id):
+        with Session(database.engine) as other:
+            seen.append(other.get(User, seed.student_a_id) is not None)
+
+    auth0.users.delete.side_effect = check
+    as_user(seed.student_a_id)
+    assert _delete(client, password="Right#Pass1").status_code == 204
+    assert seen == [True]
+    db.expire_all()
+    assert db.get(User, seed.student_a_id) is None
+
+
+def test_guard_uses_the_role_read_under_the_lock(client, seed, db, auth0, password_ok):
+    """Authenticated as a student, but promoted to the only moderator since."""
+    from utils.auth_utils import get_verified_user
+    stale = db.get(User, seed.student_a_id)
+    db.expunge(stale)  # keeps role=STUDENT
+    mod = db.get(User, seed.moderator_id)
+    mod.role = "STUDENT"
+    promoted = db.get(User, seed.student_a_id)
+    promoted.role = "MODERATOR"
+    db.add(mod); db.add(promoted); db.commit()
+
+    app.dependency_overrides[get_verified_user] = lambda: stale
+    assert _delete(client, password="Right#Pass1").status_code == 409
+    db.expire_all()
+    assert db.get(User, seed.student_a_id) is not None
+
+
+def test_non_ascii_email_confirmation_is_a_clean_403(client, seed, db, as_user, auth0):
+    social = User(auth0_id="google-oauth2|456", email="social2@post.jce.ac.il",
+                  name="Social", role="STUDENT", major_id=seed.major_id)
+    db.add(social); db.commit(); db.refresh(social)
+    as_user(social.id)
+    assert _delete(client, email="סטודנט@post.jce.ac.il").status_code == 403
+
+
+def test_issued_before_account_cutoff():
+    from datetime import datetime, timedelta, timezone
+    from utils.auth_utils import issued_before_account
+
+    created = datetime(2026, 12, 6, 12, 0, 0)  # naive UTC, as stored
+
+    def ts(dt):
+        return dt.replace(tzinfo=timezone.utc).timestamp()
+
+    assert issued_before_account(ts(created - timedelta(hours=1)), created)
+    assert not issued_before_account(ts(created + timedelta(minutes=1)), created)
+    assert not issued_before_account(ts(created - timedelta(seconds=2)), created)  # clock skew
+    assert not issued_before_account(None, created)
+
+
+def test_pre_deletion_token_cannot_unlock_a_readopted_account(client, seed, monkeypatch):
+    """Real get_verified_user: a token issued before the (re-created) user row is rejected."""
+    import time
+    from types import SimpleNamespace
+    import utils.auth_utils as au
+
+    claims = {}
+    monkeypatch.setattr(au, "get_jwks_client", lambda: SimpleNamespace(
+        get_signing_key_from_jwt=lambda t: SimpleNamespace(key="k")))
+    monkeypatch.setattr(au.jwt, "decode", lambda *a, **k: dict(claims))
+
+    claims.update(sub="auth0|student-a", iat=int(time.time()) - 3600)
+    r = client.get(EXPORT, headers={"Authorization": "Bearer old-token"})
+    assert r.status_code == 401
+    assert r.json()["detail"] == "Token predates this account."
+
+    claims.update(iat=int(time.time()) + 1)
+    assert client.get(EXPORT, headers={"Authorization": "Bearer new-token"}).status_code == 200

@@ -170,7 +170,8 @@ def _confirm_identity(user: User, payload: AccountDeleteConfirm) -> None:
     typed = (payload.email or "").strip().lower()
     if not typed:
         raise HTTPException(status_code=400, detail="Type your email address to confirm.")
-    if not hmac.compare_digest(typed, user.email.strip().lower()):
+    # Bytes: compare_digest rejects non-ASCII str.
+    if not hmac.compare_digest(typed.encode("utf-8"), user.email.strip().lower().encode("utf-8")):
         raise HTTPException(status_code=403, detail="The email address doesn't match your account.")
 
 
@@ -192,9 +193,9 @@ def _delete_blobs(blob_paths: set[str]) -> None:
 
 
 def _delete_auth0_identity(auth0_id: str) -> bool:
-    """Delete the Auth0 user. Failures are logged, never raised: the DB purge has
-    already committed, so the account is gone from GeeksHub either way and the
-    user must not be left stuck on an error. A leftover Auth0 identity can't sign
+    """Delete the Auth0 user. Failures are logged, never raised: the DB purge is
+    flushed and gets committed regardless, so the account is gone from GeeksHub
+    either way and the user must not be left stuck on an error. A leftover Auth0 identity can't sign
     in (signin requires a DB row) and is adopted again only through signup with
     the same password; ops can remove it from the Auth0 dashboard using the
     user id in the log line."""
@@ -243,22 +244,19 @@ def delete_my_account(
 ):
     _confirm_identity(current, payload)
 
-    # Serialise concurrent requests. Lock every holder of a guarded role (in a
-    # fixed order, so two staff deleting at once can't deadlock and can't both
-    # pass the "someone else is left" check), or just the caller's own row.
-    if current.role in GUARDED_ROLES:
-        holders = session.exec(
-            select(User).where(User.role == current.role).order_by(User.id).with_for_update()
-        ).all()
-        user = next((u for u in holders if u.id == current.id), None)
-        if user is not None and len(holders) <= 1:
-            raise HTTPException(
-                status_code=409,
-                detail=f"You are the last {current.role.lower()}. Promote someone else to "
-                       f"{current.role.lower()} before deleting your account.",
-            )
-    else:
-        user = session.exec(select(User).where(User.id == current.id).with_for_update()).first()
+    # Serialise concurrent requests with ONE ordered locking statement: the
+    # caller's row plus every holder of a guarded role, by id. A fixed order means
+    # two staff deleting at once can't deadlock or both pass the "someone else is
+    # left" check, and populate_existing re-reads the caller's role under the lock
+    # (it may have changed since get_verified_user loaded it).
+    locked = session.exec(
+        select(User)
+        .where((User.id == current.id) | (User.role.in_(GUARDED_ROLES)))
+        .order_by(User.id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    ).all()
+    user = next((u for u in locked if u.id == current.id), None)
 
     response = Response(status_code=204)
     if user is None:
@@ -266,11 +264,18 @@ def delete_my_account(
         _clear_auth_cookie(response)
         return response
 
+    if user.role in GUARDED_ROLES and sum(1 for u in locked if u.role == user.role) <= 1:
+        raise HTTPException(
+            status_code=409,
+            detail=f"You are the last {user.role.lower()}. Promote someone else to "
+                   f"{user.role.lower()} before deleting your account.",
+        )
+
     user_id, auth0_id = str(user.id), user.auth0_id
     try:
         blob_paths = _purge_user_data(session, user)
         session.delete(user)
-        session.commit()
+        session.flush()  # surface FK problems before touching Auth0
     except IntegrityError:
         session.rollback()
         logger.exception("self-delete: purge failed for user %s", user_id)
@@ -280,8 +285,13 @@ def delete_my_account(
             detail="Your account has data that could not be removed automatically. Please contact support.",
         )
 
-    _delete_blobs(blob_paths)
+    # Delete the Auth0 identity while the (still-locked, uncommitted) row is
+    # visible: until we commit, signup sees the email as taken and can't adopt
+    # the identity we're about to delete. A failure is logged, not raised.
     auth0_deleted = _delete_auth0_identity(auth0_id)
+    session.commit()
+
+    _delete_blobs(blob_paths)
     _revoke_current_token(session, request)
 
     # Audit trail without PII: ids only. Not an AuditLog row, because that table's
