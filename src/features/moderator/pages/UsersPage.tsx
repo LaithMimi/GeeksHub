@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Users, Pencil, Trash2, Search } from "lucide-react";
 import { toast } from "sonner";
+import { Trans, useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { DataTable } from "@/components/ui/data-table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -25,8 +27,8 @@ import type { Role } from "@/types/domain";
 
 const ROLES: Role[] = ["STUDENT", "MODERATOR", "ADMIN"];
 
-// Humanize the raw role enum for display (value stays uppercase for the backend).
-const roleLabel = (r: Role) => r.charAt(0) + r.slice(1).toLowerCase();
+// Localized role name for display (value stays uppercase for the backend).
+const roleLabel = (t: TFunction, r: Role) => t(`directory.roles.${r}`);
 
 const roleBadgeClass: Record<Role, string> = {
     STUDENT: "border-blue-500/30 text-blue-300",
@@ -37,6 +39,7 @@ const roleBadgeClass: Record<Role, string> = {
 const ALL = "__all__";
 
 export default function UsersPage() {
+    const { t, i18n } = useTranslation();
     const [search, setSearch] = useState("");
     const [roleFilter, setRoleFilter] = useState<string>(ALL);
     const [majorFilter, setMajorFilter] = useState<string>(ALL);
@@ -56,30 +59,30 @@ export default function UsersPage() {
     const deleteUser = useDeleteUser();
 
     const columns = useMemo<ColumnDef<DirectoryUser>[]>(() => [
-        { accessorKey: "name", header: "Name" },
-        { accessorKey: "email", header: "Email" },
+        { accessorKey: "name", header: t("directory.name") },
+        { accessorKey: "email", header: t("directory.users.email"), cell: ({ row }) => <span dir="ltr">{row.original.email}</span> },
         {
             accessorKey: "role",
-            header: "Role",
+            header: t("directory.users.role"),
             cell: ({ row }) => {
                 const role = row.original.role;
                 return (
                     <Badge variant="outline" className={`text-[10px] uppercase tracking-wider ${roleBadgeClass[role]}`}>
-                        {role}
+                        {roleLabel(t, role)}
                     </Badge>
                 );
             },
         },
         {
             accessorKey: "majorName",
-            header: "Major",
+            header: t("courses.filters.major"),
             cell: ({ row }) => row.original.majorName ?? <span className="text-muted-foreground/50">—</span>,
         },
-        { accessorKey: "totalPoints", header: "XP" },
+        { accessorKey: "totalPoints", header: t("directory.users.xp") },
         {
             accessorKey: "createdAt",
-            header: "Joined",
-            cell: ({ row }) => new Date(row.original.createdAt).toLocaleDateString(),
+            header: t("directory.users.joined"),
+            cell: ({ row }) => new Date(row.original.createdAt).toLocaleDateString(i18n.language),
         },
         {
             id: "actions",
@@ -89,7 +92,7 @@ export default function UsersPage() {
                     <Button
                         variant="ghost" size="icon" className="h-8 w-8"
                         onClick={(e) => { e.stopPropagation(); setEditing(row.original); }}
-                        aria-label="Edit user"
+                        aria-label={t("directory.users.edit")}
                     >
                         <Pencil className="h-4 w-4" />
                     </Button>
@@ -97,14 +100,14 @@ export default function UsersPage() {
                         variant="ghost" size="icon"
                         className="h-8 w-8 text-red-400 hover:text-red-300"
                         onClick={(e) => { e.stopPropagation(); setDeleting(row.original); }}
-                        aria-label="Delete user"
+                        aria-label={t("directory.users.delete")}
                     >
                         <Trash2 className="h-4 w-4" />
                     </Button>
                 </div>
             ),
         },
-    ], []);
+    ], [t, i18n.language]);
 
     return (
         <div className="animate-fade-in pb-20">
@@ -113,11 +116,11 @@ export default function UsersPage() {
                 <div className="flex items-center gap-3 mb-1">
                     <Users className="h-5 w-5 text-amber-400" />
                     <h1 className="text-[28px] font-display font-bold text-foreground tracking-[-0.03em]">
-                        Users
+                        {t("directory.users.title")}
                     </h1>
                 </div>
                 <p className="text-[13px] text-muted-foreground ms-8">
-                    Search, filter, edit roles, and remove accounts.
+                    {t("directory.users.subtitle")}
                 </p>
             </div>
 
@@ -126,36 +129,36 @@ export default function UsersPage() {
                 <div className="relative flex-1">
                     <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
                     <Input
-                        placeholder="Search by name or email…"
+                        placeholder={t("directory.users.search")}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="pl-9"
+                        className="ps-9"
                     />
                 </div>
                 <Select value={roleFilter} onValueChange={setRoleFilter}>
                     <SelectTrigger className="w-full sm:w-[160px]">
-                        <SelectValue placeholder="Role">{roleFilter === ALL ? "All roles" : roleLabel(roleFilter as Role)}</SelectValue>
+                        <SelectValue placeholder={t("directory.users.role")}>{roleFilter === ALL ? t("directory.users.allRoles") : roleLabel(t, roleFilter as Role)}</SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value={ALL}>All roles</SelectItem>
-                        {ROLES.map((r) => <SelectItem key={r} value={r}>{roleLabel(r)}</SelectItem>)}
+                        <SelectItem value={ALL}>{t("directory.users.allRoles")}</SelectItem>
+                        {ROLES.map((r) => <SelectItem key={r} value={r}>{roleLabel(t, r)}</SelectItem>)}
                     </SelectContent>
                 </Select>
                 <Select value={majorFilter} onValueChange={setMajorFilter}>
                     <SelectTrigger className="w-full sm:w-[200px]">
-                        <SelectValue placeholder="Major">
-                            {majorFilter === ALL ? "All majors" : (majors.find((m) => m.id === majorFilter)?.name ?? "All majors")}
+                        <SelectValue placeholder={t("courses.filters.major")}>
+                            {majorFilter === ALL ? t("directory.users.allMajors") : (majors.find((m) => m.id === majorFilter)?.name ?? t("directory.users.allMajors"))}
                         </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value={ALL}>All majors</SelectItem>
+                        <SelectItem value={ALL}>{t("directory.users.allMajors")}</SelectItem>
                         {majors.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
                     </SelectContent>
                 </Select>
             </div>
 
             {isLoading ? (
-                <p className="text-center text-muted-foreground py-12 text-[14px]">Loading users…</p>
+                <p className="text-center text-muted-foreground py-12 text-[14px]">{t("directory.users.loading")}</p>
             ) : (
                 <DataTable columns={columns} data={users} pageSize={15} />
             )}
@@ -177,15 +180,13 @@ export default function UsersPage() {
             <Dialog open={!!deleting} onOpenChange={(open) => !open && setDeleting(null)}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Delete user?</DialogTitle>
+                        <DialogTitle>{t("directory.users.deleteTitle")}</DialogTitle>
                         <DialogDescription>
-                            This permanently removes <strong>{deleting?.name}</strong> ({deleting?.email}) and
-                            everything they own: uploaded files, pending requests, points, notes, tasks, and
-                            activity history. This cannot be undone.
+                            <Trans i18nKey="directory.users.deleteBody" values={{ name: deleting?.name ?? "", email: deleting?.email ?? "" }} components={{ strong: <strong />, email: <bdi dir="ltr" /> }} />
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
-                        <Button variant="outline" onClick={() => setDeleting(null)}>Cancel</Button>
+                        <Button variant="outline" onClick={() => setDeleting(null)}>{t("common.cancel")}</Button>
                         <Button
                             variant="destructive"
                             disabled={deleteUser.isPending}
@@ -194,7 +195,7 @@ export default function UsersPage() {
                                 deleteUser.mutate(deleting.id, { onSuccess: () => setDeleting(null) });
                             }}
                         >
-                            Delete
+                            {t("common.delete")}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -216,6 +217,7 @@ function EditUserDialog({
     onSave: (data: { name: string; majorId?: string | null; role: Role }) => void;
     saving: boolean;
 }) {
+    const { t } = useTranslation();
     const [name, setName] = useState("");
     const [role, setRole] = useState<Role>("STUDENT");
     const [majorId, setMajorId] = useState<string>(ALL);
@@ -231,7 +233,7 @@ function EditUserDialog({
 
     const handleSave = () => {
         if (!name.trim()) {
-            toast.error("Name is required");
+            toast.error(t("directory.nameRequired"));
             return;
         }
         onSave({
@@ -246,41 +248,41 @@ function EditUserDialog({
         <Dialog open={!!user} onOpenChange={(open) => !open && onClose()}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Edit user</DialogTitle>
-                    <DialogDescription>{user?.email}</DialogDescription>
+                    <DialogTitle>{t("directory.users.edit")}</DialogTitle>
+                    <DialogDescription dir="ltr" className="text-start">{user?.email}</DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 py-2">
                     <div className="space-y-1.5">
-                        <Label htmlFor="user-name">Name</Label>
+                        <Label htmlFor="user-name">{t("directory.name")}</Label>
                         <Input id="user-name" value={name} onChange={(e) => setName(e.target.value)} />
                     </div>
                     <div className="space-y-1.5">
-                        <Label>Role</Label>
+                        <Label>{t("directory.users.role")}</Label>
                         <Select value={role} onValueChange={(v) => setRole(v as Role)}>
-                            <SelectTrigger><SelectValue>{roleLabel(role)}</SelectValue></SelectTrigger>
+                            <SelectTrigger><SelectValue>{roleLabel(t, role)}</SelectValue></SelectTrigger>
                             <SelectContent>
-                                {ROLES.map((r) => <SelectItem key={r} value={r}>{roleLabel(r)}</SelectItem>)}
+                                {ROLES.map((r) => <SelectItem key={r} value={r}>{roleLabel(t, r)}</SelectItem>)}
                             </SelectContent>
                         </Select>
                     </div>
                     <div className="space-y-1.5">
-                        <Label>Major</Label>
+                        <Label>{t("courses.filters.major")}</Label>
                         <Select value={majorId} onValueChange={setMajorId}>
                             <SelectTrigger>
-                                <SelectValue placeholder="None">
-                                    {majorId === ALL ? "None" : (majors.find((m) => m.id === majorId)?.name ?? "None")}
+                                <SelectValue placeholder={t("common.none")}>
+                                    {majorId === ALL ? t("common.none") : (majors.find((m) => m.id === majorId)?.name ?? t("common.none"))}
                                 </SelectValue>
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value={ALL}>None</SelectItem>
+                                <SelectItem value={ALL}>{t("common.none")}</SelectItem>
                                 {majors.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
                             </SelectContent>
                         </Select>
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button variant="outline" onClick={onClose}>Cancel</Button>
-                    <Button onClick={handleSave} disabled={saving}>Save changes</Button>
+                    <Button variant="outline" onClick={onClose}>{t("common.cancel")}</Button>
+                    <Button onClick={handleSave} disabled={saving}>{t("directory.saveChanges")}</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

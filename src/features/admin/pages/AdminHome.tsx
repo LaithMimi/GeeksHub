@@ -4,8 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRequestStats } from "@/features/files/hooks/useRequests";
 import { useUnstaffedCourses } from "@/features/directory/hooks/useDirectory";
+import { Trans, useTranslation } from "react-i18next";
 
 export default function AdminHome() {
+    const { t } = useTranslation();
     const { data: stats, isLoading, error } = useRequestStats();
     const { data: unstaffed = [] } = useUnstaffedCourses();
 
@@ -16,11 +18,11 @@ export default function AdminHome() {
                 <div className="flex items-center gap-3 mb-1">
                     <LayoutDashboard className="h-5 w-5 text-blue-400" />
                     <h1 className="text-[28px] font-display font-bold text-foreground tracking-[-0.03em]">
-                        Admin Dashboard
+                        {t("adminHome.title")}
                     </h1>
                 </div>
                 <p className="text-[13px] text-muted-foreground ms-8">
-                    Manage file requests and monitor moderation activity.
+                    {t("adminHome.subtitle")}
                 </p>
             </div>
 
@@ -34,22 +36,22 @@ export default function AdminHome() {
                         <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
                         <div className="flex-1 min-w-0">
                             <p className="text-[14px] font-semibold text-foreground">
-                                {unstaffed.length} {unstaffed.length === 1 ? "course needs" : "courses need"} a lecturer
+                                {t("adminHome.unstaffed.title", { count: unstaffed.length })}
                             </p>
                             <p className="text-[12px] text-muted-foreground mb-2">
-                                Students can't upload files to these until a lecturer is assigned.
+                                {t("adminHome.unstaffed.body")}
                             </p>
                             <ul className="text-[12px] text-muted-foreground space-y-0.5">
                                 {unstaffed.slice(0, 5).map((c) => (
                                     <li key={c.id}>
-                                        <span className="text-foreground">{c.name}</span> · {c.code}
+                                        <span className="text-foreground" dir="auto">{c.name}</span> · <span dir="ltr">{c.code}</span>
                                     </li>
                                 ))}
-                                {unstaffed.length > 5 && <li>and {unstaffed.length - 5} more…</li>}
+                                {unstaffed.length > 5 && <li>{t("adminHome.unstaffed.more", { count: unstaffed.length - 5 })}</li>}
                             </ul>
                         </div>
                         <Button asChild size="sm" variant="outline" className="shrink-0">
-                            <Link to="/admin/courses">Assign lecturers</Link>
+                            <Link to="/admin/courses">{t("adminHome.unstaffed.cta")}</Link>
                         </Button>
                     </div>
                 </div>
@@ -60,7 +62,7 @@ export default function AdminHome() {
                 <div className="liquid-glass-subtle rounded-xl px-5 py-4 flex items-center justify-between">
                     <div>
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                            Pending Requests
+                            {t("adminHome.pending")}
                         </p>
                         {isLoading ? (
                             <Skeleton className="h-8 w-16" />
@@ -69,7 +71,7 @@ export default function AdminHome() {
                         ) : (
                             <div className="text-2xl font-bold text-foreground">{stats?.pending ?? 0}</div>
                         )}
-                        <p className="text-[12px] text-muted-foreground/60 mt-0.5">Awaiting review</p>
+                        <p className="text-[12px] text-muted-foreground/60 mt-0.5">{t("adminHome.awaiting")}</p>
                     </div>
                     <ClipboardList className="h-8 w-8 text-amber-400/60" />
                 </div>
@@ -77,12 +79,12 @@ export default function AdminHome() {
 
             {/* Quick Actions */}
             <div className="liquid-glass-subtle rounded-xl px-5 py-4 mb-6">
-                <p className="text-[14px] font-semibold text-foreground mb-1">Quick Actions</p>
-                <p className="text-[12px] text-muted-foreground mb-4">Jump directly into moderation tasks</p>
+                <p className="text-[14px] font-semibold text-foreground mb-1">{t("adminHome.quick.title")}</p>
+                <p className="text-[12px] text-muted-foreground mb-4">{t("adminHome.quick.body")}</p>
                 <Button asChild size="lg" className="gap-2">
                     <Link to="/admin/requests">
                         <ClipboardList className="h-4 w-4" />
-                        Start Reviewing
+                        {t("adminHome.quick.cta")}
                         {stats?.pending ? (
                             <span className="ms-1 bg-foreground/20 px-2 py-0.5 rounded-full text-xs">
                                 {stats.pending}
@@ -96,19 +98,19 @@ export default function AdminHome() {
             {/* Info Cards */}
             <div className="grid gap-4 md:grid-cols-2">
                 <div className="liquid-glass-subtle rounded-xl px-5 py-4 border border-dashed border-border/60">
-                    <p className="text-[14px] font-semibold text-foreground mb-3">Keyboard Shortcuts</p>
+                    <p className="text-[14px] font-semibold text-foreground mb-3">{t("adminHome.shortcuts.title")}</p>
                     <div className="text-[13px] text-muted-foreground space-y-2">
-                        <p><kbd className="px-2 py-1 bg-foreground/10 rounded text-xs">Click row</kbd> → Open request details</p>
-                        <p><kbd className="px-2 py-1 bg-foreground/10 rounded text-xs">Checkbox</kbd> → Select for bulk actions</p>
-                        <p className="text-muted-foreground/50">More shortcuts coming soon...</p>
+                        <p><kbd className="px-2 py-1 bg-foreground/10 rounded text-xs">{t("adminHome.shortcuts.clickRow")}</kbd> → {t("adminHome.shortcuts.clickRowHint")}</p>
+                        <p><kbd className="px-2 py-1 bg-foreground/10 rounded text-xs">{t("adminHome.shortcuts.checkbox")}</kbd> → {t("adminHome.shortcuts.checkboxHint")}</p>
+                        <p className="text-muted-foreground/50">{t("adminHome.shortcuts.soon")}</p>
                     </div>
                 </div>
                 <div className="liquid-glass-subtle rounded-xl px-5 py-4 border border-dashed border-border/60">
-                    <p className="text-[14px] font-semibold text-foreground mb-3">Moderation Guidelines</p>
+                    <p className="text-[14px] font-semibold text-foreground mb-3">{t("adminHome.guidelines.title")}</p>
                     <div className="text-[13px] text-muted-foreground space-y-2">
-                        <p>• <strong>Approve</strong> files that are relevant and high quality</p>
-                        <p>• <strong>Reject</strong> duplicates, outdated, or incorrect content</p>
-                        <p>• Always provide a reason when rejecting</p>
+                        <p>• <Trans i18nKey="adminHome.guidelines.approve" components={{ strong: <strong /> }} /></p>
+                        <p>• <Trans i18nKey="adminHome.guidelines.reject" components={{ strong: <strong /> }} /></p>
+                        <p>• {t("adminHome.guidelines.reason")}</p>
                     </div>
                 </div>
             </div>

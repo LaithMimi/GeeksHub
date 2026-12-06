@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Plus, X, Search, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { useTranslation } from "react-i18next";
 
 interface AssignmentManagerProps<A, P> {
     /** Heading above the assigned chips, e.g. "Assigned courses". */
@@ -38,6 +39,7 @@ export function AssignmentManager<A, P>({
     assignedId, poolId, renderAssigned, renderPoolItem, poolSearchText,
     onAdd, onRemove, emptyAssigned, emptyPool,
 }: AssignmentManagerProps<A, P>) {
+    const { t } = useTranslation();
     const [search, setSearch] = useState("");
 
     const assignedIds = new Set(assigned.map(assignedId));
@@ -53,7 +55,7 @@ export function AssignmentManager<A, P>({
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-2.5">
                     {assignedHeading}
                     {!isLoading && assigned.length > 0 && (
-                        <span className="ml-1.5 text-muted-foreground/50">({assigned.length})</span>
+                        <span className="ms-1.5 text-muted-foreground/50">({assigned.length})</span>
                     )}
                 </p>
                 {isLoading ? (
@@ -73,7 +75,7 @@ export function AssignmentManager<A, P>({
                                 <button
                                     onClick={() => onRemove(assignedId(item))}
                                     className="p-0.5 rounded-md text-blue-300/60 hover:text-red-400 hover:bg-red-500/10 transition-colors"
-                                    aria-label="Remove"
+                                    aria-label={t("directory.remove")}
                                 >
                                     <X className="h-3 w-3" />
                                 </button>
@@ -102,7 +104,7 @@ export function AssignmentManager<A, P>({
                         <p className="text-[13px] text-muted-foreground/50">{emptyPool}</p>
                     ) : available.length === 0 ? (
                         <p className="text-[13px] text-muted-foreground/50">
-                            {query ? "No matches." : "Everything is already assigned."}
+                            {query ? t("directory.noMatches") : t("directory.allAssigned")}
                         </p>
                     ) : (
                         available.map((item) => (

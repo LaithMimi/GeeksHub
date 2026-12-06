@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDirectoryStats } from "@/features/directory/hooks/useDirectory";
 import { useFeedbackStats } from "@/features/feedback/hooks/useFeedback";
+import { useTranslation } from "react-i18next";
 
 const KPI = ({
     label, value, hint, icon: Icon, loading,
@@ -32,6 +33,7 @@ const KPI = ({
 );
 
 export default function ModeratorHome() {
+    const { t } = useTranslation();
     const { data: stats, isLoading } = useDirectoryStats();
     const { data: feedback, isLoading: feedbackLoading } = useFeedbackStats();
 
@@ -42,19 +44,19 @@ export default function ModeratorHome() {
                 <div className="flex items-center gap-3 mb-1">
                     <LayoutDashboard className="h-5 w-5 text-amber-400" />
                     <h1 className="text-[28px] font-display font-bold text-foreground tracking-[-0.03em]">
-                        Moderator Dashboard
+                        {t("modHome.title")}
                     </h1>
                 </div>
                 <p className="text-[13px] text-muted-foreground ms-8">
-                    Manage platform users — view accounts, edit roles, and remove members.
+                    {t("modHome.subtitle")}
                 </p>
             </div>
 
             {/* KPIs */}
             <div className="grid gap-4 sm:grid-cols-3 mb-6">
-                <KPI label="Total Users" value={stats?.totalUsers} hint="Registered accounts" icon={Users} loading={isLoading} />
-                <KPI label="New This Week" value={stats?.newUsersThisWeek} hint="Joined in last 7 days" icon={UserPlus} loading={isLoading} />
-                <KPI label="NPS Score" value={feedback?.npsScore ?? "—"} hint={`${feedback?.responded ?? 0} scored responses`} icon={TrendingUp} loading={feedbackLoading} />
+                <KPI label={t("modHome.kpi.totalUsers")} value={stats?.totalUsers} hint={t("modHome.kpi.totalUsersHint")} icon={Users} loading={isLoading} />
+                <KPI label={t("modHome.kpi.newThisWeek")} value={stats?.newUsersThisWeek} hint={t("modHome.kpi.newThisWeekHint")} icon={UserPlus} loading={isLoading} />
+                <KPI label={t("modHome.kpi.nps")} value={feedback?.npsScore ?? "—"} hint={t("modHome.kpi.npsHint", { count: feedback?.responded ?? 0 })} icon={TrendingUp} loading={feedbackLoading} />
             </div>
 
             {/* Quick links */}
@@ -62,12 +64,12 @@ export default function ModeratorHome() {
                 <div className="liquid-glass-subtle rounded-xl px-5 py-5 flex flex-col gap-4">
                     <Users className="h-8 w-8 text-amber-400/80 shrink-0" />
                     <div className="flex-1">
-                        <p className="text-[14px] font-semibold text-foreground mb-0.5">Manage Users</p>
-                        <p className="text-[12px] text-muted-foreground">View, search, edit roles, and remove accounts.</p>
+                        <p className="text-[14px] font-semibold text-foreground mb-0.5">{t("modHome.users.title")}</p>
+                        <p className="text-[12px] text-muted-foreground">{t("modHome.users.body")}</p>
                     </div>
                     <Button asChild className="gap-2 w-full sm:w-auto sm:self-start">
                         <Link to="/moderator/users">
-                            Open Users
+                            {t("modHome.users.cta")}
                             <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                     </Button>
@@ -76,12 +78,12 @@ export default function ModeratorHome() {
                 <div className="liquid-glass-subtle rounded-xl px-5 py-5 flex flex-col gap-4">
                     <MessageSquare className="h-8 w-8 text-amber-400/80 shrink-0" />
                     <div className="flex-1">
-                        <p className="text-[14px] font-semibold text-foreground mb-0.5">Feedback</p>
-                        <p className="text-[12px] text-muted-foreground">See satisfaction trends and every user response.</p>
+                        <p className="text-[14px] font-semibold text-foreground mb-0.5">{t("adminNav.feedback")}</p>
+                        <p className="text-[12px] text-muted-foreground">{t("modHome.feedback.body")}</p>
                     </div>
                     <Button asChild className="gap-2 w-full sm:w-auto sm:self-start">
                         <Link to="/moderator/feedback">
-                            View Feedback
+                            {t("modHome.feedback.cta")}
                             <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                     </Button>

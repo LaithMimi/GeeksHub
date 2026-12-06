@@ -13,6 +13,8 @@
  */
 
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/shared/hooks/useLanguage";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import {
     Home, ClipboardList, FileSearch, BookOpen, Layers,
@@ -41,31 +43,32 @@ import { useFeedbackWidget } from "@/features/feedback/context/FeedbackContext";
 // -- Static config -------------------------------------------------------------
 
 const adminNavItems = [
-    { label: "Overview", icon: Home, href: "/admin" },
-    { label: "Queue", icon: ClipboardList, href: "/admin/requests" },
-    { label: "Audit Log", icon: FileSearch, href: "/admin/audit" },
+    { labelKey: "adminNav.overview", icon: Home, href: "/admin" },
+    { labelKey: "adminNav.queue", icon: ClipboardList, href: "/admin/requests" },
+    { labelKey: "adminNav.audit", icon: FileSearch, href: "/admin/audit" },
 ];
 
 const directoryNavItems = [
-    { label: "Majors", icon: Layers, href: "/admin/majors" },
-    { label: "Lecturers", icon: GraduationCap, href: "/admin/lecturers" },
-    { label: "Courses", icon: BookOpen, href: "/admin/courses" },
-    { label: "Files", icon: FileText, href: "/admin/files" },
+    { labelKey: "adminNav.majors", icon: Layers, href: "/admin/majors" },
+    { labelKey: "adminNav.lecturers", icon: GraduationCap, href: "/admin/lecturers" },
+    { labelKey: "adminNav.courses", icon: BookOpen, href: "/admin/courses" },
+    { labelKey: "adminNav.files", icon: FileText, href: "/admin/files" },
 ];
 
 const adminLabelMap: Record<string, string> = {
-    admin: "Admin",
-    requests: "Queue",
-    audit: "Audit Log",
-    majors: "Majors",
-    lecturers: "Lecturers",
-    courses: "Courses",
-    files: "Files",
+    admin: "breadcrumbs.admin",
+    requests: "adminNav.queue",
+    audit: "adminNav.audit",
+    majors: "adminNav.majors",
+    lecturers: "adminNav.lecturers",
+    courses: "adminNav.courses",
+    files: "adminNav.files",
 };
 
 // -- Admin Breadcrumbs ---------------------------------------------------------
 
 const AdminBreadcrumbs = () => {
+    const { t } = useTranslation();
     const location = useLocation();
     const pathnames = location.pathname.split("/").filter((x) => x);
 
@@ -78,7 +81,7 @@ const AdminBreadcrumbs = () => {
                         className="flex items-center gap-1.5 px-2 py-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-all text-xs sm:text-sm font-medium"
                     >
                         <Home className="h-3.5 w-3.5" />
-                        <span className="hidden sm:inline">Home</span>
+                        <span className="hidden sm:inline">{t("breadcrumbs.home")}</span>
                     </BreadcrumbLink>
                 </BreadcrumbItem>
 
@@ -89,9 +92,9 @@ const AdminBreadcrumbs = () => {
                 {pathnames.map((value, index) => {
                     const to = `/${pathnames.slice(0, index + 1).join("/")}`;
                     const isLast = index === pathnames.length - 1;
-                    const label =
-                        adminLabelMap[value] ||
-                        value.charAt(0).toUpperCase() + value.slice(1);
+                    const label = adminLabelMap[value]
+                        ? t(adminLabelMap[value])
+                        : t(`breadcrumbs.${value}`, { defaultValue: value.charAt(0).toUpperCase() + value.slice(1) });
 
                     return (
                         <div
@@ -132,6 +135,9 @@ function AdminGlassSidebar({
     collapsed: boolean;
     onToggle: () => void;
 }) {
+    const { t } = useTranslation();
+    const { isRtl } = useLanguage();
+    const tooltipSide = isRtl ? "left" : "right";
     const location = useLocation();
     const { user, signOut } = useAuth();
     const { openFeedbackForm } = useFeedbackWidget();
@@ -177,7 +183,7 @@ function AdminGlassSidebar({
                                         variant="outline"
                                         className="text-[9px] px-1.5 py-0 border-rose-500/30 text-rose-400 font-semibold uppercase tracking-wider"
                                     >
-                                        Admin
+                                        {t("nav.admin")}
                                     </Badge>
                                 </div>
                             </Link>
@@ -197,7 +203,7 @@ function AdminGlassSidebar({
                             <button
                                 onClick={onToggle}
                                 className="w-11 h-11 rounded-lg flex items-center justify-center text-muted-foreground/50 hover:text-foreground/70 hover:bg-foreground/5 transition-colors -me-2"
-                                aria-label="Close sidebar"
+                                aria-label={t("shell.closeSidebar")}
                             >
                                 <PanelLeftClose className="h-5 w-5" />
                             </button>
@@ -208,7 +214,7 @@ function AdminGlassSidebar({
                         <button
                             onClick={onToggle}
                             className="w-11 h-11 mx-auto rounded-lg flex items-center justify-center text-muted-foreground/30 hover:text-foreground/60 hover:bg-foreground/5 transition-all mb-4"
-                            aria-label="Open sidebar"
+                            aria-label={t("shell.openSidebar")}
                         >
                             <PanelLeftOpen className="h-5 w-5" />
                         </button>
@@ -227,7 +233,7 @@ function AdminGlassSidebar({
                             >
                                 <ArrowLeft className="h-[18px] w-[18px] shrink-0" />
                                 {!collapsed && (
-                                    <span className="font-medium">Back to App</span>
+                                    <span className="font-medium">{t("adminNav.backToApp")}</span>
                                 )}
                             </Link>
                         );
@@ -235,8 +241,8 @@ function AdminGlassSidebar({
                             return (
                                 <Tooltip>
                                     <TooltipTrigger asChild>{backLink}</TooltipTrigger>
-                                    <TooltipContent side="right" className="text-xs">
-                                        Back to App
+                                    <TooltipContent side={tooltipSide} className="text-xs">
+                                        {t("adminNav.backToApp")}
                                     </TooltipContent>
                                 </Tooltip>
                             );
@@ -248,7 +254,7 @@ function AdminGlassSidebar({
                     {!collapsed && (
                         <div className="px-3 mb-2">
                             <span className="text-[11px] font-display font-semibold text-muted-foreground/50 uppercase tracking-[0.15em]">
-                                Moderation
+                                {t("adminNav.moderation")}
                             </span>
                         </div>
                     )}
@@ -287,7 +293,7 @@ function AdminGlassSidebar({
                                                 active ? "font-semibold" : ""
                                             }`}
                                         >
-                                            {item.label}
+                                            {t(item.labelKey)}
                                         </span>
                                     )}
                                 </Link>
@@ -299,8 +305,8 @@ function AdminGlassSidebar({
                                         <TooltipTrigger asChild>
                                             {linkContent}
                                         </TooltipTrigger>
-                                        <TooltipContent side="right" className="text-xs">
-                                            {item.label}
+                                        <TooltipContent side={tooltipSide} className="text-xs">
+                                            {t(item.labelKey)}
                                         </TooltipContent>
                                     </Tooltip>
                                 );
@@ -312,7 +318,7 @@ function AdminGlassSidebar({
                         {!collapsed && (
                             <div className="px-3 mt-6 mb-2">
                                 <span className="text-[11px] font-display font-semibold text-muted-foreground/50 uppercase tracking-[0.15em]">
-                                    Directory
+                                    {t("adminNav.directory")}
                                 </span>
                             </div>
                         )}
@@ -344,7 +350,7 @@ function AdminGlassSidebar({
                                     />
                                     {!collapsed && (
                                         <span className={`font-medium ${active ? "font-semibold" : ""}`}>
-                                            {item.label}
+                                            {t(item.labelKey)}
                                         </span>
                                     )}
                                 </Link>
@@ -354,8 +360,8 @@ function AdminGlassSidebar({
                                 return (
                                     <Tooltip key={item.href}>
                                         <TooltipTrigger asChild>{linkContent}</TooltipTrigger>
-                                        <TooltipContent side="right" className="text-xs">
-                                            {item.label}
+                                        <TooltipContent side={tooltipSide} className="text-xs">
+                                            {t(item.labelKey)}
                                         </TooltipContent>
                                     </Tooltip>
                                 );
@@ -380,7 +386,7 @@ function AdminGlassSidebar({
                                     {!collapsed && (
                                         <div className="flex-1 min-w-0 text-start">
                                             <p className="text-[13px] font-medium text-foreground truncate">
-                                                {user?.displayName ?? "Admin"}
+                                                {user?.displayName ?? t("nav.admin")}
                                             </p>
                                             <p className="text-[11px] text-muted-foreground/70 truncate">
                                                 {user?.email ?? ""}
@@ -392,11 +398,11 @@ function AdminGlassSidebar({
                             <DropdownMenuContent
                                 className="w-56 mb-2"
                                 align={collapsed ? "center" : "start"}
-                                side="right"
+                                side={tooltipSide}
                             >
                                 <DropdownMenuLabel>
                                     <p className="font-medium">
-                                        {user?.displayName ?? "Admin"}
+                                        {user?.displayName ?? t("nav.admin")}
                                     </p>
                                     <p className="text-xs text-muted-foreground font-normal">
                                         {user?.email}
@@ -409,7 +415,7 @@ function AdminGlassSidebar({
                                         className="cursor-pointer w-full"
                                     >
                                         <Settings className="me-2 h-4 w-4" />
-                                        <span>Settings</span>
+                                        <span>{t("shell.menu.settings")}</span>
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
@@ -417,14 +423,14 @@ function AdminGlassSidebar({
                                     onSelect={() => openFeedbackForm()}
                                 >
                                     <MessageSquare className="me-2 h-4 w-4" />
-                                    <span>Send feedback</span>
+                                    <span>{t("shell.menu.feedback")}</span>
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem
                                     className="text-red-500 focus:text-red-500 cursor-pointer"
                                     onClick={signOut}
                                 >
-                                    Sign out
+                                    {t("shell.menu.signOut")}
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
@@ -438,6 +444,8 @@ function AdminGlassSidebar({
 // -- Admin Shell ---------------------------------------------------------------
 
 export default function AdminShell() {
+    const { t } = useTranslation();
+    const { isRtl } = useLanguage();
     const [collapsed, setCollapsed] = useState<boolean>(() => {
         return localStorage.getItem("admin_sidebar_collapsed") === "true";
     });
@@ -468,7 +476,7 @@ export default function AdminShell() {
                 href="#admin-main-content"
                 className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:start-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-foreground focus:rounded-lg focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white"
             >
-                Skip to main content
+                {t("shell.skipToContent")}
             </a>
 
             {/* Sidebar � hidden on mobile */}
@@ -488,17 +496,17 @@ export default function AdminShell() {
                             <SheetTrigger asChild>
                                 <button
                                     className="w-11 h-11 flex items-center justify-center rounded-lg text-muted-foreground hover:bg-foreground/5 hover:text-foreground transition-all -ms-2"
-                                    aria-label="Open admin menu"
+                                    aria-label={t("adminNav.openMenu")}
                                 >
                                     <Menu className="h-5 w-5" />
                                 </button>
                             </SheetTrigger>
                             <SheetContent
-                                side="left"
+                                side={isRtl ? "right" : "left"}
                                 className="w-[260px] p-0 border-e border-border liquid-glass-heavy text-foreground"
                             >
                                 <SheetTitle className="sr-only">
-                                    Admin Navigation
+                                    {t("adminNav.navigation")}
                                 </SheetTitle>
                                 <AdminGlassSidebar
                                     collapsed={false}
@@ -521,20 +529,20 @@ export default function AdminShell() {
                                     }),
                                 )
                             }
-                            aria-label="Search"
+                            aria-label={t("shell.search")}
                         >
                             <Search
                                 className="h-4 w-4 sm:h-3.5 sm:w-3.5"
                                 aria-hidden="true"
                             />
-                            <span className="hidden sm:inline">Search</span>
+                            <span className="hidden sm:inline">{t("shell.search")}</span>
                             <kbd className="hidden sm:inline-flex h-5 items-center rounded border border-border/50 bg-foreground/5 px-1.5 font-mono text-[10px] text-muted-foreground/50">
                                 {isMac ? "?K" : "Ctrl+K"}
                             </kbd>
                         </button>
                         <button
                             className="relative w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-colors"
-                            aria-label="Notifications"
+                            aria-label={t("notifications.title")}
                         >
                             <Bell
                                 className="h-5 w-5 sm:h-4 sm:w-4"

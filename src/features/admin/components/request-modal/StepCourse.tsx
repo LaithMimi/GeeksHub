@@ -3,7 +3,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Loader2 } from "lucide-react";
 import type { Course, Major } from "@/types/domain";
 import type { FormState } from "./useRequestForm";
-import { PROGRAM_YEARS } from "./useRequestForm";
+import { programYearLabel } from "./useRequestForm";
+import { useTranslation } from "react-i18next";
 import { SummaryChip } from "./SummaryChip";
 
 interface StepCourseProps {
@@ -25,20 +26,21 @@ export function StepCourse({
     selectedCourse,
     loadingCourses
 }: StepCourseProps) {
+    const { t } = useTranslation();
     return (
         <div className="space-y-5">
             <div className="space-y-1">
-                <p className="text-foreground text-[15px] font-semibold">Select the course</p>
-                <p className="text-muted-foreground/70 text-[12px]">Optionally filter by semester first.</p>
+                <p className="text-foreground text-[15px] font-semibold">{t("requestModal.course.title")}</p>
+                <p className="text-muted-foreground/70 text-[12px]">{t("requestModal.course.body")}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-                <SummaryChip label="Major" value={selectedMajor?.name} />
-                <SummaryChip label="Year" value={PROGRAM_YEARS.find(y => y.id === form.program_year)?.label} />
+                <SummaryChip label={t("courses.filters.major")} value={selectedMajor?.name} />
+                <SummaryChip label={t("courses.filters.year")} value={programYearLabel(form.program_year)} />
             </div>
             <div className="space-y-3">
                 {semesterData.length > 0 && (
                     <div className="space-y-2">
-                        <Label className="text-foreground/60 text-[12px]">Semester <span className="text-red-400">*</span></Label>
+                        <Label className="text-foreground/60 text-[12px]">{t("courses.filters.semester")} <span className="text-red-400">*</span></Label>
                         <div className="flex gap-2">
                             {semesterData.map((s) => (
                                 <button
@@ -61,11 +63,11 @@ export function StepCourse({
                 )}
                 <div className="space-y-2">
                     <Label className="text-foreground/60 text-[12px]">
-                        Course {loadingCourses && <Loader2 className="h-3 w-3 animate-spin inline ms-1" />}
+                        {t("courses.filters.course")} {loadingCourses && <Loader2 className="h-3 w-3 animate-spin inline ms-1" />}
                     </Label>
                     <Select value={form.course} onValueChange={(v) => handleCascadeSelect("course", v)} disabled={loadingCourses}>
                         <SelectTrigger className="liquid-glass-subtle h-11">
-                            <SelectValue placeholder="Select a course...">
+                            <SelectValue placeholder={t("requestModal.course.placeholder")}>
                                 {selectedCourse ? `${selectedCourse.code} — ${selectedCourse.name}` : undefined}
                             </SelectValue>
                         </SelectTrigger>

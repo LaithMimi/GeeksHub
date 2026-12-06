@@ -1,11 +1,18 @@
 import { useState, useEffect } from "react";
+import i18n from "@/i18n";
 
+// `label` is the English fallback; render with programYearLabel() for the UI language.
 export const PROGRAM_YEARS = [
     { id: "1", label: "1st Year" },
     { id: "2", label: "2nd Year" },
     { id: "3", label: "3rd Year" },
     { id: "4", label: "4th Year" },
 ];
+
+export function programYearLabel(id: string | undefined): string | undefined {
+    const year = PROGRAM_YEARS.find((y) => y.id === id);
+    return year ? i18n.t(`requestModal.programYears.${year.id}`, { defaultValue: year.label }) : undefined;
+}
 
 const currentYear = new Date().getFullYear();
 export const MATERIAL_YEARS = Array.from({ length: currentYear - 2016 + 1 }, (_, i) => {
@@ -21,10 +28,10 @@ export const ALLOWED_EXTENSIONS = [".pdf", ".pptx", ".jpg", ".jpeg", ".png"];
 export function validateFile(file: File): string | null {
     const name = file.name.toLowerCase();
     if (!ALLOWED_EXTENSIONS.some((ext) => name.endsWith(ext))) {
-        return "Unsupported file type. Use PDF, PPTX, JPG, or PNG.";
+        return i18n.t("requestModal.errors.fileType");
     }
     if (file.size > MAX_FILE_SIZE) {
-        return `File is too large (${(file.size / 1024 / 1024).toFixed(1)} MB). Maximum is 15 MB.`;
+        return i18n.t("requestModal.errors.fileSize", { size: (file.size / 1024 / 1024).toFixed(1), max: 15 });
     }
     return null;
 }
