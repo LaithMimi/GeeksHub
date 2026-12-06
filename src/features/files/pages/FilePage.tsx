@@ -39,11 +39,11 @@ export default function FilePage() {
             </div>
 
             {/* AI assistant — manages its own open/collapsed width internally */}
-            <div className={`transition-all duration-300 ease-in-out border-l border-border/20 bg-black/40 backdrop-blur-2xl ${isAssistantOpen ? 'w-[360px]' : 'w-12'}`}>
+            <div className={`transition-all duration-300 ease-in-out border-s border-border/20 bg-black/40 backdrop-blur-2xl ${isAssistantOpen ? 'w-[360px]' : 'w-12'}`}>
                 <AssistantPanel
                     ref={assistantRef}
                     fileId={fileId}
-                    fileTitle={file?.title ?? "this file"}
+                    fileTitle={file?.title}
                     selectedText={selectedText}
                     isOpen={isAssistantOpen}
                     onOpen={() => setIsAssistantOpen(true)}

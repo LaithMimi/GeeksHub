@@ -137,7 +137,7 @@ export default function AuditLog() {
             {/* Filters */}
             <div className="flex flex-col sm:flex-row gap-3 mb-5">
                 <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
                     <Input
                         placeholder="Search by file name, admin, or action…"
                         value={searchQuery}
@@ -148,7 +148,7 @@ export default function AuditLog() {
                 <div className="w-full sm:w-48">
                     <Select value={actionFilter} onValueChange={setActionFilter}>
                         <SelectTrigger>
-                            <Filter className="w-4 h-4 mr-2 text-muted-foreground" />
+                            <Filter className="w-4 h-4 me-2 text-muted-foreground" />
                             <SelectValue placeholder="All Actions" />
                         </SelectTrigger>
                         <SelectContent>

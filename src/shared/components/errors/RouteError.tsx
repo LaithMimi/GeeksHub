@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useRouteError } from "react-router-dom";
 import { AlertTriangle, RefreshCw, Home } from "lucide-react";
 import { logger } from "@/lib/logger";
+import { useTranslation } from "react-i18next";
 
 interface RouteErrorProps {
     name?: string;
@@ -22,6 +23,7 @@ function isStaleChunkError(message: string) {
 }
 
 export default function RouteError({ name = "page" }: RouteErrorProps) {
+    const { t } = useTranslation();
     const error = useRouteError();
     // Developer-only — the raw error is never shown to users in production.
     logger.error("[RouteError]", error);
@@ -41,8 +43,8 @@ export default function RouteError({ name = "page" }: RouteErrorProps) {
     if (isStaleChunk) {
         return (
             <div className="p-8 flex flex-col items-center justify-center min-h-[50vh] text-center">
-                <h1 className="text-2xl font-bold text-foreground mb-3">Updating to the latest version…</h1>
-                <p className="text-muted-foreground">A new version of GeeksHub was just released. Reloading now.</p>
+                <h1 className="text-2xl font-bold text-foreground mb-3">{t("errorsUi.updating.title")}</h1>
+                <p className="text-muted-foreground">{t("errorsUi.updating.body")}</p>
             </div>
         );
     }
@@ -55,10 +57,9 @@ export default function RouteError({ name = "page" }: RouteErrorProps) {
                 <div className="w-14 h-14 rounded-2xl bg-red-500/10 flex items-center justify-center mx-auto mb-5">
                     <AlertTriangle className="h-6 w-6 text-red-500/80" aria-hidden="true" />
                 </div>
-                <h1 className="text-[22px] font-display font-bold text-foreground">This {name} didn't load</h1>
+                <h1 className="text-[22px] font-display font-bold text-foreground">{t("errorsUi.route.title", { name: t(`errorsUi.route.names.${name}`, { defaultValue: name }) })}</h1>
                 <p className="text-[14px] text-muted-foreground mt-2 max-w-sm mx-auto">
-                    Something went wrong while loading this {name}. It's not your fault — try again, and if it
-                    keeps happening, head back home.
+                    {t("errorsUi.route.body", { name: t(`errorsUi.route.names.${name}`, { defaultValue: name }) })}
                 </p>
                 <div className="flex items-center justify-center gap-3 mt-6">
                     <button
@@ -66,18 +67,18 @@ export default function RouteError({ name = "page" }: RouteErrorProps) {
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl gradient-bg text-foreground text-[14px] font-medium hover:opacity-90 transition-opacity"
                     >
                         <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                        Try again
+                        {t("common.tryAgain")}
                     </button>
                     <a
                         href="/"
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border text-foreground text-[14px] font-medium hover:bg-foreground/5 transition-colors"
                     >
                         <Home className="h-4 w-4" aria-hidden="true" />
-                        Go home
+                        {t("errorsUi.goHome")}
                     </a>
                 </div>
                 {import.meta.env.DEV && rawMessage && (
-                    <pre className="mt-6 p-3 rounded-xl bg-foreground/5 border border-border text-[12px] text-muted-foreground text-left overflow-auto max-h-32">
+                    <pre className="mt-6 p-3 rounded-xl bg-foreground/5 border border-border text-[12px] text-muted-foreground text-start overflow-auto max-h-32">
                         {rawMessage}
                     </pre>
                 )}

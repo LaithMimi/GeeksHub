@@ -43,7 +43,24 @@ class UserSignIn(BaseModel):
     remember_me: bool = False
 
 class ForgotPassword(BaseModel):
-    email: str 
+    email: str
+
+
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+class ResendVerification(BaseModel):
+    """Email is normalised (trimmed, lower-cased) and shape-checked, so empty or
+    malformed input is a 422 from validation rather than a 500 downstream."""
+    email: str = Field(max_length=254)
+
+    @field_validator("email")
+    @classmethod
+    def normalise_email(cls, v: str) -> str:
+        v = v.strip().lower()
+        if not _EMAIL_RE.match(v):
+            raise ValueError("Enter a valid email address")
+        return v
 
 # --- File Request Payloads ---
 class FileRequestCreate(BaseModel):

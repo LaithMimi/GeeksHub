@@ -3,14 +3,16 @@ import { BookOpen, FileText, ClipboardList, GraduationCap, Loader2 } from "lucid
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useCourse } from "@/features/courses/hooks/useCatalog";
+import { useTranslation } from "react-i18next";
 
 const navItems = [
-    { path: "materials", label: "Materials", icon: BookOpen },
-    { path: "notes", label: "Notes", icon: FileText },
-    { path: "exams", label: "Past Exams", icon: ClipboardList },
+    { path: "materials", labelKey: "course.nav.materials", icon: BookOpen },
+    { path: "notes", labelKey: "course.nav.notes", icon: FileText },
+    { path: "exams", labelKey: "course.nav.exams", icon: ClipboardList },
 ];
 
 export default function CourseShell() {
+    const { t } = useTranslation();
     const { courseId } = useParams();
     const location = useLocation();
 
@@ -33,10 +35,10 @@ export default function CourseShell() {
     if (!course) {
         return (
             <div className="p-8 text-center">
-                <h2 className="text-xl font-bold">Course Not Found</h2>
-                <p>The requested course "{courseId}" does not exist.</p>
+                <h2 className="text-xl font-bold">{t("course.notFound.title")}</h2>
+                <p>{t("course.notFound.body", { id: courseId })}</p>
                 <div className="mt-4">
-                    <Link to="/courses" className="text-primary hover:underline">Back to Courses</Link>
+                    <Link to="/courses" className="text-primary hover:underline">{t("course.backToCourses")}</Link>
                 </div>
             </div>
         )
@@ -48,12 +50,12 @@ export default function CourseShell() {
             <div className="relative overflow-hidden rounded-xl liquid-glass p-6 mb-6">
                 {/* Colored accent bar — echoes the course-card accent (only when a course color is set) */}
                 {course.color && (
-                    <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${course.color} opacity-70`} />
+                    <div className={`absolute top-0 start-0 end-0 h-[3px] bg-gradient-to-r ${course.color} opacity-70`} />
                 )}
                 <div className="relative z-10">
                     <div className="flex items-center gap-2 mb-2">
                         <Badge variant="secondary" className="bg-blue-500/10 text-blue-500 border border-blue-500/20">
-                            <GraduationCap className="h-3 w-3 mr-1" />
+                            <GraduationCap className="h-3 w-3 me-1" />
                             {course.code}
                         </Badge>
                         {course.term && <span className="text-muted-foreground text-sm">{course.term}</span>}
@@ -82,7 +84,7 @@ export default function CourseShell() {
                             )}
                         >
                             <Icon className="h-4 w-4" />
-                            {item.label}
+                            {t(item.labelKey)}
                         </Link>
                     );
                 })}

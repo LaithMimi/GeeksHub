@@ -35,7 +35,7 @@ export function FormErrorSummary({ title, message, autoFocus, className }: FormE
             role="alert"
             tabIndex={-1}
             className={cn(
-                "flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-3 text-left outline-none",
+                "flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-3 text-start outline-none",
                 className,
             )}
         >

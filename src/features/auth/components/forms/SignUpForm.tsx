@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/features/auth/context/AuthContext";
@@ -33,6 +34,7 @@ export default function SignUpForm() {
         return Math.min(score, 4);
     };
 
+    const { t } = useTranslation();
     const { signUp } = useAuth();
     const navigate = useNavigate();
 
@@ -50,16 +52,16 @@ export default function SignUpForm() {
         const email = (data.email as string).toLowerCase().trim();
 
         if (!email.endsWith("@post.jce.ac.il")) {
-            errors.email = "Use your Azrieli College email — it ends in @post.jce.ac.il.";
+            errors.email = t("auth.signUp.errors.email");
         }
         if ((data.password as string).length < 8) {
-            errors.password = "Your password must be at least 8 characters.";
+            errors.password = t("auth.signUp.errors.passwordLength");
         }
         if (data.password !== data.confirmPassword) {
-            errors.confirmPassword = "Both passwords need to match. Re-enter them to be sure.";
+            errors.confirmPassword = t("auth.signUp.errors.passwordMatch");
         }
         if (!majorId) {
-            errors.major = "Choose your major to continue.";
+            errors.major = t("auth.signUp.errors.major");
         }
 
         if (Object.keys(errors).length > 0) {
@@ -75,14 +77,14 @@ export default function SignUpForm() {
 
         try {
             await signUp(data.name as string, data.email as string, data.password as string, data.confirmPassword as string, majorId);
-            toast.success("Account created!", {
-                description: "Check your email to verify your account, then sign in.",
+            toast.success(t("auth.signUp.created"), {
+                description: t("auth.signUp.createdDesc"),
                 duration: 8000,
             });
             navigate("/auth");
         } catch (err) {
             const authErr = err as AuthError;
-            setFormError(authErr?.message || "We couldn't create your account. Please try again.");
+            setFormError(authErr?.message || t("auth.signUp.failed"));
             setFieldErrors(authErr?.fieldErrors ?? {});
         } finally {
             setIsLoading(false);
@@ -94,12 +96,12 @@ export default function SignUpForm() {
 
             <div className="w-full space-y-3">
                 <div>
-                    <label htmlFor="signup-name" className="text-sm font-medium text-foreground mb-1.5 block">Full name</label>
+                    <label htmlFor="signup-name" className="text-sm font-medium text-foreground mb-1.5 block">{t("auth.fields.fullName")}</label>
                     <Input
                         id="signup-name"
                         name="name"
                         type="text"
-                        placeholder="Your full name"
+                        placeholder={t("auth.fields.fullNamePlaceholder")}
                         className="h-11"
                         required
                         autoFocus
@@ -113,11 +115,12 @@ export default function SignUpForm() {
                 </div>
 
                 <div>
-                    <label htmlFor="signup-email" className="text-sm font-medium text-foreground mb-1.5 block">University email</label>
+                    <label htmlFor="signup-email" className="text-sm font-medium text-foreground mb-1.5 block">{t("auth.fields.universityEmail")}</label>
                     <Input
                         id="signup-email"
                         name="email"
                         type="email"
+                        dir="ltr"
                         placeholder="you@post.jce.ac.il"
                         className="h-11"
                         required
@@ -129,10 +132,10 @@ export default function SignUpForm() {
                 </div>
 
                 <div>
-                    <label className="text-sm font-medium text-foreground mb-1.5 block">Major</label>
+                    <label className="text-sm font-medium text-foreground mb-1.5 block">{t("auth.fields.major")}</label>
                     <Select value={majorId} onValueChange={(v) => { setMajorId(v); setFieldErrors((p) => ({ ...p, major: undefined })); }} disabled={isMajorsLoading || isMajorsError || isLoading}>
                         <SelectTrigger className="h-11" aria-invalid={!!fieldErrors.major || undefined} aria-describedby={fieldErrors.major ? "signup-major-error" : undefined}>
-                            <SelectValue placeholder={isMajorsLoading ? "Loading majors..." : isMajorsError ? "Couldn't load majors — refresh to try again" : "Select Major"}>
+                            <SelectValue placeholder={isMajorsLoading ? t("auth.fields.majorsLoading") : isMajorsError ? t("auth.fields.majorsError") : t("auth.fields.majorPlaceholder")}>
                                 {majors?.find((m) => m.id === majorId)?.name}
                             </SelectValue>
                         </SelectTrigger>
@@ -148,14 +151,14 @@ export default function SignUpForm() {
                 </div>
 
                 <div>
-                    <label htmlFor="signup-password" className="text-sm font-medium text-foreground mb-1.5 block">Password</label>
+                    <label htmlFor="signup-password" className="text-sm font-medium text-foreground mb-1.5 block">{t("auth.fields.password")}</label>
                     <div className="relative">
                         <Input
                             id="signup-password"
                             name="password"
                             type={showPassword ? "text" : "password"}
-                            placeholder="At least 8 characters"
-                            className="h-11 pr-10"
+                            placeholder={t("auth.fields.passwordNewPlaceholder")}
+                            className="h-11 pe-10"
                             required
                             minLength={8}
                             disabled={isLoading}
@@ -166,14 +169,14 @@ export default function SignUpForm() {
                         <button
                             type="button"
                             onClick={() => setShowPassword((prev) => !prev)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                            className="absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                             disabled={isLoading}
-                            aria-label={showPassword ? "Hide password" : "Show password"}
+                            aria-label={showPassword ? t("auth.fields.hidePassword") : t("auth.fields.showPassword")}
                         >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
                     </div>
-                    <div className="strength-meter" role="meter" aria-valuenow={passwordStrength} aria-valuemin={0} aria-valuemax={4} aria-label="Password strength" id="password-strength-hint">
+                    <div className="strength-meter" role="meter" aria-valuenow={passwordStrength} aria-valuemin={0} aria-valuemax={4} aria-label={t("auth.fields.passwordStrength")} id="password-strength-hint">
                         {[1, 2, 3, 4].map((level) => (
                             <div
                                 key={level}
@@ -188,14 +191,14 @@ export default function SignUpForm() {
                 </div>
 
                 <div>
-                    <label htmlFor="signup-confirm" className="text-sm font-medium text-foreground mb-1.5 block">Confirm password</label>
+                    <label htmlFor="signup-confirm" className="text-sm font-medium text-foreground mb-1.5 block">{t("auth.fields.confirmPassword")}</label>
                     <div className="relative">
                         <Input
                             id="signup-confirm"
                             name="confirmPassword"
                             type={showConfirmPassword ? "text" : "password"}
-                            placeholder="Re-enter your password"
-                            className="h-11 pr-10"
+                            placeholder={t("auth.fields.confirmPasswordPlaceholder")}
+                            className="h-11 pe-10"
                             required
                             minLength={8}
                             disabled={isLoading}
@@ -205,9 +208,9 @@ export default function SignUpForm() {
                         <button
                             type="button"
                             onClick={() => setShowConfirmPassword((prev) => !prev)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                            className="absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                             disabled={isLoading}
-                            aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                            aria-label={showConfirmPassword ? t("auth.fields.hidePassword") : t("auth.fields.showPassword")}
                         >
                             {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
@@ -223,7 +226,7 @@ export default function SignUpForm() {
                 type="submit"
                 disabled={isLoading}
             >
-                {isLoading ? <Loader2 className="animate-spin h-4 w-4" /> : <><span>Sign Up</span><ArrowRight className="ml-2 h-4 w-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" /></>}
+                {isLoading ? <Loader2 className="animate-spin h-4 w-4" /> : <><span>{t("auth.signUp.submit")}</span><ArrowRight className="ms-2 h-4 w-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" /></>}
             </Button>
         </form>
     );

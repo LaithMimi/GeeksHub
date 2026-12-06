@@ -1,0 +1,767 @@
+{
+  "common": {
+    "none": "None",
+    "loading": "Loading...",
+    "selectX": "Select {{label}}",
+    "tryAgain": "Try Again",
+    "viewAll": "View all",
+    "clear": "Clear",
+    "close": "Close",
+    "cancel": "Cancel",
+    "sending": "Sending…",
+    "refresh": "Refresh",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "view": "View",
+    "goBack": "Go Back",
+    "undo": "Undo",
+    "retry": "Retry"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "courses": "Courses",
+    "recent": "Recent",
+    "uploads": "Uploads",
+    "admin": "Admin",
+    "adminPanel": "Admin Panel",
+    "moderator": "Moderator",
+    "moderatorPanel": "Moderator Panel"
+  },
+  "breadcrumbs": {
+    "home": "Home",
+    "details": "Details",
+    "courses": "Courses",
+    "recent": "Recent",
+    "uploads": "Uploads",
+    "settings": "Settings",
+    "profile": "Profile",
+    "materials": "Materials",
+    "notes": "Notes",
+    "exams": "Exams",
+    "files": "Files",
+    "admin": "Admin",
+    "moderator": "Moderator",
+    "requests": "Requests",
+    "audit": "Audit",
+    "lecturers": "Lecturers",
+    "majors": "Majors",
+    "users": "Users",
+    "feedback": "Feedback"
+  },
+  "shell": {
+    "closeSidebar": "Close sidebar",
+    "openSidebar": "Open sidebar",
+    "guest": "Guest",
+    "skipToContent": "Skip to main content",
+    "openMobileMenu": "Open mobile menu",
+    "mobileNav": "Mobile Navigation",
+    "search": "Search",
+    "pro": {
+      "badge": "Pro",
+      "title": "Unlock AI Learning",
+      "body": "An AI study assistant beside every course file.",
+      "cta": "Activate Pro",
+      "unlock": "Unlock Pro"
+    },
+    "menu": {
+      "profile": "Profile",
+      "settings": "Settings",
+      "feedback": "Send feedback",
+      "signOut": "Sign out"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "empty": "No new notifications"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your preferences and defaults",
+    "theme": {
+      "title": "Theme",
+      "desc": "Choose how GeeksHub looks for you.",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "select": "Select {{theme}} theme"
+    },
+    "display": {
+      "title": "Display",
+      "desc": "Customize text size and visual density.",
+      "compact": "Compact Mode",
+      "compactDesc": "Reduce spacing to show more content on screen.",
+      "reduceMotion": "Reduce Motion",
+      "reduceMotionDesc": "Minimize animations across the app."
+    },
+    "language": {
+      "label": "Language",
+      "desc": "Changes the interface language. Course files stay in their original language.",
+      "aria": "Language selection",
+      "placeholder": "Select Language"
+    },
+    "defaults": {
+      "title": "Study Defaults",
+      "desc": "Pre-fill your search and browse filters.",
+      "major": "Default Major",
+      "year": "Default Year"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "desc": "Choose what you want to be alerted about.",
+      "newMaterials": "New Materials",
+      "newMaterialsDesc": "Notify when files are added to my courses.",
+      "requestUpdates": "Request Updates",
+      "requestUpdatesDesc": "Notify status changes for my uploads."
+    }
+  },
+  "auth": {
+    "fields": {
+      "email": "Email address",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "hidePassword": "Hide password",
+      "showPassword": "Show password",
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Your full name",
+      "universityEmail": "University email",
+      "major": "Major",
+      "majorsLoading": "Loading majors...",
+      "majorsError": "Couldn't load majors — refresh to try again",
+      "majorPlaceholder": "Select Major",
+      "passwordNewPlaceholder": "At least 8 characters",
+      "passwordStrength": "Password strength",
+      "confirmPassword": "Confirm password",
+      "confirmPasswordPlaceholder": "Re-enter your password"
+    },
+    "signIn": {
+      "tab": "Sign In",
+      "title": "Welcome back",
+      "subtitle": "Sign in to pick up where you left off.",
+      "rememberMe": "Remember me",
+      "forgot": "Forgot your password?",
+      "submit": "Sign In",
+      "failed": "We couldn't sign you in. Please try again."
+    },
+    "signUp": {
+      "tab": "Sign Up",
+      "title": "Create account",
+      "subtitle": "Join Azrieli's student community — it's free.",
+      "submit": "Sign Up",
+      "created": "Account created!",
+      "createdDesc": "Check your email to verify your account, then sign in.",
+      "failed": "We couldn't create your account. Please try again.",
+      "errors": {
+        "email": "Use your Azrieli College email — it ends in @post.jce.ac.il.",
+        "passwordLength": "Your password must be at least 8 characters.",
+        "passwordMatch": "Both passwords need to match. Re-enter them to be sure.",
+        "major": "Choose your major to continue."
+      }
+    },
+    "forgot": {
+      "title": "Forgot password?",
+      "subtitle": "We'll send a reset link to your Azrieli email.",
+      "submit": "Send Reset Link",
+      "sentTitle": "Check your email",
+      "sentBody": "We've sent a password reset link to your email address.",
+      "back": "Back to Sign In"
+    },
+    "overlay": {
+      "signInTitle": "Welcome back!",
+      "signInBody": "Your courses, notes, and study groups are waiting. Pick up right where you left off.",
+      "signUpTitle": "Hello, friend!",
+      "signUpBody": "Join Azrieli's student community. Share notes, ace your courses, and level up together."
+    },
+    "reset": {
+      "title": "Reset Password",
+      "subtitle": "Choose a strong password for your account",
+      "newPassword": "New Password",
+      "submit": "Reset Password",
+      "failed": "We couldn't reset your password. The link may have expired — request a new one.",
+      "doneTitle": "Password Reset Complete",
+      "doneBody": "Your password has been updated. You can now sign in with your new password.",
+      "expiredTitle": "Link Expired",
+      "expiredBody": "This link has expired or is invalid. Request a new one from the sign-in page."
+    },
+    "resend": {
+      "notVerified": "Your email isn't verified yet. Check your inbox for the verification link, or send a new one.",
+      "button": "Resend verification email",
+      "cooldown": "Resend available in {{seconds}}s",
+      "sent": "Verification email sent",
+      "sentDesc": "If {{email}} has an unverified account, a new link is on its way. Check your spam folder too.",
+      "tooMany": "Too many requests. Please wait a while before trying again.",
+      "failed": "We couldn't send the email right now. Please try again shortly."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "{{greeting}}, {{name}}. Here's your learning overview.",
+    "student": "Student",
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "semesterN": "Semester {{n}}",
+    "course": "Course",
+    "units": {
+      "hours": "{{n}}h",
+      "minutes": "{{n}}m"
+    },
+    "error": {
+      "title": "Couldn't load dashboard",
+      "body": "Something went wrong. Let's try again."
+    },
+    "metrics": {
+      "studyHours": "Study Hours",
+      "coursesActive": "Courses Active",
+      "tasksDone": "Tasks Done",
+      "xp": "XP Earned"
+    },
+    "continue": {
+      "label": "Continue Studying",
+      "resume": "Resume"
+    },
+    "recentCourses": "Recent Courses",
+    "recentFiles": "Recent Files",
+    "opened": "Opened {{when}}",
+    "noCourses": {
+      "title": "No courses yet",
+      "desc": "Browse courses to get started",
+      "cta": "Browse Courses"
+    },
+    "tasks": {
+      "upcoming": "Upcoming Tasks",
+      "onDate": "Tasks — {{date}}",
+      "showDone": "Show Done",
+      "hideDone": "Hide Done",
+      "add": "Add task",
+      "addOne": "Add a task",
+      "none": "No tasks yet",
+      "noneOnDate": "No tasks on this date",
+      "delete": "Delete task: {{title}}",
+      "dueToday": "Due Today",
+      "dueTomorrow": "Due Tomorrow",
+      "overdue": "Overdue — {{date}}"
+    },
+    "weekly": {
+      "title": "Weekly Activity",
+      "thisWeek": "This Week",
+      "empty": "No activity recorded this week"
+    },
+    "days": {
+      "0": "Sun",
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat"
+    },
+    "daysShort": {
+      "0": "Su",
+      "1": "Mo",
+      "2": "Tu",
+      "3": "We",
+      "4": "Th",
+      "5": "Fr",
+      "6": "Sa"
+    },
+    "calendar": {
+      "prev": "Previous month",
+      "next": "Next month"
+    },
+    "plan": {
+      "title": "Learning Plan",
+      "hint": "Drag on a row to add a task — drag a block to move it",
+      "prev": "Previous days",
+      "next": "Next days",
+      "today": "Today",
+      "blockTitle": "{{title}} — {{start}} to {{end}}",
+      "markComplete": "Mark complete",
+      "markIncomplete": "Mark incomplete"
+    },
+    "taskDetails": {
+      "title": "Task Details",
+      "desc": "Review the information for this scheduled task.",
+      "fieldTitle": "Title",
+      "date": "Date",
+      "time": "Time",
+      "priority": "Priority",
+      "status": "Status",
+      "completed": "Completed",
+      "pending": "Pending",
+      "created": "Created"
+    },
+    "priority": {
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "addTask": {
+      "title": "New Task",
+      "desc": "Add a new task to your schedule",
+      "fieldTitle": "Task Title",
+      "placeholder": "Current objective...",
+      "dueDate": "Due Date",
+      "startTime": "Start Time",
+      "duration": "Duration",
+      "submit": "Add Task"
+    },
+    "duration": {
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hoursMinutes": "{{h}}h {{m}}m"
+    }
+  },
+  "catalog": {
+    "semesters": {
+      "1": "Semester A",
+      "2": "Semester B",
+      "3": "Summer"
+    },
+    "yearN": "Year {{n}}"
+  },
+  "materialTypes": {
+    "Summary": "Summary",
+    "Exam": "Exam",
+    "Lecture Notes": "Lecture Notes",
+    "Slides": "Slides",
+    "Homework": "Homework",
+    "Notes": "Notes"
+  },
+  "rejectReasons": {
+    "DUPLICATE": "Duplicate content",
+    "OUTDATED": "Outdated material",
+    "INCORRECT_COURSE": "Incorrect course/category",
+    "BAD_QUALITY": "Poor quality",
+    "OTHER": "Other reason"
+  },
+  "course": {
+    "nav": {
+      "materials": "Materials",
+      "notes": "Notes",
+      "exams": "Past Exams"
+    },
+    "notFound": {
+      "title": "Course Not Found",
+      "body": "The requested course \"{{id}}\" does not exist."
+    },
+    "backToCourses": "Back to Courses",
+    "list": {
+      "errorBody": "Something went wrong. Please try again.",
+      "emptyBody": "Be the first — or ask classmates to share theirs.",
+      "unknownLecturer": "Unknown lecturer",
+      "unknownType": "Unknown type",
+      "materials": {
+        "error": "Failed to load materials",
+        "empty": "No materials uploaded yet",
+        "request": "Request materials",
+        "label": "materials"
+      },
+      "notes": {
+        "error": "Failed to load notes",
+        "empty": "No notes uploaded yet",
+        "request": "Request these notes",
+        "label": "lecture notes"
+      },
+      "exams": {
+        "error": "Failed to load past exams",
+        "empty": "No past exams uploaded yet",
+        "request": "Request past exams",
+        "label": "past exams"
+      }
+    },
+    "request": {
+      "title": "Request {{type}}?",
+      "body": "We'll notify students in this course's year to upload {{type}}. Anyone who uploads earns bonus XP once it's approved.",
+      "confirm": "Yes, request",
+      "already": "Already requested — students have been notified.",
+      "noted": "Request noted. We'll alert students as they opt in.",
+      "failed": "Failed to send request",
+      "sent_one": "Request sent! Notified {{count}} student.",
+      "sent_other": "Request sent! Notified {{count}} students."
+    }
+  },
+  "courses": {
+    "title": "Course Library",
+    "subtitle": "Browse materials by hierarchy",
+    "requestUploadAria": "Request a new file upload",
+    "requestUpload": "Request File Add",
+    "pinned": "Pinned Courses",
+    "unpin": "Unpin course {{code}}",
+    "unpinShort": "Unpin course",
+    "pin": "Pin course",
+    "loadingCourse": "Loading Course...",
+    "allTypes": "All",
+    "loadError": {
+      "title": "Couldn't load materials right now",
+      "body": "Mind giving it another try?"
+    },
+    "open": "Open",
+    "viewDetails": "View Details",
+    "empty": {
+      "title": "We don't have materials for this yet",
+      "request": "Want to request them?"
+    },
+    "topContributors": "Top Contributors",
+    "noContributors": "No contributors yet.",
+    "pts": "pts",
+    "filters": {
+      "major": "Major",
+      "year": "Year",
+      "semester": "Semester",
+      "course": "Course",
+      "lecturer": "Lecturer",
+      "type": "Type",
+      "selectMajor": "Select Major",
+      "selectYear": "Select Year",
+      "selectSemester": "Select Semester",
+      "selectCourse": "Select Course",
+      "selectLecturer": "Select Lecturer",
+      "selectType": "Select Type"
+    },
+    "filesFound_one": "{{count}} file found",
+    "filesFound_other": "{{count}} files found"
+  },
+  "gamification": {
+    "tiers": {
+      "diamond": "Diamond",
+      "gold": "Gold",
+      "silver": "Silver",
+      "bronze": "Bronze",
+      "newcomer": "Newcomer"
+    },
+    "celebration": {
+      "title": "Course Conquered!",
+      "body": "You have completed all materials for <strong>{{course}}</strong>.",
+      "cta": "Keep Growing",
+      "points_one": "+{{count}} Reputation Point",
+      "points_other": "+{{count}} Reputation Points"
+    }
+  },
+  "recent": {
+    "empty": {
+      "title": "No Recent History",
+      "body": "Files you view will appear here so you can easily find them again."
+    },
+    "subtitle": "Pick up where you left off",
+    "clear": "Clear History",
+    "history": "Viewing History"
+  },
+  "uploads": {
+    "removed": "\"{{title}}\" removed",
+    "removeFailed": "Failed to remove request. Try again.",
+    "loadError": "Failed to load your uploads.",
+    "backToDashboard": "Back to Dashboard",
+    "title": "Your Contributions",
+    "subtitle": "Track your impact and file request status.",
+    "submitAria": "Submit a new file",
+    "submit": "Submit New File",
+    "score": "Community Score",
+    "scoreHint": "Total impact points",
+    "searchPlaceholder": "Search by title, course, or lecturer...",
+    "noMatch": "No uploads match your search.",
+    "none": "No uploads yet.",
+    "status": {
+      "approved": "Approved",
+      "pendingReview": "Pending Review",
+      "rejected": "Rejected",
+      "pending": "Pending"
+    },
+    "points_one": "+{{count}} pt",
+    "points_other": "+{{count}} pts"
+  },
+  "files": {
+    "loadError": "Error loading file.",
+    "viewer": {
+      "completedTitle": "File Completed!",
+      "notFound": {
+        "title": "File not found",
+        "body": "The requested file could not be loaded."
+      },
+      "noPreview": {
+        "title": "Preview not available for this file type",
+        "body": "This file cannot be previewed. You can download it to view locally."
+      },
+      "download": "Download File",
+      "noDownload": "Download link not available.",
+      "renderError": {
+        "title": "Could not render PDF",
+        "body": "The file may be corrupted or inaccessible. Try downloading it directly."
+      },
+      "downloadInstead": "Download Instead",
+      "prevPage": "Previous page",
+      "nextPage": "Next page",
+      "pageOf": "{{page}} / {{total}}",
+      "zoomOut": "Zoom out",
+      "zoomIn": "Zoom in",
+      "rotate": "Rotate",
+      "downloadPdf": "Download PDF",
+      "loadingPdf": "Loading PDF…",
+      "addToNotes": "Add to notes",
+      "askAi": "Ask AI",
+      "completedBody_one": "Great job reading this material. +{{count}} Point!",
+      "completedBody_other": "Great job reading this material. +{{count}} Points!"
+    }
+  },
+  "requests": {
+    "toast": {
+      "submitted": "File submitted successfully",
+      "submitFailed": "We couldn't submit your file. Please try again, or choose a smaller file.",
+      "withdrawn": "Request withdrawn",
+      "withdrawFailed": "We couldn't withdraw your request. Please try again.",
+      "approved": "Approved \"{{title}}\"",
+      "approvalUndone": "Approval undone",
+      "approveFailed": "We couldn't approve this request. Please try again.",
+      "rejected": "Rejected \"{{title}}\"",
+      "rejectionUndone": "Rejection undone",
+      "rejectFailed": "We couldn't reject this request. Please try again.",
+      "renamed": "Renamed to \"{{title}}\"",
+      "renameFailed": "We couldn't rename this file. Please try again.",
+      "bulkApproveFailed": "We couldn't approve those requests. Please try again.",
+      "bulkRejectFailed": "We couldn't reject those requests. Please try again.",
+      "bulkApproved_one": "Approved {{count}} request",
+      "bulkApproved_other": "Approved {{count}} requests",
+      "bulkRejected_one": "Rejected {{count}} request",
+      "bulkRejected_other": "Rejected {{count}} requests",
+      "skipped_one": "({{count}} skipped)",
+      "skipped_other": "({{count}} skipped)"
+    }
+  },
+  "feedback": {
+    "toast": {
+      "thanks": "Thanks for your feedback!",
+      "thanksBody": "We read every response.",
+      "failed": "Couldn't send your feedback."
+    },
+    "optional": "(optional)",
+    "form": {
+      "title": "Send feedback",
+      "description": "Tell us what's working, what's not, or what you'd love to see.",
+      "category": "Category",
+      "scoreLabel": "How likely are you to recommend GeeksHub?",
+      "comment": "Comment",
+      "commentPlaceholder": "Share the details...",
+      "submit": "Send feedback"
+    },
+    "categories": {
+      "idea": {
+        "label": "Idea",
+        "hint": "A suggestion or feature request."
+      },
+      "bug": {
+        "label": "Bug",
+        "hint": "Something is broken or not working."
+      },
+      "praise": {
+        "label": "Praise",
+        "hint": "Something you love about GeeksHub."
+      },
+      "other": {
+        "label": "Other",
+        "hint": "Anything else on your mind."
+      }
+    },
+    "nps": {
+      "title": "Quick question",
+      "question": "How likely are you to recommend GeeksHub to a friend or classmate?",
+      "reason": "What's the main reason?",
+      "placeholder": "Tell us more...",
+      "later": "Maybe later",
+      "submit": "Submit"
+    },
+    "score": {
+      "notLikely": "Not likely",
+      "veryLikely": "Very likely"
+    }
+  },
+  "assistant": {
+    "title": "AI Assistant",
+    "open": "Open AI Assistant",
+    "collapse": "Collapse assistant",
+    "thisFile": "this file",
+    "tabs": {
+      "chat": "Chat",
+      "notes": "Notes"
+    },
+    "welcome": "I've loaded **{{title}}**. Ask me anything about it — I can summarize key concepts, explain difficult topics, or quiz you on the material.",
+    "chat": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "error": "Something went wrong. Please try again.",
+      "explainThis": "Explain this: \"{{text}}\"",
+      "pinToNotes": "Pin to notes",
+      "searchedFiles": "searched course files",
+      "placeholder": "Ask about this file...",
+      "send": "Send message",
+      "answeringFrom": "Answering from",
+      "prompts": {
+        "summarize": "Summarize the key concepts",
+        "quiz": "Quiz me on this material",
+        "explainHardest": "Explain the hardest topic here",
+        "takeaways": "What are the main takeaways?"
+      }
+    },
+    "notes": {
+      "remove": "Remove note",
+      "fullPin": "Notes board is full. Remove some notes before pinning more.",
+      "fullAdd": "Notes board is full. Remove some notes before adding more.",
+      "emptyTitle": "Board is empty",
+      "emptyBody": "Write below and press <strong>+</strong> to pin a note",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "failed": "Failed",
+      "placeholder": "Write a note… Enter or + to pin",
+      "pin": "Pin note",
+      "notesFor": "Notes for"
+    },
+    "openNotes": "Open notes",
+    "upgrade": {
+      "hint": "AI assistant for this file is available with Pro",
+      "learnMore": "Learn more",
+      "title": "Unlock the AI study assistant",
+      "description": "Pro adds an AI assistant next to every course file.",
+      "features": {
+        "chat": {
+          "title": "Chat with any file",
+          "text": "Ask questions and get answers grounded in the material you're reading."
+        },
+        "explain": {
+          "title": "Explain a selection",
+          "text": "Highlight a passage and ask the AI to break it down."
+        },
+        "course": {
+          "title": "Course-aware answers",
+          "text": "It searches across your course's materials, not just the open file."
+        }
+      },
+      "payments": "Online payments are coming soon. Until then, ask a moderator to enable Pro on your account.",
+      "gotIt": "Got it"
+    }
+  },
+  "profile": {
+    "memberSince": "Member since {{date}}",
+    "undecidedMajor": "Undecided Major",
+    "roles": {
+      "admin": "Admin",
+      "moderator": "Moderator"
+    },
+    "toast": {
+      "resetSent": "Password reset email sent. Check your inbox.",
+      "resetFailed": "Failed to send reset email."
+    },
+    "reputation": {
+      "title": "Reputation & Activity",
+      "description": "Your contributions and progress across GeeksHub.",
+      "totalPoints": "Total Points",
+      "xp": "XP",
+      "pointsHint": "Earn XP by completing courses and contributing files!",
+      "rank": "Current Rank",
+      "rankHint": "Keep uploading to unlock Silver and Gold ranks.",
+      "recentFiles": "Recent Files Explored",
+      "noActivity": "No course activity yet"
+    },
+    "uploads": {
+      "title": "Upload History",
+      "description": "Status of any files you've contributed to the platform.",
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "pending": "Pending",
+      "none": "You haven't contributed any files yet.",
+      "viewAll_one": "View {{count}} upload",
+      "viewAll_other": "View all {{count}} uploads"
+    },
+    "security": {
+      "title": "Account Security",
+      "description": "Manage your password and authentication sessions.",
+      "reset": "Reset Password",
+      "resetBody": "Send a secure password reset link to your email",
+      "signOutBody": "Securely sign out of your current session",
+      "confirmBody": "Are you sure you want to securely sign out of GeeksHub? You will need your credentials to log back in.",
+      "confirm": "Sign out securely"
+    }
+  },
+  "errors": {
+    "validation": {
+      "title": "Check your details",
+      "message": "Some information needs a quick fix. Review the highlighted fields and try again."
+    },
+    "authentication": {
+      "title": "Your session expired",
+      "message": "For your security, please sign in again to continue."
+    },
+    "authorization": {
+      "title": "You don't have access",
+      "message": "You don't have permission to do this. If you think this is a mistake, contact an admin."
+    },
+    "notFound": {
+      "title": "Not found",
+      "message": "This item was already removed or no longer exists. Try refreshing the page."
+    },
+    "conflict": {
+      "title": "That didn't go through",
+      "message": "This conflicts with something that already exists. Review your changes and try again."
+    },
+    "rateLimit": {
+      "title": "Too many attempts",
+      "message": "You've tried that a few times. Please wait a moment, then try again."
+    },
+    "network": {
+      "title": "Connection problem",
+      "message": "We couldn't reach the server. Check your internet connection and try again."
+    },
+    "server": {
+      "title": "Something went wrong on our end",
+      "message": "This is on us, not you. Please try again in a moment — we're on it."
+    },
+    "payment": {
+      "title": "Payment didn't complete",
+      "message": "Your payment couldn't be processed. No charge was made. Check your details and try again."
+    },
+    "upload": {
+      "title": "Upload didn't finish",
+      "message": "We couldn't upload that file. Try again, or choose a smaller file."
+    },
+    "unknown": {
+      "title": "Something went wrong",
+      "message": "That didn't work as expected. Please try again in a moment."
+    }
+  },
+  "errorsUi": {
+    "goHome": "Go home",
+    "notFound": {
+      "title": "Page not found",
+      "body": "The page you're looking for doesn't exist or has been moved."
+    },
+    "updating": {
+      "title": "Updating to the latest version…",
+      "body": "A new version of GeeksHub was just released. Reloading now."
+    },
+    "route": {
+      "title": "This {{name}} didn't load",
+      "body": "Something went wrong while loading this {{name}}. It's not your fault — try again, and if it keeps happening, head back home.",
+      "names": {
+        "page": "page",
+        "course": "course",
+        "admin area": "admin area",
+        "moderator area": "moderator area",
+        "sign-in page": "sign-in page"
+      }
+    },
+    "boundary": {
+      "title": "Something went wrong",
+      "body": "The app hit an unexpected problem — this is on us, not you. Try again, and if it keeps happening, please contact support."
+    }
+  },
+  "command": {
+    "placeholder": "Type a command or search...",
+    "empty": "No results found.",
+    "navigation": "Navigation",
+    "account": "Account",
+    "adminDashboard": "Admin Dashboard",
+    "moderatorDashboard": "Moderator Dashboard"
+  }
+}

@@ -14,6 +14,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Bot, MessageCircle, StickyNote, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { useState, useRef, forwardRef, useImperativeHandle } from "react";
+import { useTranslation } from "react-i18next";
 
 import { AssistantChat } from "./AssistantChat";
 import { NotesBoard } from "./NotesBoard";
@@ -37,12 +38,14 @@ interface AssistantPanelProps {
 
 const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(function AssistantPanel({
     fileId = "",
-    fileTitle = "this file",
+    fileTitle: fileTitleProp,
     selectedText = "",
     isOpen = true,
     onOpen,
     onClose,
 }, ref) {
+    const { t } = useTranslation();
+    const fileTitle = fileTitleProp || t("assistant.thisFile");
     // Without a subscription the panel is Notes-only: the AI chat isn't rendered at all.
     const hasAiAccess = useHasAiAccess();
     const [selectedTab, setActiveTab] = useState(hasAiAccess ? "chat" : "notes");
@@ -59,13 +62,14 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
     }));
 
     return (
-        <div className="relative h-full w-full overflow-hidden border-l border-border liquid-glass-heavy border-y-0 border-r-0">
+        <div className="relative h-full w-full overflow-hidden border-s border-border liquid-glass-heavy border-y-0 border-e-0">
             {!isOpen && (
                 <button
                     onClick={onOpen}
                     className="absolute inset-0 w-full flex flex-col items-center justify-center gap-3
                                bg-transparent hover:bg-foreground/5 transition-colors"
-                    title={hasAiAccess ? "Open AI Assistant" : "Open Notes"}
+                    title={hasAiAccess ? t("assistant.open") : t("assistant.openNotes")}
+                    aria-label={hasAiAccess ? t("assistant.open") : t("assistant.openNotes")}
                 >
                     <div className="flex h-8 w-8 items-center justify-center rounded-xl
                                     bg-blue-600
@@ -78,7 +82,7 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                         className="text-[11px] font-medium text-muted-foreground select-none uppercase tracking-widest"
                         style={{ writingMode: "vertical-rl" }}
                     >
-                        {hasAiAccess ? "AI Assistant" : "Notes"}
+                        {hasAiAccess ? t("assistant.title") : t("assistant.tabs.notes")}
                     </span>
                     <ChevronLeft className="h-4 w-4 text-muted-foreground" />
                 </button>
@@ -95,15 +99,15 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                                 <TabsTrigger value="chat"
                                     className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
                                 >
-                                    <MessageCircle className="h-3.5 w-3.5" />Chat
+                                    <MessageCircle className="h-3.5 w-3.5" />{t("assistant.tabs.chat")}
                                 </TabsTrigger>
                             )}
                             <TabsTrigger value="notes"
                                 className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
                             >
-                                <StickyNote className="h-3.5 w-3.5" />Notes
+                                <StickyNote className="h-3.5 w-3.5" />{t("assistant.tabs.notes")}
                                 {noteCount > 0 && (
-                                    <span className="ml-1 text-[10px] bg-yellow-400/80 text-yellow-900 rounded-full px-1.5 font-semibold">
+                                    <span className="ms-1 text-[10px] bg-yellow-400/80 text-yellow-900 rounded-full px-1.5 font-semibold">
                                         {noteCount}
                                     </span>
                                 )}
@@ -114,7 +118,8 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                             onClick={onClose}
                             className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl
                                        text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-all"
-                            title="Collapse assistant"
+                            title={t("assistant.collapse")}
+                            aria-label={t("assistant.collapse")}
                         >
                             <ChevronRight className="h-4 w-4" />
                         </button>
@@ -127,8 +132,8 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                                        text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors shrink-0"
                         >
                             <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-400" />
-                            <span className="flex-1">AI assistant for this file is available with Pro</span>
-                            <span className="font-medium text-blue-400">Learn more</span>
+                            <span className="flex-1">{t("assistant.upgrade.hint")}</span>
+                            <span className="font-medium text-blue-400">{t("assistant.upgrade.learnMore")}</span>
                         </button>
                     )}
 

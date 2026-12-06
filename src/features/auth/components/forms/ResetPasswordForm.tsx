@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,6 +22,7 @@ function readResetToken(searchParams: URLSearchParams): string {
 }
 
 export default function ResetPasswordForm() {
+    const { t } = useTranslation();
     const [searchParams] = useSearchParams();
     const token = readResetToken(searchParams);
 
@@ -43,10 +45,10 @@ export default function ResetPasswordForm() {
 
         const errors: { password?: string; confirmPassword?: string } = {};
         if (password.length < 8) {
-            errors.password = "Your password must be at least 8 characters.";
+            errors.password = t("auth.signUp.errors.passwordLength");
         }
         if (password !== confirmPassword) {
-            errors.confirmPassword = "Both passwords need to match. Re-enter them to be sure.";
+            errors.confirmPassword = t("auth.signUp.errors.passwordMatch");
         }
         if (Object.keys(errors).length > 0) {
             setFieldErrors(errors);
@@ -61,7 +63,7 @@ export default function ResetPasswordForm() {
             setSuccess(true);
         } catch (err) {
             const authErr = err as AuthError;
-            setError(authErr?.message || "We couldn't reset your password. The link may have expired — request a new one.");
+            setError(authErr?.message || t("auth.reset.failed"));
         } finally {
             setIsLoading(false);
         }
@@ -74,13 +76,13 @@ export default function ResetPasswordForm() {
                     <CheckCircle2 className="h-8 w-8" />
                 </div>
                 <div className="space-y-2">
-                    <h3 className="text-2xl font-semibold">Password Reset Complete</h3>
+                    <h3 className="text-2xl font-semibold">{t("auth.reset.doneTitle")}</h3>
                     <p className="text-muted-foreground text-sm max-w-[280px]">
-                        Your password has been updated. You can now sign in with your new password.
+                        {t("auth.reset.doneBody")}
                     </p>
                 </div>
                 <Button className="w-full mt-4" asChild>
-                    <Link to="/auth">Sign In</Link>
+                    <Link to="/auth">{t("auth.signIn.tab")}</Link>
                 </Button>
             </div>
         );
@@ -92,12 +94,12 @@ export default function ResetPasswordForm() {
                 <div className="p-3 bg-red-100 rounded-full w-fit mx-auto text-red-600">
                     <Lock className="h-6 w-6" />
                 </div>
-                <h3 className="text-2xl font-semibold">Link Expired</h3>
+                <h3 className="text-2xl font-semibold">{t("auth.reset.expiredTitle")}</h3>
                 <p className="text-muted-foreground text-base">
-                    This link has expired or is invalid. Request a new one from the sign-in page.
+                    {t("auth.reset.expiredBody")}
                 </p>
                 <Button variant="outline" asChild>
-                    <Link to="/auth">Back to Sign In</Link>
+                    <Link to="/auth">{t("auth.forgot.back")}</Link>
                 </Button>
             </div>
         );
@@ -106,20 +108,20 @@ export default function ResetPasswordForm() {
     return (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 animate-in fade-in duration-300 w-full max-w-sm mx-auto p-6 bg-card rounded-xl shadow-lg border">
             <div className="text-center mb-2">
-                <h2 className="text-3xl font-bold">Reset Password</h2>
-                <p className="text-base text-muted-foreground">Choose a strong password for your account</p>
+                <h2 className="text-3xl font-bold">{t("auth.reset.title")}</h2>
+                <p className="text-base text-muted-foreground">{t("auth.reset.subtitle")}</p>
             </div>
 
             <div className="space-y-4">
                 <div className="space-y-2">
-                    <Label htmlFor="password">New Password</Label>
+                    <Label htmlFor="password">{t("auth.reset.newPassword")}</Label>
                     <div className="relative">
                         <Input
                             id="password"
                             name="password"
                             type={showPassword ? "text" : "password"}
-                            placeholder="At least 8 characters"
-                            className="h-11 pr-10"
+                            placeholder={t("auth.fields.passwordNewPlaceholder")}
+                            className="h-11 pe-10"
                             required
                             autoFocus
                             disabled={isLoading}
@@ -129,9 +131,9 @@ export default function ResetPasswordForm() {
                         <button
                             type="button"
                             onClick={() => setShowPassword((prev) => !prev)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                            className="absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                             disabled={isLoading}
-                            aria-label={showPassword ? "Hide password" : "Show password"}
+                            aria-label={showPassword ? t("auth.fields.hidePassword") : t("auth.fields.showPassword")}
                         >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
@@ -139,14 +141,14 @@ export default function ResetPasswordForm() {
                     <FieldError id="reset-password-error">{fieldErrors.password}</FieldError>
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="confirmPassword">Confirm Password</Label>
+                    <Label htmlFor="confirmPassword">{t("auth.fields.confirmPassword")}</Label>
                     <div className="relative">
                         <Input
                             id="confirmPassword"
                             name="confirmPassword"
                             type={showConfirmPassword ? "text" : "password"}
-                            placeholder="Re-enter your password"
-                            className="h-11 pr-10"
+                            placeholder={t("auth.fields.confirmPasswordPlaceholder")}
+                            className="h-11 pe-10"
                             required
                             disabled={isLoading}
                             aria-invalid={!!fieldErrors.confirmPassword || undefined}
@@ -155,9 +157,9 @@ export default function ResetPasswordForm() {
                         <button
                             type="button"
                             onClick={() => setShowConfirmPassword((prev) => !prev)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                            className="absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                             disabled={isLoading}
-                            aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                            aria-label={showConfirmPassword ? t("auth.fields.hidePassword") : t("auth.fields.showPassword")}
                         >
                             {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
@@ -169,12 +171,12 @@ export default function ResetPasswordForm() {
             <FormErrorSummary message={error} autoFocus />
 
             <Button className="w-full mt-2" type="submit" disabled={isLoading}>
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Reset Password
+                {isLoading && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
+                {t("auth.reset.submit")}
             </Button>
 
             <Button variant="link" asChild className="text-xs text-muted-foreground">
-                <Link to="/auth">Back to Sign In</Link>
+                <Link to="/auth">{t("auth.forgot.back")}</Link>
             </Button>
         </form>
     );

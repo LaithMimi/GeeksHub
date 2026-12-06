@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { materialTypeLabel, semesterLabel, yearLabel } from "@/i18n/labels";
 import { Link, useSearchParams } from "react-router-dom";
 import { ChevronRight, FileText, FolderOpen, Plus, Sparkles, Loader2, AlertCircle, Star } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -27,6 +29,7 @@ const rankStyle = (index: number): string => {
 };
 
 export default function Courses() {
+    const { t } = useTranslation();
     const { user } = useAuth();
     const [searchParams] = useSearchParams();
     const initialCourseId = searchParams.get("course");
@@ -81,11 +84,11 @@ export default function Courses() {
     const { data: topContributors, isLoading: isLoadingContributors } = useTopContributors();
 
     // -- Derived Hierarchical Data --
-    const yearData = ACADEMIC_YEARS.map(y => ({ id: y.toString(), label: `Year ${y}` }));
+    const yearData = ACADEMIC_YEARS.map(y => ({ id: y.toString(), label: yearLabel(y) }));
 
     const coursesInYear = selections.year ? allMajorCourses?.filter(c => c.yearId === parseInt(selections.year)) : allMajorCourses;
 
-    const semesterData = Object.entries(SEMESTER_LABELS).map(([val, lbl]) => ({ id: val, label: lbl }));
+    const semesterData = Object.keys(SEMESTER_LABELS).map((val) => ({ id: val, label: semesterLabel(val) }));
 
     const filteredCourses = selections.semester ? coursesInYear?.filter(c => c.semester === parseInt(selections.semester)) : coursesInYear;
     const courseData = filteredCourses?.map(c => ({ id: c.id, label: `${c.code} - ${c.name}` }));
@@ -110,12 +113,12 @@ export default function Courses() {
     };
 
     const selectFields = [
-        { key: "major", label: "Major", data: majors?.map(m => ({ id: m.id, label: m.name })), loading: bgMajors, step: 0, placeholder: "Select Major" },
-        { key: "year", label: "Year", data: yearData, loading: bgMajorCourses && !!selections.major, step: 1, placeholder: "Select Year" },
-        { key: "semester", label: "Semester", data: semesterData, loading: bgMajorCourses && !!selections.major, step: 2, placeholder: "Select Semester" },
-        { key: "course", label: "Course", data: courseData, loading: bgMajorCourses && !!selections.major, step: 3, placeholder: "Select Course" },
-        { key: "lecturer", label: "Lecturer", data: lecturers?.map(l => ({ id: l.id, label: l.name })), loading: bgLecturers, step: 4, placeholder: "Select Lecturer" },
-        { key: "type", label: "Type", data: types?.map(t => ({ id: t.id, label: t.displayName })), loading: bgTypes, step: -1, placeholder: "Select Type" },
+        { key: "major", label: t("courses.filters.major"), data: majors?.map(m => ({ id: m.id, label: m.name })), loading: bgMajors, step: 0, placeholder: t("courses.filters.selectMajor") },
+        { key: "year", label: t("courses.filters.year"), data: yearData, loading: bgMajorCourses && !!selections.major, step: 1, placeholder: t("courses.filters.selectYear") },
+        { key: "semester", label: t("courses.filters.semester"), data: semesterData, loading: bgMajorCourses && !!selections.major, step: 2, placeholder: t("courses.filters.selectSemester") },
+        { key: "course", label: t("courses.filters.course"), data: courseData, loading: bgMajorCourses && !!selections.major, step: 3, placeholder: t("courses.filters.selectCourse") },
+        { key: "lecturer", label: t("courses.filters.lecturer"), data: lecturers?.map(l => ({ id: l.id, label: l.name })), loading: bgLecturers, step: 4, placeholder: t("courses.filters.selectLecturer") },
+        { key: "type", label: t("courses.filters.type"), data: types?.map(ty => ({ id: ty.id, label: materialTypeLabel(ty.displayName) })), loading: bgTypes, step: -1, placeholder: t("courses.filters.selectType") },
     ];
 
     return (
@@ -123,16 +126,16 @@ export default function Courses() {
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-[32px] font-display font-bold text-foreground tracking-[-0.03em]">Course Library</h1>
-                    <p className="text-muted-foreground mt-1 text-[14px]">Browse materials by hierarchy</p>
+                    <h1 className="text-[32px] font-display font-bold text-foreground tracking-[-0.03em]">{t("courses.title")}</h1>
+                    <p className="text-muted-foreground mt-1 text-[14px]">{t("courses.subtitle")}</p>
                 </div>
                 <button
                     onClick={() => setIsRequestOpen(true)}
                     className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-foreground text-[13px] font-display font-semibold hover:opacity-90 transition-all"
-                    aria-label="Request a new file upload"
+                    aria-label={t("courses.requestUploadAria")}
                 >
                     <Plus className="h-4 w-4" />
-                    Request File Add
+                    {t("courses.requestUpload")}
                 </button>
                 <RequestFileModal
                     open={isRequestOpen}
@@ -141,7 +144,7 @@ export default function Courses() {
                         major: selections.major,
                         course: selections.course,
                         lecturer: selections.lecturer,
-                        type: selections.type || types?.find(t => t.displayName === "Notes")?.id
+                        type: selections.type || types?.find(ty => ty.displayName === "Notes")?.id
                     }}
                 />
             </div>
@@ -151,7 +154,7 @@ export default function Courses() {
                 <div className="animate-fade-in">
                     <div className="flex items-center gap-2 mb-3">
                         <Star className="h-4 w-4 text-amber-400 fill-amber-400" />
-                        <h2 className="text-[14px] font-display font-semibold text-foreground/70">Pinned Courses</h2>
+                        <h2 className="text-[14px] font-display font-semibold text-foreground/70">{t("courses.pinned")}</h2>
                         <span className="text-[11px] text-muted-foreground/50">({pinnedCourses.length})</span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
@@ -168,20 +171,20 @@ export default function Courses() {
                                         type: ""
                                     });
                                 }}
-                                className={`group relative liquid-glass rounded-xl p-4 text-left hover:glow-blue transition-all duration-200 ${selections.course === course.id
+                                className={`group relative liquid-glass rounded-xl p-4 text-start hover:glow-blue transition-all duration-200 ${selections.course === course.id
                                     ? "bg-blue-500/[0.08]"
                                     : ""
                                     }`}
                             >
                                 {/* Color accent bar */}
-                                <div className={`absolute top-0 left-4 right-4 h-[2px] rounded-b bg-gradient-to-r ${course.color} opacity-60`} />
+                                <div className={`absolute top-0 start-4 end-4 h-[2px] rounded-b bg-gradient-to-r ${course.color} opacity-60`} />
 
                                 <div className="flex items-start justify-between">
                                     <div className="min-w-0 flex-1">
-                                        <p className="text-[13px] font-display font-bold text-foreground/90 truncate">
+                                        <p dir="ltr" className="text-[13px] font-display font-bold text-foreground/90 truncate text-start">
                                             {course.code}
                                         </p>
-                                        <p className="text-[12px] text-muted-foreground mt-0.5 truncate">
+                                        <p dir="auto" className="text-[12px] text-muted-foreground mt-0.5 truncate text-start">
                                             {course.name}
                                         </p>
                                         <p className="text-[11px] text-muted-foreground/50 mt-1">
@@ -193,15 +196,15 @@ export default function Courses() {
                                             e.stopPropagation();
                                             togglePin(course.id);
                                         }}
-                                        className="p-1 rounded-md text-amber-400 hover:text-amber-300 hover:bg-amber-400/10 transition-colors shrink-0 ml-2"
-                                        aria-label={`Unpin course ${course.code}`}
+                                        className="p-1 rounded-md text-amber-400 hover:text-amber-300 hover:bg-amber-400/10 transition-colors shrink-0 ms-2"
+                                        aria-label={t("courses.unpin", { code: course.code })}
                                     >
                                         <Star className="h-3.5 w-3.5 fill-current" />
                                     </button>
                                 </div>
 
                                 {/* Arrow indicator */}
-                                <div className={`absolute right-3 bottom-3 transition-opacity ${selections.course === course.id ? "opacity-100" : "opacity-0 group-hover:opacity-50"
+                                <div className={`absolute end-3 bottom-3 transition-opacity ${selections.course === course.id ? "opacity-100" : "opacity-0 group-hover:opacity-50"
                                     }`}>
                                     <ChevronRight className="h-3.5 w-3.5 text-blue-400" />
                                 </div>
@@ -255,10 +258,11 @@ export default function Courses() {
                         <div className="flex items-center gap-3">
                             <FolderOpen className="h-4.5 w-4.5 text-blue-400" />
                             <h3 className="text-[15px] font-display font-semibold text-foreground">
-                                {courseData?.find(c => c.id === selections.course)?.label || "Loading Course..."} / {types?.find(t => t.id === selections.type)?.displayName || "All"}
+                                <span dir="auto">{courseData?.find(c => c.id === selections.course)?.label || t("courses.loadingCourse")}</span> / {selections.type ? materialTypeLabel(types?.find(ty => ty.id === selections.type)?.displayName) : t("courses.allTypes")}
                             </h3>
                             <button
                                 onClick={() => togglePin(selections.course)}
+                                aria-label={isPinned(selections.course) ? t("courses.unpinShort") : t("courses.pin")}
                                 className={`p-1.5 rounded-md transition-colors ${isPinned(selections.course)
                                     ? "text-amber-400 hover:text-amber-300"
                                     : "text-muted-foreground/30 hover:text-amber-400"
@@ -268,7 +272,7 @@ export default function Courses() {
                             </button>
                         </div>
                         <span className="text-[12px] px-3 py-1 rounded-lg border border-border text-muted-foreground">
-                            {files?.length || 0} files found
+                            {t("courses.filesFound", { count: files?.length ?? 0 })}
                         </span>
                     </div>
 
@@ -287,10 +291,10 @@ export default function Courses() {
                     ) : isErrorFiles ? (
                         <div className="p-12 text-center">
                             <AlertCircle className="h-10 w-10 text-red-400 mx-auto mb-3" />
-                            <p className="font-display font-semibold text-foreground mb-1">Couldn't load materials right now</p>
-                            <p className="text-[13px] text-muted-foreground mb-4">Mind giving it another try?</p>
+                            <p className="font-display font-semibold text-foreground mb-1">{t("courses.loadError.title")}</p>
+                            <p className="text-[13px] text-muted-foreground mb-4">{t("courses.loadError.body")}</p>
                             <Button variant="link" onClick={() => window.location.reload()} className="text-blue-400">
-                                Refresh
+                                {t("common.refresh")}
                             </Button>
                         </div>
                     ) : files && files.length > 0 ? (
@@ -302,13 +306,13 @@ export default function Courses() {
                                             <FileText className="h-4.5 w-4.5 text-blue-400" />
                                         </div>
                                         <div>
-                                            <p className="font-medium text-[14px] text-foreground group-hover:text-blue-300 transition-colors">
+                                            <p dir="auto" className="font-medium text-[14px] text-foreground group-hover:text-blue-300 transition-colors text-start">
                                                 {file.title}
                                             </p>
                                             <div className="flex items-center gap-2 text-[12px] text-muted-foreground/70 mt-0.5">
-                                                <span>{types?.find(t => t.id === file.typeId)?.displayName || "Unknown type"}</span>
+                                                <span>{materialTypeLabel(types?.find(ty => ty.id === file.typeId)?.displayName)}</span>
                                                 <span>•</span>
-                                                <span>{lecturers?.find(l => l.id === file.lecturerId)?.name || "Unknown lecturer"}</span>
+                                                <span dir="auto">{lecturers?.find(l => l.id === file.lecturerId)?.name || t("course.list.unknownLecturer")}</span>
                                                 <span>•</span>
                                                 <span>{file.materialYear}</span>
                                                 {file.status === "rejected" && file.rejectionReason && (
@@ -321,8 +325,8 @@ export default function Courses() {
                                         to={`/courses/${file.courseId}/files/${file.id}`}
                                         className="flex items-center gap-1.5 px-4 py-2 rounded-xl gradient-bg text-[13px] text-foreground font-medium hover:opacity-90 transition-opacity"
                                     >
-                                        {file.status === "approved" ? "Open" : "View Details"}
-                                        <ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                                        {file.status === "approved" ? t("courses.open") : t("courses.viewDetails")}
+                                        <ChevronRight className="h-3.5 w-3.5" />
                                     </Link>
                                 </div>
                             ))}
@@ -330,15 +334,15 @@ export default function Courses() {
                     ) : (
                         <div className="p-12 text-center text-muted-foreground/50">
                             <FolderOpen className="h-10 w-10 mx-auto mb-3 opacity-40" />
-                            <p className="font-display font-semibold text-foreground/60 mb-2">We don't have materials for this yet</p>
+                            <p className="font-display font-semibold text-foreground/60 mb-2">{t("courses.empty.title")}</p>
                             <button onClick={() => setRequestFilesOpen(true)} className="text-blue-400 text-[13px] hover:underline">
-                                Want to request them?
+                                {t("courses.empty.request")}
                             </button>
                             <RequestFilesDialog
                                 open={requestFilesOpen}
                                 onOpenChange={setRequestFilesOpen}
                                 pending={requestMaterials.isPending}
-                                typeLabel={types?.find(t => t.id === selections.type)?.displayName ?? "materials"}
+                                typeLabel={selections.type ? materialTypeLabel(types?.find(ty => ty.id === selections.type)?.displayName) : t("course.list.materials.label")}
                                 onConfirm={() =>
                                     requestMaterials.mutate(
                                         { courseId: selections.course, typeId: selections.type || undefined },
@@ -355,7 +359,7 @@ export default function Courses() {
                     <div className="w-full max-w-lg">
                         <h3 className="text-[18px] font-display font-bold text-foreground mb-4 flex items-center gap-2">
                             <Sparkles className="h-5 w-5 text-blue-400" />
-                            Top Contributors
+                            {t("courses.topContributors")}
                         </h3>
                         {isLoadingContributors ? (
                             <div className="space-y-3">
@@ -365,7 +369,7 @@ export default function Courses() {
                             <div className="liquid-glass rounded-2xl divide-y divide-border overflow-hidden">
                                 {topContributors?.length === 0 ? (
                                     <p className="px-5 py-9 text-center text-[14px] text-muted-foreground/60">
-                                        No contributors yet.
+                                        {t("courses.noContributors")}
                                     </p>
                                 ) : topContributors?.map((c, i) => (
                                     <div key={c.id} className="px-5 py-4 flex items-center gap-3.5 hover:bg-foreground/5 transition-colors">
@@ -376,14 +380,14 @@ export default function Courses() {
                                             {c.avatar}
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <p className="text-[15px] font-semibold text-foreground truncate">{c.name}</p>
+                                            <p dir="auto" className="text-[15px] font-semibold text-foreground truncate text-start">{c.name}</p>
                                             <div className="mt-1">
                                                 <BadgeChip tier={c.badge} />
                                             </div>
                                         </div>
                                         <span className="text-[16px] font-display font-bold text-foreground shrink-0 tabular-nums">
                                             {c.points}
-                                            <span className="text-[11px] text-muted-foreground/60 font-normal ml-0.5">pts</span>
+                                            <span className="text-[11px] text-muted-foreground/60 font-normal ms-0.5">{t("courses.pts")}</span>
                                         </span>
                                     </div>
                                 ))}

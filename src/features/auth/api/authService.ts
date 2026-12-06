@@ -8,6 +8,8 @@ export type AuthError = {
     field?: string;
     /** field-name → message, for inline display beside the relevant input. */
     fieldErrors?: Record<string, string>;
+    /** Stable machine-readable reason, when the UI needs to branch on it. */
+    code?: "email_not_verified";
 };
 
 /** Shape returned by /signin after snake_case→camelCase conversion. */
@@ -107,9 +109,12 @@ export const authService = {
             });
             return { user: data.user };
         } catch (err: unknown) {
+            // /signin answers 403 only for "email not verified" (wrong
+            // credentials are 401), so the status alone identifies the case.
             if (err instanceof ApiError && err.status === 403) {
                 throw {
                     message: "Please check your email and verify your account before signing in.",
+                    code: "email_not_verified",
                 } satisfies AuthError;
             }
             throw {
@@ -159,6 +164,14 @@ export const authService = {
 
     requestPasswordReset: async (email: string): Promise<{ success: boolean; message?: string }> => {
         return await api<{ success: boolean; message?: string }>("/forgot-password", {
+            method: "POST",
+            body: JSON.stringify({ email }),
+        });
+    },
+
+    /** Always resolves the same way server-side (no account enumeration); throws only on network/429. */
+    resendVerification: async (email: string): Promise<{ message: string }> => {
+        return await api<{ message: string }>("/resend-verification", {
             method: "POST",
             body: JSON.stringify({ email }),
         });

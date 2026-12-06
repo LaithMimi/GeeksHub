@@ -9,6 +9,7 @@
 } from "@/components/ui/command"
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { useAuth } from "@/features/auth/context/AuthContext"
 import { useRecentFiles } from "@/features/files/hooks/useFiles"
 import {
@@ -24,6 +25,7 @@ import {
 } from "lucide-react"
 
 export function CommandPalette() {
+    const { t } = useTranslation()
     const [open, setOpen] = useState(false)
     const navigate = useNavigate()
     const { user, signOut } = useAuth()
@@ -48,43 +50,43 @@ export function CommandPalette() {
 
     return (
         <CommandDialog open={open} onOpenChange={setOpen}>
-            <CommandInput placeholder="Type a command or search..." />
+            <CommandInput placeholder={t("command.placeholder")} />
             <CommandList>
-                <CommandEmpty>No results found.</CommandEmpty>
+                <CommandEmpty>{t("command.empty")}</CommandEmpty>
 
-                <CommandGroup heading="Navigation">
+                <CommandGroup heading={t("command.navigation")}>
                     <CommandItem onSelect={() => runCommand(() => navigate("/"))}>
-                        <Home className="mr-2 h-4 w-4" />
-                        Dashboard
+                        <Home className="me-2 h-4 w-4" />
+                        {t("nav.dashboard")}
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/courses"))}>
-                        <BookOpen className="mr-2 h-4 w-4" />
-                        Courses
+                        <BookOpen className="me-2 h-4 w-4" />
+                        {t("nav.courses")}
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/recent"))}>
-                        <History className="mr-2 h-4 w-4" />
-                        Recent
+                        <History className="me-2 h-4 w-4" />
+                        {t("nav.recent")}
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/uploads"))}>
-                        <Upload className="mr-2 h-4 w-4" />
-                        Uploads
+                        <Upload className="me-2 h-4 w-4" />
+                        {t("nav.uploads")}
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/settings"))}>
-                        <Settings className="mr-2 h-4 w-4" />
-                        Settings
+                        <Settings className="me-2 h-4 w-4" />
+                        {t("shell.menu.settings")}
                     </CommandItem>
                 </CommandGroup>
 
                 {recentFiles && recentFiles.length > 0 && (
                     <>
                         <CommandSeparator />
-                        <CommandGroup heading="Recent Files">
+                        <CommandGroup heading={t("dashboard.recentFiles")}>
                             {recentFiles.slice(0, 3).map((file) => (
                                 <CommandItem
                                     key={file.id}
                                     onSelect={() => runCommand(() => navigate(`/courses/${file?.courseId || "unknown"}/files/${file.id}`))}
                                 >
-                                    <FileText className="mr-2 h-4 w-4" />
+                                    <FileText className="me-2 h-4 w-4" />
                                     <div className="flex flex-col">
                                         <span>{file.title}</span>
                                     </div>
@@ -96,22 +98,22 @@ export function CommandPalette() {
 
                 <CommandSeparator />
 
-                <CommandGroup heading="Account">
+                <CommandGroup heading={t("command.account")}>
                     {(user?.role === "ADMIN" || user?.role === "MODERATOR") && (
                         <CommandItem onSelect={() => runCommand(() => navigate("/admin"))}>
-                            <Shield className="mr-2 h-4 w-4" />
-                            Admin Dashboard
+                            <Shield className="me-2 h-4 w-4" />
+                            {t("command.adminDashboard")}
                         </CommandItem>
                     )}
                     {user?.role === "MODERATOR" && (
                         <CommandItem onSelect={() => runCommand(() => navigate("/moderator"))}>
-                            <ShieldCheck className="mr-2 h-4 w-4" />
-                            Moderator Dashboard
+                            <ShieldCheck className="me-2 h-4 w-4" />
+                            {t("command.moderatorDashboard")}
                         </CommandItem>
                     )}
                     <CommandItem onSelect={() => runCommand(() => signOut())}>
-                        <LogOut className="mr-2 h-4 w-4" />
-                        Sign Out
+                        <LogOut className="me-2 h-4 w-4" />
+                        {t("shell.menu.signOut")}
                     </CommandItem>
                 </CommandGroup>
 

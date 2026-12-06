@@ -2,6 +2,7 @@ import { AlertTriangle, RefreshCw, WifiOff, Lock, SearchX } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { normalizeError, type ErrorKind } from "@/lib/errors";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 interface PageErrorStateProps {
     /** The raw error — normalized internally into safe, friendly copy. */
@@ -38,6 +39,7 @@ const ICONS: Record<ErrorKind, LucideIcon> = {
  * is transient. Announced to assistive tech via `role="alert"`.
  */
 export function PageErrorState({ error, title, message, onRetry, retryLabel, className }: PageErrorStateProps) {
+    const { t } = useTranslation();
     const n = normalizeError(error);
     const Icon = ICONS[n.kind];
     const showRetry = !!onRetry && (n.retryable || !error);
@@ -61,7 +63,7 @@ export function PageErrorState({ error, title, message, onRetry, retryLabel, cla
                     className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl gradient-bg text-foreground text-[13px] font-medium hover:opacity-90 transition-opacity"
                 >
                     <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                    {retryLabel ?? "Try again"}
+                    {retryLabel ?? t("common.tryAgain")}
                 </button>
             )}
         </div>

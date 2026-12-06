@@ -3,6 +3,7 @@ import {
     DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 interface RequestFilesDialogProps {
     open: boolean;
@@ -19,20 +20,20 @@ interface RequestFilesDialogProps {
 export function RequestFilesDialog({
     open, onOpenChange, onConfirm, pending, typeLabel,
 }: RequestFilesDialogProps) {
+    const { t } = useTranslation();
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Request {typeLabel}?</DialogTitle>
+                    <DialogTitle>{t("course.request.title", { type: typeLabel })}</DialogTitle>
                     <DialogDescription>
-                        We'll notify students in this course's year to upload {typeLabel}.
-                        Anyone who uploads earns bonus XP once it's approved.
+                        {t("course.request.body", { type: typeLabel })}
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                    <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+                    <Button variant="outline" onClick={() => onOpenChange(false)}>{t("common.cancel")}</Button>
                     <Button onClick={onConfirm} disabled={pending}>
-                        {pending ? "Sending…" : "Yes, request"}
+                        {pending ? t("common.sending") : t("course.request.confirm")}
                     </Button>
                 </DialogFooter>
             </DialogContent>

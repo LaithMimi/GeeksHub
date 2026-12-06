@@ -647,6 +647,21 @@ def delete_course(
     return Response(status_code=204)
 
 
+@router.get("/courses/unstaffed")
+def list_unstaffed_courses(
+    session: Session = Depends(get_session),
+    mod: User = Depends(get_admin_user),
+):
+    """Courses with no assigned lecturer. Students can't upload to these (the
+    upload form requires a lecturer), so the admin UI flags them."""
+    has_lecturer = select(CourseLecturer.course_id).where(CourseLecturer.course_id == Course.id).exists()
+    rows = session.exec(
+        select(Course).where(~has_lecturer).order_by(Course.year_id, Course.semester, Course.code)
+    ).all()
+    return [{"id": c.id, "code": c.code, "name": c.name, "major_id": c.major_id,
+             "year_id": c.year_id, "semester": c.semester} for c in rows]
+
+
 @router.get("/courses/{course_id}/lecturers")
 def list_course_lecturers(
     course_id: UUID,

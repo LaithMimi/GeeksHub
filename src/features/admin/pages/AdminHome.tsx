@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
-import { ClipboardList, ArrowRight, LayoutDashboard } from "lucide-react";
+import { ClipboardList, ArrowRight, LayoutDashboard, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRequestStats } from "@/features/files/hooks/useRequests";
+import { useUnstaffedCourses } from "@/features/directory/hooks/useDirectory";
 
 export default function AdminHome() {
     const { data: stats, isLoading, error } = useRequestStats();
+    const { data: unstaffed = [] } = useUnstaffedCourses();
 
     return (
         <div className="animate-fade-in max-w-3xl mx-auto pb-20">
@@ -21,6 +23,37 @@ export default function AdminHome() {
                     Manage file requests and monitor moderation activity.
                 </p>
             </div>
+
+            {/* Needs attention: courses with no lecturer can't receive uploads */}
+            {unstaffed.length > 0 && (
+                <div
+                    role="alert"
+                    className="mb-6 rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-4"
+                >
+                    <div className="flex items-start gap-3">
+                        <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+                        <div className="flex-1 min-w-0">
+                            <p className="text-[14px] font-semibold text-foreground">
+                                {unstaffed.length} {unstaffed.length === 1 ? "course needs" : "courses need"} a lecturer
+                            </p>
+                            <p className="text-[12px] text-muted-foreground mb-2">
+                                Students can't upload files to these until a lecturer is assigned.
+                            </p>
+                            <ul className="text-[12px] text-muted-foreground space-y-0.5">
+                                {unstaffed.slice(0, 5).map((c) => (
+                                    <li key={c.id}>
+                                        <span className="text-foreground">{c.name}</span> · {c.code}
+                                    </li>
+                                ))}
+                                {unstaffed.length > 5 && <li>and {unstaffed.length - 5} more…</li>}
+                            </ul>
+                        </div>
+                        <Button asChild size="sm" variant="outline" className="shrink-0">
+                            <Link to="/admin/courses">Assign lecturers</Link>
+                        </Button>
+                    </div>
+                </div>
+            )}
 
             {/* KPI Card */}
             <div className="mb-6">
@@ -51,11 +84,11 @@ export default function AdminHome() {
                         <ClipboardList className="h-4 w-4" />
                         Start Reviewing
                         {stats?.pending ? (
-                            <span className="ml-1 bg-foreground/20 px-2 py-0.5 rounded-full text-xs">
+                            <span className="ms-1 bg-foreground/20 px-2 py-0.5 rounded-full text-xs">
                                 {stats.pending}
                             </span>
                         ) : null}
-                        <ArrowRight className="h-4 w-4 ml-1" />
+                        <ArrowRight className="h-4 w-4 ms-1" />
                     </Link>
                 </Button>
             </div>

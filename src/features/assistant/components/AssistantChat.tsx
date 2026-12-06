@@ -14,18 +14,17 @@ import { ApiError } from "@/lib/apiClient";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import type { AssistantMessage } from "@/features/assistant/api/assistantService";
 import { makeWelcome } from "./NotesBoard";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 
-const SUGGESTED_PROMPTS = [
-    "Summarize the key concepts",
-    "Quiz me on this material",
-    "Explain the hardest topic here",
-    "What are the main takeaways?",
-];
+const SUGGESTED_PROMPT_KEYS = ["summarize", "quiz", "explainHardest", "takeaways"] as const;
+
+const explainThis = (text: string) => i18n.t("assistant.chat.explainThis", { text });
 
 function RichContent({ content }: { content: string }) {
     const parts = content.split(/(\*\*[^*]+\*\*)/g);
     return (
-        <p className="whitespace-pre-wrap leading-relaxed">
+        <p className="whitespace-pre-wrap leading-relaxed" dir="auto">
             {parts.map((part, i) =>
                 part.startsWith("**") && part.endsWith("**")
                     ? <strong key={i}>{part.slice(2, -2)}</strong>
@@ -36,6 +35,7 @@ function RichContent({ content }: { content: string }) {
 }
 
 function CopyButton({ text }: { text: string }) {
+    const { t } = useTranslation();
     const [copied, setCopied] = useState(false);
     async function handleCopy() {
         await navigator.clipboard.writeText(text);
@@ -47,8 +47,8 @@ function CopyButton({ text }: { text: string }) {
             className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors"
         >
             {copied
-                ? <><CheckCircle className="h-3 w-3 text-emerald-400" />Copied</>
-                : <><Copy className="h-3 w-3" />Copy</>
+                ? <><CheckCircle className="h-3 w-3 text-emerald-400" />{t("assistant.chat.copied")}</>
+                : <><Copy className="h-3 w-3" />{t("assistant.chat.copy")}</>
             }
         </button>
     );
@@ -62,6 +62,7 @@ interface AssistantChatProps {
 }
 
 export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: AssistantChatProps) {
+    const { t } = useTranslation();
     const [messages, setMessages] = useState<AssistantMessage[]>(() => {
         try {
             const saved = localStorage.getItem(`geekshub_chat_${fileId}`);
@@ -117,7 +118,7 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
 
     useEffect(() => {
         if (!selectedText) return;
-        setInputValue(`Explain this: "${selectedText}"`);
+        setInputValue(explainThis(selectedText));
     }, [selectedText]);
 
     function clearChat() {
@@ -150,7 +151,7 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
             }
             setMessages(prev => [...prev, {
                 id: (Date.now() + 1).toString(), role: "assistant",
-                content: "Something went wrong. Please try again.", timestamp: new Date(),
+                content: t("assistant.chat.error"), timestamp: new Date(),
             }]);
         } finally {
             setIsTyping(false);
@@ -168,7 +169,7 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
                     <button onClick={clearChat}
                         className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors uppercase tracking-wider"
                     >
-                        <Trash2 className="h-3 w-3" />Clear
+                        <Trash2 className="h-3 w-3" />{t("common.clear")}
                     </button>
                 </div>
             )}
@@ -188,31 +189,31 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
                                     <div className="flex items-center gap-2 mb-1">
                                         <span className="font-semibold text-[13px] text-foreground/90">GeeksHub AI</span>
                                         <Badge variant="secondary" className="text-[10px] px-1.5 py-0 bg-blue-500/20 text-blue-300 border-none">
-                                            <Sparkles className="h-3 w-3 mr-1" />AI
+                                            <Sparkles className="h-3 w-3 me-1" />AI
                                         </Badge>
                                     </div>
                                 )}
 
                                 <div className={`${msg.role === "user"
-                                    ? "bg-blue-600 text-foreground rounded-2xl rounded-tr-sm ml-auto shadow-lg shadow-blue-500/20"
-                                    : "bg-foreground/5 border border-border text-foreground/90 rounded-2xl rounded-tl-sm"
+                                    ? "bg-blue-600 text-foreground rounded-2xl rounded-se-sm ms-auto shadow-lg shadow-blue-500/20"
+                                    : "bg-foreground/5 border border-border text-foreground/90 rounded-2xl rounded-ss-sm"
                                     } p-4 text-[13px] leading-relaxed backdrop-blur-sm`}
                                 >
                                     <RichContent content={msg.content} />
                                 </div>
 
                                 {msg.role === "assistant" && msg.id !== "1" && (
-                                    <div className="flex items-center gap-3 pl-1 mt-1">
+                                    <div className="flex items-center gap-3 ps-1 mt-1">
                                         <CopyButton text={msg.content} />
                                         <button onClick={() => pinToNotes(msg.content)}
                                             className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors"
                                         >
-                                            <BookOpen className="h-3 w-3" />Pin to notes
+                                            <BookOpen className="h-3 w-3" />{t("assistant.chat.pinToNotes")}
                                         </button>
                                         {msg.agentAction === "tool_used" && (
-                                            <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground/50 ml-auto">
+                                            <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground/50 ms-auto">
                                                 <Search className="h-2.5 w-2.5" />
-                                                searched course files
+                                                {t("assistant.chat.searchedFiles")}
                                             </span>
                                         )}
                                     </div>
@@ -229,7 +230,7 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
 
                     {showChips && (
                         <div className="flex flex-wrap gap-2 pt-2 pb-1">
-                            {SUGGESTED_PROMPTS.map((p) => (
+                            {SUGGESTED_PROMPT_KEYS.map((k) => t(`assistant.chat.prompts.${k}`)).map((p) => (
                                 <button key={p} onClick={() => sendMsg(p)}
                                     className="text-[11px] px-3.5 py-1.5 rounded-full border border-border/50 bg-foreground/5 hover:bg-foreground/10 hover:border-border/80 text-foreground/60 hover:text-foreground transition-all"
                                 >{p}</button>
@@ -242,7 +243,7 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
                             <div className="shrink-0 w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center">
                                 <Bot className="h-4 w-4 text-foreground" />
                             </div>
-                            <div className="bg-foreground/5 border border-border rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5">
+                            <div className="bg-foreground/5 border border-border rounded-2xl rounded-ss-sm px-4 py-3 flex items-center gap-1.5">
                                 <span className="w-2 h-2 rounded-full bg-foreground/30 animate-bounce [animation-delay:0ms]" />
                                 <span className="w-2 h-2 rounded-full bg-foreground/30 animate-bounce [animation-delay:150ms]" />
                                 <span className="w-2 h-2 rounded-full bg-foreground/30 animate-bounce [animation-delay:300ms]" />
@@ -257,9 +258,9 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
             <div className="p-4 border-t border-border bg-foreground/5 shrink-0">
                 <div className="relative">
                     <Textarea
-                        placeholder="Ask about this file..."
+                        placeholder={t("assistant.chat.placeholder")}
                         maxLength={2000}
-                        className="min-h-[80px] resize-none pr-14 bg-foreground/5 border border-border
+                        className="min-h-[80px] resize-none pe-14 bg-foreground/5 border border-border
                                    focus-visible:ring-1 focus-visible:ring-blue-500/50
                                    rounded-2xl text-[13px] text-foreground placeholder:text-muted-foreground/50 transition-all"
                         value={inputValue}
@@ -269,7 +270,8 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
                     />
                     <Button
                         size="icon"
-                        className="absolute right-2.5 bottom-2.5 h-9 w-9 rounded-xl
+                        aria-label={t("assistant.chat.send")}
+                        className="absolute end-2.5 bottom-2.5 h-9 w-9 rounded-xl
                                    bg-blue-600
                                    hover:opacity-90 shadow-md shadow-blue-500/20 transition-all disabled:opacity-50"
                         onClick={() => sendMsg()}
@@ -284,7 +286,7 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
                 <div className="flex items-center justify-center gap-2 mt-3 text-muted-foreground/50">
                     <FileText className="h-3.5 w-3.5" />
                     <p className="text-[11px] truncate uppercase tracking-widest font-medium">
-                        Answering from <span className="font-bold text-muted-foreground">{fileTitle}</span>
+                        {t("assistant.chat.answeringFrom")} <span className="font-bold text-muted-foreground" dir="auto">{fileTitle}</span>
                     </p>
                 </div>
             </div>
@@ -292,7 +294,7 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
             <SelectionPopup
                 containerRef={containerRef}
                 onPinToNotes={pinToNotes}
-                onAskAI={(text) => setInputValue(`Explain this: "${text}"`)}
+                onAskAI={(text) => setInputValue(explainThis(text))}
             />
         </div>
     );

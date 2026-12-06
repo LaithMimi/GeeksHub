@@ -25,12 +25,14 @@ import type { FeedbackCategory } from "@/types/domain";
 import { useSubmitFeedback } from "@/features/feedback/hooks/useFeedback";
 import { sanitizePagePath } from "@/features/feedback/utils";
 import { ScoreSelector } from "./ScoreSelector";
+import { useTranslation } from "react-i18next";
 
-const CATEGORIES: { value: FeedbackCategory; label: string; hint: string; icon: React.ElementType }[] = [
-    { value: "idea", label: "Idea", hint: "A suggestion or feature request.", icon: Lightbulb },
-    { value: "bug", label: "Bug", hint: "Something is broken or not working.", icon: Bug },
-    { value: "praise", label: "Praise", hint: "Something you love about GeeksHub.", icon: Heart },
-    { value: "other", label: "Other", hint: "Anything else on your mind.", icon: MoreHorizontal },
+// Category values are sent to the server; labels are translated at render time.
+const CATEGORIES: { value: FeedbackCategory; icon: React.ElementType }[] = [
+    { value: "idea", icon: Lightbulb },
+    { value: "bug", icon: Bug },
+    { value: "praise", icon: Heart },
+    { value: "other", icon: MoreHorizontal },
 ];
 
 export function FeedbackDialog({
@@ -40,6 +42,7 @@ export function FeedbackDialog({
     open: boolean;
     onOpenChange: (open: boolean) => void;
 }) {
+    const { t } = useTranslation();
     const location = useLocation();
     const submit = useSubmitFeedback();
 
@@ -117,15 +120,15 @@ export function FeedbackDialog({
             <DialogContent className="sm:max-w-[480px]">
                 <form onSubmit={handleSubmit}>
                     <DialogHeader>
-                        <DialogTitle>Send feedback</DialogTitle>
+                        <DialogTitle>{t("feedback.form.title")}</DialogTitle>
                         <DialogDescription>
-                            Tell us what's working, what's not, or what you'd love to see.
+                            {t("feedback.form.description")}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                         {/* Category */}
                         <div className="grid gap-2">
-                            <Label id="feedback-category-label">Category</Label>
+                            <Label id="feedback-category-label">{t("feedback.form.category")}</Label>
                             <div
                                 role="radiogroup"
                                 aria-labelledby="feedback-category-label"
@@ -145,7 +148,7 @@ export function FeedbackDialog({
                                             onClick={() => setCategory(c.value)}
                                             onKeyDown={(e) => handleRadioKeyDown(e, index)}
                                             className={cn(
-                                                "flex items-center gap-3 rounded-xl border p-3 text-left transition-all",
+                                                "flex items-center gap-3 rounded-xl border p-3 text-start transition-all",
                                                 "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40",
                                                 selected
                                                     ? "border-blue-500/50 bg-blue-500/10 ring-1 ring-blue-500/30"
@@ -162,10 +165,10 @@ export function FeedbackDialog({
                                             </span>
                                             <span className="min-w-0 flex-1">
                                                 <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-                                                    {c.label}
+                                                    {t(`feedback.categories.${c.value}.label`)}
                                                     {selected && <Check className="h-3.5 w-3.5 text-blue-500" />}
                                                 </span>
-                                                <span className="block text-xs text-muted-foreground">{c.hint}</span>
+                                                <span className="block text-xs text-muted-foreground">{t(`feedback.categories.${c.value}.hint`)}</span>
                                             </span>
                                         </button>
                                     );
@@ -176,8 +179,8 @@ export function FeedbackDialog({
                         {/* NPS score (optional) */}
                         <div className="grid gap-2">
                             <Label id="feedback-score-label">
-                                How likely are you to recommend GeeksHub?{" "}
-                                <span className="text-muted-foreground">(optional)</span>
+                                {t("feedback.form.scoreLabel")}{" "}
+                                <span className="text-muted-foreground">{t("feedback.optional")}</span>
                             </Label>
                             <ScoreSelector value={score} onChange={setScore} labelledBy="feedback-score-label" />
                         </div>
@@ -185,11 +188,11 @@ export function FeedbackDialog({
                         {/* Comment */}
                         <div className="grid gap-2">
                             <Label htmlFor="feedback-comment">
-                                Comment <span className="text-muted-foreground">(optional)</span>
+                                {t("feedback.form.comment")} <span className="text-muted-foreground">{t("feedback.optional")}</span>
                             </Label>
                             <Textarea
                                 id="feedback-comment"
-                                placeholder="Share the details..."
+                                placeholder={t("feedback.form.commentPlaceholder")}
                                 value={comment}
                                 onChange={(e) => setComment(e.target.value)}
                                 rows={3}
@@ -198,10 +201,10 @@ export function FeedbackDialog({
                     </div>
                     <DialogFooter>
                         <Button type="button" variant="outline" onClick={() => handleOpenChange(false)} disabled={submit.isPending}>
-                            Cancel
+                            {t("common.cancel")}
                         </Button>
                         <Button type="submit" disabled={!canSubmit || submit.isPending}>
-                            {submit.isPending ? "Sending..." : "Send feedback"}
+                            {submit.isPending ? t("common.sending") : t("feedback.form.submit")}
                         </Button>
                     </DialogFooter>
                 </form>

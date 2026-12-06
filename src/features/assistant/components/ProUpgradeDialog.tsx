@@ -8,12 +8,13 @@ import {
     Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 const FEATURES = [
-    { icon: MessageCircle, title: "Chat with any file", text: "Ask questions and get answers grounded in the material you're reading." },
-    { icon: TextSelect, title: "Explain a selection", text: "Highlight a passage and ask the AI to break it down." },
-    { icon: Bot, title: "Course-aware answers", text: "It searches across your course's materials, not just the open file." },
-];
+    { icon: MessageCircle, key: "chat" },
+    { icon: TextSelect, key: "explain" },
+    { icon: Bot, key: "course" },
+] as const;
 
 interface ProUpgradeDialogProps {
     open: boolean;
@@ -21,39 +22,40 @@ interface ProUpgradeDialogProps {
 }
 
 export function ProUpgradeDialog({ open, onOpenChange }: ProUpgradeDialogProps) {
+    const { t } = useTranslation();
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <Sparkles className="h-4 w-4 text-blue-400" />
-                        Unlock the AI study assistant
+                        {t("assistant.upgrade.title")}
                     </DialogTitle>
                     <DialogDescription>
-                        Pro adds an AI assistant next to every course file.
+                        {t("assistant.upgrade.description")}
                     </DialogDescription>
                 </DialogHeader>
 
                 <ul className="space-y-3 py-1">
-                    {FEATURES.map(({ icon: Icon, title, text }) => (
-                        <li key={title} className="flex gap-3">
+                    {FEATURES.map(({ icon: Icon, key }) => (
+                        <li key={key} className="flex gap-3">
                             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/15">
                                 <Icon className="h-4 w-4 text-blue-400" />
                             </span>
                             <div>
-                                <p className="text-[13px] font-medium text-foreground">{title}</p>
-                                <p className="text-[12px] text-muted-foreground leading-relaxed">{text}</p>
+                                <p className="text-[13px] font-medium text-foreground">{t(`assistant.upgrade.features.${key}.title`)}</p>
+                                <p className="text-[12px] text-muted-foreground leading-relaxed">{t(`assistant.upgrade.features.${key}.text`)}</p>
                             </div>
                         </li>
                     ))}
                 </ul>
 
                 <p className="rounded-lg border border-border bg-foreground/5 p-3 text-[12px] text-muted-foreground">
-                    Online payments are coming soon. Until then, ask a moderator to enable Pro on your account.
+                    {t("assistant.upgrade.payments")}
                 </p>
 
                 <DialogFooter>
-                    <Button onClick={() => onOpenChange(false)}>Got it</Button>
+                    <Button onClick={() => onOpenChange(false)}>{t("assistant.upgrade.gotIt")}</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

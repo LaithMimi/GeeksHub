@@ -24,6 +24,7 @@ import { useAuth } from "@/features/auth/context/AuthContext";
 import { useSubmitFeedback } from "@/features/feedback/hooks/useFeedback";
 import { sanitizePagePath } from "@/features/feedback/utils";
 import { ScoreSelector } from "./ScoreSelector";
+import { useTranslation } from "react-i18next";
 
 const COOLDOWN_DAYS = 30;
 // Give a new session a moment before interrupting.
@@ -55,6 +56,7 @@ const stamp = (key: string) => {
 };
 
 export function NpsPrompt() {
+    const { t } = useTranslation();
     const location = useLocation();
     const { user } = useAuth();
     const submit = useSubmitFeedback();
@@ -65,7 +67,7 @@ export function NpsPrompt() {
 
     React.useEffect(() => {
         if (!userId) return;
-        const t = setTimeout(() => {
+        const timer = setTimeout(() => {
             // Checked inside the timeout so an answer in another tab during the
             // delay still suppresses the prompt.
             if (shouldShow(userId)) {
@@ -73,7 +75,7 @@ export function NpsPrompt() {
                 setOpen(true);
             }
         }, INITIAL_DELAY_MS);
-        return () => clearTimeout(t);
+        return () => clearTimeout(timer);
     }, [userId]);
 
     const close = () => setOpen(false);
@@ -101,9 +103,9 @@ export function NpsPrompt() {
         <Dialog open={open} onOpenChange={(next) => !next && close()}>
             <DialogContent className="sm:max-w-[420px]">
                 <DialogHeader>
-                    <DialogTitle>Quick question</DialogTitle>
+                    <DialogTitle>{t("feedback.nps.title")}</DialogTitle>
                     <DialogDescription id="nps-prompt-question">
-                        How likely are you to recommend GeeksHub to a friend or classmate?
+                        {t("feedback.nps.question")}
                     </DialogDescription>
                 </DialogHeader>
                 <div className="grid gap-4 py-2">
@@ -111,11 +113,11 @@ export function NpsPrompt() {
                     {score !== null && (
                         <div className="grid gap-2">
                             <Label htmlFor="nps-comment">
-                                What's the main reason? <span className="text-muted-foreground">(optional)</span>
+                                {t("feedback.nps.reason")} <span className="text-muted-foreground">{t("feedback.optional")}</span>
                             </Label>
                             <Textarea
                                 id="nps-comment"
-                                placeholder="Tell us more..."
+                                placeholder={t("feedback.nps.placeholder")}
                                 value={comment}
                                 onChange={(e) => setComment(e.target.value)}
                                 rows={2}
@@ -125,10 +127,10 @@ export function NpsPrompt() {
                 </div>
                 <DialogFooter>
                     <Button type="button" variant="ghost" onClick={close} disabled={submit.isPending}>
-                        Maybe later
+                        {t("feedback.nps.later")}
                     </Button>
                     <Button type="button" onClick={handleSubmit} disabled={score === null || submit.isPending}>
-                        {submit.isPending ? "Sending..." : "Submit"}
+                        {submit.isPending ? t("common.sending") : t("feedback.nps.submit")}
                     </Button>
                 </DialogFooter>
             </DialogContent>

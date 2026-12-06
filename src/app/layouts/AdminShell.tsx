@@ -40,12 +40,6 @@ import { useFeedbackWidget } from "@/features/feedback/context/FeedbackContext";
 
 // -- Static config -------------------------------------------------------------
 
-const languages = [
-    { code: "en", name: "English", dir: "ltr" },
-    { code: "ar", name: "???????", dir: "rtl" },
-    { code: "he", name: "?????", dir: "rtl" },
-];
-
 const adminNavItems = [
     { label: "Overview", icon: Home, href: "/admin" },
     { label: "Queue", icon: ClipboardList, href: "/admin/requests" },
@@ -89,7 +83,7 @@ const AdminBreadcrumbs = () => {
                 </BreadcrumbItem>
 
                 {pathnames.length > 0 && (
-                    <BreadcrumbSeparator className="text-muted-foreground/30 rtl:rotate-180" />
+                    <BreadcrumbSeparator className="text-muted-foreground/30" />
                 )}
 
                 {pathnames.map((value, index) => {
@@ -119,7 +113,7 @@ const AdminBreadcrumbs = () => {
                                 )}
                             </BreadcrumbItem>
                             {!isLast && (
-                                <BreadcrumbSeparator className="text-muted-foreground/30 rtl:rotate-180" />
+                                <BreadcrumbSeparator className="text-muted-foreground/30" />
                             )}
                         </div>
                     );
@@ -160,7 +154,7 @@ function AdminGlassSidebar({
         <TooltipProvider delayDuration={0}>
             <aside
                 className={`
-                    h-full overflow-y-auto liquid-glass-heavy flex flex-col border-r border-border
+                    h-full overflow-y-auto liquid-glass-heavy flex flex-col border-e border-border
                     relative z-20 transition-[width,background-color] duration-300 ease-in-out
                     ${collapsed ? "w-[68px]" : "w-[260px]"}
                 `}
@@ -195,14 +189,14 @@ function AdminGlassSidebar({
                                 className="relative hover:scale-105 transition-transform"
                             >
                                 <BrandLogo className="w-8 h-8 glow-blue-soft" />
-                                <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 border border-[hsl(225,30%,5%)]" />
+                                <div className="absolute -bottom-0.5 -end-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 border border-[hsl(225,30%,5%)]" />
                             </Link>
                         )}
 
                         {!collapsed && (
                             <button
                                 onClick={onToggle}
-                                className="w-11 h-11 rounded-lg flex items-center justify-center text-muted-foreground/50 hover:text-foreground/70 hover:bg-foreground/5 transition-colors -mr-2"
+                                className="w-11 h-11 rounded-lg flex items-center justify-center text-muted-foreground/50 hover:text-foreground/70 hover:bg-foreground/5 transition-colors -me-2"
                                 aria-label="Close sidebar"
                             >
                                 <PanelLeftClose className="h-5 w-5" />
@@ -384,7 +378,7 @@ function AdminGlassSidebar({
                                         {initials}
                                     </div>
                                     {!collapsed && (
-                                        <div className="flex-1 min-w-0 text-left">
+                                        <div className="flex-1 min-w-0 text-start">
                                             <p className="text-[13px] font-medium text-foreground truncate">
                                                 {user?.displayName ?? "Admin"}
                                             </p>
@@ -414,7 +408,7 @@ function AdminGlassSidebar({
                                         to="/settings"
                                         className="cursor-pointer w-full"
                                     >
-                                        <Settings className="mr-2 h-4 w-4" />
+                                        <Settings className="me-2 h-4 w-4" />
                                         <span>Settings</span>
                                     </Link>
                                 </DropdownMenuItem>
@@ -422,7 +416,7 @@ function AdminGlassSidebar({
                                     className="cursor-pointer"
                                     onSelect={() => openFeedbackForm()}
                                 >
-                                    <MessageSquare className="mr-2 h-4 w-4" />
+                                    <MessageSquare className="me-2 h-4 w-4" />
                                     <span>Send feedback</span>
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
@@ -468,21 +462,11 @@ export default function AdminShell() {
         return () => document.removeEventListener("keydown", handleKey);
     }, []);
 
-    // Language / RTL � same logic as AppShell
-    useEffect(() => {
-        const savedLang = localStorage.getItem("language") || "en";
-        const lang = languages.find((l) => l.code === savedLang);
-        if (lang) {
-            document.documentElement.lang = lang.code;
-            document.documentElement.dir = lang.dir;
-        }
-    }, []);
-
     return (
         <div className="flex h-screen overflow-hidden relative">
             <a
                 href="#admin-main-content"
-                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-foreground focus:rounded-lg focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white"
+                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:start-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-foreground focus:rounded-lg focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white"
             >
                 Skip to main content
             </a>
@@ -503,7 +487,7 @@ export default function AdminShell() {
                         <Sheet>
                             <SheetTrigger asChild>
                                 <button
-                                    className="w-11 h-11 flex items-center justify-center rounded-lg text-muted-foreground hover:bg-foreground/5 hover:text-foreground transition-all -ml-2"
+                                    className="w-11 h-11 flex items-center justify-center rounded-lg text-muted-foreground hover:bg-foreground/5 hover:text-foreground transition-all -ms-2"
                                     aria-label="Open admin menu"
                                 >
                                     <Menu className="h-5 w-5" />
@@ -511,7 +495,7 @@ export default function AdminShell() {
                             </SheetTrigger>
                             <SheetContent
                                 side="left"
-                                className="w-[260px] p-0 border-r border-border liquid-glass-heavy text-foreground"
+                                className="w-[260px] p-0 border-e border-border liquid-glass-heavy text-foreground"
                             >
                                 <SheetTitle className="sr-only">
                                     Admin Navigation

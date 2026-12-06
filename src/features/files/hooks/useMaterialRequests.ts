@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ApiError } from "@/lib/apiClient";
+import i18n from "@/i18n";
 import { requestMaterials } from "@/features/files/api/materialRequestService";
 
 /**
@@ -13,13 +14,13 @@ export const useRequestMaterials = () =>
             requestMaterials(courseId, typeId),
         onSuccess: (res) => {
             if (res.alreadyRequested) {
-                toast.info("Already requested — students have been notified.");
+                toast.info(i18n.t("course.request.already"));
             } else if (res.notified > 0) {
-                toast.success(`Request sent! Notified ${res.notified} student${res.notified === 1 ? "" : "s"}.`);
+                toast.success(i18n.t("course.request.sent", { count: res.notified }));
             } else {
-                toast.success("Request noted. We'll alert students as they opt in.");
+                toast.success(i18n.t("course.request.noted"));
             }
         },
         onError: (err) =>
-            toast.error(err instanceof ApiError ? err.message : "Failed to send request"),
+            toast.error(err instanceof ApiError ? err.message : i18n.t("course.request.failed")),
     });
