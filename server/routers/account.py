@@ -274,8 +274,9 @@ def delete_my_account(
     except IntegrityError:
         session.rollback()
         logger.exception("self-delete: purge failed for user %s", user_id)
+        # 500, not the admin path's 409: 409 here means the last-staff guard.
         raise HTTPException(
-            status_code=409,
+            status_code=500,
             detail="Your account has data that could not be removed automatically. Please contact support.",
         )
 
