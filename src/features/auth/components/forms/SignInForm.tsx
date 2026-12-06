@@ -4,10 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { Loader2, Eye, EyeOff, ArrowRight } from "lucide-react";
+import { Loader2, Eye, EyeOff, ArrowRight, MailCheck } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormErrorSummary } from "@/shared/components/errors";
 import type { AuthError } from "@/features/auth/api/authService";
+import { useResendVerification } from "@/features/auth/hooks/useResendVerification";
 
 interface SignInFormProps {
     onForgotPassword?: () => void;
@@ -23,11 +24,17 @@ export default function SignInForm({ onForgotPassword }: SignInFormProps) {
     const { signIn } = useAuth();
     const navigate = useNavigate();
 
+    // The email as typed at submit time, set only for the "email not verified"
+    // failure (never for wrong-password), cleared as soon as the email is edited.
+    const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
+    const { resend, isSending: isResending, cooldown } = useResendVerification(unverifiedEmail);
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsLoading(true);
         setError("");
         setFieldErrors({});
+        setUnverifiedEmail(null);
 
         const formData = new FormData(e.target as HTMLFormElement);
         const email = formData.get("email") as string;
@@ -38,7 +45,12 @@ export default function SignInForm({ onForgotPassword }: SignInFormProps) {
             navigate("/");
         } catch (err) {
             const authErr = err as AuthError;
-            setError(authErr?.message || t("auth.signIn.failed"));
+            if (authErr?.code === "email_not_verified") {
+                setUnverifiedEmail(email.trim().toLowerCase());
+                setError(t("auth.resend.notVerified"));
+            } else {
+                setError(authErr?.message || t("auth.signIn.failed"));
+            }
             setFieldErrors(authErr?.fieldErrors ?? {});
         } finally {
             setIsLoading(false);
@@ -62,6 +74,7 @@ export default function SignInForm({ onForgotPassword }: SignInFormProps) {
                         autoFocus
                         disabled={isLoading}
                         aria-invalid={!!fieldErrors.email || undefined}
+                        onChange={() => { if (unverifiedEmail) setUnverifiedEmail(null); }}
                     />
                 </div>
                 <div>
@@ -107,6 +120,22 @@ export default function SignInForm({ onForgotPassword }: SignInFormProps) {
             </div>
 
             <FormErrorSummary message={error} autoFocus className="w-full mt-4" />
+
+            {unverifiedEmail && (
+                <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full mt-3 rounded-full"
+                    onClick={() => void resend()}
+                    disabled={isResending || cooldown > 0}
+                    aria-busy={isResending || undefined}
+                >
+                    {isResending
+                        ? <Loader2 className="me-2 h-4 w-4 animate-spin" />
+                        : <MailCheck className="me-2 h-4 w-4" />}
+                    {cooldown > 0 ? t("auth.resend.cooldown", { seconds: cooldown }) : t("auth.resend.button")}
+                </Button>
+            )}
 
             {/* Submit Button */}
             <Button
