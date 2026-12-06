@@ -1067,7 +1067,8 @@
       },
       "payments": "Online payments are coming soon. Until then, ask a moderator to enable Pro on your account.",
       "gotIt": "Got it"
-    }
+    },
+    "resize": "Resize panel (drag, or use arrow keys)"
   },
   "profile": {
     "memberSince": "Member since {{date}}",
