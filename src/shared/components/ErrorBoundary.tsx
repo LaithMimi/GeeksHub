@@ -47,7 +47,7 @@ export default class ErrorBoundary extends Component<Props, State> {
                         </p>
                         {/* Raw error is shown only in development, never to real users. */}
                         {import.meta.env.DEV && this.state.error && (
-                            <pre className="mt-4 p-3 rounded-xl bg-foreground/5 border border-border text-[12px] text-muted-foreground text-left overflow-auto max-h-32">
+                            <pre className="mt-4 p-3 rounded-xl bg-foreground/5 border border-border text-[12px] text-muted-foreground text-start overflow-auto max-h-32">
                                 {this.state.error.message}
                             </pre>
                         )}

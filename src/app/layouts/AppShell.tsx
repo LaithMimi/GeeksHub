@@ -14,7 +14,7 @@
  *
  * 1. User Profile Display:
  *    user.name and user.email come from AuthContext (GET /api/v1/me).
- *    Initials are derived from user.name � no avatarInitials field exists.
+ *    Initials are derived from user.name; no avatarInitials field exists.
  *
  * 2. Notification Badge:
  *    GET /api/v1/me/notifications/unread-count ? { count: number }
@@ -26,12 +26,14 @@
  *    is shown to MODERATOR only.
  *
  * 4. Language preference:
- *    Currently reads from localStorage. After Settings backend is connected,
- *    read from GET /api/v1/me/settings instead.
+ *    Owned by src/i18n (sets <html lang/dir>); synced from
+ *    GET /api/v1/me/settings after sign-in.
  * ============================================================================
  */
 
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/shared/hooks/useLanguage";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import {
     Home, History, Settings, BookOpen, Upload,
@@ -62,22 +64,17 @@ import { useFeedbackWidget } from "@/features/feedback/context/FeedbackContext";
 
 // -- Static config -------------------------------------------------------------
 
-const languages = [
-    { code: "en", name: "English", dir: "ltr" },
-    { code: "ar", name: "العربية", dir: "rtl" },
-    { code: "he", name: "עברית", dir: "rtl" },
-];
-
 const navItems = [
-    { label: "Dashboard", icon: Home, href: "/" },
-    { label: "Courses", icon: BookOpen, href: "/courses" },
-    { label: "Recent", icon: History, href: "/recent" },
-    { label: "Uploads", icon: Upload, href: "/uploads" },
+    { labelKey: "nav.dashboard", icon: Home, href: "/" },
+    { labelKey: "nav.courses", icon: BookOpen, href: "/courses" },
+    { labelKey: "nav.recent", icon: History, href: "/recent" },
+    { labelKey: "nav.uploads", icon: Upload, href: "/uploads" },
 ];
 
 // -- Dynamic Breadcrumbs -------------------------------------------------------
 
 const Breadcrumbs = () => {
+    const { t } = useTranslation();
     const location = useLocation();
     const pathnames = location.pathname.split("/").filter((x) => x);
 
@@ -94,8 +91,8 @@ const Breadcrumbs = () => {
         if (index === 1 && potentialCourseId === value && course) return course.code || course.name;
         if (index === 3 && potentialFileId === value && file) return file.title.replace(/\.[^/.]+$/, "");
         if (value.startsWith("cs") || value.startsWith("math") || value.startsWith("phys")) return value.toUpperCase();
-        if (value.length > 20 && value.includes("-")) return "Details";
-        return value.charAt(0).toUpperCase() + value.slice(1);
+        if (value.length > 20 && value.includes("-")) return t("breadcrumbs.details");
+        return t(`breadcrumbs.${value}`, { defaultValue: value.charAt(0).toUpperCase() + value.slice(1) });
     };
 
     const nonClickable = ["files"];
@@ -106,10 +103,10 @@ const Breadcrumbs = () => {
                 <BreadcrumbItem>
                     <BreadcrumbLink href="/" className="flex items-center gap-1.5 px-2 py-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-all text-xs sm:text-sm font-medium">
                         <Home className="h-3.5 w-3.5" />
-                        <span className="hidden sm:inline">Home</span>
+                        <span className="hidden sm:inline">{t("breadcrumbs.home")}</span>
                     </BreadcrumbLink>
                 </BreadcrumbItem>
-                {pathnames.length > 0 && <BreadcrumbSeparator className="text-muted-foreground/30 rtl:rotate-180" />}
+                {pathnames.length > 0 && <BreadcrumbSeparator className="text-muted-foreground/30" />}
                 {pathnames.map((value, index) => {
                     const to = `/${pathnames.slice(0, index + 1).join("/")}`;
                     const isLast = index === pathnames.length - 1;
@@ -128,7 +125,7 @@ const Breadcrumbs = () => {
                                     </BreadcrumbLink>
                                 )}
                             </BreadcrumbItem>
-                            {!isLast && <BreadcrumbSeparator className="text-muted-foreground/30 rtl:rotate-180" />}
+                            {!isLast && <BreadcrumbSeparator className="text-muted-foreground/30" />}
                         </div>
                     );
                 })}
@@ -140,6 +137,9 @@ const Breadcrumbs = () => {
 // -- Glass Sidebar -------------------------------------------------------------
 
 function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
+    const { t } = useTranslation();
+    const { isRtl } = useLanguage();
+    const tooltipSide = isRtl ? "left" : "right";
     const location = useLocation();
     const { user, signOut } = useAuth();
     const { openFeedbackForm } = useFeedbackWidget();
@@ -158,7 +158,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
         <TooltipProvider delayDuration={0}>
             <aside
                 className={`
-                    h-full overflow-y-auto liquid-glass-heavy flex flex-col border-r border-border
+                    h-full overflow-y-auto liquid-glass-heavy flex flex-col border-e border-border
                     relative z-20 transition-[width,background-color] duration-300 ease-in-out
                     ${collapsed ? "w-[68px]" : "w-[260px]"}
                 `}
@@ -186,8 +186,8 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                         {!collapsed && (
                             <button
                                 onClick={onToggle}
-                                className="w-11 h-11 rounded-lg flex items-center justify-center text-muted-foreground/50 hover:text-foreground/70 hover:bg-foreground/5 transition-colors -mr-2"
-                                aria-label="Close sidebar"
+                                className="w-11 h-11 rounded-lg flex items-center justify-center text-muted-foreground/50 hover:text-foreground/70 hover:bg-foreground/5 transition-colors -me-2"
+                                aria-label={t("shell.closeSidebar")}
                             >
                                 <PanelLeftClose className="h-5 w-5" />
                             </button>
@@ -199,7 +199,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                         <button
                             onClick={onToggle}
                             className="w-11 h-11 mx-auto rounded-lg flex items-center justify-center text-muted-foreground/30 hover:text-foreground/60 hover:bg-foreground/5 transition-all mb-4"
-                            aria-label="Open sidebar"
+                            aria-label={t("shell.openSidebar")}
                         >
                             <PanelLeftOpen className="h-5 w-5" />
                         </button>
@@ -230,7 +230,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                                     <Icon className={`h-[18px] w-[18px] shrink-0 ${active ? "text-blue-300" : ""}`} />
                                     {!collapsed && (
                                         <span className={`font-medium ${active ? "font-semibold" : ""}`}>
-                                            {item.label}
+                                            {t(item.labelKey)}
                                         </span>
                                     )}
                                 </Link>
@@ -240,7 +240,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                                 return (
                                     <Tooltip key={item.href}>
                                         <TooltipTrigger asChild>{linkContent}</TooltipTrigger>
-                                        <TooltipContent side="right" className="text-xs">{item.label}</TooltipContent>
+                                        <TooltipContent side={tooltipSide} className="text-xs">{t(item.labelKey)}</TooltipContent>
                                     </Tooltip>
                                 );
                             }
@@ -262,7 +262,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                                     `}
                                 >
                                     <Shield className={`h-[18px] w-[18px] shrink-0 ${isActive("/admin") ? "text-rose-300" : "text-rose-400/80 group-hover:text-rose-400"}`} />
-                                    {!collapsed && <span className={`font-medium ${isActive("/admin") ? "text-rose-300 font-semibold" : "text-rose-400/80 group-hover:text-rose-400"}`}>Admin</span>}
+                                    {!collapsed && <span className={`font-medium ${isActive("/admin") ? "text-rose-300 font-semibold" : "text-rose-400/80 group-hover:text-rose-400"}`}>{t("nav.admin")}</span>}
                                 </Link>
                             );
 
@@ -270,7 +270,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                                 return (
                                     <Tooltip key="admin">
                                         <TooltipTrigger asChild>{adminLink}</TooltipTrigger>
-                                        <TooltipContent side="right" className="text-xs">Admin Panel</TooltipContent>
+                                        <TooltipContent side={tooltipSide} className="text-xs">{t("nav.adminPanel")}</TooltipContent>
                                     </Tooltip>
                                 );
                             }
@@ -292,7 +292,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                                     `}
                                 >
                                     <ShieldCheck className={`h-[18px] w-[18px] shrink-0 ${isActive("/moderator") ? "text-amber-300" : "text-amber-400/80 group-hover:text-amber-400"}`} />
-                                    {!collapsed && <span className={`font-medium ${isActive("/moderator") ? "text-amber-300 font-semibold" : "text-amber-400/80 group-hover:text-amber-400"}`}>Moderator</span>}
+                                    {!collapsed && <span className={`font-medium ${isActive("/moderator") ? "text-amber-300 font-semibold" : "text-amber-400/80 group-hover:text-amber-400"}`}>{t("nav.moderator")}</span>}
                                 </Link>
                             );
 
@@ -300,7 +300,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                                 return (
                                     <Tooltip key="moderator">
                                         <TooltipTrigger asChild>{moderatorLink}</TooltipTrigger>
-                                        <TooltipContent side="right" className="text-xs">Moderator Panel</TooltipContent>
+                                        <TooltipContent side={tooltipSide} className="text-xs">{t("nav.moderatorPanel")}</TooltipContent>
                                     </Tooltip>
                                 );
                             }
@@ -316,12 +316,12 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                             <div className="liquid-glass-subtle rounded-xl p-4 space-y-3">
                                 <div className="flex items-center gap-2">
                                     <Sparkles className="h-3.5 w-3.5 text-blue-400" />
-                                    <span className="text-[11px] font-display font-bold text-blue-400 uppercase tracking-[0.15em]">Pro</span>
+                                    <span className="text-[11px] font-display font-bold text-blue-400 uppercase tracking-[0.15em]">{t("shell.pro.badge")}</span>
                                 </div>
-                                <p className="text-[14px] font-display font-semibold text-foreground leading-tight">Unlock AI Learning</p>
-                                <p className="text-[11px] text-muted-foreground leading-relaxed">Personalized paths, unlimited files & AI assistant.</p>
+                                <p className="text-[14px] font-display font-semibold text-foreground leading-tight">{t("shell.pro.title")}</p>
+                                <p className="text-[11px] text-muted-foreground leading-relaxed">{t("shell.pro.body")}</p>
                                 <button className="w-full h-8 rounded-lg bg-blue-600 hover:bg-blue-500 text-foreground text-[12px] font-display font-semibold transition-all">
-                                    Activate Pro
+                                    {t("shell.pro.cta")}
                                 </button>
                             </div>
                         )}
@@ -334,7 +334,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                                         <Sparkles className="h-4 w-4 text-foreground" />
                                     </button>
                                 </TooltipTrigger>
-                                <TooltipContent side="right" className="text-xs">Unlock Pro</TooltipContent>
+                                <TooltipContent side={tooltipSide} className="text-xs">{t("shell.pro.unlock")}</TooltipContent>
                             </Tooltip>
                         )}
 
@@ -349,39 +349,38 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                                         {initials}
                                     </div>
                                     {!collapsed && (
-                                        <div className="flex-1 min-w-0 text-left">
-                                            {/* user.name is the correct field � displayName doesn't exist */}
-                                            <p className="text-[13px] font-medium text-foreground truncate">{user?.displayName ?? "Guest"}</p>
+                                        <div className="flex-1 min-w-0 text-start">
+                                            <p className="text-[13px] font-medium text-foreground truncate">{user?.displayName ?? t("shell.guest")}</p>
                                             <p className="text-[11px] text-muted-foreground/70 truncate">{user?.email ?? ""}</p>
                                         </div>
                                     )}
                                 </button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent className="w-56 mb-2" align={collapsed ? "center" : "start"} side="right">
+                            <DropdownMenuContent className="w-56 mb-2" align={collapsed ? "center" : "start"} side={tooltipSide}>
                                 <DropdownMenuLabel>
-                                    <p className="font-medium">{user?.displayName ?? "Guest"}</p>
+                                    <p className="font-medium">{user?.displayName ?? t("shell.guest")}</p>
                                     <p className="text-xs text-muted-foreground font-normal">{user?.email}</p>
                                 </DropdownMenuLabel>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem asChild>
                                     <Link to="/profile" className="cursor-pointer w-full">
-                                        <User className="mr-2 h-4 w-4" />
-                                        <span>Profile</span>
+                                        <User className="me-2 h-4 w-4" />
+                                        <span>{t("shell.menu.profile")}</span>
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
                                     <Link to="/settings" className="cursor-pointer w-full">
-                                        <Settings className="mr-2 h-4 w-4" />
-                                        <span>Settings</span>
+                                        <Settings className="me-2 h-4 w-4" />
+                                        <span>{t("shell.menu.settings")}</span>
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem className="cursor-pointer" onSelect={() => openFeedbackForm()}>
-                                    <MessageSquare className="mr-2 h-4 w-4" />
-                                    <span>Send feedback</span>
+                                    <MessageSquare className="me-2 h-4 w-4" />
+                                    <span>{t("shell.menu.feedback")}</span>
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem className="text-red-500 focus:text-red-500 cursor-pointer" onClick={signOut}>
-                                    Sign out
+                                    {t("shell.menu.signOut")}
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
@@ -396,6 +395,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
 // -- Notifications Menu --------------------------------------------------------
 
 function NotificationsMenu() {
+    const { t, i18n } = useTranslation();
     const { notifications, unreadCount, markAllAsRead, markAsRead } = useInAppNotifications();
 
     return (
@@ -403,27 +403,27 @@ function NotificationsMenu() {
             <DropdownMenuTrigger asChild>
                 <button
                     className="relative w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-colors"
-                    aria-label="Notifications"
+                    aria-label={t("notifications.title")}
                 >
                     <Bell className="h-5 w-5 sm:h-4 sm:w-4" aria-hidden="true" />
                     {unreadCount > 0 && (
-                        <span className="absolute top-2 right-2 sm:top-1.5 sm:right-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-background" />
+                        <span className="absolute top-2 end-2 sm:top-1.5 sm:end-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-background" />
                     )}
                 </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-80 p-0" align="end">
                 <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-                    <p className="text-sm font-semibold text-foreground">Notifications</p>
+                    <p className="text-sm font-semibold text-foreground">{t("notifications.title")}</p>
                     {unreadCount > 0 && (
                         <button onClick={() => markAllAsRead()} className="text-xs text-blue-500 hover:text-blue-400">
-                            Mark all as read
+                            {t("notifications.markAllRead")}
                         </button>
                     )}
                 </div>
                 <div className="max-h-[300px] overflow-y-auto">
                     {notifications.length === 0 ? (
                         <div className="p-4 text-center text-sm text-muted-foreground">
-                            No new notifications
+                            {t("notifications.empty")}
                         </div>
                     ) : (
                         notifications.map(notif => (
@@ -438,7 +438,7 @@ function NotificationsMenu() {
                                 </div>
                                 <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{notif.message}</p>
                                 <p className="text-[10px] text-muted-foreground/50 mt-2">
-                                    {new Date(notif.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                    {new Date(notif.createdAt).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' })}
                                 </p>
                             </div>
                         ))
@@ -452,6 +452,8 @@ function NotificationsMenu() {
 // -- App Shell -----------------------------------------------------------------
 
 export default function AppShell() {
+    const { t } = useTranslation();
+    const { isRtl } = useLanguage();
     // Persist collapse state across sessions
     const [collapsed, setCollapsed] = useState<boolean>(() => {
         return localStorage.getItem("sidebar_collapsed") === "true";
@@ -477,23 +479,13 @@ export default function AppShell() {
         return () => document.removeEventListener("keydown", handleKey);
     }, []);
 
-    // Language / RTL
-    useEffect(() => {
-        const savedLang = localStorage.getItem("language") || "en";
-        const lang = languages.find((l) => l.code === savedLang);
-        if (lang) {
-            document.documentElement.lang = lang.code;
-            document.documentElement.dir = lang.dir;
-        }
-    }, []);
-
     return (
         <div className="flex h-screen overflow-hidden relative">
             <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-foreground focus:rounded-lg focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white"
+                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:start-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-foreground focus:rounded-lg focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white"
             >
-                Skip to main content
+                {t("shell.skipToContent")}
             </a>
 
             {/* Sidebar - hidden on mobile */}
@@ -509,12 +501,12 @@ export default function AppShell() {
                     <div className="lg:hidden">
                         <Sheet>
                             <SheetTrigger asChild>
-                                <button className="w-11 h-11 flex items-center justify-center rounded-lg text-muted-foreground hover:bg-foreground/5 hover:text-foreground transition-all -ml-2" aria-label="Open mobile menu">
+                                <button className="w-11 h-11 flex items-center justify-center rounded-lg text-muted-foreground hover:bg-foreground/5 hover:text-foreground transition-all -ms-2" aria-label={t("shell.openMobileMenu")}>
                                     <Menu className="h-5 w-5" />
                                 </button>
                             </SheetTrigger>
-                            <SheetContent side="left" className="w-[260px] p-0 border-r border-border liquid-glass-heavy text-foreground">
-                                <SheetTitle className="sr-only">Mobile Navigation</SheetTitle>
+                            <SheetContent side={isRtl ? "right" : "left"} className="w-[260px] p-0 border-e border-border liquid-glass-heavy text-foreground">
+                                <SheetTitle className="sr-only">{t("shell.mobileNav")}</SheetTitle>
                                 <GlassSidebar collapsed={false} onToggle={() => { }} />
                             </SheetContent>
                         </Sheet>
@@ -524,12 +516,12 @@ export default function AppShell() {
                         <button
                             className="flex flex-1 items-center gap-2 px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-all text-[13px] min-h-[44px] sm:min-h-0"
                             onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }))}
-                            aria-label="Search"
+                            aria-label={t("shell.search")}
                         >
                             <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                            <span className="hidden sm:inline">Search</span>
+                            <span className="hidden sm:inline">{t("shell.search")}</span>
                             <kbd className="hidden sm:inline-flex h-5 items-center rounded border border-border/50 bg-foreground/5 px-1.5 font-mono text-[10px] text-muted-foreground/50">
-                                {isMac ? "?K" : "Ctrl+K"}
+                                {isMac ? "⌘K" : "Ctrl+K"}
                             </kbd>
                         </button>
                         <NotificationsMenu />

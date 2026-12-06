@@ -92,7 +92,7 @@ export default function CoursesPage() {
             {/* Toolbar */}
             <div className="flex gap-3 mb-5">
                 <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
                     <Input
                         placeholder="Search courses…"
                         value={search}
@@ -127,9 +127,9 @@ export default function CoursesPage() {
                                 </button>
                                 <div className="flex-1 min-w-0">
                                     <span className="text-[14px] font-semibold text-foreground">{course.name}</span>
-                                    <span className="ml-2 text-[12px] text-muted-foreground">{course.code}</span>
+                                    <span className="ms-2 text-[12px] text-muted-foreground">{course.code}</span>
                                     {unstaffedIds.has(course.id) && (
-                                        <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-400">
+                                        <span className="ms-2 inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-400">
                                             <AlertTriangle className="h-3 w-3" /> No lecturer
                                         </span>
                                     )}
@@ -373,7 +373,7 @@ function CourseFormDialog({
                                             <button
                                                 type="button"
                                                 onClick={() => toggleLecturer(id)}
-                                                className="text-primary/60 hover:text-primary ml-0.5 min-w-[24px] min-h-[24px] inline-flex items-center justify-center"
+                                                className="text-primary/60 hover:text-primary ms-0.5 min-w-[24px] min-h-[24px] inline-flex items-center justify-center"
                                                 aria-label={`Remove ${lecturer?.name ?? "lecturer"}`}
                                             >
                                                 ×
@@ -414,7 +414,7 @@ function CourseFormDialog({
                                             role="option"
                                             aria-selected={isSelected}
                                             onClick={() => toggleLecturer(l.id)}
-                                            className={`w-full flex items-center gap-2.5 rounded-md px-2 py-2.5 min-h-[44px] text-[13px] text-left transition-colors ${
+                                            className={`w-full flex items-center gap-2.5 rounded-md px-2 py-2.5 min-h-[44px] text-[13px] text-start transition-colors ${
                                                 isSelected
                                                     ? "bg-primary/10 text-primary font-medium"
                                                     : "text-foreground hover:bg-muted"

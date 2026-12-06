@@ -169,7 +169,7 @@ export default function ModerationQueue() {
                 <Button
                     variant="ghost"
                     onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-                    className="gap-1 -ml-3"
+                    className="gap-1 -ms-3"
                 >
                     Course
                     <ArrowUpDown className="h-3 w-3" />
@@ -206,7 +206,7 @@ export default function ModerationQueue() {
                 <Button
                     variant="ghost"
                     onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-                    className="gap-1 -ml-3"
+                    className="gap-1 -ms-3"
                 >
                     Submitted
                     <ArrowUpDown className="h-3 w-3" />
@@ -232,7 +232,7 @@ export default function ModerationQueue() {
                         <DropdownMenuContent align="end">
                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
                             <DropdownMenuItem onClick={(e) => { e.stopPropagation(); handleRowClick(request); }}>
-                                <Eye className="h-4 w-4 mr-2" />
+                                <Eye className="h-4 w-4 me-2" />
                                 View Details
                             </DropdownMenuItem>
                             {isPending && (
@@ -242,14 +242,14 @@ export default function ModerationQueue() {
                                         onClick={(e) => handleQuickApprove(e, request)}
                                         className="text-green-600"
                                     >
-                                        <CheckCircle2 className="h-4 w-4 mr-2" />
+                                        <CheckCircle2 className="h-4 w-4 me-2" />
                                         Approve
                                     </DropdownMenuItem>
                                     <DropdownMenuItem
                                         onClick={(e) => { e.stopPropagation(); handleRowClick(request); }}
                                         className="text-red-600"
                                     >
-                                        <XCircle className="h-4 w-4 mr-2" />
+                                        <XCircle className="h-4 w-4 me-2" />
                                         Reject...
                                     </DropdownMenuItem>
                                 </>
@@ -278,7 +278,7 @@ export default function ModerationQueue() {
                         <TabsTrigger value="pending" className="gap-2">
                             Pending
                             {stats?.pending ? (
-                                <Badge variant="secondary" className="ml-1 h-5 px-1.5">
+                                <Badge variant="secondary" className="ms-1 h-5 px-1.5">
                                     {stats.pending}
                                 </Badge>
                             ) : null}

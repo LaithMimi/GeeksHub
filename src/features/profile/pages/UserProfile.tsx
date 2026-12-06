@@ -99,7 +99,7 @@ export default function UserProfile() {
     return (
         <div className="min-h-full w-full flex flex-col overflow-x-hidden p-6 sm:p-10 mb-20 animate-in fade-in slide-in-from-bottom-4 duration-500">
             {/* Header Ambient Glow */}
-            <div className="fixed top-0 left-0 right-0 h-[300px] bg-violet-600/10 blur-[120px] pointer-events-none -z-10" />
+            <div className="fixed top-0 start-0 end-0 h-[300px] bg-violet-600/10 blur-[120px] pointer-events-none -z-10" />
 
             <div className="w-full max-w-4xl mx-auto flex flex-col gap-8">
 
@@ -149,7 +149,7 @@ export default function UserProfile() {
                         <TooltipProvider delayDuration={200}>
                             <div className="flex flex-col md:flex-row items-stretch divide-y md:divide-y-0 md:divide-x divide-border w-full">
                                 {/* Points Card */}
-                                <div className="flex flex-col gap-1.5 flex-1 py-4 md:py-0 md:pr-8 lg:pr-12">
+                                <div className="flex flex-col gap-1.5 flex-1 py-4 md:py-0 md:pe-8 lg:pe-12">
                                     <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
                                         <Award size={16} className="text-amber-500 dark:text-amber-400" /> Total Points
                                     </span>
@@ -159,7 +159,7 @@ export default function UserProfile() {
                                                 <span className="text-4xl font-light font-display text-foreground tracking-tight group-hover:text-amber-500 transition-colors">{reputation?.totalPoints ?? user.totalPoints ?? 0}</span>
                                                 <span className="text-sm font-medium text-muted-foreground flex items-center gap-1 relative">
                                                     XP
-                                                    <Sparkles size={14} className="text-amber-500 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all absolute -right-5" />
+                                                    <Sparkles size={14} className="text-amber-500 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all absolute -end-5" />
                                                 </span>
                                             </div>
                                         </TooltipTrigger>
@@ -187,7 +187,7 @@ export default function UserProfile() {
                                 </div>
 
                                 {/* Files Explored */}
-                                <div className="flex flex-col gap-2 relative flex-1 py-4 md:py-0 md:pl-8 lg:pl-12 lg:flex-[1.5]">
+                                <div className="flex flex-col gap-2 relative flex-1 py-4 md:py-0 md:ps-8 lg:ps-12 lg:flex-[1.5]">
                                     <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
                                         <FileText size={16} className="text-blue-500 dark:text-blue-400" /> Recent Files Explored
                                     </span>
@@ -207,7 +207,7 @@ export default function UserProfile() {
                                         )}
                                     </div>
                                     {/* Decorative bg icon */}
-                                    <GraduationCap size={120} className="absolute right-0 -bottom-10 text-foreground/[0.02] rotate-12 pointer-events-none" />
+                                    <GraduationCap size={120} className="absolute end-0 -bottom-10 text-foreground/[0.02] rotate-12 pointer-events-none" />
                                 </div>
                             </div>
                         </TooltipProvider>
@@ -240,7 +240,7 @@ export default function UserProfile() {
                                 <div className="flex flex-col -mx-4">
                                     {uploads.slice(0, 5).map(req => (
                                         <div key={req.id} className="px-4 py-3 flex items-center justify-between border-b border-border/50 last:border-0 hover:bg-black/[0.02] dark:hover:bg-foreground/5 transition-colors">
-                                            <div className="flex flex-col gap-0.5 truncate pr-4">
+                                            <div className="flex flex-col gap-0.5 truncate pe-4">
                                                 <span className="text-sm font-medium text-foreground truncate">{req.title}</span>
                                                 <span className="text-xs text-muted-foreground truncate">{req.courseName || req.courseId}</span>
                                             </div>
@@ -248,7 +248,7 @@ export default function UserProfile() {
                                                 {req.status === 'approved' && <CheckCircle2 size={16} className="text-emerald-500" />}
                                                 {req.status === 'rejected' && <XCircle size={16} className="text-rose-500" />}
                                                 {req.status === 'pending' && <Clock size={16} className="text-amber-500" />}
-                                                <span className="text-xs font-medium capitalize hidden sm:inline-block w-16 text-right">
+                                                <span className="text-xs font-medium capitalize hidden sm:inline-block w-16 text-end">
                                                     {req.status}
                                                 </span>
                                             </div>
@@ -279,9 +279,9 @@ export default function UserProfile() {
                             <button
                                 onClick={handlePasswordReset}
                                 disabled={isResetLoading}
-                                className="flex items-center justify-between p-4 rounded-xl border border-border bg-transparent hover:bg-muted/50 transition-all text-left group disabled:opacity-50 min-h-[44px]"
+                                className="flex items-center justify-between p-4 rounded-xl border border-border bg-transparent hover:bg-muted/50 transition-all text-start group disabled:opacity-50 min-h-[44px]"
                             >
-                                <div className="flex flex-col gap-1 pr-4">
+                                <div className="flex flex-col gap-1 pe-4">
                                     <span className="text-sm font-medium text-foreground group-hover:text-foreground transition-colors">Reset Password</span>
                                     <span className="text-xs text-muted-foreground line-clamp-2">Send a secure password reset link to your email</span>
                                 </div>
@@ -291,9 +291,9 @@ export default function UserProfile() {
                             <Dialog>
                                 <DialogTrigger asChild>
                                     <button
-                                        className="flex items-center justify-between p-4 rounded-xl border border-rose-500/20 bg-transparent hover:bg-rose-500/10 transition-all text-left group min-h-[44px]"
+                                        className="flex items-center justify-between p-4 rounded-xl border border-rose-500/20 bg-transparent hover:bg-rose-500/10 transition-all text-start group min-h-[44px]"
                                     >
-                                        <div className="flex flex-col gap-1 pr-4">
+                                        <div className="flex flex-col gap-1 pe-4">
                                             <span className="text-sm font-medium text-rose-500 group-hover:text-rose-600 dark:text-rose-400 dark:group-hover:text-rose-300 transition-colors">Sign Out</span>
                                             <span className="text-xs text-muted-foreground line-clamp-2">Securely sign out of your current session</span>
                                         </div>

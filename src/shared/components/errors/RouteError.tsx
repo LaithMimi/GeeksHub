@@ -77,7 +77,7 @@ export default function RouteError({ name = "page" }: RouteErrorProps) {
                     </a>
                 </div>
                 {import.meta.env.DEV && rawMessage && (
-                    <pre className="mt-6 p-3 rounded-xl bg-foreground/5 border border-border text-[12px] text-muted-foreground text-left overflow-auto max-h-32">
+                    <pre className="mt-6 p-3 rounded-xl bg-foreground/5 border border-border text-[12px] text-muted-foreground text-start overflow-auto max-h-32">
                         {rawMessage}
                     </pre>
                 )}

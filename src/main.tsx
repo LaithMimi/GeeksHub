@@ -15,12 +15,14 @@
 
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './i18n'
 import { RouterProvider } from 'react-router-dom'
 import { router } from './app/router'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from "@/components/ui/sonner"
 import { ThemeProvider } from "@/shared/hooks/useTheme"
-import { AuthProvider } from "@/features/auth/context/AuthContext"
+import { AuthProvider, useAuth } from "@/features/auth/context/AuthContext"
+import { useSyncLanguageFromSettings } from "@/shared/hooks/useLanguage"
 import ErrorBoundary from "@/shared/components/ErrorBoundary"
 import { ApiError } from "@/lib/apiClient"
 import { MouseGlow } from "@/shared/components/MouseGlow"
@@ -44,11 +46,19 @@ const queryClient = new QueryClient({
     },
 })
 
+/** Adopts the signed-in user's saved language once per session. */
+function LanguageSync() {
+    const { user, isLoading } = useAuth()
+    useSyncLanguageFromSettings(isLoading ? null : user?.id)
+    return null
+}
+
 createRoot(document.getElementById('root')!).render(
     <ErrorBoundary>
       <AuthProvider>
         <ThemeProvider>
           <QueryClientProvider client={queryClient}>
+            <LanguageSync />
             <div className="mesh-background" />
             <MouseGlow />
             <RouterProvider router={router} />

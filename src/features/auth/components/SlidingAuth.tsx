@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/shared/hooks/useLanguage";
 import SignInForm from "@/features/auth/components/forms/SignInForm";
 import SignUpForm from "@/features/auth/components/forms/SignUpForm";
 import ForgotForm from "@/features/auth/components/forms/ForgotForm";
@@ -7,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import BrandLogo from "@/shared/components/BrandLogo";
 
 export default function SlidingAuth() {
+    const { t } = useTranslation();
+    const { dir } = useLanguage();
     const [isSignUp, setIsSignUp] = useState(false);
     const [isForgot, setIsForgot] = useState(false);
 
@@ -30,8 +34,8 @@ export default function SlidingAuth() {
                                 !isSignUp ? "text-primary hover:text-primary" : "text-muted-foreground hover:text-foreground"
                             )}
                         >
-                            Sign In
-                            {!isSignUp && <span className="absolute bottom-0 left-0 w-full h-[2px] bg-primary rounded-t-full" />}
+                            {t("auth.signIn.tab")}
+                            {!isSignUp && <span className="absolute bottom-0 start-0 w-full h-[2px] bg-primary rounded-t-full" />}
                         </Button>
                         <Button
                             variant="ghost"
@@ -41,8 +45,8 @@ export default function SlidingAuth() {
                                 isSignUp ? "text-primary hover:text-primary" : "text-muted-foreground hover:text-foreground"
                             )}
                         >
-                            Sign Up
-                            {isSignUp && <span className="absolute bottom-0 left-0 w-full h-[2px] bg-primary rounded-t-full" />}
+                            {t("auth.signUp.tab")}
+                            {isSignUp && <span className="absolute bottom-0 start-0 w-full h-[2px] bg-primary rounded-t-full" />}
                         </Button>
                     </div>
 
@@ -53,20 +57,20 @@ export default function SlidingAuth() {
             </div>
 
             {/* Desktop Sliding View */}
-            <div className="hidden md:block bg-background relative overflow-hidden w-full h-screen">
+            <div dir="ltr" className="hidden md:block bg-background relative overflow-hidden w-full h-screen">
 
                 {/* Sign Up Container - Left Side when Active */}
                 <div
                     className={cn(
-                        "absolute top-0 h-full transition-all duration-700 ease-in-out left-0 w-1/2 opacity-0 z-10",
+                        "absolute top-0 h-full transition-all duration-700 ease-in-out start-0 w-1/2 opacity-0 z-10",
                         isSignUp && "transform translate-x-[100%] opacity-100 z-50 animate-show"
                     )}
                 >
-                    <div className="flex flex-col items-center justify-center h-full text-left bg-background px-12">
+                    <div dir={dir} className="flex flex-col items-center justify-center h-full text-start bg-background px-12">
                         <div className="w-full max-w-md mx-auto flex flex-col items-start">
                             <BrandLogo className="w-14 h-14 mb-5" />
-                            <h1 className="font-bold text-4xl text-foreground tracking-tight">Create account</h1>
-                            <p className="text-muted-foreground mt-2 mb-6">Join Azrieli's student community — it's free.</p>
+                            <h1 className="font-bold text-4xl text-foreground tracking-tight">{t("auth.signUp.title")}</h1>
+                            <p className="text-muted-foreground mt-2 mb-6">{t("auth.signUp.subtitle")}</p>
                             <div className="w-full">
                                 <SignUpForm />
                             </div>
@@ -77,11 +81,11 @@ export default function SlidingAuth() {
                 {/* Sign In Container - Left Side initially */}
                 <div
                     className={cn(
-                        "absolute top-0 h-full transition-all duration-700 ease-in-out left-0 w-1/2 z-20",
+                        "absolute top-0 h-full transition-all duration-700 ease-in-out start-0 w-1/2 z-20",
                         isSignUp && "transform translate-x-[100%]"
                     )}
                 >
-                    <div className="flex flex-col items-center justify-center h-full text-left bg-background px-12">
+                    <div dir={dir} className="flex flex-col items-center justify-center h-full text-start bg-background px-12">
                         <div className="w-full max-w-md mx-auto flex flex-col items-start">
                             {isForgot ? (
                                 <div className="w-full animate-in fade-in zoom-in-95 duration-300">
@@ -90,8 +94,8 @@ export default function SlidingAuth() {
                             ) : (
                                 <>
                                     <BrandLogo className="w-14 h-14 mb-5" />
-                                    <h1 className="font-bold text-4xl text-foreground tracking-tight">Welcome back</h1>
-                                    <p className="text-muted-foreground mt-2 mb-6">Sign in to pick up where you left off.</p>
+                                    <h1 className="font-bold text-4xl text-foreground tracking-tight">{t("auth.signIn.title")}</h1>
+                                    <p className="text-muted-foreground mt-2 mb-6">{t("auth.signIn.subtitle")}</p>
                                     <div className="w-full">
                                         <SignInForm onForgotPassword={() => setIsForgot(true)} />
                                     </div>
@@ -122,7 +126,7 @@ export default function SlidingAuth() {
                 >
                     <div
                         className={cn(
-                            "bg-primary text-primary-foreground relative left-[-100%] h-full w-[200%] transform transition-transform duration-700 ease-in-out",
+                            "bg-primary text-primary-foreground relative start-[-100%] h-full w-[200%] transform transition-transform duration-700 ease-in-out",
                             isSignUp && "transform translate-x-[50%]"
                         )}
                         style={{
@@ -132,30 +136,30 @@ export default function SlidingAuth() {
                         }}
                     >
                         {/* Ambient floating shapes */}
-                        <div className="auth-floating-shape w-64 h-64 top-[-5%] left-[10%]" />
-                        <div className="auth-floating-shape w-48 h-48 bottom-[10%] right-[15%]" />
-                        <div className="auth-floating-shape w-32 h-32 top-[40%] left-[45%]" />
+                        <div className="auth-floating-shape w-64 h-64 top-[-5%] start-[10%]" />
+                        <div className="auth-floating-shape w-48 h-48 bottom-[10%] end-[15%]" />
+                        <div className="auth-floating-shape w-32 h-32 top-[40%] start-[45%]" />
 
                         {/* Overlay Panel Left (Visible when isSignUp is TRUE - showing Sign In Form) */}
                         {/* If isSignUp is TRUE, Overlay is on Left. The "Sign In" option should appear to switch back. */}
                         <div
                             className={cn(
-                                "absolute flex flex-col items-center justify-center text-center top-0 left-0 h-full w-1/2 transform transition-transform duration-700 ease-in-out px-20",
+                                "absolute flex flex-col items-center justify-center text-center top-0 start-0 h-full w-1/2 transform transition-transform duration-700 ease-in-out px-20",
                                 isSignUp ? "translate-x-0" : "-translate-x-[20%]"
                             )}
                         >
-                            <div className="w-full max-w-md mx-auto flex flex-col items-center">
+                            <div dir={dir} className="w-full max-w-md mx-auto flex flex-col items-center">
                                 <BrandLogo className="w-20 h-20 mb-6" />
-                                <h1 className="font-bold text-5xl mb-5 tracking-tight">Welcome back!</h1>
+                                <h1 className="font-bold text-5xl mb-5 tracking-tight">{t("auth.overlay.signInTitle")}</h1>
                                 <p className="text-lg mb-10 text-primary-foreground/80 font-light leading-relaxed max-w-xs">
-                                    Your courses, notes, and study groups are waiting. Pick up right where you left off.
+                                    {t("auth.overlay.signInBody")}
                                 </p>
                                 <Button
                                     variant="outline"
                                     className="border-primary-foreground/50 text-base text-primary-foreground hover:bg-primary-foreground hover:text-primary bg-transparent rounded-full px-12 py-6 font-bold uppercase tracking-wider transition-all hover:scale-105 active:scale-95"
                                     onClick={() => setIsSignUp(false)}
                                 >
-                                    Sign In
+                                    {t("auth.signIn.tab")}
                                 </Button>
                             </div>
                         </div>
@@ -163,22 +167,22 @@ export default function SlidingAuth() {
                         {/* Overlay Panel Right (Visible when isSignUp is FALSE - showing Sign Up Form) */}
                         <div
                             className={cn(
-                                "absolute flex flex-col items-center justify-center text-center top-0 h-full w-1/2 right-0 transform transition-transform duration-700 ease-in-out px-20",
+                                "absolute flex flex-col items-center justify-center text-center top-0 h-full w-1/2 end-0 transform transition-transform duration-700 ease-in-out px-20",
                                 isSignUp ? "translate-x-[20%]" : "translate-x-0"
                             )}
                         >
-                            <div className="w-full max-w-md mx-auto flex flex-col items-center">
+                            <div dir={dir} className="w-full max-w-md mx-auto flex flex-col items-center">
                                 <BrandLogo className="w-20 h-20 mb-6" />
-                                <h1 className="font-bold text-5xl mb-5 tracking-tight">Hello, friend!</h1>
+                                <h1 className="font-bold text-5xl mb-5 tracking-tight">{t("auth.overlay.signUpTitle")}</h1>
                                 <p className="text-lg mb-10 text-primary-foreground/80 font-light leading-relaxed max-w-xs">
-                                    Join Azrieli's student community. Share notes, ace your courses, and level up together.
+                                    {t("auth.overlay.signUpBody")}
                                 </p>
                                 <Button
                                     variant="outline"
                                     className="border-primary-foreground/50 text-base text-primary-foreground hover:bg-primary-foreground hover:text-primary bg-transparent rounded-full px-12 py-6 font-bold uppercase tracking-wider transition-all hover:scale-105 active:scale-95"
                                     onClick={() => setIsSignUp(true)}
                                 >
-                                    Sign Up
+                                    {t("auth.signUp.tab")}
                                 </Button>
                             </div>
                         </div>

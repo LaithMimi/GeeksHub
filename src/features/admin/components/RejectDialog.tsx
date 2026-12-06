@@ -147,7 +147,7 @@ export function RejectDialog({
                                             onClick={() => setReason(r.value)}
                                             onKeyDown={(e) => handleRadioKeyDown(e, index)}
                                             className={cn(
-                                                "flex items-center gap-3 rounded-xl border p-3 text-left transition-all",
+                                                "flex items-center gap-3 rounded-xl border p-3 text-start transition-all",
                                                 "focus:outline-none focus-visible:ring-2 focus-visible:ring-destructive/40",
                                                 selected
                                                     ? "border-destructive/50 bg-destructive/10 ring-1 ring-destructive/30"

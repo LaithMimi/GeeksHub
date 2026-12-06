@@ -783,3 +783,12 @@ body {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+/* RTL: mirror directional icons */
+[dir="rtl"] .lucide-chevron-right,
+[dir="rtl"] .lucide-chevron-left,
+[dir="rtl"] .lucide-arrow-right,
+[dir="rtl"] .lucide-arrow-left,
+[dir="rtl"] .lucide-chevrons-right,
+[dir="rtl"] .lucide-chevrons-left {
+  scale: -1 1;
+}

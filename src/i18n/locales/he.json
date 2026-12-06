@@ -1,0 +1,303 @@
+{
+  "common": {
+    "none": "ללא",
+    "loading": "טוען...",
+    "selectX": "בחירת {{label}}",
+    "tryAgain": "נסו שוב",
+    "viewAll": "הצג הכל",
+    "clear": "ניקוי",
+    "close": "סגירה"
+  },
+  "nav": {
+    "dashboard": "לוח בקרה",
+    "courses": "קורסים",
+    "recent": "אחרונים",
+    "uploads": "העלאות",
+    "admin": "ניהול",
+    "adminPanel": "פאנל ניהול",
+    "moderator": "מנחה",
+    "moderatorPanel": "פאנל מנחה"
+  },
+  "breadcrumbs": {
+    "home": "בית",
+    "details": "פרטים",
+    "courses": "קורסים",
+    "recent": "אחרונים",
+    "uploads": "העלאות",
+    "settings": "הגדרות",
+    "profile": "פרופיל",
+    "materials": "חומרים",
+    "notes": "הערות",
+    "exams": "מבחנים",
+    "files": "קבצים",
+    "admin": "ניהול",
+    "moderator": "מנחה",
+    "requests": "בקשות",
+    "audit": "יומן פעולות",
+    "lecturers": "מרצים",
+    "majors": "מסלולים",
+    "users": "משתמשים",
+    "feedback": "משוב"
+  },
+  "shell": {
+    "closeSidebar": "סגירת סרגל הצד",
+    "openSidebar": "פתיחת סרגל הצד",
+    "guest": "אורח",
+    "skipToContent": "דילוג לתוכן הראשי",
+    "openMobileMenu": "פתיחת התפריט",
+    "mobileNav": "ניווט",
+    "search": "חיפוש",
+    "pro": {
+      "badge": "Pro",
+      "title": "פתחו למידה עם AI",
+      "body": "מסלולים מותאמים אישית, קבצים ללא הגבלה ועוזר AI.",
+      "cta": "הפעלת Pro",
+      "unlock": "פתיחת Pro"
+    },
+    "menu": {
+      "profile": "פרופיל",
+      "settings": "הגדרות",
+      "feedback": "שליחת משוב",
+      "signOut": "התנתקות"
+    }
+  },
+  "notifications": {
+    "title": "התראות",
+    "markAllRead": "סימון הכל כנקרא",
+    "empty": "אין התראות חדשות"
+  },
+  "settings": {
+    "title": "הגדרות",
+    "subtitle": "ניהול ההעדפות וברירות המחדל שלך",
+    "theme": {
+      "title": "ערכת נושא",
+      "desc": "בחרו איך GeeksHub ייראה עבורכם.",
+      "light": "בהיר",
+      "dark": "כהה",
+      "system": "מערכת",
+      "select": "בחירת ערכת נושא: {{theme}}"
+    },
+    "display": {
+      "title": "תצוגה",
+      "desc": "התאמת גודל הטקסט וצפיפות התצוגה.",
+      "compact": "מצב דחוס",
+      "compactDesc": "צמצום הריווח כדי להציג יותר תוכן במסך.",
+      "reduceMotion": "הפחתת תנועה",
+      "reduceMotionDesc": "צמצום האנימציות באפליקציה."
+    },
+    "language": {
+      "label": "שפה",
+      "desc": "משנה את שפת הממשק. קובצי הקורסים נשארים בשפת המקור.",
+      "aria": "בחירת שפה",
+      "placeholder": "בחירת שפה"
+    },
+    "defaults": {
+      "title": "ברירות מחדל ללימודים",
+      "desc": "מילוי מראש של מסנני החיפוש והעיון.",
+      "major": "מסלול ברירת מחדל",
+      "year": "שנת ברירת מחדל"
+    },
+    "notifications": {
+      "title": "התראות",
+      "desc": "בחרו על מה תרצו לקבל התראות.",
+      "newMaterials": "חומרים חדשים",
+      "newMaterialsDesc": "התראה כשמתווספים קבצים לקורסים שלי.",
+      "requestUpdates": "עדכוני בקשות",
+      "requestUpdatesDesc": "התראה על שינויי סטטוס בהעלאות שלי."
+    }
+  },
+  "auth": {
+    "fields": {
+      "email": "כתובת אימייל",
+      "password": "סיסמה",
+      "passwordPlaceholder": "הזינו את הסיסמה",
+      "hidePassword": "הסתרת הסיסמה",
+      "showPassword": "הצגת הסיסמה",
+      "fullName": "שם מלא",
+      "fullNamePlaceholder": "השם המלא שלך",
+      "universityEmail": "אימייל אוניברסיטאי",
+      "major": "מסלול",
+      "majorsLoading": "טוען מסלולים...",
+      "majorsError": "לא ניתן לטעון מסלולים — רעננו ונסו שוב",
+      "majorPlaceholder": "בחירת מסלול",
+      "passwordNewPlaceholder": "לפחות 8 תווים",
+      "passwordStrength": "חוזק הסיסמה",
+      "confirmPassword": "אימות סיסמה",
+      "confirmPasswordPlaceholder": "הזינו שוב את הסיסמה"
+    },
+    "signIn": {
+      "tab": "התחברות",
+      "title": "ברוכים השבים",
+      "subtitle": "התחברו כדי להמשיך מאיפה שעצרתם.",
+      "rememberMe": "זכור אותי",
+      "forgot": "שכחתם את הסיסמה?",
+      "submit": "התחברות",
+      "failed": "לא הצלחנו לחבר אותך. נסו שוב."
+    },
+    "signUp": {
+      "tab": "הרשמה",
+      "title": "יצירת חשבון",
+      "subtitle": "הצטרפו לקהילת הסטודנטים של עזריאלי — בחינם.",
+      "submit": "הרשמה",
+      "created": "החשבון נוצר!",
+      "createdDesc": "בדקו את האימייל כדי לאמת את החשבון, ואז התחברו.",
+      "failed": "לא הצלחנו ליצור את החשבון. נסו שוב.",
+      "errors": {
+        "email": "השתמשו באימייל של מכללת עזריאלי — הוא מסתיים ב-@post.jce.ac.il.",
+        "passwordLength": "הסיסמה חייבת להכיל לפחות 8 תווים.",
+        "passwordMatch": "הסיסמאות אינן תואמות. הזינו אותן שוב.",
+        "major": "בחרו מסלול כדי להמשיך."
+      }
+    },
+    "forgot": {
+      "title": "שכחתם סיסמה?",
+      "subtitle": "נשלח קישור לאיפוס לאימייל שלך בעזריאלי.",
+      "submit": "שליחת קישור לאיפוס",
+      "sentTitle": "בדקו את האימייל",
+      "sentBody": "שלחנו קישור לאיפוס סיסמה לכתובת האימייל שלך.",
+      "back": "חזרה להתחברות"
+    },
+    "overlay": {
+      "signInTitle": "ברוכים השבים!",
+      "signInBody": "הקורסים, הסיכומים וקבוצות הלמידה שלך מחכים. המשיכו מאיפה שעצרתם.",
+      "signUpTitle": "שלום, חבר!",
+      "signUpBody": "הצטרפו לקהילת הסטודנטים של עזריאלי. שתפו סיכומים, הצליחו בקורסים והתקדמו יחד."
+    },
+    "reset": {
+      "title": "איפוס סיסמה",
+      "subtitle": "בחרו סיסמה חזקה לחשבון",
+      "newPassword": "סיסמה חדשה",
+      "submit": "איפוס סיסמה",
+      "failed": "לא הצלחנו לאפס את הסיסמה. ייתכן שהקישור פג — בקשו קישור חדש.",
+      "doneTitle": "הסיסמה אופסה",
+      "doneBody": "הסיסמה עודכנה. אפשר להתחבר עכשיו עם הסיסמה החדשה.",
+      "expiredTitle": "הקישור פג",
+      "expiredBody": "הקישור פג או שאינו תקין. בקשו קישור חדש מדף ההתחברות."
+    }
+  },
+  "dashboard": {
+    "title": "לוח בקרה",
+    "subtitle": "{{greeting}}, {{name}}. הנה סקירת הלמידה שלך.",
+    "student": "סטודנט/ית",
+    "greeting": {
+      "morning": "בוקר טוב",
+      "afternoon": "צהריים טובים",
+      "evening": "ערב טוב"
+    },
+    "semesterN": "סמסטר {{n}}",
+    "course": "קורס",
+    "units": {
+      "hours": "{{n}} ש׳",
+      "minutes": "{{n}} ד׳"
+    },
+    "error": {
+      "title": "לא ניתן לטעון את לוח הבקרה",
+      "body": "משהו השתבש. בואו ננסה שוב."
+    },
+    "metrics": {
+      "studyHours": "שעות לימוד",
+      "coursesActive": "קורסים פעילים",
+      "tasksDone": "משימות שהושלמו",
+      "xp": "XP שנצברו"
+    },
+    "continue": {
+      "label": "המשך ללמוד",
+      "resume": "המשך"
+    },
+    "recentCourses": "קורסים אחרונים",
+    "recentFiles": "קבצים אחרונים",
+    "opened": "נפתח {{when}}",
+    "noCourses": {
+      "title": "עדיין אין קורסים",
+      "desc": "עיינו בקורסים כדי להתחיל",
+      "cta": "עיון בקורסים"
+    },
+    "tasks": {
+      "upcoming": "משימות קרובות",
+      "onDate": "משימות — {{date}}",
+      "showDone": "הצגת שהושלמו",
+      "hideDone": "הסתרת שהושלמו",
+      "add": "הוספת משימה",
+      "addOne": "הוסיפו משימה",
+      "none": "עדיין אין משימות",
+      "noneOnDate": "אין משימות בתאריך זה",
+      "delete": "מחיקת משימה: {{title}}",
+      "dueToday": "להיום",
+      "dueTomorrow": "למחר",
+      "overdue": "באיחור — {{date}}"
+    },
+    "weekly": {
+      "title": "פעילות שבועית",
+      "thisWeek": "השבוע",
+      "empty": "לא נרשמה פעילות השבוע"
+    },
+    "days": {
+      "0": "א׳",
+      "1": "ב׳",
+      "2": "ג׳",
+      "3": "ד׳",
+      "4": "ה׳",
+      "5": "ו׳",
+      "6": "ש׳"
+    },
+    "daysShort": {
+      "0": "א",
+      "1": "ב",
+      "2": "ג",
+      "3": "ד",
+      "4": "ה",
+      "5": "ו",
+      "6": "ש"
+    },
+    "calendar": {
+      "prev": "החודש הקודם",
+      "next": "החודש הבא"
+    },
+    "plan": {
+      "title": "תוכנית למידה",
+      "hint": "גררו על שורה כדי להוסיף משימה — גררו בלוק כדי להזיז אותו",
+      "prev": "ימים קודמים",
+      "next": "הימים הבאים",
+      "today": "היום",
+      "blockTitle": "{{title}} — {{start}} עד {{end}}",
+      "markComplete": "סימון כהושלם",
+      "markIncomplete": "סימון כלא הושלם"
+    },
+    "taskDetails": {
+      "title": "פרטי משימה",
+      "desc": "פרטי המשימה המתוזמנת.",
+      "fieldTitle": "כותרת",
+      "date": "תאריך",
+      "time": "שעה",
+      "priority": "עדיפות",
+      "status": "סטטוס",
+      "completed": "הושלמה",
+      "pending": "ממתינה",
+      "created": "נוצרה"
+    },
+    "priority": {
+      "normal": "רגילה",
+      "high": "גבוהה",
+      "urgent": "דחופה"
+    },
+    "addTask": {
+      "title": "משימה חדשה",
+      "desc": "הוספת משימה חדשה ללוח הזמנים",
+      "fieldTitle": "כותרת המשימה",
+      "placeholder": "מה המטרה?...",
+      "dueDate": "תאריך יעד",
+      "startTime": "שעת התחלה",
+      "duration": "משך",
+      "submit": "הוספת משימה"
+    },
+    "duration": {
+      "hours_one": "שעה",
+      "hours_two": "שעתיים",
+      "hours_other": "{{count}} שעות",
+      "minutes_one": "דקה",
+      "minutes_two": "{{count}} דקות",
+      "minutes_other": "{{count}} דקות",
+      "hoursMinutes": "{{h}} ש׳ {{m}} ד׳"
+    }
+  }
+}

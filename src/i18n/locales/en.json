@@ -1,0 +1,301 @@
+{
+  "common": {
+    "none": "None",
+    "loading": "Loading...",
+    "selectX": "Select {{label}}",
+    "tryAgain": "Try Again",
+    "viewAll": "View all",
+    "clear": "Clear",
+    "close": "Close"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "courses": "Courses",
+    "recent": "Recent",
+    "uploads": "Uploads",
+    "admin": "Admin",
+    "adminPanel": "Admin Panel",
+    "moderator": "Moderator",
+    "moderatorPanel": "Moderator Panel"
+  },
+  "breadcrumbs": {
+    "home": "Home",
+    "details": "Details",
+    "courses": "Courses",
+    "recent": "Recent",
+    "uploads": "Uploads",
+    "settings": "Settings",
+    "profile": "Profile",
+    "materials": "Materials",
+    "notes": "Notes",
+    "exams": "Exams",
+    "files": "Files",
+    "admin": "Admin",
+    "moderator": "Moderator",
+    "requests": "Requests",
+    "audit": "Audit",
+    "lecturers": "Lecturers",
+    "majors": "Majors",
+    "users": "Users",
+    "feedback": "Feedback"
+  },
+  "shell": {
+    "closeSidebar": "Close sidebar",
+    "openSidebar": "Open sidebar",
+    "guest": "Guest",
+    "skipToContent": "Skip to main content",
+    "openMobileMenu": "Open mobile menu",
+    "mobileNav": "Mobile Navigation",
+    "search": "Search",
+    "pro": {
+      "badge": "Pro",
+      "title": "Unlock AI Learning",
+      "body": "Personalized paths, unlimited files & AI assistant.",
+      "cta": "Activate Pro",
+      "unlock": "Unlock Pro"
+    },
+    "menu": {
+      "profile": "Profile",
+      "settings": "Settings",
+      "feedback": "Send feedback",
+      "signOut": "Sign out"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "empty": "No new notifications"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your preferences and defaults",
+    "theme": {
+      "title": "Theme",
+      "desc": "Choose how GeeksHub looks for you.",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "select": "Select {{theme}} theme"
+    },
+    "display": {
+      "title": "Display",
+      "desc": "Customize text size and visual density.",
+      "compact": "Compact Mode",
+      "compactDesc": "Reduce spacing to show more content on screen.",
+      "reduceMotion": "Reduce Motion",
+      "reduceMotionDesc": "Minimize animations across the app."
+    },
+    "language": {
+      "label": "Language",
+      "desc": "Changes the interface language. Course files stay in their original language.",
+      "aria": "Language selection",
+      "placeholder": "Select Language"
+    },
+    "defaults": {
+      "title": "Study Defaults",
+      "desc": "Pre-fill your search and browse filters.",
+      "major": "Default Major",
+      "year": "Default Year"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "desc": "Choose what you want to be alerted about.",
+      "newMaterials": "New Materials",
+      "newMaterialsDesc": "Notify when files are added to my courses.",
+      "requestUpdates": "Request Updates",
+      "requestUpdatesDesc": "Notify status changes for my uploads."
+    }
+  },
+  "auth": {
+    "fields": {
+      "email": "Email address",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "hidePassword": "Hide password",
+      "showPassword": "Show password",
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Your full name",
+      "universityEmail": "University email",
+      "major": "Major",
+      "majorsLoading": "Loading majors...",
+      "majorsError": "Couldn't load majors — refresh to try again",
+      "majorPlaceholder": "Select Major",
+      "passwordNewPlaceholder": "At least 8 characters",
+      "passwordStrength": "Password strength",
+      "confirmPassword": "Confirm password",
+      "confirmPasswordPlaceholder": "Re-enter your password"
+    },
+    "signIn": {
+      "tab": "Sign In",
+      "title": "Welcome back",
+      "subtitle": "Sign in to pick up where you left off.",
+      "rememberMe": "Remember me",
+      "forgot": "Forgot your password?",
+      "submit": "Sign In",
+      "failed": "We couldn't sign you in. Please try again."
+    },
+    "signUp": {
+      "tab": "Sign Up",
+      "title": "Create account",
+      "subtitle": "Join Azrieli's student community — it's free.",
+      "submit": "Sign Up",
+      "created": "Account created!",
+      "createdDesc": "Check your email to verify your account, then sign in.",
+      "failed": "We couldn't create your account. Please try again.",
+      "errors": {
+        "email": "Use your Azrieli College email — it ends in @post.jce.ac.il.",
+        "passwordLength": "Your password must be at least 8 characters.",
+        "passwordMatch": "Both passwords need to match. Re-enter them to be sure.",
+        "major": "Choose your major to continue."
+      }
+    },
+    "forgot": {
+      "title": "Forgot password?",
+      "subtitle": "We'll send a reset link to your Azrieli email.",
+      "submit": "Send Reset Link",
+      "sentTitle": "Check your email",
+      "sentBody": "We've sent a password reset link to your email address.",
+      "back": "Back to Sign In"
+    },
+    "overlay": {
+      "signInTitle": "Welcome back!",
+      "signInBody": "Your courses, notes, and study groups are waiting. Pick up right where you left off.",
+      "signUpTitle": "Hello, friend!",
+      "signUpBody": "Join Azrieli's student community. Share notes, ace your courses, and level up together."
+    },
+    "reset": {
+      "title": "Reset Password",
+      "subtitle": "Choose a strong password for your account",
+      "newPassword": "New Password",
+      "submit": "Reset Password",
+      "failed": "We couldn't reset your password. The link may have expired — request a new one.",
+      "doneTitle": "Password Reset Complete",
+      "doneBody": "Your password has been updated. You can now sign in with your new password.",
+      "expiredTitle": "Link Expired",
+      "expiredBody": "This link has expired or is invalid. Request a new one from the sign-in page."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "{{greeting}}, {{name}}. Here's your learning overview.",
+    "student": "Student",
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "semesterN": "Semester {{n}}",
+    "course": "Course",
+    "units": {
+      "hours": "{{n}}h",
+      "minutes": "{{n}}m"
+    },
+    "error": {
+      "title": "Couldn't load dashboard",
+      "body": "Something went wrong. Let's try again."
+    },
+    "metrics": {
+      "studyHours": "Study Hours",
+      "coursesActive": "Courses Active",
+      "tasksDone": "Tasks Done",
+      "xp": "XP Earned"
+    },
+    "continue": {
+      "label": "Continue Studying",
+      "resume": "Resume"
+    },
+    "recentCourses": "Recent Courses",
+    "recentFiles": "Recent Files",
+    "opened": "Opened {{when}}",
+    "noCourses": {
+      "title": "No courses yet",
+      "desc": "Browse courses to get started",
+      "cta": "Browse Courses"
+    },
+    "tasks": {
+      "upcoming": "Upcoming Tasks",
+      "onDate": "Tasks — {{date}}",
+      "showDone": "Show Done",
+      "hideDone": "Hide Done",
+      "add": "Add task",
+      "addOne": "Add a task",
+      "none": "No tasks yet",
+      "noneOnDate": "No tasks on this date",
+      "delete": "Delete task: {{title}}",
+      "dueToday": "Due Today",
+      "dueTomorrow": "Due Tomorrow",
+      "overdue": "Overdue — {{date}}"
+    },
+    "weekly": {
+      "title": "Weekly Activity",
+      "thisWeek": "This Week",
+      "empty": "No activity recorded this week"
+    },
+    "days": {
+      "0": "Sun",
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat"
+    },
+    "daysShort": {
+      "0": "Su",
+      "1": "Mo",
+      "2": "Tu",
+      "3": "We",
+      "4": "Th",
+      "5": "Fr",
+      "6": "Sa"
+    },
+    "calendar": {
+      "prev": "Previous month",
+      "next": "Next month"
+    },
+    "plan": {
+      "title": "Learning Plan",
+      "hint": "Drag on a row to add a task — drag a block to move it",
+      "prev": "Previous days",
+      "next": "Next days",
+      "today": "Today",
+      "blockTitle": "{{title}} — {{start}} to {{end}}",
+      "markComplete": "Mark complete",
+      "markIncomplete": "Mark incomplete"
+    },
+    "taskDetails": {
+      "title": "Task Details",
+      "desc": "Review the information for this scheduled task.",
+      "fieldTitle": "Title",
+      "date": "Date",
+      "time": "Time",
+      "priority": "Priority",
+      "status": "Status",
+      "completed": "Completed",
+      "pending": "Pending",
+      "created": "Created"
+    },
+    "priority": {
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "addTask": {
+      "title": "New Task",
+      "desc": "Add a new task to your schedule",
+      "fieldTitle": "Task Title",
+      "placeholder": "Current objective...",
+      "dueDate": "Due Date",
+      "startTime": "Start Time",
+      "duration": "Duration",
+      "submit": "Add Task"
+    },
+    "duration": {
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hoursMinutes": "{{h}}h {{m}}m"
+    }
+  }
+}
