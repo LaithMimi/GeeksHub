@@ -1,13 +1,20 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/queryKeys";
 import {
-    countOpenReports, dismissReport, listReports, resolveReport,
+    countOpenReports, dismissReport, listReports, resolveReport, REPORTS_PAGE_SIZE,
     type ReportDecision, type ReportFilter,
 } from "@/features/admin/api/reportsService";
 
-export const useReports = (status: ReportFilter) => useQuery({
+/** Paged: a full page means there may be more, so offer the next one. */
+export const useReports = (status: ReportFilter) => useInfiniteQuery({
     queryKey: queryKeys.reports.list(status),
-    queryFn: () => listReports(status),
+    queryFn: ({ pageParam }) => listReports(status, pageParam),
+    initialPageParam: 0,
+    getNextPageParam: (lastPage, allPages) =>
+        lastPage.length === REPORTS_PAGE_SIZE
+            ? allPages.reduce((n, page) => n + page.length, 0)
+            : undefined,
+    select: (data) => data.pages.flat(),
 });
 
 export const useOpenReportCount = () => useQuery({

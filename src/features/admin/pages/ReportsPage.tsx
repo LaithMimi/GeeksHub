@@ -31,7 +31,9 @@ type Decision = "dismiss" | "resolve" | "delete";
 export default function ReportsPage() {
     const { t } = useTranslation();
     const [filter, setFilter] = useState<ReportFilter>("open");
-    const { data: reports, isLoading, error } = useReports(filter);
+    const {
+        data: reports, isLoading, error, hasNextPage, fetchNextPage, isFetchingNextPage,
+    } = useReports(filter);
     const { data: openCount } = useOpenReportCount();
 
     return (
@@ -98,9 +100,23 @@ export default function ReportsPage() {
                     </p>
                 </div>
             ) : (
-                <ul className="space-y-3">
-                    {reports.map((r) => <ReportCard key={r.id} report={r} />)}
-                </ul>
+                <>
+                    <ul className="space-y-3">
+                        {reports.map((r) => <ReportCard key={r.id} report={r} />)}
+                    </ul>
+                    {hasNextPage && (
+                        <div className="mt-4 flex justify-center">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => fetchNextPage()}
+                                disabled={isFetchingNextPage}
+                            >
+                                {isFetchingNextPage ? t("reports.loadingMore") : t("reports.showMore")}
+                            </Button>
+                        </div>
+                    )}
+                </>
             )}
         </div>
     );

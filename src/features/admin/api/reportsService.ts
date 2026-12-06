@@ -38,9 +38,12 @@ export interface ReportDecision {
     delete_file?: boolean;
 }
 
-/** @backend GET /api/v1/admin/reports?status= */
-export const listReports = (status: ReportFilter) =>
-    api<FileReport[]>(`/admin/reports?status=${status}`);
+/** Page size of the staff reports list. */
+export const REPORTS_PAGE_SIZE = 50;
+
+/** @backend GET /api/v1/admin/reports?status=&offset=&limit= */
+export const listReports = (status: ReportFilter, offset = 0) =>
+    api<FileReport[]>(`/admin/reports?status=${status}&offset=${offset}&limit=${REPORTS_PAGE_SIZE}`);
 
 /** @backend GET /api/v1/admin/reports/count */
 export const countOpenReports = () => api<{ open: number }>("/admin/reports/count");

@@ -725,8 +725,8 @@
       "reason": "Always provide a reason when rejecting"
     },
     "reports": {
-      "title_one": "{{count}} file was reported",
-      "title_other": "{{count}} files were reported",
+      "title_one": "{{count}} open report",
+      "title_other": "{{count}} open reports",
       "body": "Students flagged these as wrong, outdated, duplicated or a copyright problem.",
       "cta": "Review reports"
     }
@@ -1329,6 +1329,8 @@
       "deleted_other": "File deleted and {{count}} reports closed.",
       "alreadyClosed": "Someone already closed this report.",
       "failed": "Couldn't update the report. Try again."
-    }
+    },
+    "showMore": "Show more",
+    "loadingMore": "Loading…"
   }
 }

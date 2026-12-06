@@ -180,7 +180,7 @@ describe("AdminHome reports alert", () => {
         mockList({}, 2);
         withProviders(<AdminHome />);
         const alert = await screen.findByRole("alert");
-        expect(alert).toHaveTextContent("2 files were reported");
+        expect(alert).toHaveTextContent("2 open reports");
         expect(within(alert).getByRole("link", { name: "Review reports" })).toHaveAttribute("href", "/admin/reports");
     });
 

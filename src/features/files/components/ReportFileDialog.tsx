@@ -124,7 +124,7 @@ export function ReportFileDialog({ fileId, fileTitle, trigger = "icon" }: Report
             )}
 
             <Dialog open={open} onOpenChange={handleOpenChange}>
-                <DialogContent className="sm:max-w-[480px]">
+                <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[480px]">
                     <form onSubmit={handleSubmit}>
                         <DialogHeader>
                             <DialogTitle>{t("reportFile.title")}</DialogTitle>

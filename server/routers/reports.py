@@ -118,7 +118,8 @@ def count_open_reports(
 @router.get("/api/v1/admin/reports", response_model=list[ReportResponse])
 def list_reports(
     status: Literal["open", "resolved", "dismissed", "all"] = Query("open"),
-    limit: int = Query(default=100, ge=1, le=200),
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
     session: Session = Depends(get_session),
     admin: User = Depends(get_admin_user),
 ):
@@ -149,7 +150,8 @@ def list_reports(
             MaterialReport.resolved_at.desc().nulls_first(), MaterialReport.created_at.desc()
         )
 
-    rows = session.exec(stmt.limit(limit)).all()
+    # id as a final tie-break keeps pages stable when timestamps are equal.
+    rows = session.exec(stmt.order_by(MaterialReport.id).offset(offset).limit(limit)).all()
     return [
         ReportResponse(
             id=r.id,
@@ -173,7 +175,12 @@ def list_reports(
 
 
 def _get_open_report(session: Session, report_id: UUID) -> MaterialReport:
-    report = session.get(MaterialReport, report_id)
+    # FOR UPDATE: a concurrent resolve/dismiss of the same report waits here,
+    # then sees the committed status, so only one of them closes it (and only
+    # one notification / file delete happens).
+    report = session.exec(
+        select(MaterialReport).where(MaterialReport.id == report_id).with_for_update()
+    ).first()
     if not report:
         raise HTTPException(status_code=404, detail="Report not found")
     if report.status != "open":
@@ -246,7 +253,7 @@ def resolve_report(
         select(MaterialReport).where(
             MaterialReport.material_id == material.id,
             MaterialReport.status == "open",
-        )
+        ).with_for_update()
     ).all()
     for r in open_reports:
         _close(r, "resolved", admin, payload.note, now)

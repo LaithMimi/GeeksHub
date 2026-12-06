@@ -6,12 +6,15 @@ close reports, resolve / dismiss with their audit entries and reporter
 notifications, resolve-with-delete through the B0 delete path, and account
 export / purge.
 """
+import threading
 from unittest.mock import patch
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from sqlalchemy.exc import IntegrityError
-from sqlmodel import select
+from sqlmodel import Session, select
+
+import database
 
 from models import AuditLog, Material, MaterialReport, User, UserNotification, UserSettings
 from routers.account import build_export
@@ -321,6 +324,48 @@ def test_closing_twice_is_409(client, seed, as_user, db):
     assert _resolve(client, rid).status_code == 409
     assert _dismiss(client, rid).status_code == 409
     assert len(_audits(db, "resolve_report")) == 1
+
+
+def test_concurrent_close_waits_for_the_lock_then_gets_409(client, seed, as_user, db):
+    """A second close of the same report waits on the row lock and then sees
+    it closed, so it can't also notify the reporter or delete the file."""
+    fid = _material(db, seed)
+    as_user(seed.student_b_id)
+    rid = _report(client, fid).json()["id"]
+    as_user(seed.admin_id)
+
+    with Session(database.engine) as other:
+        # Another staff member's close, still in flight: row locked, uncommitted.
+        row = other.exec(
+            select(MaterialReport).where(MaterialReport.id == UUID(rid)).with_for_update()
+        ).one()
+        result = {}
+        t = threading.Thread(target=lambda: result.update(r=_resolve(client, rid, delete_file=True)))
+        t.start()
+        t.join(timeout=1.5)
+        assert t.is_alive(), "resolve did not wait for the row lock"
+        row.status = "dismissed"
+        other.add(row)
+        other.commit()
+    t.join(timeout=10)
+    assert result["r"].status_code == 409
+    db.expire_all()
+    assert db.get(Material, fid) is not None  # file not deleted
+    assert _notifs(db, seed.student_b_id) == []
+    assert _audits(db, "resolve_report") == []
+
+
+def test_list_is_paged(client, seed, as_user, db):
+    for i in range(5):
+        fid = _material(db, seed, title=f"File {i}")
+        db.add(MaterialReport(material_id=fid, reporter_id=seed.student_b_id, reason="wrong"))
+    db.commit()
+    as_user(seed.admin_id)
+    pages = [client.get(f"/api/v1/admin/reports?status=open&limit=2&offset={o}").json()
+             for o in (0, 2, 4)]
+    assert [len(p) for p in pages] == [2, 2, 1]
+    ids = [r["id"] for p in pages for r in p]
+    assert len(set(ids)) == 5  # no overlap, nothing skipped
 
 
 def test_closing_a_missing_report_is_404(client, seed, as_user):
