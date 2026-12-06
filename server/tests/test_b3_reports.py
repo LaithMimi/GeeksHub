@@ -355,6 +355,48 @@ def test_concurrent_close_waits_for_the_lock_then_gets_409(client, seed, as_user
     assert _audits(db, "resolve_report") == []
 
 
+def test_concurrent_deletes_via_two_reports_on_one_file_dont_deadlock(client, seed, as_user, db, monkeypatch):
+    """Two staff delete the same file through different reports at once. Each
+    first holds its own report's lock; without a common lock order they then
+    wait on each other's report and Postgres aborts one (500)."""
+    import routers.reports as reports_router
+
+    fid = _material(db, seed)
+    rids = []
+    for student in (seed.student_a_id, seed.student_b_id):
+        r = MaterialReport(material_id=fid, reporter_id=student, reason="wrong")
+        db.add(r); db.commit(); db.refresh(r)
+        rids.append(str(r.id))
+    as_user(seed.admin_id)
+
+    # Hold both requests right after their first locks, so they truly overlap.
+    barrier = threading.Barrier(2)
+    real = reports_router._get_open_report
+
+    def held(session, report_id):
+        out = real(session, report_id)
+        try:
+            barrier.wait(timeout=2)
+        except threading.BrokenBarrierError:
+            pass  # the other request is queued behind our lock, as it should be
+        return out
+
+    monkeypatch.setattr(reports_router, "_get_open_report", held)
+    results = {}
+    threads = [threading.Thread(target=lambda rid=rid: results.update({rid: _resolve(client, rid, delete_file=True)}))
+               for rid in rids]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(timeout=20)
+
+    codes = sorted(r.status_code for r in results.values())
+    assert codes == [200, 404], codes  # one deletes; the other finds it gone
+    db.expire_all()
+    assert db.get(Material, fid) is None
+    assert len(_audits(db, "resolve_report")) == 1
+
+
 def test_list_is_paged(client, seed, as_user, db):
     for i in range(5):
         fid = _material(db, seed, title=f"File {i}")

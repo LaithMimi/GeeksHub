@@ -75,6 +75,35 @@ describe("ReportsPage", () => {
         expect(await screen.findByRole("radio", { name: /Open\s*1/ })).toHaveAttribute("aria-checked", "true");
     });
 
+    it("pages with Show more and keeps loaded reports if the next page fails", async () => {
+        const firstPage = Array.from({ length: 50 }, (_, i) =>
+            report({ id: `r${i}`, materialId: `m${i}`, materialTitle: `File ${i}` }));
+        let fail = false;
+        server.use(
+            http.get("/api/v1/admin/reports", ({ request }) => {
+                const offset = Number(new URL(request.url).searchParams.get("offset") ?? 0);
+                if (offset === 0) return HttpResponse.json(firstPage);
+                if (fail) return HttpResponse.json({ detail: "boom" }, { status: 500 });
+                return HttpResponse.json([report({ id: "r50", materialId: "m50", materialTitle: "File 50" })]);
+            }),
+            http.get("/api/v1/admin/reports/count", () => HttpResponse.json({ open: 51 })),
+        );
+        withProviders(<ReportsPage />);
+        const user = userEvent.setup();
+
+        expect(await screen.findByText("File 0")).toBeInTheDocument();
+        fail = true;
+        await user.click(screen.getByRole("button", { name: "Show more" }));
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Couldn't load reports."));
+        expect(screen.getByText("File 49")).toBeInTheDocument(); // still listed
+        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+        fail = false;
+        await user.click(screen.getByRole("button", { name: "Show more" }));
+        expect(await screen.findByText("File 50")).toBeInTheDocument();
+        await waitFor(() => expect(screen.queryByRole("button", { name: "Show more" })).not.toBeInTheDocument());
+    });
+
     it("dismisses with a note to the reporter", async () => {
         mockList({ open: [report()] });
         let body: unknown;

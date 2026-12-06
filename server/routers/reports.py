@@ -174,18 +174,32 @@ def list_reports(
     ]
 
 
-def _get_open_report(session: Session, report_id: UUID) -> MaterialReport:
-    # FOR UPDATE: a concurrent resolve/dismiss of the same report waits here,
-    # then sees the committed status, so only one of them closes it (and only
-    # one notification / file delete happens).
+def _get_open_report(session: Session, report_id: UUID) -> tuple[MaterialReport, Material]:
+    """Lock the report's file, then the report, and check it's still open.
+
+    Every close locks in the same order (file, then reports on it), so two
+    staff acting on reports of the same file queue up instead of deadlocking.
+    The second one sees the committed result: the report closed (409) or the
+    file and its reports deleted (404). Either way it can't notify the reporter
+    or delete the file a second time.
+    """
+    material_id = session.exec(
+        select(MaterialReport.material_id).where(MaterialReport.id == report_id)
+    ).first()
+    if material_id is None:
+        raise HTTPException(status_code=404, detail="Report not found")
+    material = session.exec(
+        select(Material).where(Material.id == material_id).with_for_update()
+    ).first()
     report = session.exec(
         select(MaterialReport).where(MaterialReport.id == report_id).with_for_update()
     ).first()
-    if not report:
+    if material is None or report is None:
+        # Deleted (with its reports) by a close that committed while we waited.
         raise HTTPException(status_code=404, detail="Report not found")
     if report.status != "open":
         raise HTTPException(status_code=409, detail="This report is already closed.")
-    return report
+    return report, material
 
 
 def _close(report: MaterialReport, status: str, staff: User, note: Optional[str], now: datetime) -> None:
@@ -236,8 +250,7 @@ def resolve_report(
     session: Session = Depends(get_session),
     admin: User = Depends(get_admin_user),
 ):
-    report = _get_open_report(session, report_id)
-    material = session.get(Material, report.material_id)
+    report, material = _get_open_report(session, report_id)
     now = datetime.now(timezone.utc)
 
     if not payload.delete_file:
@@ -276,8 +289,7 @@ def dismiss_report(
 ):
     if payload.delete_file:
         raise HTTPException(status_code=400, detail="A dismissed report can't delete the file.")
-    report = _get_open_report(session, report_id)
-    material = session.get(Material, report.material_id)
+    report, material = _get_open_report(session, report_id)
 
     _close(report, "dismissed", admin, payload.note, datetime.now(timezone.utc))
     _audit(session, admin, "dismiss_report", report, material, payload.note)
