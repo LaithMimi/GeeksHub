@@ -15,6 +15,7 @@ from database import get_session
 from models import User
 from schemas import UserSignUp, UserSignIn, ForgotPassword, ResendVerification
 from utils.auth_utils import get_verified_user, revoke_token
+from runtime_env import is_deployed
 import logging
 logger = logging.getLogger("geekshub.auth")
 
@@ -188,8 +189,8 @@ def sign_in(request: Request, payload: UserSignIn, response: Response, session: 
             cookie_lifespan = 86400
 
         # SET THE HTTP-ONLY COOKIE
-        # If we are on the real server, this will be "production". Otherwise, assume we are coding locally.
-        is_production = os.getenv("ENVIRONMENT", "development") == "production"
+        # On Render (production or staging) we're behind HTTPS; locally we're not.
+        is_production = is_deployed()
 
         response.set_cookie(
             key = "auth_token",
@@ -216,6 +217,7 @@ def _cookie_samesite(is_production: bool) -> str:
     `lax` is enough and closes the CSRF exposure of `none` (PRA-008). `none` is
     only needed if the frontend calls the API's own domain directly (i.e. the
     Vercel build sets VITE_API_URL to it). Override with COOKIE_SAMESITE.
+    `is_production` means "deployed" (production or staging, see runtime_env).
     """
     if not is_production:
         return "lax"
@@ -250,7 +252,7 @@ def sign_out(request: Request, response: Response, session: Session = Depends(ge
     # the signin cookie: in production the cookie is SameSite=None; Secure, and
     # browsers reject a cross-site deletion header that lacks those flags,
     # leaving the user logged in.
-    is_production = os.getenv("ENVIRONMENT", "development") == "production"
+    is_production = is_deployed()
     response.delete_cookie(
         "auth_token",
         httponly=True,

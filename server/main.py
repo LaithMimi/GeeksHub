@@ -25,6 +25,7 @@ from sqlmodel import Session, select
 from contextlib import asynccontextmanager
 from database import get_session
 from observability import configure_logging, init_sentry, RequestIdMiddleware
+from runtime_env import is_deployed, cors_origin_regex
 from routers import auth, catalog, files, admin, gamification, activity, viewer, ai, tasks, settings, pinned_courses, notifications, directory, feedback
 
 configure_logging()
@@ -45,8 +46,9 @@ async def lifespan(app: FastAPI):
     # Schema is managed by Alembic (`alembic upgrade head` runs in start.sh).
     logger.info("Starting up GeeksHub API")
     # Resume embedding jobs interrupted by the previous shutdown/crash (PRA-009).
-    # Runs in a daemon thread so it never delays the healthcheck.
-    if os.getenv("ENVIRONMENT", "development") == "production":
+    # Runs in a daemon thread so it never delays the healthcheck. Staging runs it
+    # too, against its own database and bucket.
+    if is_deployed():
         threading.Thread(target=admin.requeue_stale_embeddings, daemon=True).start()
     yield
     logger.info("Shutting down GeeksHub API")
@@ -97,6 +99,7 @@ app.add_middleware(RequestIdMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[os.getenv("FRONTEND_URL", "http://localhost:5173")],
+    allow_origin_regex=cors_origin_regex(),  # staging: Vercel preview URLs
     allow_credentials=True,   
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "Authorization", "Cookie"], 

@@ -1,6 +1,6 @@
 """Logging, request IDs and error tracking for the GeeksHub API (PRA-004).
 
-- configure_logging(): JSON lines on stdout in production (Render's log view
+- configure_logging(): JSON lines on stdout in production and staging (Render's log view
   parses them), readable text locally. Level via LOG_LEVEL.
 - RequestIdMiddleware: honours/creates an X-Request-ID, attaches it to every
   log record of that request and echoes it in the response.
@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
+
+from runtime_env import is_deployed
 
 request_id_var: ContextVar[str] = ContextVar("request_id", default="-")
 
@@ -41,11 +43,10 @@ class _JsonFormatter(logging.Formatter):
 
 
 def configure_logging() -> None:
-    is_production = os.getenv("ENVIRONMENT", "development") == "production"
     handler = logging.StreamHandler(sys.stdout)
     handler.addFilter(_RequestIdFilter())
     handler.setFormatter(
-        _JsonFormatter() if is_production
+        _JsonFormatter() if is_deployed()
         else logging.Formatter("%(asctime)s %(levelname)s [%(name)s] [%(request_id)s] %(message)s")
     )
     root = logging.getLogger()
