@@ -4,14 +4,13 @@ IF NOT EXISTS because 0001_baseline runs create_all from the current models,
 so a fresh database already has this table by the time this runs.
 
 Revision ID: 0008_material_reports
-Revises: 0006_notification_kind_link
+Revises: 0007_material_comments
 Create Date: 2026-12-06
 """
 from alembic import op
 
 revision = "0008_material_reports"
-# Re-point at 0007_material_comments if B2 (#37) merges first.
-down_revision = "0006_notification_kind_link"
+down_revision = "0007_material_comments"
 branch_labels = None
 depends_on = None
 
