@@ -41,3 +41,6 @@ __pycache__/
 *$py.class
 
 gcp_key.json
+
+# graphify knowledge graph (regenerate with `graphify update .`)
+graphify-out/
