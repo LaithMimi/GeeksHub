@@ -4,6 +4,7 @@ import type { Major } from "@/types/domain";
 import type { FormState } from "./useRequestForm";
 import { PROGRAM_YEARS, programYearLabel } from "./useRequestForm";
 import { useTranslation } from "react-i18next";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 interface StepMajorProps {
     form: FormState;
@@ -14,6 +15,7 @@ interface StepMajorProps {
 
 export function StepMajor({ form, handleCascadeSelect, majors, selectedMajor }: StepMajorProps) {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     return (
         <div className="space-y-5">
             <div className="space-y-1">
@@ -26,11 +28,11 @@ export function StepMajor({ form, handleCascadeSelect, majors, selectedMajor }: 
                     <Select value={form.major} onValueChange={(v) => handleCascadeSelect("major", v)}>
                         <SelectTrigger className="liquid-glass-subtle h-11">
                             <SelectValue placeholder={t("requestModal.major.placeholder")}>
-                                {selectedMajor ? <span dir="auto">{selectedMajor.name}</span> : null}
+                                {selectedMajor ? <span dir="auto">{localName(selectedMajor)}</span> : null}
                             </SelectValue>
                         </SelectTrigger>
                         <SelectContent className="max-h-[220px] overflow-y-auto">
-                            {majors?.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+                            {majors?.map((m) => <SelectItem key={m.id} value={m.id}>{localName(m)}</SelectItem>)}
                         </SelectContent>
                     </Select>
                 </div>

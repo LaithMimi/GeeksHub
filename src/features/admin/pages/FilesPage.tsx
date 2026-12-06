@@ -19,9 +19,11 @@ import { useCourses, useTypes } from "@/features/courses/hooks/useCatalog";
 import { useDirectoryLecturers } from "@/features/directory/hooks/useDirectory";
 import type { File } from "@/types/domain";
 import { Badge } from "@/components/ui/badge";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 export default function FilesPage() {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const [search, setSearch] = useState("");
     const [editing, setEditing] = useState<File | null>(null);
     const [deleting, setDeleting] = useState<File | null>(null);
@@ -32,8 +34,8 @@ export default function FilesPage() {
     const { data: types = [] } = useTypes();
     const deleteFile = useAdminDeleteFile();
 
-    const getCourseName = (id: string) => courses.find((c) => c.id === id)?.name ?? t("directory.files.unknownCourse");
-    const getLecturerName = (id: string) => lecturers.find((l) => l.id === id)?.name ?? t("course.list.unknownLecturer");
+    const getCourseName = (id: string) => localName(courses.find((c) => c.id === id)) ?? t("directory.files.unknownCourse");
+    const getLecturerName = (id: string) => localName(lecturers.find((l) => l.id === id)) ?? t("course.list.unknownLecturer");
     const getTypeName = (id: string) => types.find((ty) => ty.id === id)?.displayName ?? id;
 
     const filtered = files.filter((f) =>
@@ -173,6 +175,7 @@ function EditFileModal({
     types: { id: string; displayName: string }[];
 }) {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const [title, setTitle] = useState(file.title);
     const [courseId, setCourseId] = useState(file.courseId);
     const [lecturerId, setLecturerId] = useState(file.lecturerId);
@@ -223,7 +226,7 @@ function EditFileModal({
                                 <SelectValue placeholder={t("requestModal.course.placeholder")} />
                             </SelectTrigger>
                             <SelectContent>
-                                {courses.map((c) => <SelectItem key={c.id} value={c.id}>{c.code} - {c.name}</SelectItem>)}
+                                {courses.map((c) => <SelectItem key={c.id} value={c.id}>{c.code} - {localName(c)}</SelectItem>)}
                             </SelectContent>
                         </Select>
                     </div>
@@ -234,7 +237,7 @@ function EditFileModal({
                                 <SelectValue placeholder={t("directory.files.selectLecturer")} />
                             </SelectTrigger>
                             <SelectContent>
-                                {lecturers.map((l) => <SelectItem key={l.id} value={l.id}>{l.name}</SelectItem>)}
+                                {lecturers.map((l) => <SelectItem key={l.id} value={l.id}>{localName(l)}</SelectItem>)}
                             </SelectContent>
                         </Select>
                     </div>

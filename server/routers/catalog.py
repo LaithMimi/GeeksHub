@@ -76,9 +76,11 @@ def search_courses(
         statement = statement.where(Course.year_id == year_id)
     if query:
         safe_query = sanitize_like(query)
-        # Search by both name and code (case-insensitive)
+        # Search by code and by the name in any language (case-insensitive)
+        pattern = f"%{safe_query}%"
         statement = statement.where(
-            (Course.name.ilike(f"%{safe_query}%")) | (Course.code.ilike(f"%{safe_query}%"))
+            Course.name.ilike(pattern) | Course.name_he.ilike(pattern)
+            | Course.name_ar.ilike(pattern) | Course.code.ilike(pattern)
         )
 
     results = session.exec(statement).all()

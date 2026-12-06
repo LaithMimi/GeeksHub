@@ -7,6 +7,7 @@ import { useFiles } from "@/features/files/hooks/useFiles";
 import { useTypes, useLecturers } from "@/features/courses/hooks/useCatalog";
 import { useRequestMaterials } from "@/features/files/hooks/useMaterialRequests";
 import { RequestFilesDialog } from "@/features/courses/components/RequestFilesDialog";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 function FileListSkeleton() {
     return (
@@ -26,6 +27,7 @@ function FileListSkeleton() {
 
 export default function CourseNotes() {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const { courseId } = useParams<{ courseId: string }>();
     // The backend filters by type_id, not the display label, so map the type
     // name (per server/seed.py) -> id.
@@ -33,7 +35,7 @@ export default function CourseNotes() {
     const typeId = types.find((ty) => ty.displayName === "Lecture Notes")?.id;
     const { data: files, isLoading, error, refetch } = useFiles({ courseId: courseId!, type: typeId });
     const { data: lecturers = [] } = useLecturers({ courseId: courseId! });
-    const lecturerNameById = new Map(lecturers.map((lecturer) => [lecturer.id, lecturer.name]));
+    const lecturerNameById = new Map(lecturers.map((lecturer) => [lecturer.id, localName(lecturer)]));
     const typeNameById = new Map(types.map((type) => [type.id, type.displayName]));
 
     const [requestOpen, setRequestOpen] = useState(false);

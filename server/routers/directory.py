@@ -52,6 +52,7 @@ from schemas import (
     CourseCreate,
     CourseUpdate,
     MajorCreate,
+    apply_translated_names,
     MajorUpdate,
 )
 from utils.auth_utils import get_admin_user, get_moderator_user
@@ -130,6 +131,8 @@ def list_users(
             "role": user.role,
             "major_id": user.major_id,
             "major_name": major.name if major else None,
+            "major_name_he": major.name_he if major else None,
+            "major_name_ar": major.name_ar if major else None,
             "total_points": user.total_points,
             "is_subscribed": user.is_subscribed,
             "created_at": user.created_at,
@@ -322,7 +325,8 @@ def list_majors(
         .order_by(Major.name)
     ).all()
     return [
-        {"id": major.id, "name": major.name, "slug": major.slug, "course_count": count or 0}
+        {"id": major.id, "name": major.name, "name_he": major.name_he, "name_ar": major.name_ar,
+         "slug": major.slug, "course_count": count or 0}
         for major, count in rows
     ]
 
@@ -341,6 +345,7 @@ def create_major(
     if clash:
         raise HTTPException(status_code=409, detail="A major with that name already exists.")
     major = Major(name=name, slug=slug)
+    apply_translated_names(payload, major)
     session.add(major)
     session.commit()
     session.refresh(major)
@@ -369,6 +374,7 @@ def update_major(
         raise HTTPException(status_code=409, detail="A major with that name already exists.")
     major.name = name
     major.slug = slug
+    apply_translated_names(payload, major)
     session.add(major)
     session.commit()
     session.refresh(major)
@@ -414,7 +420,8 @@ def list_lecturers(
             .order_by(Lecturer.name)
         ).all()
         return [
-            {"id": lec.id, "name": lec.name, "course_count": count or 0}
+            {"id": lec.id, "name": lec.name, "name_he": lec.name_he, "name_ar": lec.name_ar,
+             "course_count": count or 0}
             for lec, count in rows
         ]
     except Exception as e:
@@ -431,6 +438,7 @@ def create_lecturer(
     if session.exec(select(Lecturer).where(Lecturer.name == payload.name)).first():
         raise HTTPException(status_code=409, detail="A lecturer with that name already exists.")
     lecturer = Lecturer(name=payload.name)
+    apply_translated_names(payload, lecturer)
     session.add(lecturer)
     session.commit()
     session.refresh(lecturer)
@@ -453,6 +461,7 @@ def update_lecturer(
     if clash:
         raise HTTPException(status_code=409, detail="A lecturer with that name already exists.")
     lecturer.name = payload.name
+    apply_translated_names(payload, lecturer)
     session.add(lecturer)
     session.commit()
     session.refresh(lecturer)
@@ -565,6 +574,7 @@ def create_course(
         year_id=payload.yearId,
         semester=payload.semester,
     )
+    apply_translated_names(payload, course)
     session.add(course)
     session.flush()  # get course.id before inserting junction rows
     for lid in payload.lecturerIds:
@@ -595,6 +605,7 @@ def update_course(
         course.code = payload.code
     if payload.name is not None:
         course.name = payload.name
+    apply_translated_names(payload, course)
     if payload.majorId is not None:
         if not session.get(Major, payload.majorId):
             raise HTTPException(status_code=400, detail="Major not found.")
@@ -665,7 +676,8 @@ def list_unstaffed_courses(
     rows = session.exec(
         select(Course).where(~has_lecturer).order_by(Course.year_id, Course.semester, Course.code)
     ).all()
-    return [{"id": c.id, "code": c.code, "name": c.name, "major_id": c.major_id,
+    return [{"id": c.id, "code": c.code, "name": c.name, "name_he": c.name_he, "name_ar": c.name_ar,
+             "major_id": c.major_id,
              "year_id": c.year_id, "semester": c.semester} for c in rows]
 
 

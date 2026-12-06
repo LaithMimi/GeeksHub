@@ -35,9 +35,11 @@ import { RejectDialog } from "@/features/admin/components/RejectDialog";
 import { RequestDetailSheet } from "@/features/admin/components/RequestDetailSheet";
 import { useAllRequests, useApproveRequest, useRejectRequest, useRenameRequest, useBulkApprove, useBulkReject, useRequestStats } from "@/features/files/hooks/useRequests";
 import type { FileRequest, FileStatus, RejectReason } from "@/types/domain";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 export default function ModerationQueue() {
     const { t } = useTranslation();
+    const { pick } = useLocalizedName();
     const dateLocale = useDateLocale();
     // State
     const [statusFilter, setStatusFilter] = React.useState<FileStatus>("pending");
@@ -178,11 +180,22 @@ export default function ModerationQueue() {
                     <ArrowUpDown className="h-3 w-3" />
                 </Button>
             ),
-            cell: ({ row }) => <span className="font-medium">{row.original.courseName ?? row.getValue("courseId")}</span>,
+            cell: ({ row }) => (
+                <span className="font-medium" dir="auto">
+                    {row.original.courseName
+                        ? pick(row.original.courseName, row.original.courseNameHe, row.original.courseNameAr)
+                        : row.getValue("courseId")}
+                </span>
+            ),
         },
         {
             accessorKey: "lecturerName",
             header: t("courses.filters.lecturer"),
+            cell: ({ row }) => (
+                <span dir="auto">
+                    {pick(row.original.lecturerName, row.original.lecturerNameHe, row.original.lecturerNameAr)}
+                </span>
+            ),
         },
         {
             accessorKey: "type",

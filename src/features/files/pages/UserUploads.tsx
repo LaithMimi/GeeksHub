@@ -11,9 +11,11 @@ import { useTranslation } from "react-i18next";
 import { useDateLocale, safeDistanceToNow } from "@/i18n/dateLocale";
 import type { FileRequest } from "@/types/domain";
 import { toast } from "sonner";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 export default function UserUploads() {
     const { t } = useTranslation();
+    const { pick } = useLocalizedName();
     const locale = useDateLocale();
     const [isRequestOpen, setIsRequestOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
@@ -86,8 +88,8 @@ export default function UserUploads() {
             const q = searchQuery.toLowerCase();
             return (
                 r.title.toLowerCase().includes(q) ||
-                (r.courseName ?? r.courseId ?? "").toLowerCase().includes(q) ||
-                (r.lecturerName ?? "").toLowerCase().includes(q)
+                [r.courseName, r.courseNameHe, r.courseNameAr, r.courseId].some((n) => n?.toLowerCase().includes(q)) ||
+                [r.lecturerName, r.lecturerNameHe, r.lecturerNameAr].some((n) => n?.toLowerCase().includes(q))
             );
         })
         : userRequests;
@@ -219,7 +221,7 @@ export default function UserUploads() {
 
                                             {/* Subtitle: course name (falls back to ID if backend hasn't enriched yet) + timestamp */}
                                             <p className="text-[12px] text-muted-foreground/70">
-                                                <span dir="auto">{file.courseName || file.courseId}</span>
+                                                <span dir="auto">{file.courseName ? pick(file.courseName, file.courseNameHe, file.courseNameAr) : file.courseId}</span>
                                                 {" • "}
                                                 {safeDistanceToNow(file.createdAt, locale)}
                                             </p>

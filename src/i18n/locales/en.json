@@ -545,7 +545,13 @@
       "selectType": "Select a type"
     },
     "courseCount_one": "{{count}} course",
-    "courseCount_other": "{{count}} courses"
+    "courseCount_other": "{{count}} courses",
+    "translations": {
+      "en": "English name",
+      "he": "Hebrew name",
+      "ar": "Arabic name",
+      "hint": "Optional. Students using Hebrew or Arabic see these; left blank, they see the English name."
+    }
   },
   "queue": {
     "title": "Moderation Queue",

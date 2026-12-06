@@ -18,6 +18,8 @@ export interface FileReport {
     materialTitle: string;
     courseId: string;
     courseName: string;
+    courseNameHe?: string | null;
+    courseNameAr?: string | null;
     uploader: ReportPerson | null;
     /** null once the reporter's account is deleted */
     reporter: ReportPerson | null;

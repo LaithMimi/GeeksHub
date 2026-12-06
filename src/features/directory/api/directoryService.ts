@@ -31,6 +31,8 @@ export interface DirectoryUser {
     role: Role;
     majorId?: string | null;
     majorName?: string | null;
+    majorNameHe?: string | null;
+    majorNameAr?: string | null;
     totalPoints: number;
     isSubscribed: boolean;
     createdAt: string;
@@ -39,14 +41,26 @@ export interface DirectoryUser {
 export interface LecturerWithCount {
     id: string;
     name: string;
+    nameHe?: string | null;
+    nameAr?: string | null;
     courseCount: number;
 }
 
 export interface MajorWithCount {
     id: string;
     name: string;
+    nameHe?: string | null;
+    nameAr?: string | null;
     slug: string;
     courseCount: number;
+}
+
+/** English name plus optional translations, as the directory endpoints take them.
+ * A blank or null translation clears it. */
+export interface NameInput {
+    name: string;
+    nameHe?: string | null;
+    nameAr?: string | null;
 }
 
 export interface UserFilters {
@@ -68,6 +82,8 @@ export interface UserUpdateInput {
 export interface CourseInput {
     code: string;
     name: string;
+    nameHe?: string | null;
+    nameAr?: string | null;
     majorId: string;
     yearId: number;
     semester: number;
@@ -100,11 +116,11 @@ export const deleteUser = (id: string) =>
 
 export const listMajors = () => api<MajorWithCount[]>("/directory/majors");
 
-export const createMajor = (name: string) =>
-    api<Major>("/directory/majors", { method: "POST", body: JSON.stringify({ name }) });
+export const createMajor = (input: NameInput) =>
+    api<Major>("/directory/majors", { method: "POST", body: JSON.stringify(input) });
 
-export const updateMajor = (id: string, name: string) =>
-    api<Major>(`/directory/majors/${id}`, { method: "PUT", body: JSON.stringify({ name }) });
+export const updateMajor = (id: string, input: NameInput) =>
+    api<Major>(`/directory/majors/${id}`, { method: "PUT", body: JSON.stringify(input) });
 
 export const deleteMajor = (id: string) =>
     api<void>(`/directory/majors/${id}`, { method: "DELETE" });
@@ -113,11 +129,11 @@ export const deleteMajor = (id: string) =>
 
 export const listLecturers = () => api<LecturerWithCount[]>("/directory/lecturers");
 
-export const createLecturer = (name: string) =>
-    api<Lecturer>("/directory/lecturers", { method: "POST", body: JSON.stringify({ name }) });
+export const createLecturer = (input: NameInput) =>
+    api<Lecturer>("/directory/lecturers", { method: "POST", body: JSON.stringify(input) });
 
-export const updateLecturer = (id: string, name: string) =>
-    api<Lecturer>(`/directory/lecturers/${id}`, { method: "PUT", body: JSON.stringify({ name }) });
+export const updateLecturer = (id: string, input: NameInput) =>
+    api<Lecturer>(`/directory/lecturers/${id}`, { method: "PUT", body: JSON.stringify(input) });
 
 export const deleteLecturer = (id: string) =>
     api<void>(`/directory/lecturers/${id}`, { method: "DELETE" });
@@ -141,6 +157,8 @@ export interface UnstaffedCourse {
     id: string;
     code: string;
     name: string;
+    nameHe?: string | null;
+    nameAr?: string | null;
     major_id: string;
     year_id: number;
     semester: number;

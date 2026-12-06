@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
 import { startOfWeek, endOfWeek, isWithinInterval } from "date-fns";
 import type { Course, Major, FileRequest } from "@/types/domain";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 interface RecentFileLike {
     id: string;
@@ -33,6 +34,7 @@ export function useDashboardData(
     allMajors: Major[] | undefined,
 ) {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const requestsByCourseId = useMemo(() => {
         const m = new Map<string, { total: number; approved: number }>();
         for (const r of requests ?? []) {
@@ -60,10 +62,10 @@ export function useDashboardData(
                 ? Math.round((stats.approved / stats.total) * 100)
                 : 0;
 
-            const majorName = allMajors?.find(m => m.id === course?.majorId)?.name ?? course?.majorId;
+            const majorName = localName(allMajors?.find(m => m.id === course?.majorId)) ?? course?.majorId;
             out.push({
                 id: file.courseId,
-                name: course?.name ?? file.courseId,
+                name: localName(course) ?? file.courseId,
                 meta: course ? `${course.term || t("dashboard.semesterN", { n: course.semester })} • ${majorName}` : t("dashboard.course"),
                 color: ["blue", "green", "red"][out.length % 3],
                 lastAccess: file.viewedAt,
@@ -73,7 +75,7 @@ export function useDashboardData(
             if (out.length >= 3) break;
         }
         return out;
-    }, [recentFiles, requestsByCourseId, allCourses, allMajors, t]);
+    }, [recentFiles, requestsByCourseId, allCourses, allMajors, t, localName]);
 
     const weeklyActivity = useMemo<WeeklyActivityBar[]>(() => {
         const weekStart = startOfWeek(new Date(), { weekStartsOn: 0 });

@@ -6,6 +6,7 @@ import type { FormState } from "./useRequestForm";
 import { programYearLabel } from "./useRequestForm";
 import { useTranslation } from "react-i18next";
 import { SummaryChip } from "./SummaryChip";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 interface StepCourseProps {
     form: FormState;
@@ -27,6 +28,7 @@ export function StepCourse({
     loadingCourses
 }: StepCourseProps) {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     return (
         <div className="space-y-5">
             <div className="space-y-1">
@@ -34,7 +36,7 @@ export function StepCourse({
                 <p className="text-muted-foreground/70 text-[12px]">{t("requestModal.course.body")}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-                <SummaryChip label={t("courses.filters.major")} value={selectedMajor?.name} />
+                <SummaryChip label={t("courses.filters.major")} value={localName(selectedMajor)} />
                 <SummaryChip label={t("courses.filters.year")} value={programYearLabel(form.program_year)} />
             </div>
             <div className="space-y-3">
@@ -68,12 +70,12 @@ export function StepCourse({
                     <Select value={form.course} onValueChange={(v) => handleCascadeSelect("course", v)} disabled={loadingCourses}>
                         <SelectTrigger className="liquid-glass-subtle h-11">
                             <SelectValue placeholder={t("requestModal.course.placeholder")}>
-                                {selectedCourse ? `${selectedCourse.code} — ${selectedCourse.name}` : undefined}
+                                {selectedCourse ? `${selectedCourse.code} — ${localName(selectedCourse)}` : undefined}
                             </SelectValue>
                         </SelectTrigger>
                         <SelectContent className="max-h-[240px] overflow-y-auto">
                             {filteredCourses?.map((c) => (
-                                <SelectItem key={c.id} value={c.id}>{c.code} — {c.name}</SelectItem>
+                                <SelectItem key={c.id} value={c.id}>{c.code} — {localName(c)}</SelectItem>
                             ))}
                         </SelectContent>
                     </Select>

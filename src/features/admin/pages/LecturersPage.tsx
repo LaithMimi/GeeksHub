@@ -11,6 +11,9 @@ import {
 } from "@/components/ui/dialog";
 import { useCourses } from "@/features/courses/hooks/useCatalog";
 import { Avatar } from "@/features/directory/components/Avatar";
+import { TranslatedNameFields, TranslationsLine } from "@/features/directory/components/TranslatedNameFields";
+import { EMPTY_TRANSLATIONS, translationsOf, translationsPayload } from "@/features/directory/components/translations";
+import { Label } from "@/components/ui/label";
 import { AssignmentManager } from "@/features/directory/components/AssignmentManager";
 import {
     useDirectoryLecturers, useCreateLecturer, useUpdateLecturer, useDeleteLecturer,
@@ -43,7 +46,7 @@ export default function LecturersPage() {
     const selected = lecturers.find((l) => l.id === selectedId) ?? null;
 
     const filtered = useMemo(
-        () => lecturers.filter((l) => l.name.toLowerCase().includes(search.trim().toLowerCase())),
+        () => lecturers.filter((l) => [l.name, l.nameHe, l.nameAr].some((n) => n?.toLowerCase().includes(search.trim().toLowerCase()))),
         [lecturers, search],
     );
 
@@ -129,6 +132,7 @@ export default function LecturersPage() {
                                             <p className={`truncate text-[14px] ${active ? "text-foreground font-semibold" : "text-foreground/90"}`}>
                                                 {lec.name}
                                             </p>
+                                            <TranslationsLine nameHe={lec.nameHe} nameAr={lec.nameAr} />
                                             <p className="text-[11px] text-muted-foreground/60">
                                                 {t("directory.courseCount", { count: lec.courseCount })}
                                             </p>
@@ -215,16 +219,17 @@ function CreateLecturerDialog({
 }) {
     const { t } = useTranslation();
     const [newName, setNewName] = useState("");
+    const [translations, setTranslations] = useState(EMPTY_TRANSLATIONS);
     const createLecturer = useCreateLecturer();
 
     useEffect(() => {
-        if (open) setNewName("");
+        if (open) { setNewName(""); setTranslations(EMPTY_TRANSLATIONS); }
     }, [open]);
 
     const handleCreate = () => {
         const name = newName.trim();
         if (!name) { toast.error(t("directory.nameRequired")); return; }
-        createLecturer.mutate(name, {
+        createLecturer.mutate({ name, ...translationsPayload(translations) }, {
             onSuccess: (created) => {
                 onOpenChange(false);
                 if (created?.id) onSuccess(created.id);
@@ -239,13 +244,18 @@ function CreateLecturerDialog({
                     <DialogTitle>{t("directory.lecturers.newTitle")}</DialogTitle>
                     <DialogDescription>{t("directory.lecturers.newBody")}</DialogDescription>
                 </DialogHeader>
-                <Input
-                    autoFocus
-                    placeholder={t("directory.lecturers.namePlaceholder")}
-                    value={newName}
-                    onChange={(e) => setNewName(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && handleCreate()}
-                />
+                <div className="space-y-1.5">
+                    <Label htmlFor="english-name">{t("directory.translations.en")}</Label>
+                    <Input
+                        id="english-name"
+                        autoFocus
+                        placeholder={t("directory.lecturers.namePlaceholder")}
+                        value={newName}
+                        onChange={(e) => setNewName(e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && handleCreate()}
+                    />
+                </div>
+                <TranslatedNameFields value={translations} onChange={setTranslations} onEnter={handleCreate} />
                 <DialogFooter>
                     <Button variant="outline" onClick={() => onOpenChange(false)}>{t("common.cancel")}</Button>
                     <Button onClick={handleCreate} disabled={createLecturer.isPending}>{t("directory.create")}</Button>
@@ -264,17 +274,18 @@ function RenameLecturerDialog({
 }) {
     const { t } = useTranslation();
     const [renameValue, setRenameValue] = useState("");
+    const [translations, setTranslations] = useState(EMPTY_TRANSLATIONS);
     const updateLecturer = useUpdateLecturer();
 
     useEffect(() => {
-        if (lecturer) setRenameValue(lecturer.name);
+        if (lecturer) { setRenameValue(lecturer.name); setTranslations(translationsOf(lecturer)); }
     }, [lecturer]);
 
     const handleRename = () => {
         if (!lecturer) return;
         const name = renameValue.trim();
         if (!name) { toast.error(t("directory.nameRequired")); return; }
-        updateLecturer.mutate({ id: lecturer.id, name }, { onSuccess: onClose });
+        updateLecturer.mutate({ id: lecturer.id, name, ...translationsPayload(translations) }, { onSuccess: onClose });
     };
 
     return (
@@ -284,12 +295,17 @@ function RenameLecturerDialog({
                     <DialogTitle>{t("directory.lecturers.renameTitle")}</DialogTitle>
                     <DialogDescription className="sr-only">{t("directory.lecturers.renameTitle")}</DialogDescription>
                 </DialogHeader>
-                <Input
-                    autoFocus
-                    value={renameValue}
-                    onChange={(e) => setRenameValue(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && handleRename()}
-                />
+                <div className="space-y-1.5">
+                    <Label htmlFor="english-name">{t("directory.translations.en")}</Label>
+                    <Input
+                        id="english-name"
+                        autoFocus
+                        value={renameValue}
+                        onChange={(e) => setRenameValue(e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && handleRename()}
+                    />
+                </div>
+                <TranslatedNameFields value={translations} onChange={setTranslations} onEnter={handleRename} />
                 <DialogFooter>
                     <Button variant="outline" onClick={onClose}>{t("common.cancel")}</Button>
                     <Button onClick={handleRename} disabled={updateLecturer.isPending}>{t("directory.save")}</Button>

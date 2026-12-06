@@ -32,6 +32,10 @@ class Major(SQLModel, table=True):
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     name: str = Field(unique=True) # Full name of the major (e.g., "Computer Science")
     slug: str = Field(unique=True) # URL-friendly identifier for the major (e.g., "computer-science")
+    # Optional translations (C3). The client shows the one for the UI language,
+    # falling back to name (English).
+    name_he: Optional[str] = None
+    name_ar: Optional[str] = None
 
 class Course(SQLModel, table=True):
     """
@@ -41,6 +45,8 @@ class Course(SQLModel, table=True):
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     code: str = Field(index=True, unique=True) # Course code (e.g., "CS101")
     name: str # Full name of the course (e.g., "Introduction to Programming")
+    name_he: Optional[str] = None  # translations, see Major
+    name_ar: Optional[str] = None
     major_id: UUID = Field(foreign_key="majors.id", index=True) # Foreign key linking to the major this course belongs to
     year_id: int # Academic year the course is typically offered (e.g., 1 for freshman year)
     semester: int # Semester the course is typically offered (e.g., 1 for Fall, 2 for Spring)
@@ -53,6 +59,8 @@ class Lecturer(SQLModel, table=True):
 
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     name: str = Field(index=True, unique=True) # Full name of the lecturer (e.g., "Dr. Jane Smith")
+    name_he: Optional[str] = None  # translations, see Major
+    name_ar: Optional[str] = None
 
 class MaterialType(SQLModel, table=True):
     """

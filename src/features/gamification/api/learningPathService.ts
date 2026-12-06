@@ -11,6 +11,8 @@ interface ActivitySummaryResponse {
     courseActivity?: {
         courseId: string;
         courseName: string;
+        courseNameHe?: string | null;
+        courseNameAr?: string | null;
         status: CourseStatus;
         filesCompleted: number;
         totalFiles: number;
@@ -47,6 +49,8 @@ export const getActivitySummary = async (): Promise<ActivitySummary> => {
         courseActivity: (response.courseActivity ?? []).map((c) => ({
             courseId: c.courseId,
             courseName: c.courseName,
+            courseNameHe: c.courseNameHe,
+            courseNameAr: c.courseNameAr,
             status: c.status,
             filesCompleted: c.filesCompleted,
             totalFiles: c.totalFiles,

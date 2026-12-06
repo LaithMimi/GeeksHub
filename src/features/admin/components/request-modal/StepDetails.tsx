@@ -9,6 +9,7 @@ import { MATERIAL_YEARS } from "./useRequestForm";
 import { SummaryChip } from "./SummaryChip";
 import { useTranslation } from "react-i18next";
 import { materialTypeLabel } from "@/i18n/labels";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 interface StepDetailsProps {
     form: FormState;
@@ -36,6 +37,7 @@ export function StepDetails({
     selectedCourse
 }: StepDetailsProps) {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     return (
         <div className="space-y-5">
             <div className="space-y-1">
@@ -43,8 +45,8 @@ export function StepDetails({
                 <p className="text-muted-foreground/70 text-[12px]">{t("requestModal.details.body")}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-                <SummaryChip label={t("courses.filters.major")} value={selectedMajor?.name} />
-                <SummaryChip label={t("courses.filters.course")} value={selectedCourse ? `${selectedCourse.code} — ${selectedCourse.name}` : undefined} />
+                <SummaryChip label={t("courses.filters.major")} value={localName(selectedMajor)} />
+                <SummaryChip label={t("courses.filters.course")} value={selectedCourse ? `${selectedCourse.code} — ${localName(selectedCourse)}` : undefined} />
             </div>
             <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
@@ -55,11 +57,11 @@ export function StepDetails({
                         <Select value={form.lecturer} onValueChange={(v) => set("lecturer", v)} disabled={loadingLecturers}>
                             <SelectTrigger className="liquid-glass-subtle h-11">
                                 <SelectValue placeholder={t("requestModal.details.selectPlaceholder")}>
-                                    {selectedLecturer?.name}
+                                    {localName(selectedLecturer)}
                                 </SelectValue>
                             </SelectTrigger>
                             <SelectContent className="max-h-[200px] overflow-y-auto">
-                                {lecturers?.map((l) => <SelectItem key={l.id} value={l.id}>{l.name}</SelectItem>)}
+                                {lecturers?.map((l) => <SelectItem key={l.id} value={l.id}>{localName(l)}</SelectItem>)}
                             </SelectContent>
                         </Select>
                     </div>

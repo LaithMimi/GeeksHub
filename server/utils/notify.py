@@ -183,9 +183,15 @@ def notify(
     return row
 
 
+def names_of(entity) -> dict[str, str]:
+    """A catalog name (Major, Course, Lecturer) in every language it has, for
+    params: notify() picks the recipient's language, falling back to English."""
+    return {"en": entity.name, "he": entity.name_he, "ar": entity.name_ar}
+
+
 def _localize(params: dict, language: str) -> dict:
     """Turns marker values into words of the recipient's language."""
-    out = dict(params)
+    out = {k: (v.get(language) or v["en"]) if isinstance(v, dict) else v for k, v in params.items()}
     if out.get("type_label") is None and "type_label" in out:
         out["type_label"] = word("materials", language)
     if "reason" in out:
