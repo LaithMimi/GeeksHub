@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, useRef, type ReactNode } from "react";
 import { authService, type AuthUserDTO } from "@/features/auth/api/authService";
 import { SESSION_KEY } from "@/lib/constants";
 import { ApiError } from "@/lib/apiClient";
@@ -72,6 +72,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         error: null,
     }));
 
+    // Bumped on every sign-in/sign-out so an in-flight refreshUser() from a
+    // previous session can't resurrect a signed-out user or clobber a new login.
+    const sessionGen = useRef(0);
+
     // Boot reconciliation: the server derives identity & role from the HttpOnly
     // JWT cookie, so a tampered localStorage role can never grant access — the
     // authoritative role from /me always overwrites the cached one.
@@ -102,6 +106,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const signIn = useCallback(async (email: string, password: string, rememberMe: boolean = false) => {
+        sessionGen.current++;
         setState((s) => ({ ...s, isLoading: true, error: null }));
         try {
             const { user } = await authService.signIn({ email, password, rememberMe });
@@ -140,6 +145,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const signOut = useCallback(async () => {
+        sessionGen.current++;
         try {
             // Tell the backend to delete the HttpOnly cookie
             await authService.signOut();
@@ -154,10 +160,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const refreshUser = useCallback(async () => {
+        const gen = sessionGen.current;
         try {
             const verified = mapUser(await authService.getMe());
+            if (gen !== sessionGen.current) return; // session changed mid-flight
             persistUser(verified);
-            setState((s) => ({ ...s, user: verified }));
+            setState((s) => (s.user ? { ...s, user: verified } : s));
         } catch (err) {
             logger.warn("Failed to refresh user", err);
         }
