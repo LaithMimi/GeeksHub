@@ -44,7 +44,7 @@ import {
 } from "lucide-react";
 import BrandLogo from "@/shared/components/BrandLogo";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
     Breadcrumb, BreadcrumbItem, BreadcrumbLink,
     BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
@@ -60,7 +60,7 @@ import { CommandPalette } from "@/shared/components/CommandPalette";
 import { isMac } from "@/lib/utils";
 import { useCourse } from "@/features/courses/hooks/useCatalog";
 import { useFile } from "@/features/files/hooks/useFiles";
-import { useInAppNotifications } from "@/shared/hooks/useInAppNotifications";
+import { useInAppNotifications, notificationTarget, type InAppNotification } from "@/shared/hooks/useInAppNotifications";
 import { useFeedbackWidget } from "@/features/feedback/context/FeedbackContext";
 
 // -- Static config -------------------------------------------------------------
@@ -409,6 +409,13 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
 function NotificationsMenu() {
     const { t, i18n } = useTranslation();
     const { notifications, unreadCount, markAllAsRead, markAsRead } = useInAppNotifications();
+    const navigate = useNavigate();
+
+    function openNotification(notif: InAppNotification) {
+        if (!notif.read) markAsRead(notif.id);
+        const target = notificationTarget(notif.link);
+        if (target) navigate(target);
+    }
 
     return (
         <DropdownMenu>
@@ -442,7 +449,7 @@ function NotificationsMenu() {
                             <div 
                                 key={notif.id} 
                                 className={`px-4 py-3 border-b border-border last:border-0 hover:bg-foreground/5 transition-colors cursor-pointer ${notif.read ? 'opacity-60' : 'bg-blue-500/5'}`}
-                                onClick={() => !notif.read && markAsRead(notif.id)}
+                                onClick={() => openNotification(notif)}
                             >
                                 <div className="flex items-start justify-between gap-2">
                                     <p className="text-sm font-medium text-foreground">{notif.title}</p>

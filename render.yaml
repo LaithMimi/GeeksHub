@@ -36,4 +36,10 @@ services:
         sync: false
       - key: SENTRY_DSN
         sync: false
+      - key: RESEND_API_KEY   # unset = email disabled (in-app notifications still work)
+        sync: false
+      - key: EMAIL_FROM       # e.g. GeeksHub <notify@notify.questagency.ai>; domain verified in Resend
+        sync: false
+      - key: EMAIL_TOKEN_SECRET  # signs unsubscribe links; 32+ random bytes; rotating it breaks links in sent emails
+        sync: false
 

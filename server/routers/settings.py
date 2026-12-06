@@ -17,6 +17,7 @@ def to_response(s: UserSettings) -> SettingsResponse:
         defaultYearId=s.default_year_id,
         notifyNewMaterials=s.notify_new_materials,
         notifyAdminUpdates=s.notify_admin_updates,
+        notifyComments=s.notify_comments,
         reduceMotion=s.reduce_motion,
         compactMode=s.compact_mode,
     )
@@ -64,6 +65,8 @@ def patch_settings(
         settings.notify_new_materials = payload.notifyNewMaterials
     if payload.notifyAdminUpdates is not None:
         settings.notify_admin_updates = payload.notifyAdminUpdates
+    if payload.notifyComments is not None:
+        settings.notify_comments = payload.notifyComments
     if payload.reduceMotion is not None:
         settings.reduce_motion = payload.reduceMotion
     if payload.compactMode is not None:

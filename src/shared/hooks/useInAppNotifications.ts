@@ -4,11 +4,24 @@ import { queryKeys } from "@/lib/queryKeys";
 
 export type InAppNotification = {
     id: string;
+    /** Which event produced it (material_approved, request_fulfilled, …). */
+    kind: string;
     title: string;
     message: string;
     createdAt: string;
     read: boolean;
+    /** In-app path to open on click, or null. */
+    link: string | null;
 };
+
+/**
+ * The in-app path a notification should open, or null. Only same-origin paths
+ * ("/courses/…") qualify — never absolute or protocol-relative ("//host") URLs.
+ */
+export function notificationTarget(link: string | null | undefined): string | null {
+    if (!link || !link.startsWith("/") || link.startsWith("//") || link.startsWith("/\\")) return null;
+    return link;
+}
 
 function fetchNotifications(): Promise<InAppNotification[]> {
     return api<InAppNotification[]>("/me/notifications");
