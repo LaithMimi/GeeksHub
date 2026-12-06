@@ -17,7 +17,7 @@ import { useLanguage } from "@/shared/hooks/useLanguage";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import {
     LayoutDashboard, Users, MessageSquare,
-    Bell, Search,
+    Search,
     PanelLeftClose, PanelLeftOpen, Menu, Settings, ArrowLeft,
 } from "lucide-react";
 import BrandLogo from "@/shared/components/BrandLogo";
@@ -35,6 +35,7 @@ import {
     Tooltip, TooltipContent, TooltipProvider, TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { CommandPalette } from "@/shared/components/CommandPalette";
+import { NotificationsMenu } from "@/shared/components/NotificationsMenu";
 import { isMac } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { useFeedbackWidget } from "@/features/feedback/context/FeedbackContext";
@@ -472,15 +473,7 @@ export default function ModeratorShell() {
                                 {isMac ? "⌘K" : "Ctrl+K"}
                             </kbd>
                         </button>
-                        <button
-                            className="relative w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-colors"
-                            aria-label={t("notifications.title")}
-                        >
-                            <Bell
-                                className="h-5 w-5 sm:h-4 sm:w-4"
-                                aria-hidden="true"
-                            />
-                        </button>
+                        <NotificationsMenu />
                     </div>
                 </header>
 

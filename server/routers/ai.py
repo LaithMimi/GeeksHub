@@ -41,7 +41,9 @@ def search_course_knowledge(query: str, course_id: str) -> str:
 _active_document_caches = TTLCache(maxsize=200, ttl=3600)
 _cache_lock = threading.Lock()
 
-CHAT_MODEL = "gemini-2.5-flash"  # confirmed working on this account
+# Cheapest Gemini text model open to this project (2.5-flash/-lite are closed to
+# new projects). Also used for the document cache, which must match the chat model.
+CHAT_MODEL = "gemini-3.1-flash-lite"
 
 # API Resilience: Retry on transient errors only — explicitly exclude HTTPException
 # so 404s and auth errors are NOT retried and bubble up immediately.
@@ -156,7 +158,7 @@ You have access to the `search_course_knowledge` tool which can search across AL
                     # Create a new cache (lock held so only one thread does this)
                     try:
                         new_cache = client.caches.create(
-                            model='models/gemini-2.5-flash',
+                            model=f"models/{CHAT_MODEL}",
                             config=types.CreateCachedContentConfig(
                                 system_instruction=system_prompt,
                                 contents=[types.Content(role="user", parts=[types.Part(text="Here is the document context:\n" + base_context)])],
