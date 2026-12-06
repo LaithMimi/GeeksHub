@@ -6,6 +6,7 @@ export const queryKeys = {
         detail:          (id?: string) => ["file", id] as const,
         topContributors: () => ["top-contributors"] as const,
     },
+    comments: { file: (fileId?: string) => ["file-comments", fileId] as const },
     requests: {
         mine:     () => ["my-requests"] as const,
         all:      () => ["admin-requests"] as const,

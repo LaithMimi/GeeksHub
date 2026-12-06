@@ -1,5 +1,5 @@
 ﻿import { useState, useCallback, useRef } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { useFile } from "@/features/files/hooks/useFiles";
 import FileViewer from "@/features/files/components/FileViewer";
 import AssistantPanel from "@/features/assistant/components/AssistantPanel";
@@ -25,6 +25,16 @@ export default function FilePage() {
     }, []);
 
     const [isAssistantOpen, setIsAssistantOpen] = useState(true);
+    // ?tab=discussion (comment notifications) opens the panel on the thread.
+    const [searchParams] = useSearchParams();
+    const requestedTab = searchParams.get("tab");
+    // Adjusted during render (not in an effect) whenever the link or file changes.
+    const discussionLink = requestedTab === "discussion" ? fileId ?? "" : null;
+    const [seenDiscussionLink, setSeenDiscussionLink] = useState<string | null>(null);
+    if (discussionLink !== seenDiscussionLink) {
+        setSeenDiscussionLink(discussionLink);
+        if (discussionLink !== null) setIsAssistantOpen(true);
+    }
     const assistantRef = useRef<AssistantPanelRef>(null);
 
     return (
@@ -48,6 +58,7 @@ export default function FilePage() {
                     isOpen={isAssistantOpen}
                     onOpen={() => setIsAssistantOpen(true)}
                     onClose={() => setIsAssistantOpen(false)}
+                    requestedTab={requestedTab}
                 />
             </div>
         </div>

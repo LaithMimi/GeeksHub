@@ -35,6 +35,7 @@ from models import (
     UserCourseActivity,
     FileViewingSession,
     UserNote,
+    MaterialComment,
     AuditLog,
     UserNotification,
     PinnedCourse,
@@ -192,8 +193,9 @@ def _purge_user_data(session: Session, user: User) -> set[str]:
     """
     Deletes every row that references the user so the account itself can go:
     uploads (materials + pending requests), points, activity, notes, settings,
-    tasks, notifications, pins, and audit entries. Other users' recents/notes/
-    viewing sessions on the deleted uploads are removed too (the DB cascades
+    tasks, notifications, pins, and audit entries. Comments are anonymized
+    instead of deleted, so replies under them keep their context. Other users'
+    recents/notes/viewing sessions on the deleted uploads are removed too (the DB cascades
     them from the material), but their points and fulfilled material-requests
     are detached, not deleted, so nobody else loses history.
 
@@ -224,6 +226,18 @@ def _purge_user_data(session: Session, user: User) -> set[str]:
             .where(MaterialRequest.fulfilled_by_request_id.in_(request_ids))
             .values(fulfilled_by_request_id=None)
         )
+
+    # Comments stay in their threads so replies keep context, but nothing of
+    # the author is left: body blanked, marked deleted, author detached.
+    session.execute(
+        update(MaterialComment)
+        .where(MaterialComment.user_id == user.id)
+        .values(
+            body="",
+            user_id=None,
+            deleted_at=func.coalesce(MaterialComment.deleted_at, datetime.now(timezone.utc)),
+        )
+    )
 
     # The user's own rows in every table with a users.id foreign key
     for model, col in (

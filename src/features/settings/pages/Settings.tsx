@@ -30,7 +30,7 @@ export default function Settings() {
 
     const [defaultMajor, setDefaultMajor] = useState("none");
     const [defaultYear, setDefaultYear] = useState("none");
-    const [notifications, setNotifications] = useState({ newMaterials: false, adminUpdates: false });
+    const [notifications, setNotifications] = useState({ newMaterials: false, adminUpdates: false, comments: false });
     const [reduceMotion, setReduceMotion] = useState(false);
     const [compactMode, setCompactMode] = useState(false);
 
@@ -54,7 +54,7 @@ export default function Settings() {
                 if (isSupportedLanguage(s.language)) applyLanguage(s.language);
                 setDefaultMajor(s.defaultMajorId ?? "none");
                 setDefaultYear(s.defaultYearId != null ? String(s.defaultYearId) : "none");
-                setNotifications({ newMaterials: s.notifyNewMaterials, adminUpdates: s.notifyAdminUpdates });
+                setNotifications({ newMaterials: s.notifyNewMaterials, adminUpdates: s.notifyAdminUpdates, comments: s.notifyComments });
                 setReduceMotion(s.reduceMotion);
                 setCompactMode(s.compactMode);
             })
@@ -89,6 +89,7 @@ export default function Settings() {
             defaultYearId: defaultYear === "none" ? null : Number(defaultYear),
             notifyNewMaterials: notifications.newMaterials,
             notifyAdminUpdates: notifications.adminUpdates,
+            notifyComments: notifications.comments,
             reduceMotion,
             compactMode,
         };
@@ -300,6 +301,13 @@ export default function Settings() {
                         desc={t("settings.notifications.requestUpdatesDesc")}
                         checked={notifications.adminUpdates}
                         onCheckedChange={touch((v: boolean) => setNotifications(prev => ({ ...prev, adminUpdates: v })))}
+                    />
+                    <GlassToggle
+                        id="notify-comments"
+                        label={t("settings.notifications.comments")}
+                        desc={t("settings.notifications.commentsDesc")}
+                        checked={notifications.comments}
+                        onCheckedChange={touch((v: boolean) => setNotifications(prev => ({ ...prev, comments: v })))}
                     />
                 </GlassSection>
 

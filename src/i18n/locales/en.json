@@ -112,7 +112,9 @@
       "newMaterials": "New Materials",
       "newMaterialsDesc": "Notify when files are added to my courses.",
       "requestUpdates": "Request Updates",
-      "requestUpdatesDesc": "Notify status changes for my uploads."
+      "requestUpdatesDesc": "Notify status changes for my uploads.",
+      "comments": "Comments & Replies",
+      "commentsDesc": "Notify when someone comments on my uploads or replies to me."
     },
     "privacy": {
       "title": "Privacy",
@@ -1009,7 +1011,8 @@
     "thisFile": "this file",
     "tabs": {
       "chat": "Chat",
-      "notes": "Notes"
+      "notes": "Notes",
+      "discussion": "Discussion"
     },
     "welcome": "I've loaded **{{title}}**. Ask me anything about it — I can summarize key concepts, explain difficult topics, or quiz you on the material.",
     "chat": {
@@ -1187,5 +1190,32 @@
     "account": "Account",
     "adminDashboard": "Admin Dashboard",
     "moderatorDashboard": "Moderator Dashboard"
+  },
+  "discussion": {
+    "loading": "Loading discussion",
+    "loadError": "Couldn't load the discussion.",
+    "retry": "Try again",
+    "emptyTitle": "No questions yet",
+    "emptyDesc": "Ask about this file or share a tip. Everyone who opens it can see the discussion.",
+    "placeholder": "Ask a question or leave a comment…",
+    "replyPlaceholder": "Write a reply…",
+    "post": "Post",
+    "reply": "Reply",
+    "edit": "Edit",
+    "save": "Save",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "confirmDelete": "Delete this comment?",
+    "confirmYes": "Delete",
+    "deleted": "This comment was deleted.",
+    "edited": "edited",
+    "uploader": "Uploader",
+    "formerUser": "Former user",
+    "commentBy": "Comment by {{name}}",
+    "errors": {
+      "rateLimited": "You're posting too fast. Wait a minute and try again.",
+      "gone": "That comment is no longer available.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }
