@@ -10,6 +10,9 @@ import {
 import { useMajors, useCourses, useLecturers, useTypes } from "@/features/courses/hooks/useCatalog";
 import { useCreateRequest } from "@/features/files/hooks/useRequests";
 import { SEMESTER_LABELS } from "@/lib/catalog";
+import { semesterLabel } from "@/i18n/labels";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/shared/hooks/useLanguage";
 
 import { useRequestForm, validateFile } from "./request-modal/useRequestForm";
 import { StepMajor } from "./request-modal/StepMajor";
@@ -29,13 +32,15 @@ interface RequestFileModalProps {
 }
 
 const STEPS = [
-    { id: 1, label: "Major" },
-    { id: 2, label: "Course" },
-    { id: 3, label: "Details" },
-    { id: 4, label: "Upload" },
+    { id: 1, labelKey: "requestModal.steps.major" },
+    { id: 2, labelKey: "requestModal.steps.course" },
+    { id: 3, labelKey: "requestModal.steps.details" },
+    { id: 4, labelKey: "requestModal.steps.upload" },
 ];
 
 function StepperBar({ current }: { current: number }) {
+    const { t } = useTranslation();
+    const { isRtl } = useLanguage();
     return (
         <div className="flex items-stretch w-full mb-6 rounded-xl overflow-hidden">
             {STEPS.map((step, idx) => {
@@ -53,12 +58,12 @@ function StepperBar({ current }: { current: number }) {
                                 relative flex-1 flex items-center justify-center gap-2
                                 py-2.5 text-[12px] font-semibold transition-all duration-300
                                 ${bg} ${textColor}
-                                ${idx === 0 ? "rounded-l-xl" : ""}
-                                ${isLast ? "rounded-r-xl" : ""}
+                                ${idx === 0 ? "rounded-s-xl" : ""}
+                                ${isLast ? "rounded-e-xl" : ""}
                             `}
                             style={{
-                                paddingLeft: idx === 0 ? "16px" : "24px",
-                                paddingRight: isLast ? "16px" : "8px",
+                                paddingInlineStart: idx === 0 ? "16px" : "24px",
+                                paddingInlineEnd: isLast ? "16px" : "8px",
                             }}
                         >
                             <span className={`
@@ -70,7 +75,7 @@ function StepperBar({ current }: { current: number }) {
                                     : <span>{step.id}</span>
                                 }
                             </span>
-                            <span className="hidden sm:block">{step.label}</span>
+                            <span className="hidden sm:block">{t(step.labelKey)}</span>
                         </div>
 
                         {/* Chevron arrow divider */}
@@ -82,11 +87,12 @@ function StepperBar({ current }: { current: number }) {
                                     height: 0,
                                     borderTop: "20px solid transparent",
                                     borderBottom: "20px solid transparent",
-                                    borderLeft: `12px solid ${done ? "#2563eb" :
+                                    // Logical border so the arrow points toward the next step in RTL too.
+                                    borderInlineStart: `12px solid ${done ? "#2563eb" :
                                         active ? "#3b82f6" :
                                             "rgba(255,255,255,0.05)"
                                         }`,
-                                    transform: "translateX(100%)",
+                                    transform: isRtl ? "translateX(-100%)" : "translateX(100%)",
                                 }}
                             />
                         )}
@@ -110,6 +116,7 @@ export default function RequestFileModal({ open, onOpenChange, initialData }: Re
         canProceed,
         buildPayload,
     } = useRequestForm(open, initialData);
+    const { t } = useTranslation();
 
     // ── Queries ───────────────────────────────────────────────────────────────
 
@@ -122,7 +129,7 @@ export default function RequestFileModal({ open, onOpenChange, initialData }: Re
     const { data: lecturers, isLoading: loadingLecturers } = useLecturers({ courseId: form.course });
     const { mutate: submitRequest, isPending: isSubmitting } = useCreateRequest();
 
-    const semesterData = Object.entries(SEMESTER_LABELS).map(([val, lbl]) => ({ id: val, label: lbl }));
+    const semesterData = Object.keys(SEMESTER_LABELS).map((val) => ({ id: val, label: semesterLabel(val) }));
 
     const filteredCourses = form.semester
         ? allMajorCourses?.filter((c) => c.semester === parseInt(form.semester))
@@ -173,10 +180,10 @@ export default function RequestFileModal({ open, onOpenChange, initialData }: Re
 
                     <DialogHeader className="mb-5">
                         <DialogTitle className="text-foreground text-[18px] font-display font-bold">
-                            Submit a File
+                            {t("requestModal.title")}
                         </DialogTitle>
                         <DialogDescription className="text-muted-foreground/70 text-[13px]">
-                            Step {step} of {STEPS.length}
+                            {t("requestModal.stepOf", { step, total: STEPS.length })}
                         </DialogDescription>
                     </DialogHeader>
 
@@ -196,7 +203,7 @@ export default function RequestFileModal({ open, onOpenChange, initialData }: Re
                             disabled={step === 1 || isSubmitting}
                             className={`text-[13px] px-4 py-2 rounded-xl border border-border text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-colors disabled:pointer-events-none ${step === 1 ? "opacity-0" : isSubmitting ? "opacity-50" : ""}`}
                         >
-                            Back
+                            {t("requestModal.back")}
                         </button>
 
                         {step === STEPS.length ? (
@@ -207,8 +214,8 @@ export default function RequestFileModal({ open, onOpenChange, initialData }: Re
                                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-foreground text-[13px] font-semibold hover:bg-blue-500 transition-colors disabled:opacity-40 disabled:pointer-events-none"
                             >
                                 {isSubmitting
-                                    ? <><Loader2 className="h-3.5 w-3.5 animate-spin" />Submitting...</>
-                                    : "Submit File"
+                                    ? <><Loader2 className="h-3.5 w-3.5 animate-spin" />{t("requestModal.submitting")}</>
+                                    : t("requestModal.submit")
                                 }
                             </button>
                         ) : (
@@ -218,7 +225,7 @@ export default function RequestFileModal({ open, onOpenChange, initialData }: Re
                                 disabled={!canProceed()}
                                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-foreground text-[13px] font-semibold hover:bg-blue-500 transition-colors disabled:opacity-40 disabled:pointer-events-none"
                             >
-                                Next
+                                {t("requestModal.next")}
                                 <ChevronRight className="h-3.5 w-3.5" />
                             </button>
                         )}

@@ -3,6 +3,7 @@ import {
     BookOpen, Plus, Pencil, Trash2, ChevronRight, ChevronDown, Loader2, Search, AlertTriangle,
 } from "lucide-react";
 import { toast } from "sonner";
+import { Trans, useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,6 +26,7 @@ import type { CourseInput, LecturerWithCount } from "@/features/directory/api/di
 import type { Course, Lecturer } from "@/types/domain";
 
 export default function CoursesPage() {
+    const { t } = useTranslation();
     const [search, setSearch] = useState("");
     const [expandedId, setExpandedId] = useState<string | null>(null);
     const [showForm, setShowForm] = useState(false);
@@ -55,11 +57,11 @@ export default function CoursesPage() {
                 <div className="flex items-center gap-3 mb-1">
                     <BookOpen className="h-5 w-5 text-blue-400" />
                     <h1 className="text-[28px] font-display font-bold text-foreground tracking-[-0.03em]">
-                        Courses
+                        {t("directory.courses.title")}
                     </h1>
                 </div>
                 <p className="text-[13px] text-muted-foreground ms-8">
-                    Create and maintain the course catalog. Expand a row to assign lecturers.
+                    {t("directory.courses.subtitle")}
                 </p>
             </div>
 
@@ -72,10 +74,10 @@ export default function CoursesPage() {
                     <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
                     <div className="flex-1 text-[13px]">
                         <p className="font-semibold text-foreground">
-                            {unstaffed.length} {unstaffed.length === 1 ? "course has" : "courses have"} no lecturer
+                            {t("directory.courses.unstaffedTitle", { count: unstaffed.length })}
                         </p>
                         <p className="text-muted-foreground">
-                            Students can't upload files to these courses until a lecturer is assigned. Expand a course to assign one.
+                            {t("directory.courses.unstaffedBody")}
                         </p>
                     </div>
                     <Button
@@ -84,7 +86,7 @@ export default function CoursesPage() {
                         onClick={() => setOnlyUnstaffed((v) => !v)}
                         aria-pressed={onlyUnstaffed}
                     >
-                        {onlyUnstaffed ? "Show all" : "Show these"}
+                        {onlyUnstaffed ? t("directory.courses.showAll") : t("directory.courses.showThese")}
                     </Button>
                 </div>
             )}
@@ -94,14 +96,14 @@ export default function CoursesPage() {
                 <div className="relative flex-1">
                     <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
                     <Input
-                        placeholder="Search courses…"
+                        placeholder={t("directory.courses.search")}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="pl-9"
+                        className="ps-9"
                     />
                 </div>
                 <Button onClick={openCreate} className="gap-2">
-                    <Plus className="h-4 w-4" /> New Course
+                    <Plus className="h-4 w-4" /> {t("directory.courses.new")}
                 </Button>
             </div>
 
@@ -110,7 +112,7 @@ export default function CoursesPage() {
                     <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                 </div>
             ) : filtered.length === 0 ? (
-                <p className="text-center text-muted-foreground py-12 text-[14px]">No courses found.</p>
+                <p className="text-center text-muted-foreground py-12 text-[14px]">{t("directory.courses.empty")}</p>
             ) : (
                 <div className="space-y-2">
                     {filtered.map((course) => (
@@ -119,7 +121,8 @@ export default function CoursesPage() {
                                 <button
                                     onClick={() => setExpandedId(expandedId === course.id ? null : course.id)}
                                     className="text-muted-foreground hover:text-foreground transition-colors shrink-0"
-                                    aria-label="Toggle lecturers"
+                                    aria-label={t("directory.courses.toggleLecturers")}
+                                    aria-expanded={expandedId === course.id}
                                 >
                                     {expandedId === course.id
                                         ? <ChevronDown className="h-4 w-4" />
@@ -130,24 +133,24 @@ export default function CoursesPage() {
                                     <span className="ms-2 text-[12px] text-muted-foreground">{course.code}</span>
                                     {unstaffedIds.has(course.id) && (
                                         <span className="ms-2 inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-400">
-                                            <AlertTriangle className="h-3 w-3" /> No lecturer
+                                            <AlertTriangle className="h-3 w-3" /> {t("directory.courses.noLecturer")}
                                         </span>
                                     )}
                                 </div>
                                 <span className="text-[11px] text-muted-foreground/60 shrink-0 hidden sm:inline">
-                                    {majorName(course.majorId)} · Year {course.yearId} · {SEMESTER_LABELS[course.semester ?? 0] ?? "—"}
+                                    {majorName(course.majorId)} · {t("catalog.yearN", { n: course.yearId })} · {t(`catalog.semesters.${course.semester ?? 0}`, { defaultValue: "—" })}
                                 </span>
                                 <button
                                     onClick={() => openEdit(course)}
                                     className="text-muted-foreground/50 hover:text-foreground transition-colors"
-                                    aria-label={`Edit ${course.name}`}
+                                    aria-label={t("directory.editX", { name: course.name })}
                                 >
                                     <Pencil className="h-4 w-4" />
                                 </button>
                                 <button
                                     onClick={() => setDeleting(course)}
                                     className="text-muted-foreground/50 hover:text-red-400 transition-colors"
-                                    aria-label={`Delete ${course.name}`}
+                                    aria-label={t("directory.deleteX", { name: course.name })}
                                 >
                                     <Trash2 className="h-4 w-4" />
                                 </button>
@@ -175,14 +178,13 @@ export default function CoursesPage() {
             <Dialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Delete course?</DialogTitle>
+                        <DialogTitle>{t("directory.courses.deleteTitle")}</DialogTitle>
                         <DialogDescription>
-                            This removes <strong>{deleting?.code} · {deleting?.name}</strong>.
-                            Courses with materials or requests cannot be deleted.
+                            <Trans i18nKey="directory.courses.deleteBody" values={{ name: `${deleting?.code ?? ""} · ${deleting?.name ?? ""}` }} components={{ strong: <strong /> }} />
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
-                        <Button variant="outline" onClick={() => setDeleting(null)}>Cancel</Button>
+                        <Button variant="outline" onClick={() => setDeleting(null)}>{t("common.cancel")}</Button>
                         <Button
                             variant="destructive"
                             disabled={deleteCourse.isPending}
@@ -191,7 +193,7 @@ export default function CoursesPage() {
                                 deleteCourse.mutate(deleting.id, { onSuccess: () => setDeleting(null) });
                             }}
                         >
-                            Delete
+                            {t("common.delete")}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -205,6 +207,7 @@ export default function CoursesPage() {
 // ---------------------------------------------------------------------------
 
 function CourseLecturers({ courseId }: { courseId: string }) {
+    const { t } = useTranslation();
     const { data: assigned = [], isLoading } = useCourseLecturers(courseId);
     const { data: allLecturers = [] } = useDirectoryLecturers();
     const assign = useAssignLecturerCourse();
@@ -212,9 +215,9 @@ function CourseLecturers({ courseId }: { courseId: string }) {
 
     return (
         <AssignmentManager<Lecturer, LecturerWithCount>
-            assignedHeading="Assigned lecturers"
-            addHeading="Assign a lecturer"
-            searchPlaceholder="Search lecturers…"
+            assignedHeading={t("directory.courses.assigned")}
+            addHeading={t("directory.courses.assign")}
+            searchPlaceholder={t("directory.lecturers.search")}
             assigned={assigned}
             pool={allLecturers}
             isLoading={isLoading}
@@ -226,8 +229,8 @@ function CourseLecturers({ courseId }: { courseId: string }) {
             poolSearchText={(l) => l.name}
             onAdd={(lecturerId) => assign.mutate({ lecturerId, courseId })}
             onRemove={(lecturerId) => unassign.mutate({ lecturerId, courseId })}
-            emptyAssigned="No lecturers assigned yet."
-            emptyPool="No lecturers exist yet — add them on the Lecturers page."
+            emptyAssigned={t("directory.courses.emptyAssigned")}
+            emptyPool={t("directory.courses.emptyPool")}
         />
     );
 }
@@ -243,6 +246,7 @@ function CourseFormDialog({
     majors: { id: string; name: string }[];
     onClose: () => void;
 }) {
+    const { t } = useTranslation();
     // Mounted fresh per course (parent passes a key), so init directly from props.
     const [code, setCode] = useState(course?.code ?? "");
     const [name, setName] = useState(course?.name ?? "");
@@ -284,9 +288,9 @@ function CourseFormDialog({
     );
 
     const handleSave = () => {
-        if (!code.trim() || !name.trim()) { toast.error("Code and name are required"); return; }
-        if (!majorId) { toast.error("Select a major"); return; }
-        if (selectedLecturerIds.length === 0) { toast.error("Assign at least one lecturer"); return; }
+        if (!code.trim() || !name.trim()) { toast.error(t("directory.courses.codeNameRequired")); return; }
+        if (!majorId) { toast.error(t("directory.courses.selectMajor")); return; }
+        if (selectedLecturerIds.length === 0) { toast.error(t("directory.courses.lecturerRequired")); return; }
         const payload: CourseInput = { code: code.trim(), name: name.trim(), majorId, yearId, semester, lecturerIds: selectedLecturerIds };
         if (course) {
             updateCourse.mutate({ id: course.id, data: payload }, { onSuccess: onClose });
@@ -299,9 +303,9 @@ function CourseFormDialog({
         <Dialog open onOpenChange={(o) => !o && onClose()}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>{course ? "Edit course" : "New course"}</DialogTitle>
+                    <DialogTitle>{course ? t("directory.courses.editTitle") : t("directory.courses.newTitle")}</DialogTitle>
                     <DialogDescription>
-                        {course ? "Update the course details." : "Add a course to the catalog."}
+                        {course ? t("directory.courses.editBody") : t("directory.courses.newBody")}
                     </DialogDescription>
                 </DialogHeader>
                 <form
@@ -310,23 +314,23 @@ function CourseFormDialog({
                 >
                     <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-3">
                         <div className="space-y-1.5">
-                            <Label htmlFor="course-code">Code <span className="text-destructive">*</span></Label>
+                            <Label htmlFor="course-code">{t("directory.courses.code")} <span className="text-destructive">*</span></Label>
                             <Input id="course-code" value={code} onChange={(e) => setCode(e.target.value)} placeholder="CS101" required aria-required="true" />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="course-name">Name <span className="text-destructive">*</span></Label>
-                            <Input id="course-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Intro to Programming" required aria-required="true" />
+                            <Label htmlFor="course-name">{t("directory.name")} <span className="text-destructive">*</span></Label>
+                            <Input id="course-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("directory.courses.namePlaceholder")} required aria-required="true" />
                         </div>
                     </div>
                     <div className="space-y-1.5">
-                        <Label>Major <span className="text-destructive">*</span></Label>
+                        <Label>{t("courses.filters.major")} <span className="text-destructive">*</span></Label>
                         <Select value={majorId} onValueChange={setMajorId} aria-required="true">
                             <SelectTrigger>
                                 <SelectValue>
                                     <span className={`truncate ${majorId ? "" : "text-muted-foreground"}`}>
                                         {majorId
-                                            ? majors.find((m) => m.id === majorId)?.name ?? "Select a major"
-                                            : "Select a major"}
+                                            ? majors.find((m) => m.id === majorId)?.name ?? t("directory.courses.selectMajor")
+                                            : t("directory.courses.selectMajor")}
                                     </span>
                                 </SelectValue>
                             </SelectTrigger>
@@ -337,21 +341,21 @@ function CourseFormDialog({
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                         <div className="space-y-1.5">
-                            <Label>Year <span className="text-destructive">*</span></Label>
+                            <Label>{t("courses.filters.year")} <span className="text-destructive">*</span></Label>
                             <Select value={String(yearId)} onValueChange={(v) => setYearId(Number(v))} aria-required="true">
-                                <SelectTrigger><SelectValue>Year {yearId}</SelectValue></SelectTrigger>
+                                <SelectTrigger><SelectValue>{t("catalog.yearN", { n: yearId })}</SelectValue></SelectTrigger>
                                 <SelectContent>
-                                    {ACADEMIC_YEARS.map((y) => <SelectItem key={y} value={String(y)}>Year {y}</SelectItem>)}
+                                    {ACADEMIC_YEARS.map((y) => <SelectItem key={y} value={String(y)}>{t("catalog.yearN", { n: y })}</SelectItem>)}
                                 </SelectContent>
                             </Select>
                         </div>
                         <div className="space-y-1.5">
-                            <Label>Semester <span className="text-destructive">*</span></Label>
+                            <Label>{t("courses.filters.semester")} <span className="text-destructive">*</span></Label>
                             <Select value={String(semester)} onValueChange={(v) => setSemester(Number(v))} aria-required="true">
-                                <SelectTrigger><SelectValue>{SEMESTER_LABELS[semester] ?? "—"}</SelectValue></SelectTrigger>
+                                <SelectTrigger><SelectValue>{t(`catalog.semesters.${semester}`, { defaultValue: "—" })}</SelectValue></SelectTrigger>
                                 <SelectContent>
-                                    {Object.entries(SEMESTER_LABELS).map(([val, lbl]) => (
-                                        <SelectItem key={val} value={val}>{lbl}</SelectItem>
+                                    {Object.keys(SEMESTER_LABELS).map((val) => (
+                                        <SelectItem key={val} value={val}>{t(`catalog.semesters.${val}`)}</SelectItem>
                                     ))}
                                 </SelectContent>
                             </Select>
@@ -359,7 +363,7 @@ function CourseFormDialog({
                     </div>
                     {/* Lecturer multi-select */}
                     <div className="space-y-1.5">
-                        <Label>Lecturers <span className="text-destructive">*</span></Label>
+                        <Label>{t("directory.lecturers.title")} <span className="text-destructive">*</span></Label>
                         {selectedLecturerIds.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 mb-1.5">
                                 {selectedLecturerIds.map((id) => {
@@ -374,7 +378,7 @@ function CourseFormDialog({
                                                 type="button"
                                                 onClick={() => toggleLecturer(id)}
                                                 className="text-primary/60 hover:text-primary ms-0.5 min-w-[24px] min-h-[24px] inline-flex items-center justify-center"
-                                                aria-label={`Remove ${lecturer?.name ?? "lecturer"}`}
+                                                aria-label={t("directory.removeX", { name: lecturer?.name ?? "" })}
                                             >
                                                 ×
                                             </button>
@@ -384,25 +388,25 @@ function CourseFormDialog({
                             </div>
                         )}
                         <Input
-                            placeholder="Search lecturers…"
+                            placeholder={t("directory.lecturers.search")}
                             value={lecturerSearch}
                             onChange={(e) => setLecturerSearch(e.target.value)}
                             className="mb-1"
-                            aria-label="Search lecturers"
+                            aria-label={t("directory.lecturers.search")}
                         />
                         <div
                             className="max-h-[160px] overflow-y-auto rounded-md border border-border p-1.5 space-y-0.5"
                             role="listbox"
-                            aria-label="Available lecturers"
+                            aria-label={t("directory.courses.availableLecturers")}
                             aria-multiselectable="true"
                         >
                             {allLecturers.length === 0 ? (
                                 <p className="text-[12px] text-muted-foreground px-2 py-3 text-center">
-                                    No lecturers yet — add them on the Lecturers page.
+                                    {t("directory.courses.emptyPool")}
                                 </p>
                             ) : filteredLecturers.length === 0 ? (
                                 <p className="text-[12px] text-muted-foreground px-2 py-3 text-center">
-                                    No lecturers match &ldquo;{lecturerSearch}&rdquo;.
+                                    {t("directory.lecturers.noMatch", { search: lecturerSearch })}
                                 </p>
                             ) : (
                                 filteredLecturers.map((l) => {
@@ -434,14 +438,14 @@ function CourseFormDialog({
                         </div>
                         <p className="text-[11px] text-muted-foreground">
                             {selectedLecturerIds.length === 0
-                                ? "Select at least one lecturer"
-                                : `${selectedLecturerIds.length} lecturer${selectedLecturerIds.length > 1 ? "s" : ""} selected`}
+                                ? t("directory.courses.lecturerRequired")
+                                : t("directory.courses.lecturersSelected", { count: selectedLecturerIds.length })}
                         </p>
                     </div>
                     <DialogFooter>
-                        <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+                        <Button type="button" variant="outline" onClick={onClose}>{t("common.cancel")}</Button>
                         <Button type="submit" disabled={saving}>
-                            {course ? "Save changes" : "Create course"}
+                            {course ? t("directory.saveChanges") : t("directory.courses.create")}
                         </Button>
                     </DialogFooter>
                 </form>

@@ -9,7 +9,9 @@
  */
 
 import * as React from "react";
-import { formatDate } from "@/lib/formatDate";
+import { safeFormat, useDateLocale } from "@/i18n/dateLocale";
+import { useTranslation } from "react-i18next";
+import { materialTypeLabel } from "@/i18n/labels";
 import { FileText, Calendar, User, BookOpen, Tag, AlertTriangle, CheckCircle2, XCircle, Maximize2, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCw, Pencil, Check, X } from "lucide-react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -71,6 +73,8 @@ export function RequestDetailSheet({
     isRejecting = false,
     isRenaming = false,
 }: RequestDetailSheetProps) {
+    const { t, i18n } = useTranslation();
+    const dateLocale = useDateLocale();
     const { data: previewData, isLoading: isLoadingPreview } = useRequestPreviewUrl(open && request ? request.id : undefined);
 
     // getRequestPreviewUrl builds a blob object URL via URL.createObjectURL; revoke
@@ -139,15 +143,15 @@ export function RequestDetailSheet({
     };
 
     const statusBadge = {
-        pending: <Badge variant="outline" className="bg-amber-500/15 text-amber-400 border-amber-500/30">Pending</Badge>,
-        approved: <Badge variant="outline" className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30">Approved</Badge>,
-        rejected: <Badge variant="outline" className="bg-red-500/15 text-red-400 border-red-500/30">Rejected</Badge>,
+        pending: <Badge variant="outline" className="bg-amber-500/15 text-amber-400 border-amber-500/30">{t("uploads.status.pending")}</Badge>,
+        approved: <Badge variant="outline" className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30">{t("uploads.status.approved")}</Badge>,
+        rejected: <Badge variant="outline" className="bg-red-500/15 text-red-400 border-red-500/30">{t("uploads.status.rejected")}</Badge>,
     };
 
     return (
         <>
             <Sheet open={open} onOpenChange={onOpenChange}>
-                <SheetContent className="w-full sm:max-w-lg flex flex-col">
+                <SheetContent side="right" className="w-full sm:max-w-lg flex flex-col">
                     <SheetHeader>
                         <div className="flex items-center gap-2">
                             {statusBadge[request.status]}
@@ -155,7 +159,7 @@ export function RequestDetailSheet({
                         {isEditingTitle ? (
                             <div className="flex items-center gap-2">
                                 {/* Radix requires a title for a11y; keep one mounted while editing. */}
-                                <SheetTitle className="sr-only">Rename {request.title}</SheetTitle>
+                                <SheetTitle className="sr-only">{t("requestSheet.renameTitle", { title: request.title })}</SheetTitle>
                                 <Input
                                     value={titleDraft}
                                     onChange={(e) => setTitleDraft(e.target.value)}
@@ -166,7 +170,8 @@ export function RequestDetailSheet({
                                     autoFocus
                                     maxLength={200}
                                     disabled={isRenaming}
-                                    aria-label="File title"
+                                    aria-label={t("requestSheet.fileTitle")}
+                                    dir="auto"
                                     className="h-9 text-base"
                                 />
                                 <Button
@@ -174,7 +179,7 @@ export function RequestDetailSheet({
                                     className="h-9 w-9 shrink-0 bg-green-600 hover:bg-green-700"
                                     onClick={handleSaveTitle}
                                     disabled={isRenaming || !titleDraft.trim()}
-                                    aria-label="Save title"
+                                    aria-label={t("requestSheet.saveTitle")}
                                 >
                                     <Check className="h-4 w-4" />
                                 </Button>
@@ -184,7 +189,7 @@ export function RequestDetailSheet({
                                     className="h-9 w-9 shrink-0"
                                     onClick={() => setIsEditingTitle(false)}
                                     disabled={isRenaming}
-                                    aria-label="Cancel rename"
+                                    aria-label={t("requestSheet.cancelRename")}
                                 >
                                     <X className="h-4 w-4" />
                                 </Button>
@@ -198,8 +203,8 @@ export function RequestDetailSheet({
                                         variant="ghost"
                                         className="h-7 w-7 shrink-0 text-muted-foreground hover:text-foreground"
                                         onClick={startEditingTitle}
-                                        aria-label="Rename file"
-                                        title="Rename file"
+                                        aria-label={t("requestSheet.rename")}
+                                        title={t("requestSheet.rename")}
                                     >
                                         <Pencil className="h-3.5 w-3.5" />
                                     </Button>
@@ -207,7 +212,7 @@ export function RequestDetailSheet({
                             </div>
                         )}
                         <SheetDescription>
-                            Request ID: {request.id}
+                            {t("requestSheet.requestId")} <span dir="ltr">{request.id}</span>
                         </SheetDescription>
                     </SheetHeader>
 
@@ -218,33 +223,33 @@ export function RequestDetailSheet({
                             <div className="grid grid-cols-2 gap-4 text-sm">
                                 <div className="flex items-center gap-2 text-muted-foreground">
                                     <Tag className="h-4 w-4" />
-                                    <span>Type</span>
+                                    <span>{t("courses.filters.type")}</span>
                                 </div>
-                                <div className="font-medium">{request.type}</div>
+                                <div className="font-medium">{materialTypeLabel(request.type)}</div>
 
                                 <div className="flex items-center gap-2 text-muted-foreground">
                                     <BookOpen className="h-4 w-4" />
-                                    <span>Course</span>
+                                    <span>{t("courses.filters.course")}</span>
                                 </div>
-                                <div className="font-medium">{request.courseName ?? request.courseId}</div>
+                                <div className="font-medium" dir="auto">{request.courseName ?? request.courseId}</div>
 
                                 <div className="flex items-center gap-2 text-muted-foreground">
                                     <User className="h-4 w-4" />
-                                    <span>Lecturer</span>
+                                    <span>{t("courses.filters.lecturer")}</span>
                                 </div>
-                                <div className="font-medium">{request.lecturerName}</div>
+                                <div className="font-medium" dir="auto">{request.lecturerName || t("course.list.unknownLecturer")}</div>
 
                                 <div className="flex items-center gap-2 text-muted-foreground">
                                     <User className="h-4 w-4" />
-                                    <span>Submitted by</span>
+                                    <span>{t("requestSheet.submittedBy")}</span>
                                 </div>
-                                <div className="font-medium">{request.uploaderName || request.userId}</div>
+                                <div className="font-medium" dir="auto">{request.uploaderName || request.userId}</div>
 
                                 <div className="flex items-center gap-2 text-muted-foreground">
                                     <Calendar className="h-4 w-4" />
-                                    <span>Submitted</span>
+                                    <span>{t("requestSheet.submitted")}</span>
                                 </div>
-                                <div className="font-medium">{formatDate(request.createdAt, "PPp")}</div>
+                                <div className="font-medium">{safeFormat(request.createdAt, "PPp", dateLocale)}</div>
                             </div>
                         </div>
 
@@ -254,8 +259,8 @@ export function RequestDetailSheet({
                         {request.notes && (
                             <>
                                 <div className="space-y-2">
-                                    <h4 className="text-sm font-medium">Notes from Uploader</h4>
-                                    <p className="text-sm text-muted-foreground bg-muted/50 p-3 rounded-lg">
+                                    <h4 className="text-sm font-medium">{t("requestSheet.notes")}</h4>
+                                    <p className="text-sm text-muted-foreground bg-muted/50 p-3 rounded-lg" dir="auto">
                                         {request.notes}
                                     </p>
                                 </div>
@@ -266,7 +271,7 @@ export function RequestDetailSheet({
                         {/* File Preview */}
                         <div className="space-y-2">
                             <div className="flex items-center justify-between">
-                                <h4 className="text-sm font-medium">File Preview</h4>
+                                <h4 className="text-sm font-medium">{t("requestSheet.preview")}</h4>
                                 {previewData?.url && (
                                     <Button
                                         variant="ghost"
@@ -275,32 +280,32 @@ export function RequestDetailSheet({
                                         onClick={handleFullscreenOpen}
                                     >
                                         <Maximize2 className="h-3.5 w-3.5" />
-                                        Full Screen
+                                        {t("requestSheet.fullScreen")}
                                     </Button>
                                 )}
                             </div>
                             {isLoadingPreview ? (
                                 <div className="border-2 rounded-lg p-8 flex flex-col items-center justify-center text-muted-foreground animate-pulse">
-                                    <p className="text-sm">Fetching secure preview link...</p>
+                                    <p className="text-sm">{t("requestSheet.fetching")}</p>
                                 </div>
                             ) : previewData?.url ? (
                                 <div
                                     className="border-2 rounded-lg bg-black/20 flex flex-col items-center justify-center overflow-auto max-h-[400px] p-4 cursor-pointer hover:border-blue-500/40 transition-colors"
                                     onClick={handleFullscreenOpen}
-                                    title="Click to view full screen"
+                                    title={t("requestSheet.clickFullScreen")}
                                 >
                                     <Document
                                         file={previewData.url}
                                         options={PDF_OPTIONS}
-                                        loading={<p className="text-sm text-muted-foreground py-4">Loading PDF...</p>}
-                                        error={<p className="text-sm text-red-400 py-4">Failed to load preview. Ensure the file stream is valid.</p>}
+                                        loading={<p className="text-sm text-muted-foreground py-4">{t("files.viewer.loadingPdf")}</p>}
+                                        error={<p className="text-sm text-red-400 py-4">{t("requestSheet.previewFailed")}</p>}
                                     >
                                         <Page
                                             pageNumber={1}
                                             width={400}
                                             renderTextLayer={false}
                                             renderAnnotationLayer={false}
-                                            loading={<p className="text-sm text-muted-foreground py-4">Rendering page...</p>}
+                                            loading={<p className="text-sm text-muted-foreground py-4">{t("requestSheet.rendering")}</p>}
                                             className="shadow-xl"
                                         />
                                     </Document>
@@ -308,7 +313,7 @@ export function RequestDetailSheet({
                             ) : (
                                 <div className="border-2 border-dashed rounded-lg p-8 flex flex-col items-center justify-center text-muted-foreground">
                                     <FileText className="h-12 w-12 mb-2" />
-                                    <p className="text-sm">No preview available</p>
+                                    <p className="text-sm">{t("requestSheet.noPreview")}</p>
                                 </div>
                             )}
                         </div>
@@ -319,14 +324,14 @@ export function RequestDetailSheet({
                                 <CollapsibleTrigger asChild>
                                     <Button variant="ghost" className="w-full justify-start gap-2 text-amber-400 hover:text-amber-300 hover:bg-amber-500/10">
                                         <AlertTriangle className="h-4 w-4" />
-                                        <span className="text-sm">Possible Duplicate Check</span>
+                                        <span className="text-sm">{t("requestSheet.duplicate.title")}</span>
                                     </Button>
                                 </CollapsibleTrigger>
                                 <CollapsibleContent className="mt-2">
                                     <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 text-sm text-amber-300">
-                                        <p className="font-medium mb-1">Similar files detected:</p>
+                                        <p className="font-medium mb-1">{t("requestSheet.duplicate.detected")}</p>
                                         <p className="text-amber-400">
-                                            This feature will check for duplicates when connected to backend.
+                                            {t("requestSheet.duplicate.body")}
                                         </p>
                                     </div>
                                 </CollapsibleContent>
@@ -336,10 +341,10 @@ export function RequestDetailSheet({
                         {/* Rejection details (if rejected) */}
                         {request.status === "rejected" && request.rejectionReason && (
                             <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-3 space-y-1">
-                                <p className="text-sm font-medium text-red-300">Rejection Reason</p>
+                                <p className="text-sm font-medium text-red-300">{t("requestSheet.rejectionReason")}</p>
                                 <p className="text-sm text-red-400">{rejectReasonLabel(request.rejectionReason)}</p>
                                 {request.rejectionNote && (
-                                    <p className="text-sm text-red-400/80 mt-2">{request.rejectionNote}</p>
+                                    <p className="text-sm text-red-400/80 mt-2" dir="auto">{request.rejectionNote}</p>
                                 )}
                             </div>
                         )}
@@ -347,12 +352,12 @@ export function RequestDetailSheet({
                         {/* Approval details (if approved) */}
                         {request.status === "approved" && (
                             <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-3 space-y-1">
-                                <p className="text-sm font-medium text-emerald-300">Approved</p>
+                                <p className="text-sm font-medium text-emerald-300">{t("uploads.status.approved")}</p>
                                 {!!request.pointsAwarded && (
-                                    <p className="text-sm text-emerald-400">+{request.pointsAwarded} points awarded</p>
+                                    <p className="text-sm text-emerald-400">{t("requestSheet.pointsAwarded", { count: request.pointsAwarded })}</p>
                                 )}
                                 {request.reviewedAt && (
-                                    <p className="text-sm text-emerald-400/80">on {formatDate(request.reviewedAt, "PPp")}</p>
+                                    <p className="text-sm text-emerald-400/80">{t("requestSheet.reviewedOn", { date: safeFormat(request.reviewedAt, "PPp", dateLocale) })}</p>
                                 )}
                             </div>
                         )}
@@ -367,7 +372,7 @@ export function RequestDetailSheet({
                                 disabled={isApproving || isRejecting}
                             >
                                 <CheckCircle2 className="h-4 w-4" />
-                                {isApproving ? "Approving..." : "Approve"}
+                                {isApproving ? t("requestSheet.approving") : t("requestSheet.approve")}
                             </Button>
                             <Button
                                 variant="destructive"
@@ -376,7 +381,7 @@ export function RequestDetailSheet({
                                 disabled={isApproving || isRejecting}
                             >
                                 <XCircle className="h-4 w-4" />
-                                Reject
+                                {t("rejectDialog.reject")}
                             </Button>
                         </div>
                     )}
@@ -391,7 +396,7 @@ export function RequestDetailSheet({
                         className="max-w-[95vw] w-[95vw] h-[95vh] p-0 flex flex-col bg-[#1a1a2e] border-border/50"
                     >
                         <DialogTitle className="sr-only">
-                            Fullscreen preview: {request.title}
+                            {t("requestSheet.fullscreenTitle", { title: request.title })}
                         </DialogTitle>
                         {/* Toolbar */}
                         <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-foreground/5 shrink-0">
@@ -407,16 +412,18 @@ export function RequestDetailSheet({
                                 <button
                                     onClick={() => setPageNumber(p => Math.max(1, p - 1))}
                                     disabled={pageNumber <= 1}
+                                    aria-label={t("files.viewer.prevPage")}
                                     className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                                 >
                                     <ChevronLeft className="h-4 w-4" />
                                 </button>
-                                <span className="text-[13px] text-foreground/60 min-w-[80px] text-center tabular-nums">
-                                    {pageNumber} / {numPages ?? '—'}
+                                <span dir="ltr" className="text-[13px] text-foreground/60 min-w-[80px] text-center tabular-nums">
+                                    {t("files.viewer.pageOf", { page: pageNumber, total: numPages ?? "—" })}
                                 </span>
                                 <button
                                     onClick={() => setPageNumber(p => Math.min(numPages ?? 1, p + 1))}
                                     disabled={pageNumber >= (numPages ?? 1)}
+                                    aria-label={t("files.viewer.nextPage")}
                                     className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                                 >
                                     <ChevronRight className="h-4 w-4" />
@@ -428,16 +435,18 @@ export function RequestDetailSheet({
                                 <button
                                     onClick={() => setScale(s => Math.max(0.5, +(s - 0.2).toFixed(1)))}
                                     disabled={scale <= 0.5}
+                                    aria-label={t("files.viewer.zoomOut")}
                                     className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                                 >
                                     <ZoomOut className="h-4 w-4" />
                                 </button>
                                 <span className="text-[13px] text-foreground/60 min-w-[44px] text-center tabular-nums">
-                                    {Math.round(scale * 100)}%
+                                    {new Intl.NumberFormat(i18n.language, { style: "percent" }).format(scale)}
                                 </span>
                                 <button
                                     onClick={() => setScale(s => Math.min(2.5, +(s + 0.2).toFixed(1)))}
                                     disabled={scale >= 2.5}
+                                    aria-label={t("files.viewer.zoomIn")}
                                     className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                                 >
                                     <ZoomIn className="h-4 w-4" />
@@ -448,6 +457,7 @@ export function RequestDetailSheet({
                                 {/* Rotate */}
                                 <button
                                     onClick={() => setRotation(r => (r + 90) % 360)}
+                                    aria-label={t("files.viewer.rotate")}
                                     className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 transition-all"
                                 >
                                     <RotateCw className="h-4 w-4" />
@@ -463,13 +473,13 @@ export function RequestDetailSheet({
                                 onLoadSuccess={({ numPages: n }) => { setNumPages(n); }}
                                 loading={
                                     <div className="flex items-center gap-3 text-muted-foreground mt-20">
-                                        <span className="text-[14px]">Loading PDF...</span>
+                                        <span className="text-[14px]">{t("files.viewer.loadingPdf")}</span>
                                     </div>
                                 }
                                 error={
                                     <div className="flex flex-col items-center gap-2 text-red-400 mt-20">
                                         <FileText className="h-8 w-8" />
-                                        <p className="text-sm">Failed to load PDF</p>
+                                        <p className="text-sm">{t("requestSheet.pdfFailed")}</p>
                                     </div>
                                 }
                             >
@@ -482,7 +492,7 @@ export function RequestDetailSheet({
                                     className="shadow-2xl shadow-black/50 rounded-sm"
                                     loading={
                                         <div className="flex items-center justify-center h-96 w-full">
-                                            <span className="text-sm text-muted-foreground">Rendering page...</span>
+                                            <span className="text-sm text-muted-foreground">{t("requestSheet.rendering")}</span>
                                         </div>
                                     }
                                 />

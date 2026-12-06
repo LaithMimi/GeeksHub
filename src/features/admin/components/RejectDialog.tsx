@@ -21,7 +21,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import type { RejectReason } from "@/types/domain";
-import { REJECT_REASON_LABELS } from "@/lib/constants";
+import { REJECT_REASON_LABELS, rejectReasonLabel } from "@/lib/constants";
+import { useTranslation } from "react-i18next";
 
 /** Per-reason presentation: icon + a short, plain-language hint for the moderator. */
 const REASON_META: Record<RejectReason, { icon: React.ElementType; hint: string }> = {
@@ -49,11 +50,12 @@ export function RejectDialog({
     open,
     onOpenChange,
     onConfirm,
-    title = "Reject Request",
+    title,
     isBulk = false,
     selectedCount = 1,
     isPending = false,
 }: RejectDialogProps) {
+    const { t } = useTranslation();
     const [reason, setReason] = React.useState<RejectReason | "">("");
     const [note, setNote] = React.useState("");
     const radioRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
@@ -114,17 +116,17 @@ export function RejectDialog({
             <DialogContent className="sm:max-w-[480px]">
                 <form onSubmit={handleSubmit}>
                     <DialogHeader>
-                        <DialogTitle>{title}</DialogTitle>
+                        <DialogTitle>{title ?? t("rejectDialog.title")}</DialogTitle>
                         <DialogDescription>
                             {isBulk
-                                ? `Reject ${selectedCount} selected request(s). The reason will be visible to students.`
-                                : "Pick a reason for rejection. This will be visible to the student."
+                                ? t("rejectDialog.bulkBody", { count: selectedCount })
+                                : t("rejectDialog.body")
                             }
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                         <div className="grid gap-2">
-                            <Label id="reject-reason-label">Reason <span className="text-destructive">*</span></Label>
+                            <Label id="reject-reason-label">{t("rejectDialog.reason")} <span className="text-destructive">*</span></Label>
                             <div
                                 role="radiogroup"
                                 aria-labelledby="reject-reason-label"
@@ -165,8 +167,8 @@ export function RejectDialog({
                                                 <Icon className="h-4 w-4" />
                                             </span>
                                             <span className="min-w-0 flex-1">
-                                                <span className="block text-sm font-medium text-foreground">{r.label}</span>
-                                                <span className="block text-xs text-muted-foreground">{r.hint}</span>
+                                                <span className="block text-sm font-medium text-foreground">{rejectReasonLabel(r.value)}</span>
+                                                <span className="block text-xs text-muted-foreground">{t(`rejectDialog.hints.${r.value}`, { defaultValue: r.hint })}</span>
                                             </span>
                                             {selected && <Check className="h-4 w-4 shrink-0 text-destructive" />}
                                         </button>
@@ -176,17 +178,17 @@ export function RejectDialog({
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="note">
-                                Additional Note <span className="text-muted-foreground">(optional)</span>
+                                {t("rejectDialog.note")} <span className="text-muted-foreground">{t("feedback.optional")}</span>
                             </Label>
                             <Textarea
                                 id="note"
-                                placeholder="Add more details if needed..."
+                                placeholder={t("rejectDialog.notePlaceholder")}
                                 value={note}
                                 onChange={(e) => setNote(e.target.value)}
                                 rows={3}
                             />
                             <p className="text-xs text-muted-foreground">
-                                This note will be visible to the student.
+                                {t("rejectDialog.noteHint")}
                             </p>
                         </div>
                     </div>
@@ -197,14 +199,14 @@ export function RejectDialog({
                             onClick={() => handleOpenChange(false)}
                             disabled={isPending}
                         >
-                            Cancel
+                            {t("common.cancel")}
                         </Button>
                         <Button
                             type="submit"
                             variant="destructive"
                             disabled={!reason || isPending}
                         >
-                            {isPending ? "Rejecting..." : isBulk ? `Reject ${selectedCount}` : "Reject"}
+                            {isPending ? t("rejectDialog.rejecting") : isBulk ? t("rejectDialog.rejectN", { count: selectedCount }) : t("rejectDialog.reject")}
                         </Button>
                     </DialogFooter>
                 </form>
