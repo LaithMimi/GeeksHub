@@ -8,6 +8,7 @@ vi.mock('@/features/files/hooks/useRequests', () => ({
     useRequestStats: () => ({ data: { pending: 0 }, isLoading: false, error: null }),
 }));
 vi.mock('@/features/directory/hooks/useDirectory', () => ({ useUnstaffedCourses: vi.fn() }));
+vi.mock('@/features/admin/hooks/useReports', () => ({ useOpenReportCount: () => ({ data: 0 }) }));
 
 const course = (i: number) => ({ id: `c${i}`, code: `100${i}`, name: `Course ${i}`, major_id: 'm', year_id: 1, semester: 1 });
 
