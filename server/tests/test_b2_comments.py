@@ -7,6 +7,7 @@ posting rate limit, account export/purge, and the cascade on file delete.
 from datetime import datetime
 from uuid import uuid4
 
+import jwt
 import pytest
 from sqlmodel import select
 
@@ -158,6 +159,29 @@ def test_posting_is_rate_limited(client, seed, as_user, db):
     codes = [_post(client, fid, f"comment {i}").status_code for i in range(11)]
     assert codes[:10] == [201] * 10
     assert codes[10] == 429
+
+
+def test_rate_limit_is_per_user_across_files(client, seed, as_user, db):
+    # One budget per user for all files: spreading posts over files doesn't
+    # get around it (a plain limit is keyed by URL, i.e. per file).
+    # The limiter buckets by the token's `sub` (read unverified), so give each
+    # user a token; auth itself is still overridden by as_user.
+    def bearer(sub):
+        return {"Authorization": "Bearer " + jwt.encode({"sub": sub}, "x" * 32, algorithm="HS256")}
+
+    fids = [_material(db, seed, title=f"File {i}") for i in range(11)]
+    as_user(seed.student_b_id)
+    client.headers.update(bearer("auth0|student-b"))
+    codes = [_post(client, f).status_code for f in fids]
+    assert codes[:10] == [201] * 10
+    assert codes[10] == 429
+    # Another user still has their own budget.
+    as_user(seed.student_a_id)
+    client.headers.update(bearer("auth0|student-a"))
+    try:
+        assert _post(client, fids[0]).status_code == 201
+    finally:
+        client.headers.pop("Authorization", None)
 
 
 # --- Editing -----------------------------------------------------------------

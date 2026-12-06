@@ -132,7 +132,8 @@ def list_comments(
 
 
 @router.post("/api/v1/files/{file_id}/comments", response_model=CommentResponse, status_code=201)
-@limiter.limit("10/minute", key_func=_user_or_ip)
+# shared_limit: one budget per user across all files (a plain limit is keyed by URL)
+@limiter.shared_limit("10/minute", scope="post_comment", key_func=_user_or_ip)
 def create_comment(
     request: Request,
     file_id: UUID,
