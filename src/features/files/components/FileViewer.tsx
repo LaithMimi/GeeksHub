@@ -288,7 +288,7 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                     >
                         <ChevronLeft className="h-4 w-4" />
                     </button>
-                    <span className="text-[13px] text-foreground/60 min-w-[80px] text-center tabular-nums">
+                    <span dir="ltr" className="text-[13px] text-foreground/60 min-w-[80px] text-center tabular-nums">
                         {t("files.viewer.pageOf", { page: pageNumber, total: numPages ?? "—" })}
                     </span>
                     <button onClick={goToNextPage} disabled={pageNumber >= (numPages ?? 1)} aria-label={t("files.viewer.nextPage")}

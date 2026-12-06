@@ -12,8 +12,9 @@
 
 import * as React from "react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
+import { safeFormat, useDateLocale } from "@/i18n/dateLocale";
 import type { ColumnDef } from "@tanstack/react-table";
-import { formatDate } from "@/lib/formatDate";
 import { MoreHorizontal, Eye, CheckCircle2, XCircle, ArrowUpDown } from "lucide-react";
 import { DataTable, createSelectColumn } from "@/components/ui/data-table";
 import { Badge } from "@/components/ui/badge";
@@ -36,6 +37,8 @@ import { useAllRequests, useApproveRequest, useRejectRequest, useRenameRequest, 
 import type { FileRequest, FileStatus, RejectReason } from "@/types/domain";
 
 export default function ModerationQueue() {
+    const { t } = useTranslation();
+    const dateLocale = useDateLocale();
     // State
     const [statusFilter, setStatusFilter] = React.useState<FileStatus>("pending");
     const [searchQuery, setSearchQuery] = React.useState("");
@@ -110,7 +113,7 @@ export default function ModerationQueue() {
     const handleBulkApprove = () => {
         const ids = selectedRows.map(r => r.id);
         if (ids.length > 10) {
-            toast.error(`Select at most 10 files at a time. You selected ${ids.length}. Wait 60s between batches.`);
+            toast.error(t("queue.batchLimit", { max: 10, count: ids.length, seconds: 60 }));
             return;
         }
         bulkApproveMutation.mutate(ids, {
@@ -124,7 +127,7 @@ export default function ModerationQueue() {
     const handleBulkReject = (reason: RejectReason) => {
         const ids = selectedRows.map(r => r.id);
         if (ids.length > 10) {
-            toast.error(`Select at most 10 files at a time. You selected ${ids.length}. Wait 60s between batches.`);
+            toast.error(t("queue.batchLimit", { max: 10, count: ids.length, seconds: 60 }));
             return;
         }
         bulkRejectMutation.mutate({ requestIds: ids, reason }, {
@@ -148,7 +151,7 @@ export default function ModerationQueue() {
         createSelectColumn<FileRequest>(),
         {
             accessorKey: "status",
-            header: "Status",
+            header: t("queue.cols.status"),
             cell: ({ row }) => {
                 const status = row.getValue("status") as FileStatus;
                 const variants = {
@@ -158,7 +161,7 @@ export default function ModerationQueue() {
                 };
                 return (
                     <Badge variant="outline" className={variants[status]}>
-                        {status.charAt(0).toUpperCase() + status.slice(1)}
+                        {t(`uploads.status.${status}`)}
                     </Badge>
                 );
             },
@@ -171,7 +174,7 @@ export default function ModerationQueue() {
                     onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                     className="gap-1 -ms-3"
                 >
-                    Course
+                    {t("courses.filters.course")}
                     <ArrowUpDown className="h-3 w-3" />
                 </Button>
             ),
@@ -179,16 +182,16 @@ export default function ModerationQueue() {
         },
         {
             accessorKey: "lecturerName",
-            header: "Lecturer",
+            header: t("courses.filters.lecturer"),
         },
         {
             accessorKey: "type",
-            header: "Type",
+            header: t("courses.filters.type"),
             cell: ({ row }) => <Badge variant="secondary">{row.getValue("type")}</Badge>,
         },
         {
             accessorKey: "title",
-            header: "Title",
+            header: t("directory.files.fileTitle"),
             cell: ({ row }) => (
                 <span className="max-w-[200px] truncate block" title={row.getValue("title")}>
                     {row.getValue("title")}
@@ -197,7 +200,7 @@ export default function ModerationQueue() {
         },
         {
             accessorKey: "uploaderName",
-            header: "Submitted by",
+            header: t("requestSheet.submittedBy"),
             cell: ({ row }) => row.getValue("uploaderName") || row.original.userId,
         },
         {
@@ -208,15 +211,15 @@ export default function ModerationQueue() {
                     onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                     className="gap-1 -ms-3"
                 >
-                    Submitted
+                    {t("requestSheet.submitted")}
                     <ArrowUpDown className="h-3 w-3" />
                 </Button>
             ),
-            cell: ({ row }) => formatDate(row.getValue("createdAt")),
+            cell: ({ row }) => safeFormat(row.getValue("createdAt") as string, "PPp", dateLocale),
         },
         {
             id: "actions",
-            header: "Actions",
+            header: t("queue.cols.actions"),
             cell: ({ row }) => {
                 const request = row.original;
                 const isPending = request.status === "pending";
@@ -225,15 +228,15 @@ export default function ModerationQueue() {
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
                             <Button variant="ghost" className="h-8 w-8 p-0">
-                                <span className="sr-only">Open menu</span>
+                                <span className="sr-only">{t("queue.openMenu")}</span>
                                 <MoreHorizontal className="h-4 w-4" />
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                            <DropdownMenuLabel>{t("queue.cols.actions")}</DropdownMenuLabel>
                             <DropdownMenuItem onClick={(e) => { e.stopPropagation(); handleRowClick(request); }}>
                                 <Eye className="h-4 w-4 me-2" />
-                                View Details
+                                {t("queue.viewDetails")}
                             </DropdownMenuItem>
                             {isPending && (
                                 <>
@@ -243,14 +246,14 @@ export default function ModerationQueue() {
                                         className="text-green-600"
                                     >
                                         <CheckCircle2 className="h-4 w-4 me-2" />
-                                        Approve
+                                        {t("requestSheet.approve")}
                                     </DropdownMenuItem>
                                     <DropdownMenuItem
                                         onClick={(e) => { e.stopPropagation(); handleRowClick(request); }}
                                         className="text-red-600"
                                     >
                                         <XCircle className="h-4 w-4 me-2" />
-                                        Reject...
+                                        {t("queue.rejectEllipsis")}
                                     </DropdownMenuItem>
                                 </>
                             )}
@@ -265,9 +268,9 @@ export default function ModerationQueue() {
         <div className="space-y-6">
             {/* Header */}
             <div>
-                <h1 className="text-2xl font-display font-bold tracking-tight text-foreground">Moderation Queue</h1>
+                <h1 className="text-2xl font-display font-bold tracking-tight text-foreground">{t("queue.title")}</h1>
                 <p className="text-foreground/60">
-                    Review and approve file requests from students.
+                    {t("queue.subtitle")}
                 </p>
             </div>
 
@@ -276,20 +279,20 @@ export default function ModerationQueue() {
                 <div className="flex items-center justify-between flex-wrap gap-4">
                     <TabsList>
                         <TabsTrigger value="pending" className="gap-2">
-                            Pending
+                            {t("uploads.status.pending")}
                             {stats?.pending ? (
                                 <Badge variant="secondary" className="ms-1 h-5 px-1.5">
                                     {stats.pending}
                                 </Badge>
                             ) : null}
                         </TabsTrigger>
-                        <TabsTrigger value="approved">Approved</TabsTrigger>
-                        <TabsTrigger value="rejected">Rejected</TabsTrigger>
+                        <TabsTrigger value="approved">{t("uploads.status.approved")}</TabsTrigger>
+                        <TabsTrigger value="rejected">{t("uploads.status.rejected")}</TabsTrigger>
                     </TabsList>
 
                     {/* Search */}
                     <Input
-                        placeholder="Search by title, user, or course..."
+                        placeholder={t("queue.search")}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="max-w-sm"
@@ -344,7 +347,7 @@ export default function ModerationQueue() {
                 open={bulkRejectOpen}
                 onOpenChange={setBulkRejectOpen}
                 onConfirm={handleBulkReject}
-                title="Bulk Reject"
+                title={t("queue.bulkReject")}
                 isBulk
                 selectedCount={selectedRows.length}
                 isPending={bulkRejectMutation.isPending}

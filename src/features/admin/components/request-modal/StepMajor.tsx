@@ -2,7 +2,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { Major } from "@/types/domain";
 import type { FormState } from "./useRequestForm";
-import { PROGRAM_YEARS } from "./useRequestForm";
+import { PROGRAM_YEARS, programYearLabel } from "./useRequestForm";
+import { useTranslation } from "react-i18next";
 
 interface StepMajorProps {
     form: FormState;
@@ -12,19 +13,20 @@ interface StepMajorProps {
 }
 
 export function StepMajor({ form, handleCascadeSelect, majors, selectedMajor }: StepMajorProps) {
+    const { t } = useTranslation();
     return (
         <div className="space-y-5">
             <div className="space-y-1">
-                <p className="text-foreground text-[15px] font-semibold">Which major is this file for?</p>
-                <p className="text-muted-foreground/70 text-[12px]">Select the academic major this material belongs to.</p>
+                <p className="text-foreground text-[15px] font-semibold">{t("requestModal.major.title")}</p>
+                <p className="text-muted-foreground/70 text-[12px]">{t("requestModal.major.body")}</p>
             </div>
             <div className="space-y-3">
                 <div className="space-y-2">
-                    <Label className="text-foreground/60 text-[12px]">Major</Label>
+                    <Label className="text-foreground/60 text-[12px]">{t("courses.filters.major")}</Label>
                     <Select value={form.major} onValueChange={(v) => handleCascadeSelect("major", v)}>
                         <SelectTrigger className="liquid-glass-subtle h-11">
-                            <SelectValue placeholder="Select a major...">
-                                {selectedMajor?.name}
+                            <SelectValue placeholder={t("requestModal.major.placeholder")}>
+                                {selectedMajor ? <span dir="auto">{selectedMajor.name}</span> : null}
                             </SelectValue>
                         </SelectTrigger>
                         <SelectContent className="max-h-[220px] overflow-y-auto">
@@ -34,7 +36,7 @@ export function StepMajor({ form, handleCascadeSelect, majors, selectedMajor }: 
                 </div>
                 <div className="space-y-2">
                     <Label className="text-foreground/60 text-[12px]">
-                        Program Year <span className="text-red-400">*</span>
+                        {t("requestModal.major.programYear")} <span className="text-red-400">*</span>
                     </Label>
                     <div className="grid grid-cols-4 gap-2">
                         {PROGRAM_YEARS.map((y) => (
@@ -52,7 +54,7 @@ export function StepMajor({ form, handleCascadeSelect, majors, selectedMajor }: 
                                     }
                                 `}
                             >
-                                {y.label}
+                                {programYearLabel(y.id)}
                             </button>
                         ))}
                     </div>

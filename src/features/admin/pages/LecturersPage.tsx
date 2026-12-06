@@ -1,6 +1,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { GraduationCap, Plus, Pencil, Trash2, Search, Users } from "lucide-react";
 import { toast } from "sonner";
+import { Trans, useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -21,6 +22,7 @@ import type { Course } from "@/types/domain";
 const SKELETON_COUNT = 7;
 
 export default function LecturersPage() {
+    const { t } = useTranslation();
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [search, setSearch] = useState("");
     
@@ -34,9 +36,9 @@ export default function LecturersPage() {
     // Catch any error silently without crashing, or use toast.
     useEffect(() => {
         if (isError && error) {
-            toast.error("Failed to fetch lecturers: " + (error as Error).message);
+            toast.error(t("directory.lecturers.fetchFailed", { message: (error as Error).message }));
         }
-    }, [isError, error]);
+    }, [isError, error, t]);
 
     const selected = lecturers.find((l) => l.id === selectedId) ?? null;
 
@@ -53,7 +55,7 @@ export default function LecturersPage() {
                     <div className="flex items-center gap-3 mb-1">
                         <GraduationCap className="h-5 w-5 text-blue-400" />
                         <h1 className="text-[28px] font-display font-bold text-foreground tracking-[-0.03em]">
-                            Lecturers
+                            {t("directory.lecturers.title")}
                         </h1>
                         {!isLoading && (
                             <span className="text-[12px] font-medium text-muted-foreground/70 bg-foreground/5 rounded-full px-2.5 py-0.5">
@@ -62,11 +64,11 @@ export default function LecturersPage() {
                         )}
                     </div>
                     <p className="text-[13px] text-muted-foreground ms-8">
-                        Add lecturers and assign the courses they teach.
+                        {t("directory.lecturers.subtitle")}
                     </p>
                 </div>
                 <Button onClick={() => setCreating(true)} className="gap-2">
-                    <Plus className="h-4 w-4" /> New Lecturer
+                    <Plus className="h-4 w-4" /> {t("directory.lecturers.new")}
                 </Button>
             </div>
 
@@ -76,7 +78,7 @@ export default function LecturersPage() {
                     <div className="relative mb-2.5">
                         <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
                         <Input
-                            placeholder="Search lecturers…"
+                            placeholder={t("directory.lecturers.search")}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="ps-9 h-10 bg-background/40"
@@ -97,14 +99,14 @@ export default function LecturersPage() {
                         ) : lecturers.length === 0 ? (
                             <div className="flex flex-col items-center justify-center text-center py-12 px-4">
                                 <GraduationCap className="h-9 w-9 text-muted-foreground/30 mb-3" />
-                                <p className="text-[13px] text-muted-foreground mb-3">No lecturers yet.</p>
+                                <p className="text-[13px] text-muted-foreground mb-3">{t("directory.lecturers.empty")}</p>
                                 <Button size="sm" onClick={() => setCreating(true)} className="gap-1.5">
-                                    <Plus className="h-3.5 w-3.5" /> Add the first one
+                                    <Plus className="h-3.5 w-3.5" /> {t("directory.addFirst")}
                                 </Button>
                             </div>
                         ) : filtered.length === 0 ? (
                             <p className="text-center text-muted-foreground/60 py-10 text-[13px]">
-                                No lecturers match “{search}”.
+                                {t("directory.lecturers.noMatch", { search })}
                             </p>
                         ) : (
                             filtered.map((lec) => {
@@ -128,21 +130,21 @@ export default function LecturersPage() {
                                                 {lec.name}
                                             </p>
                                             <p className="text-[11px] text-muted-foreground/60">
-                                                {lec.courseCount} {lec.courseCount === 1 ? "course" : "courses"}
+                                                {t("directory.courseCount", { count: lec.courseCount })}
                                             </p>
                                         </div>
                                         <div className={`flex items-center gap-0.5 transition-opacity ${active ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-within:opacity-100"}`}>
                                             <button
                                                 onClick={(e) => { e.stopPropagation(); setRenaming(lec); }}
                                                 className="p-1.5 rounded-lg text-muted-foreground/60 hover:text-foreground hover:bg-foreground/10 transition-colors"
-                                                aria-label={`Rename ${lec.name}`}
+                                                aria-label={t("directory.renameX", { name: lec.name })}
                                             >
                                                 <Pencil className="h-3.5 w-3.5" />
                                             </button>
                                             <button
                                                 onClick={(e) => { e.stopPropagation(); setDeleting(lec); }}
                                                 className="p-1.5 rounded-lg text-muted-foreground/60 hover:text-red-400 hover:bg-red-500/10 transition-colors"
-                                                aria-label={`Delete ${lec.name}`}
+                                                aria-label={t("directory.deleteX", { name: lec.name })}
                                             >
                                                 <Trash2 className="h-3.5 w-3.5" />
                                             </button>
@@ -167,9 +169,9 @@ export default function LecturersPage() {
                             <div className="h-14 w-14 rounded-2xl bg-foreground/5 flex items-center justify-center mb-4">
                                 <Users className="h-7 w-7 text-muted-foreground/40" />
                             </div>
-                            <p className="text-[15px] font-medium text-foreground/80 mb-1">No lecturer selected</p>
+                            <p className="text-[15px] font-medium text-foreground/80 mb-1">{t("directory.lecturers.noneSelected")}</p>
                             <p className="text-[13px] text-muted-foreground max-w-xs">
-                                Pick a lecturer on the left to view and manage the courses they teach.
+                                {t("directory.lecturers.noneSelectedBody")}
                             </p>
                         </div>
                     )}
@@ -211,6 +213,7 @@ function CreateLecturerDialog({
     onOpenChange: (open: boolean) => void;
     onSuccess: (id: string) => void;
 }) {
+    const { t } = useTranslation();
     const [newName, setNewName] = useState("");
     const createLecturer = useCreateLecturer();
 
@@ -220,7 +223,7 @@ function CreateLecturerDialog({
 
     const handleCreate = () => {
         const name = newName.trim();
-        if (!name) { toast.error("Name is required"); return; }
+        if (!name) { toast.error(t("directory.nameRequired")); return; }
         createLecturer.mutate(name, {
             onSuccess: (created) => {
                 onOpenChange(false);
@@ -233,19 +236,19 @@ function CreateLecturerDialog({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>New lecturer</DialogTitle>
-                    <DialogDescription>Add a lecturer to the directory.</DialogDescription>
+                    <DialogTitle>{t("directory.lecturers.newTitle")}</DialogTitle>
+                    <DialogDescription>{t("directory.lecturers.newBody")}</DialogDescription>
                 </DialogHeader>
                 <Input
                     autoFocus
-                    placeholder="Dr. Jane Smith"
+                    placeholder={t("directory.lecturers.namePlaceholder")}
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleCreate()}
                 />
                 <DialogFooter>
-                    <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-                    <Button onClick={handleCreate} disabled={createLecturer.isPending}>Create</Button>
+                    <Button variant="outline" onClick={() => onOpenChange(false)}>{t("common.cancel")}</Button>
+                    <Button onClick={handleCreate} disabled={createLecturer.isPending}>{t("directory.create")}</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
@@ -259,6 +262,7 @@ function RenameLecturerDialog({
     lecturer: LecturerWithCount | null;
     onClose: () => void;
 }) {
+    const { t } = useTranslation();
     const [renameValue, setRenameValue] = useState("");
     const updateLecturer = useUpdateLecturer();
 
@@ -269,7 +273,7 @@ function RenameLecturerDialog({
     const handleRename = () => {
         if (!lecturer) return;
         const name = renameValue.trim();
-        if (!name) { toast.error("Name is required"); return; }
+        if (!name) { toast.error(t("directory.nameRequired")); return; }
         updateLecturer.mutate({ id: lecturer.id, name }, { onSuccess: onClose });
     };
 
@@ -277,7 +281,8 @@ function RenameLecturerDialog({
         <Dialog open={!!lecturer} onOpenChange={(o) => !o && onClose()}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Rename lecturer</DialogTitle>
+                    <DialogTitle>{t("directory.lecturers.renameTitle")}</DialogTitle>
+                    <DialogDescription className="sr-only">{t("directory.lecturers.renameTitle")}</DialogDescription>
                 </DialogHeader>
                 <Input
                     autoFocus
@@ -286,8 +291,8 @@ function RenameLecturerDialog({
                     onKeyDown={(e) => e.key === "Enter" && handleRename()}
                 />
                 <DialogFooter>
-                    <Button variant="outline" onClick={onClose}>Cancel</Button>
-                    <Button onClick={handleRename} disabled={updateLecturer.isPending}>Save</Button>
+                    <Button variant="outline" onClick={onClose}>{t("common.cancel")}</Button>
+                    <Button onClick={handleRename} disabled={updateLecturer.isPending}>{t("directory.save")}</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
@@ -303,20 +308,20 @@ function DeleteLecturerDialog({
     onClose: () => void;
     onDeleted: (id: string) => void;
 }) {
+    const { t } = useTranslation();
     const deleteLecturer = useDeleteLecturer();
 
     return (
         <Dialog open={!!lecturer} onOpenChange={(o) => !o && onClose()}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Delete lecturer?</DialogTitle>
+                    <DialogTitle>{t("directory.lecturers.deleteTitle")}</DialogTitle>
                     <DialogDescription>
-                        This removes <strong>{lecturer?.name}</strong> and their course assignments.
-                        Lecturers referenced by existing materials cannot be deleted.
+                        <Trans i18nKey="directory.lecturers.deleteBody" values={{ name: lecturer?.name ?? "" }} components={{ strong: <strong /> }} />
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                    <Button variant="outline" onClick={onClose}>Cancel</Button>
+                    <Button variant="outline" onClick={onClose}>{t("common.cancel")}</Button>
                     <Button
                         variant="destructive"
                         disabled={deleteLecturer.isPending}
@@ -330,7 +335,7 @@ function DeleteLecturerDialog({
                             });
                         }}
                     >
-                        Delete
+                        {t("common.delete")}
                     </Button>
                 </DialogFooter>
             </DialogContent>
@@ -349,6 +354,7 @@ function LecturerCoursePanel({
     onRename: () => void;
     onDelete: () => void;
 }) {
+    const { t } = useTranslation();
     const { data: assigned = [], isLoading } = useLecturerCourses(lecturer.id);
     const { data: allCourses = [] } = useCourses({});
     const assign = useAssignLecturerCourse();
@@ -362,19 +368,19 @@ function LecturerCoursePanel({
                 <div className="flex-1 min-w-0">
                     <h2 className="text-[17px] font-semibold text-foreground truncate">{lecturer.name}</h2>
                     <p className="text-[12px] text-muted-foreground">
-                        {isLoading ? "Loading courses…" : `Teaching ${assigned.length} ${assigned.length === 1 ? "course" : "courses"}`}
+                        {isLoading ? t("directory.lecturers.loadingCourses") : t("directory.lecturers.teaching", { count: assigned.length })}
                     </p>
                 </div>
                 <div className="flex items-center gap-1.5">
                     <Button variant="outline" size="sm" className="h-8 gap-1.5" onClick={onRename}>
-                        <Pencil className="h-3.5 w-3.5" /> Rename
+                        <Pencil className="h-3.5 w-3.5" /> {t("directory.rename")}
                     </Button>
                     <Button
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 text-muted-foreground hover:text-red-400 hover:bg-red-500/10"
                         onClick={onDelete}
-                        aria-label="Delete lecturer"
+                        aria-label={t("directory.lecturers.deleteTitle")}
                     >
                         <Trash2 className="h-4 w-4" />
                     </Button>
@@ -384,9 +390,9 @@ function LecturerCoursePanel({
             <div className="h-px bg-border" />
 
             <AssignmentManager<Course, Course>
-                assignedHeading="Assigned courses"
-                addHeading="Assign a course"
-                searchPlaceholder="Search courses to add…"
+                assignedHeading={t("directory.lecturers.assigned")}
+                addHeading={t("directory.lecturers.assign")}
+                searchPlaceholder={t("directory.lecturers.searchCourses")}
                 assigned={assigned}
                 pool={allCourses}
                 isLoading={isLoading}
@@ -407,8 +413,8 @@ function LecturerCoursePanel({
                 poolSearchText={(c) => `${c.code} ${c.name}`}
                 onAdd={(courseId) => assign.mutate({ lecturerId: lecturer.id, courseId })}
                 onRemove={(courseId) => unassign.mutate({ lecturerId: lecturer.id, courseId })}
-                emptyAssigned="No courses assigned yet."
-                emptyPool="No courses exist yet."
+                emptyAssigned={t("directory.lecturers.emptyAssigned")}
+                emptyPool={t("directory.lecturers.emptyPool")}
             />
         </div>
     );
