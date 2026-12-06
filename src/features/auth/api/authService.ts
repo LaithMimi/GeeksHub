@@ -20,6 +20,7 @@ export interface AuthUserDTO {
     role: Role;
     majorId?: string;
     totalPoints?: number;
+    isSubscribed?: boolean;
     createdAt?: string;
 }
 

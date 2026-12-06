@@ -59,7 +59,7 @@
     "pro": {
       "badge": "Pro",
       "title": "פתחו למידה עם AI",
-      "body": "מסלולים מותאמים אישית, קבצים ללא הגבלה ועוזר AI.",
+      "body": "עוזר לימוד מבוסס AI לצד כל קובץ בקורס.",
       "cta": "הפעלת Pro",
       "unlock": "פתיחת Pro"
     },
@@ -468,7 +468,7 @@
     },
     "users": {
       "title": "משתמשים",
-      "subtitle": "חיפוש, סינון, עריכת תפקידים והסרת חשבונות.",
+      "subtitle": "חיפוש, סינון, עריכת תפקידים, ניהול מנויי AI ומחיקת חשבונות.",
       "email": "אימייל",
       "role": "תפקיד",
       "xp": "XP",
@@ -480,7 +480,15 @@
       "allMajors": "כל המסלולים",
       "loading": "טוען משתמשים…",
       "deleteTitle": "למחוק את המשתמש?",
-      "deleteBody": "פעולה זו מסירה לצמיתות את <strong>{{name}}</strong> (<email>{{email}}</email>) ואת כל מה ששייך לו: קבצים שהועלו, בקשות ממתינות, נקודות, הערות, משימות והיסטוריית פעילות. לא ניתן לבטל פעולה זו."
+      "deleteBody": "פעולה זו מסירה לצמיתות את <strong>{{name}}</strong> (<email>{{email}}</email>) ואת כל מה ששייך לו: קבצים שהועלו, בקשות ממתינות, נקודות, הערות, משימות והיסטוריית פעילות. לא ניתן לבטל פעולה זו.",
+      "plan": "תוכנית AI",
+      "allPlans": "כל התוכניות",
+      "planSubscribed": "מנוי",
+      "planStaff": "גישת צוות",
+      "planFree": "חינם",
+      "subscription": "מנוי AI",
+      "subscriptionHint": "פותח את עוזר ה-AI עבור החשבון הזה.",
+      "subscriptionStaffHint": "לצוות כבר יש גישה ל-AI. ההגדרה תיכנס לתוקף רק אם התפקיד ישתנה לסטודנט."
     },
     "files": {
       "unknownCourse": "קורס לא ידוע",
@@ -546,7 +554,9 @@
       "rename": "שם שונה",
       "Update": "עודכן",
       "Delete": "נמחק",
-      "fallback": "פעולה"
+      "fallback": "פעולה",
+      "grant_subscription": "מנוי הוענק",
+      "revoke_subscription": "מנוי בוטל"
     },
     "desc": {
       "approve": "{{actor}} אישר את „{{target}}”",
@@ -561,11 +571,14 @@
       "renameFromTo": "{{actor}} שינה את השם „{{from}}” ← „{{to}}”",
       "Update": "{{actor}} עדכן את „{{target}}”",
       "Delete": "{{actor}} מחק את „{{target}}”",
-      "other": "{{actor}}: {{action}} „{{target}}”"
+      "other": "{{actor}}: {{action}} „{{target}}”",
+      "grant_subscription": "{{actor}} העניק/ה מנוי AI ל-{{target}}",
+      "revoke_subscription": "{{actor}} ביטל/ה את מנוי ה-AI של {{target}}"
     },
     "xp_one": "+{{count}} XP",
     "xp_two": "+{{count}} XP",
-    "xp_other": "+{{count}} XP"
+    "xp_other": "+{{count}} XP",
+    "aUser": "משתמש"
   },
   "bulk": {
     "wait": "המתינו {{seconds}} שנ׳",
@@ -1017,6 +1030,29 @@
       "placeholder": "כתבו הערה… Enter או + להצמדה",
       "pin": "הצמדת הערה",
       "notesFor": "הערות עבור"
+    },
+    "openNotes": "פתיחת הפתקים",
+    "upgrade": {
+      "hint": "עוזר ה-AI לקובץ הזה זמין עם Pro",
+      "learnMore": "מידע נוסף",
+      "title": "פתחו את עוזר הלימוד מבוסס ה-AI",
+      "description": "Pro מוסיף עוזר AI לצד כל קובץ בקורס.",
+      "features": {
+        "chat": {
+          "title": "שיחה עם כל קובץ",
+          "text": "שאלו שאלות וקבלו תשובות המבוססות על החומר שאתם קוראים."
+        },
+        "explain": {
+          "title": "הסבר על קטע מסומן",
+          "text": "סמנו קטע ובקשו מה-AI לפרק אותו."
+        },
+        "course": {
+          "title": "תשובות מכל חומרי הקורס",
+          "text": "הוא מחפש בכל חומרי הקורס, לא רק בקובץ הפתוח."
+        }
+      },
+      "payments": "תשלום מקוון יגיע בקרוב. עד אז, בקשו ממנחה (מודרטור) להפעיל Pro בחשבון שלכם.",
+      "gotIt": "הבנתי"
     }
   },
   "profile": {

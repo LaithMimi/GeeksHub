@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, useRef, type ReactNode } from "react";
 import { authService, type AuthUserDTO } from "@/features/auth/api/authService";
 import { SESSION_KEY } from "@/lib/constants";
 import { ApiError } from "@/lib/apiClient";
@@ -15,6 +15,8 @@ interface AuthContextValue extends AuthState {
     signIn: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
     signUp: (name: string, email: string, password: string, confirmPassword: string, majorId: string) => Promise<void>;
     signOut: () => void;
+    /** Re-fetch /me, e.g. after the server reports the subscription changed. */
+    refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -29,6 +31,7 @@ function mapUser(dto: AuthUserDTO): User {
         avatarInitials: dto.name.charAt(0).toUpperCase(),
         majorId: dto.majorId,
         totalPoints: dto.totalPoints,
+        isSubscribed: dto.isSubscribed ?? false,
         createdAt: dto.createdAt,
     };
 }
@@ -69,6 +72,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         error: null,
     }));
 
+    // Bumped on every sign-in/sign-out so an in-flight refreshUser() from a
+    // previous session can't resurrect a signed-out user or clobber a new login.
+    const sessionGen = useRef(0);
+
     // Boot reconciliation: the server derives identity & role from the HttpOnly
     // JWT cookie, so a tampered localStorage role can never grant access — the
     // authoritative role from /me always overwrites the cached one.
@@ -99,6 +106,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const signIn = useCallback(async (email: string, password: string, rememberMe: boolean = false) => {
+        sessionGen.current++;
         setState((s) => ({ ...s, isLoading: true, error: null }));
         try {
             const { user } = await authService.signIn({ email, password, rememberMe });
@@ -137,6 +145,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const signOut = useCallback(async () => {
+        sessionGen.current++;
         try {
             // Tell the backend to delete the HttpOnly cookie
             await authService.signOut();
@@ -150,8 +159,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
     }, []);
 
+    const refreshUser = useCallback(async () => {
+        const gen = sessionGen.current;
+        try {
+            const verified = mapUser(await authService.getMe());
+            if (gen !== sessionGen.current) return; // session changed mid-flight
+            persistUser(verified);
+            setState((s) => (s.user ? { ...s, user: verified } : s));
+        } catch (err) {
+            logger.warn("Failed to refresh user", err);
+        }
+    }, []);
+
     return (
-        <AuthContext.Provider value={{ ...state, signIn, signUp, signOut }}>
+        <AuthContext.Provider value={{ ...state, signIn, signUp, signOut, refreshUser }}>
             {children}
         </AuthContext.Provider>
     );
@@ -167,6 +188,16 @@ export function useAuth(): AuthContextValue {
 export function useIsAdmin(): boolean {
     const { user } = useAuth();
     return user?.role === "ADMIN" || user?.role === "MODERATOR";
+}
+
+/**
+ * AI features (assistant chat, "Ask AI"). Mirrors has_ai_access() in
+ * server/utils/auth_utils.py: staff always, everyone else needs a subscription.
+ * UI-only — the server enforces the same rule with a 402.
+ */
+export function useHasAiAccess(): boolean {
+    const { user } = useAuth();
+    return user?.role === "ADMIN" || user?.role === "MODERATOR" || user?.isSubscribed === true;
 }
 
 /** Moderator-only privileges (the top role). */

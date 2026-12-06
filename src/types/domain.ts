@@ -86,6 +86,8 @@ export interface User {
     avatarInitials: string; // e.g., "JD" - consider avatarUrl for production
     majorId?: string;
     totalPoints?: number;
+    /** Grants AI features (staff always have them; see useHasAiAccess). */
+    isSubscribed?: boolean;
     createdAt?: string;
 }
 
@@ -306,7 +308,7 @@ export interface ActivitySummary {
 // ============================================================================
 
 /** Actions that can be performed by admins */
-export type AuditAction = "approve" | "reject" | "bulk_approve" | "bulk_reject" | "withdraw" | "undo_approve" | "undo_reject" | "rename" | "Update" | "Delete";
+export type AuditAction = "approve" | "reject" | "bulk_approve" | "bulk_reject" | "withdraw" | "undo_approve" | "undo_reject" | "rename" | "Update" | "Delete" | "grant_subscription" | "revoke_subscription";
 
 /** Standardized rejection reasons */
 export type RejectReason = "DUPLICATE" | "OUTDATED" | "INCORRECT_COURSE" | "BAD_QUALITY" | "OTHER";

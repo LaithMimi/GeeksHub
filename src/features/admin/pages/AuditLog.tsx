@@ -11,7 +11,7 @@ import type { TFunction } from "i18next";
 import { safeFormat, safeDistanceToNow, useDateLocale } from "@/i18n/dateLocale";
 import {
     FileSearch, Search, Filter, CheckCircle2, XCircle, Undo2,
-    Pencil, Trash2, Settings2, ShieldCheck,
+    Pencil, Trash2, Settings2, ShieldCheck, Sparkles, Ban,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -42,6 +42,8 @@ const actionConfig: Record<string, {
     rename:       { icon: Pencil,       color: "text-blue-400",    bgColor: "bg-blue-500/15",    badgeVariant: "secondary" },
     Update:       { icon: Settings2,    color: "text-blue-400",    bgColor: "bg-blue-500/15",    badgeVariant: "secondary" },
     Delete:       { icon: Trash2,       color: "text-red-400",     bgColor: "bg-red-500/15",     badgeVariant: "destructive" },
+    grant_subscription:  { icon: Sparkles, color: "text-violet-400", bgColor: "bg-violet-500/15", badgeVariant: "secondary" },
+    revoke_subscription: { icon: Ban,      color: "text-slate-400",  bgColor: "bg-slate-500/15",  badgeVariant: "outline" },
 };
 
 const fallbackConfig = { icon: ShieldCheck, color: "text-muted-foreground", bgColor: "bg-muted/50", badgeVariant: "outline" as const };
@@ -77,6 +79,9 @@ function buildDescription(t: TFunction, log: AuditLogEntry): string {
         case "Update":
         case "Delete":
             return t(`audit.desc.${log.action}`, opts);
+        case "grant_subscription":
+        case "revoke_subscription":
+            return t(`audit.desc.${log.action}`, { ...opts, target: meta.targetName ?? t("audit.aUser") });
         default:
             return t("audit.desc.other", { ...opts, action: log.action });
     }

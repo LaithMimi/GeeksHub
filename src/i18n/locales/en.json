@@ -59,7 +59,7 @@
     "pro": {
       "badge": "Pro",
       "title": "Unlock AI Learning",
-      "body": "Personalized paths, unlimited files & AI assistant.",
+      "body": "An AI study assistant beside every course file.",
       "cta": "Activate Pro",
       "unlock": "Unlock Pro"
     },
@@ -463,7 +463,7 @@
     },
     "users": {
       "title": "Users",
-      "subtitle": "Search, filter, edit roles, and remove accounts.",
+      "subtitle": "Search, filter, edit roles, manage AI subscriptions, and remove accounts.",
       "email": "Email",
       "role": "Role",
       "xp": "XP",
@@ -475,7 +475,15 @@
       "allMajors": "All majors",
       "loading": "Loading users…",
       "deleteTitle": "Delete user?",
-      "deleteBody": "This permanently removes <strong>{{name}}</strong> (<email>{{email}}</email>) and everything they own: uploaded files, pending requests, points, notes, tasks, and activity history. This cannot be undone."
+      "deleteBody": "This permanently removes <strong>{{name}}</strong> (<email>{{email}}</email>) and everything they own: uploaded files, pending requests, points, notes, tasks, and activity history. This cannot be undone.",
+      "plan": "AI plan",
+      "allPlans": "All plans",
+      "planSubscribed": "Subscribed",
+      "planStaff": "Staff access",
+      "planFree": "Free",
+      "subscription": "AI subscription",
+      "subscriptionHint": "Unlocks the AI assistant for this account.",
+      "subscriptionStaffHint": "Staff already have AI access. This only takes effect if their role changes to Student."
     },
     "files": {
       "unknownCourse": "Unknown Course",
@@ -539,7 +547,9 @@
       "rename": "Renamed",
       "Update": "Updated",
       "Delete": "Deleted",
-      "fallback": "Action"
+      "fallback": "Action",
+      "grant_subscription": "Subscription Granted",
+      "revoke_subscription": "Subscription Revoked"
     },
     "desc": {
       "approve": "{{actor}} approved \"{{target}}\"",
@@ -554,10 +564,13 @@
       "renameFromTo": "{{actor}} renamed \"{{from}}\" → \"{{to}}\"",
       "Update": "{{actor}} updated \"{{target}}\"",
       "Delete": "{{actor}} deleted \"{{target}}\"",
-      "other": "{{actor}}: {{action}} \"{{target}}\""
+      "other": "{{actor}}: {{action}} \"{{target}}\"",
+      "grant_subscription": "{{actor}} granted an AI subscription to {{target}}",
+      "revoke_subscription": "{{actor}} revoked the AI subscription of {{target}}"
     },
     "xp_one": "+{{count}} XP",
-    "xp_other": "+{{count}} XP"
+    "xp_other": "+{{count}} XP",
+    "aUser": "a user"
   },
   "bulk": {
     "wait": "Wait {{seconds}}s",
@@ -994,6 +1007,29 @@
       "placeholder": "Write a note… Enter or + to pin",
       "pin": "Pin note",
       "notesFor": "Notes for"
+    },
+    "openNotes": "Open notes",
+    "upgrade": {
+      "hint": "AI assistant for this file is available with Pro",
+      "learnMore": "Learn more",
+      "title": "Unlock the AI study assistant",
+      "description": "Pro adds an AI assistant next to every course file.",
+      "features": {
+        "chat": {
+          "title": "Chat with any file",
+          "text": "Ask questions and get answers grounded in the material you're reading."
+        },
+        "explain": {
+          "title": "Explain a selection",
+          "text": "Highlight a passage and ask the AI to break it down."
+        },
+        "course": {
+          "title": "Course-aware answers",
+          "text": "It searches across your course's materials, not just the open file."
+        }
+      },
+      "payments": "Online payments are coming soon. Until then, ask a moderator to enable Pro on your account.",
+      "gotIt": "Got it"
     }
   },
   "profile": {

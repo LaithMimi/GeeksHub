@@ -108,3 +108,16 @@ def get_moderator_user(current_user: User = Depends(get_verified_user)):
     if current_user.role != "MODERATOR":
         raise HTTPException(status_code=403, detail="Moderator privileges required.")
     return current_user
+
+
+def has_ai_access(user: User) -> bool:
+    """Single source of truth for AI entitlement. Staff always have access;
+    everyone else needs an active subscription. Extend here (expiry, payment
+    status) when the payment gateway lands. Mirrored by useHasAiAccess() on the frontend."""
+    return user.role in ("ADMIN", "MODERATOR") or bool(user.is_subscribed)
+
+def get_subscribed_user(current_user: User = Depends(get_verified_user)):
+    """AI gate. 402 (not 401) so the frontend doesn't treat it as a logout."""
+    if not has_ai_access(current_user):
+        raise HTTPException(status_code=402, detail="An active subscription is required to use AI features.")
+    return current_user

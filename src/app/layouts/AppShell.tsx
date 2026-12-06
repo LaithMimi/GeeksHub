@@ -34,7 +34,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLanguage } from "@/shared/hooks/useLanguage";
-import { useAuth } from "@/features/auth/context/AuthContext";
+import { useAuth, useHasAiAccess } from "@/features/auth/context/AuthContext";
+import { ProUpgradeDialog } from "@/features/assistant/components/ProUpgradeDialog";
 import {
     Home, History, Settings, BookOpen, Upload,
     Bell, Search, Sparkles,
@@ -142,6 +143,8 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
     const tooltipSide = isRtl ? "left" : "right";
     const location = useLocation();
     const { user, signOut } = useAuth();
+    const hasAiAccess = useHasAiAccess();
+    const [upgradeOpen, setUpgradeOpen] = useState(false);
     const { openFeedbackForm } = useFeedbackWidget();
 
     const isActive = (path: string) =>
@@ -311,8 +314,8 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                     {/* Bottom section */}
                     <div className="mt-auto pt-5 space-y-3">
 
-                        {/* Pro card only when expanded */}
-                        {!collapsed && (
+                        {/* Pro upsell: only for users without AI access (future payment entry point) */}
+                        {!hasAiAccess && !collapsed && (
                             <div className="liquid-glass-subtle rounded-xl p-4 space-y-3">
                                 <div className="flex items-center gap-2">
                                     <Sparkles className="h-3.5 w-3.5 text-blue-400" />
@@ -320,23 +323,32 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                                 </div>
                                 <p className="text-[14px] font-display font-semibold text-foreground leading-tight">{t("shell.pro.title")}</p>
                                 <p className="text-[11px] text-muted-foreground leading-relaxed">{t("shell.pro.body")}</p>
-                                <button className="w-full h-8 rounded-lg bg-blue-600 hover:bg-blue-500 text-foreground text-[12px] font-display font-semibold transition-all">
+                                <button
+                                    onClick={() => setUpgradeOpen(true)}
+                                    className="w-full h-8 rounded-lg bg-blue-600 hover:bg-blue-500 text-foreground text-[12px] font-display font-semibold transition-all"
+                                >
                                     {t("shell.pro.cta")}
                                 </button>
                             </div>
                         )}
 
                         {/* Pro icon when collapsed */}
-                        {collapsed && (
+                        {!hasAiAccess && collapsed && (
                             <Tooltip>
                                 <TooltipTrigger asChild>
-                                    <button className="w-10 h-10 mx-auto rounded-xl gradient-bg flex items-center justify-center glow-blue-soft hover:opacity-90 transition-opacity">
+                                    <button
+                                        onClick={() => setUpgradeOpen(true)}
+                                        aria-label={t("shell.pro.unlock")}
+                                        className="w-10 h-10 mx-auto rounded-xl gradient-bg flex items-center justify-center glow-blue-soft hover:opacity-90 transition-opacity"
+                                    >
                                         <Sparkles className="h-4 w-4 text-foreground" />
                                     </button>
                                 </TooltipTrigger>
                                 <TooltipContent side={tooltipSide} className="text-xs">{t("shell.pro.unlock")}</TooltipContent>
                             </Tooltip>
                         )}
+
+                        {!hasAiAccess && <ProUpgradeDialog open={upgradeOpen} onOpenChange={setUpgradeOpen} />}
 
                         {/* User profile */}
                         <DropdownMenu>

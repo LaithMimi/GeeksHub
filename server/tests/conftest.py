@@ -50,6 +50,7 @@ from main import app  # noqa: E402
 from models import User, Major, Course, Lecturer, MaterialType  # noqa: E402
 from utils.auth_utils import get_verified_user  # noqa: E402
 from routers.auth import limiter as auth_limiter  # noqa: E402
+from routers.ai import limiter as ai_limiter  # noqa: E402
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -81,6 +82,7 @@ def _clean_db(_database):
 def _reset_rate_limits():
     """Each test starts with fresh rate-limit counters (in-memory storage)."""
     auth_limiter.reset()
+    ai_limiter.reset()
     yield
     app.dependency_overrides.clear()
 
@@ -126,10 +128,13 @@ def seed(db):
                      name="Mod User", role="MODERATOR", major_id=major.id)
     admin = User(auth0_id="auth0|admin", email="admin@post.jce.ac.il",
                  name="Admin User", role="ADMIN", major_id=major.id)
-    for u in (student_a, student_b, moderator, admin):
+    subscriber = User(auth0_id="auth0|subscriber", email="subscriber@post.jce.ac.il",
+                      name="Subscribed Student", role="STUDENT", major_id=major.id,
+                      is_subscribed=True)
+    for u in (student_a, student_b, moderator, admin, subscriber):
         db.add(u)
     db.commit()
-    for u in (student_a, student_b, moderator, admin):
+    for u in (student_a, student_b, moderator, admin, subscriber):
         db.refresh(u)
 
     return Seed(
@@ -138,6 +143,7 @@ def seed(db):
         lecturer_id=lecturer.id, type_id=mtype.id,
         student_a_id=student_a.id, student_b_id=student_b.id,
         moderator_id=moderator.id, admin_id=admin.id,
+        subscriber_id=subscriber.id,
     )
 
 

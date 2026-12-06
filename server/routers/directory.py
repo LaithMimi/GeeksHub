@@ -99,10 +99,11 @@ def list_users(
     search: Optional[str] = Query(None),
     role: Optional[str] = Query(None),
     major_id: Optional[UUID] = Query(None),
+    subscribed: Optional[bool] = Query(None),
     session: Session = Depends(get_session),
     mod: User = Depends(get_moderator_user),
 ):
-    """Returns users with their major name, filterable by search/role/major."""
+    """Returns users with their major name, filterable by search/role/major/subscription."""
     statement = select(User, Major).join(
         Major, User.major_id == Major.id, isouter=True
     )
@@ -115,6 +116,8 @@ def list_users(
         statement = statement.where(User.role == role.upper())
     if major_id:
         statement = statement.where(User.major_id == major_id)
+    if subscribed is not None:
+        statement = statement.where(User.is_subscribed == subscribed)
 
     statement = statement.order_by(User.created_at.desc())
     rows = session.exec(statement).all()
@@ -127,6 +130,7 @@ def list_users(
             "major_id": user.major_id,
             "major_name": major.name if major else None,
             "total_points": user.total_points,
+            "is_subscribed": user.is_subscribed,
             "created_at": user.created_at,
         }
         for user, major in rows
@@ -159,6 +163,16 @@ def update_user(
         user.major_id = payload.majorId
     if payload.role is not None:
         user.role = payload.role
+    if payload.isSubscribed is not None and payload.isSubscribed != user.is_subscribed:
+        user.is_subscribed = payload.isSubscribed
+        session.add(AuditLog(
+            actor_id=mod.id,
+            actor_name=mod.name,
+            action="grant_subscription" if payload.isSubscribed else "revoke_subscription",
+            target_type="user",
+            target_ids=[str(user.id)],
+            meta_data={"targetName": user.name, "email": user.email},
+        ))
 
     session.add(user)
     session.commit()
@@ -170,6 +184,7 @@ def update_user(
         "role": user.role,
         "major_id": user.major_id,
         "total_points": user.total_points,
+        "is_subscribed": user.is_subscribed,
         "created_at": user.created_at,
     }
 

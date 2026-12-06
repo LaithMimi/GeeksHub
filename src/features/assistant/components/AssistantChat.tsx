@@ -10,6 +10,8 @@ import {
     Copy, Trash2, BookOpen, Search,
 } from "lucide-react";
 import { sendMessage } from "@/features/assistant/api/assistantService";
+import { ApiError } from "@/lib/apiClient";
+import { useAuth } from "@/features/auth/context/AuthContext";
 import type { AssistantMessage } from "@/features/assistant/api/assistantService";
 import { makeWelcome } from "./NotesBoard";
 import { useTranslation } from "react-i18next";
@@ -71,6 +73,7 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
         } catch (e) {}
         return [makeWelcome(fileTitle)];
     });
+    const { refreshUser } = useAuth();
     const [inputValue, setInputValue] = useState("");
     const [isTyping, setIsTyping] = useState(false);
     const [showChips, setShowChips] = useState(() => messages.length <= 1);
@@ -139,7 +142,13 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
             setMessages(prev => [...prev, {
                 id: (Date.now() + 1).toString(), role: "assistant", content: reply, timestamp: new Date(), agentAction,
             }]);
-        } catch {
+        } catch (err) {
+            // 402: subscription ended (or the cached user is stale). Re-sync from
+            // /me so the AI UI disappears instead of failing on every message.
+            if (err instanceof ApiError && err.status === 402) {
+                void refreshUser();
+                return;
+            }
             setMessages(prev => [...prev, {
                 id: (Date.now() + 1).toString(), role: "assistant",
                 content: t("assistant.chat.error"), timestamp: new Date(),

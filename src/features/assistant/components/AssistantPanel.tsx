@@ -12,12 +12,14 @@
  */
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Bot, MessageCircle, StickyNote, ChevronLeft, ChevronRight } from "lucide-react";
+import { Bot, MessageCircle, StickyNote, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { useState, useRef, forwardRef, useImperativeHandle } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AssistantChat } from "./AssistantChat";
 import { NotesBoard } from "./NotesBoard";
+import { useHasAiAccess } from "@/features/auth/context/AuthContext";
+import { ProUpgradeDialog } from "./ProUpgradeDialog";
 import type { NotesBoardRef } from "./NotesBoard";
 
 export interface AssistantPanelRef {
@@ -44,7 +46,11 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
 }, ref) {
     const { t } = useTranslation();
     const fileTitle = fileTitleProp || t("assistant.thisFile");
-    const [activeTab, setActiveTab] = useState("chat");
+    // Without a subscription the panel is Notes-only: the AI chat isn't rendered at all.
+    const hasAiAccess = useHasAiAccess();
+    const [selectedTab, setActiveTab] = useState(hasAiAccess ? "chat" : "notes");
+    const activeTab = hasAiAccess ? selectedTab : "notes";
+    const [upgradeOpen, setUpgradeOpen] = useState(false);
     const [noteCount, setNoteCount] = useState(0);
     const notesBoardRef = useRef<NotesBoardRef>(null);
 
@@ -62,19 +68,21 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                     onClick={onOpen}
                     className="absolute inset-0 w-full flex flex-col items-center justify-center gap-3
                                bg-transparent hover:bg-foreground/5 transition-colors"
-                    title={t("assistant.open")}
-                    aria-label={t("assistant.open")}
+                    title={hasAiAccess ? t("assistant.open") : t("assistant.openNotes")}
+                    aria-label={hasAiAccess ? t("assistant.open") : t("assistant.openNotes")}
                 >
                     <div className="flex h-8 w-8 items-center justify-center rounded-xl
                                     bg-blue-600
                                     shadow-lg shadow-blue-500/20">
-                        <Bot className="h-4 w-4 text-foreground" />
+                        {hasAiAccess
+                            ? <Bot className="h-4 w-4 text-foreground" />
+                            : <StickyNote className="h-4 w-4 text-foreground" />}
                     </div>
                     <span
                         className="text-[11px] font-medium text-muted-foreground select-none uppercase tracking-widest"
                         style={{ writingMode: "vertical-rl" }}
                     >
-                        {t("assistant.title")}
+                        {hasAiAccess ? t("assistant.title") : t("assistant.tabs.notes")}
                     </span>
                     <ChevronLeft className="h-4 w-4 text-muted-foreground" />
                 </button>
@@ -86,12 +94,14 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
             >
                 <Tabs value={activeTab} onValueChange={setActiveTab} className="flex flex-col h-full overflow-hidden">
                     <div className="flex items-center gap-2 px-3 py-3 border-b border-border bg-foreground/5 shrink-0">
-                        <TabsList className="flex-1 grid grid-cols-2 p-1">
-                            <TabsTrigger value="chat"
-                                className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
-                            >
-                                <MessageCircle className="h-3.5 w-3.5" />{t("assistant.tabs.chat")}
-                            </TabsTrigger>
+                        <TabsList className={`flex-1 grid p-1 ${hasAiAccess ? "grid-cols-2" : "grid-cols-1"}`}>
+                            {hasAiAccess && (
+                                <TabsTrigger value="chat"
+                                    className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
+                                >
+                                    <MessageCircle className="h-3.5 w-3.5" />{t("assistant.tabs.chat")}
+                                </TabsTrigger>
+                            )}
                             <TabsTrigger value="notes"
                                 className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
                             >
@@ -115,17 +125,31 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                         </button>
                     </div>
 
-                    <TabsContent forceMount value="chat" className="data-[state=active]:flex hidden flex-1 flex-col m-0 p-0 overflow-hidden min-h-0">
-                        <AssistantChat
-                            fileId={fileId}
-                            fileTitle={fileTitle}
-                            selectedText={selectedText}
-                            pinToNotes={(content) => {
-                                notesBoardRef.current?.pinNote(content);
-                                setActiveTab("notes");
-                            }}
-                        />
-                    </TabsContent>
+                    {!hasAiAccess && (
+                        <button
+                            onClick={() => setUpgradeOpen(true)}
+                            className="flex w-full items-center gap-2 px-3 py-2 border-b border-border text-left text-[12px]
+                                       text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors shrink-0"
+                        >
+                            <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-400" />
+                            <span className="flex-1">{t("assistant.upgrade.hint")}</span>
+                            <span className="font-medium text-blue-400">{t("assistant.upgrade.learnMore")}</span>
+                        </button>
+                    )}
+
+                    {hasAiAccess && (
+                        <TabsContent forceMount value="chat" className="data-[state=active]:flex hidden flex-1 flex-col m-0 p-0 overflow-hidden min-h-0">
+                            <AssistantChat
+                                fileId={fileId}
+                                fileTitle={fileTitle}
+                                selectedText={selectedText}
+                                pinToNotes={(content) => {
+                                    notesBoardRef.current?.pinNote(content);
+                                    setActiveTab("notes");
+                                }}
+                            />
+                        </TabsContent>
+                    )}
 
                     <TabsContent forceMount value="notes" className="data-[state=active]:flex hidden flex-1 flex-col m-0 p-0 overflow-hidden min-h-0">
                         <NotesBoard
@@ -137,6 +161,7 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                     </TabsContent>
                 </Tabs>
             </div>
+            {!hasAiAccess && <ProUpgradeDialog open={upgradeOpen} onOpenChange={setUpgradeOpen} />}
         </div>
     );
 });

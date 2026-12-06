@@ -32,6 +32,7 @@ export interface DirectoryUser {
     majorId?: string | null;
     majorName?: string | null;
     totalPoints: number;
+    isSubscribed: boolean;
     createdAt: string;
 }
 
@@ -52,6 +53,8 @@ export interface UserFilters {
     search?: string;
     role?: string;
     majorId?: string;
+    /** "subscribed" | "free"; omit for all. */
+    subscription?: string;
 }
 
 export interface UserUpdateInput {
@@ -59,6 +62,7 @@ export interface UserUpdateInput {
     // `null` explicitly clears the user's major; omit the key to leave it unchanged.
     majorId?: string | null;
     role?: Role;
+    isSubscribed?: boolean;
 }
 
 export interface CourseInput {
@@ -81,6 +85,7 @@ export const listUsers = (filters?: UserFilters) => {
     if (filters?.search) params.append("search", filters.search);
     if (filters?.role) params.append("role", filters.role);
     if (filters?.majorId) params.append("major_id", filters.majorId);
+    if (filters?.subscription) params.append("subscribed", String(filters.subscription === "subscribed"));
     const qs = params.toString();
     return api<DirectoryUser[]>(`/directory/users${qs ? `?${qs}` : ""}`);
 };

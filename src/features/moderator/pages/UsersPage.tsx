@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import type { ColumnDef } from "@tanstack/react-table";
-import { Users, Pencil, Trash2, Search } from "lucide-react";
+import { Users, Pencil, Trash2, Search, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Trans, useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import {
     Dialog, DialogContent, DialogDescription, DialogFooter,
     DialogHeader, DialogTitle,
@@ -38,11 +39,22 @@ const roleBadgeClass: Record<Role, string> = {
 
 const ALL = "__all__";
 
+// Plan filter values -> locale keys.
+const SUBSCRIPTION_FILTERS: Record<string, string> = {
+    [ALL]: "directory.users.allPlans",
+    subscribed: "directory.users.planSubscribed",
+    free: "directory.users.planFree",
+};
+
+// Staff get AI regardless (server/utils/auth_utils.py has_ai_access); the flag only matters for students.
+const isStaff = (r: Role) => r === "ADMIN" || r === "MODERATOR";
+
 export default function UsersPage() {
     const { t, i18n } = useTranslation();
     const [search, setSearch] = useState("");
     const [roleFilter, setRoleFilter] = useState<string>(ALL);
     const [majorFilter, setMajorFilter] = useState<string>(ALL);
+    const [subscriptionFilter, setSubscriptionFilter] = useState<string>(ALL);
     const debouncedSearch = useDebounce(search, 300);
 
     const [editing, setEditing] = useState<DirectoryUser | null>(null);
@@ -53,6 +65,7 @@ export default function UsersPage() {
         search: debouncedSearch || undefined,
         role: roleFilter === ALL ? undefined : roleFilter,
         majorId: majorFilter === ALL ? undefined : majorFilter,
+        subscription: subscriptionFilter === ALL ? undefined : subscriptionFilter,
     });
 
     const updateUser = useUpdateUser();
@@ -77,6 +90,19 @@ export default function UsersPage() {
             accessorKey: "majorName",
             header: t("courses.filters.major"),
             cell: ({ row }) => row.original.majorName ?? <span className="text-muted-foreground/50">—</span>,
+        },
+        {
+            accessorKey: "isSubscribed",
+            header: t("directory.users.plan"),
+            cell: ({ row }) => row.original.isSubscribed ? (
+                <Badge variant="outline" className="text-[10px] uppercase tracking-wider gap-1 border-violet-500/30 text-violet-300">
+                    <Sparkles className="h-3 w-3" />{t("directory.users.planSubscribed")}
+                </Badge>
+            ) : isStaff(row.original.role) ? (
+                <span className="text-[12px] text-muted-foreground">{t("directory.users.planStaff")}</span>
+            ) : (
+                <span className="text-[12px] text-muted-foreground/50">{t("directory.users.planFree")}</span>
+            ),
         },
         { accessorKey: "totalPoints", header: t("directory.users.xp") },
         {
@@ -155,6 +181,16 @@ export default function UsersPage() {
                         {majors.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
                     </SelectContent>
                 </Select>
+                <Select value={subscriptionFilter} onValueChange={setSubscriptionFilter}>
+                    <SelectTrigger className="w-full sm:w-[160px]">
+                        <SelectValue placeholder={t("directory.users.plan")}>{t(SUBSCRIPTION_FILTERS[subscriptionFilter])}</SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                        {Object.entries(SUBSCRIPTION_FILTERS).map(([value, key]) => (
+                            <SelectItem key={value} value={value}>{t(key)}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
             </div>
 
             {isLoading ? (
@@ -214,13 +250,14 @@ function EditUserDialog({
     user: DirectoryUser | null;
     majors: { id: string; name: string }[];
     onClose: () => void;
-    onSave: (data: { name: string; majorId?: string | null; role: Role }) => void;
+    onSave: (data: { name: string; majorId?: string | null; role: Role; isSubscribed: boolean }) => void;
     saving: boolean;
 }) {
     const { t } = useTranslation();
     const [name, setName] = useState("");
     const [role, setRole] = useState<Role>("STUDENT");
     const [majorId, setMajorId] = useState<string>(ALL);
+    const [isSubscribed, setIsSubscribed] = useState(false);
 
     // Re-seed local form state whenever a different user opens the dialog.
     useEffect(() => {
@@ -228,6 +265,7 @@ function EditUserDialog({
             setName(user.name);
             setRole(user.role);
             setMajorId(user.majorId ?? ALL);
+            setIsSubscribed(user.isSubscribed);
         }
     }, [user]);
 
@@ -241,6 +279,7 @@ function EditUserDialog({
             role,
             // Send explicit null (not undefined) so "None" actually clears the major.
             majorId: majorId === ALL ? null : majorId,
+            isSubscribed,
         });
     };
 
@@ -278,6 +317,17 @@ function EditUserDialog({
                                 {majors.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
                             </SelectContent>
                         </Select>
+                    </div>
+                    <div className="flex items-start justify-between gap-4 rounded-lg border border-border p-3">
+                        <div className="space-y-0.5">
+                            <Label htmlFor="user-subscribed">{t("directory.users.subscription")}</Label>
+                            <p className="text-[12px] text-muted-foreground">
+                                {isStaff(role)
+                                    ? t("directory.users.subscriptionStaffHint")
+                                    : t("directory.users.subscriptionHint")}
+                            </p>
+                        </div>
+                        <Switch id="user-subscribed" checked={isSubscribed} onCheckedChange={setIsSubscribed} />
                     </div>
                 </div>
                 <DialogFooter>
