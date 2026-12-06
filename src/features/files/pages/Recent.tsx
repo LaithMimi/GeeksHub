@@ -1,11 +1,14 @@
 ﻿import { Link } from "react-router-dom";
-import { formatDistanceToNow } from "date-fns";
+import { useTranslation } from "react-i18next";
+import { useDateLocale, safeDistanceToNow } from "@/i18n/dateLocale";
 import { BookOpen, Clock, FileText, Trash2, Loader2, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRecentFiles, useClearRecentFiles } from "@/features/files/hooks/useFiles";
 import { useCourses } from "@/features/courses/hooks/useCatalog";
 
 export default function Recent() {
+    const { t } = useTranslation();
+    const locale = useDateLocale();
     const { data: recentFiles, isLoading } = useRecentFiles();
     const { mutate: clearHistory } = useClearRecentFiles();
     const { data: courses } = useCourses({});
@@ -25,13 +28,13 @@ export default function Recent() {
                     <History className="h-7 w-7 text-muted-foreground/50" />
                 </div>
                 <div className="space-y-2">
-                    <h2 className="text-2xl font-display font-bold text-foreground">No Recent History</h2>
+                    <h2 className="text-2xl font-display font-bold text-foreground">{t("recent.empty.title")}</h2>
                     <p className="text-muted-foreground max-w-sm mx-auto text-[14px]">
-                        Files you view will appear here so you can easily find them again.
+                        {t("recent.empty.body")}
                     </p>
                 </div>
                 <Button asChild className="gradient-bg border-0 glow-blue-soft">
-                    <Link to="/courses">Browse Courses</Link>
+                    <Link to="/courses">{t("dashboard.noCourses.cta")}</Link>
                 </Button>
             </div>
         );
@@ -41,21 +44,21 @@ export default function Recent() {
         <div className="space-y-6 animate-fade-in">
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-[32px] font-display font-bold text-foreground tracking-[-0.03em]">Recent Files</h1>
-                    <p className="text-muted-foreground mt-1 text-[14px]">Pick up where you left off</p>
+                    <h1 className="text-[32px] font-display font-bold text-foreground tracking-[-0.03em]">{t("dashboard.recentFiles")}</h1>
+                    <p className="text-muted-foreground mt-1 text-[14px]">{t("recent.subtitle")}</p>
                 </div>
                 <button
                     onClick={() => clearHistory()}
                     className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] text-muted-foreground hover:text-red-400 hover:bg-red-500/10 transition-all"
                 >
                     <Trash2 className="h-3.5 w-3.5" />
-                    Clear History
+                    {t("recent.clear")}
                 </button>
             </div>
 
             <div className="liquid-glass rounded-2xl overflow-hidden">
                 <div className="px-6 py-4 border-b border-border">
-                    <h3 className="text-[15px] font-display font-semibold text-foreground/70">Viewing History</h3>
+                    <h3 className="text-[15px] font-display font-semibold text-foreground/70">{t("recent.history")}</h3>
                 </div>
                 <div className="divide-y divide-border">
                     {recentFiles.map((file) => (
@@ -69,18 +72,18 @@ export default function Recent() {
                             </div>
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2 mb-0.5">
-                                    <p className="font-medium text-foreground truncate text-[14px] group-hover:text-blue-300 transition-colors">
+                                    <p dir="auto" className="font-medium text-foreground truncate text-[14px] group-hover:text-blue-300 transition-colors">
                                         {file.title}
                                     </p>
                                 </div>
                                 <p className="text-[12px] text-muted-foreground/70 flex items-center gap-2">
                                     <BookOpen className="h-3 w-3" />
-                                    <span className="truncate">{courses?.find(c => c.id === file.courseId)?.name ?? file.courseId}</span>
+                                    <span dir="auto" className="truncate">{courses?.find(c => c.id === file.courseId)?.name ?? file.courseId}</span>
                                 </p>
                             </div>
                             <div className="text-[12px] text-muted-foreground/50 flex items-center gap-1.5 whitespace-nowrap">
                                 <Clock className="h-3 w-3" />
-                                {formatDistanceToNow(new Date(file.viewedAt), { addSuffix: true })}
+                                {safeDistanceToNow(file.viewedAt, locale)}
                             </div>
                         </Link>
                     ))}

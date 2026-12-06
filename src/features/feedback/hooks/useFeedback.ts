@@ -9,6 +9,7 @@
  * ============================================================================
  */
 
+import i18n from "@/i18n";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/queryKeys";
 import { toastError, toastSuccess } from "@/lib/errors";
@@ -32,9 +33,9 @@ export const useSubmitFeedback = () => {
         onSuccess: () => {
             qc.invalidateQueries({ queryKey: k.listRoot() });
             qc.invalidateQueries({ queryKey: k.stats() });
-            toastSuccess("Thanks for your feedback!", "We read every response.");
+            toastSuccess(i18n.t("feedback.toast.thanks"), i18n.t("feedback.toast.thanksBody"));
         },
-        onError: (err) => toastError(err, { fallbackMessage: "Couldn't send your feedback." }),
+        onError: (err) => toastError(err, { fallbackMessage: i18n.t("feedback.toast.failed") }),
     });
 };
 

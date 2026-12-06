@@ -41,7 +41,7 @@ export default function FilePage() {
                 <AssistantPanel
                     ref={assistantRef}
                     fileId={fileId}
-                    fileTitle={file?.title ?? "this file"}
+                    fileTitle={file?.title}
                     selectedText={selectedText}
                     isOpen={isAssistantOpen}
                     onOpen={() => setIsAssistantOpen(true)}

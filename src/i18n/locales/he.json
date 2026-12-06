@@ -6,7 +6,16 @@
     "tryAgain": "נסו שוב",
     "viewAll": "הצג הכל",
     "clear": "ניקוי",
-    "close": "סגירה"
+    "close": "סגירה",
+    "cancel": "ביטול",
+    "sending": "שולח…",
+    "refresh": "רענון",
+    "confirm": "אישור",
+    "delete": "מחיקה",
+    "view": "צפייה",
+    "goBack": "חזרה",
+    "undo": "ביטול פעולה",
+    "retry": "ניסיון חוזר"
   },
   "nav": {
     "dashboard": "לוח בקרה",
@@ -299,5 +308,439 @@
       "minutes_other": "{{count}} דקות",
       "hoursMinutes": "{{h}} ש׳ {{m}} ד׳"
     }
+  },
+  "catalog": {
+    "semesters": {
+      "1": "סמסטר א׳",
+      "2": "סמסטר ב׳",
+      "3": "סמסטר קיץ"
+    },
+    "yearN": "שנה {{n}}"
+  },
+  "materialTypes": {
+    "Summary": "סיכום",
+    "Exam": "מבחן",
+    "Lecture Notes": "סיכומי הרצאות",
+    "Slides": "מצגות",
+    "Homework": "שיעורי בית",
+    "Notes": "הערות"
+  },
+  "rejectReasons": {
+    "DUPLICATE": "תוכן כפול",
+    "OUTDATED": "חומר מיושן",
+    "INCORRECT_COURSE": "קורס/קטגוריה שגויים",
+    "BAD_QUALITY": "איכות ירודה",
+    "OTHER": "סיבה אחרת"
+  },
+  "course": {
+    "nav": {
+      "materials": "חומרים",
+      "notes": "הערות",
+      "exams": "מבחנים קודמים"
+    },
+    "notFound": {
+      "title": "הקורס לא נמצא",
+      "body": "הקורס המבוקש \"{{id}}\" אינו קיים."
+    },
+    "backToCourses": "חזרה לקורסים",
+    "list": {
+      "errorBody": "משהו השתבש. נסו שוב.",
+      "emptyBody": "היו הראשונים — או בקשו מחברים לכיתה לשתף.",
+      "unknownLecturer": "מרצה לא ידוע",
+      "unknownType": "סוג לא ידוע",
+      "materials": {
+        "error": "טעינת החומרים נכשלה",
+        "empty": "עדיין לא הועלו חומרים",
+        "request": "בקשת חומרים",
+        "label": "חומרים"
+      },
+      "notes": {
+        "error": "טעינת ההערות נכשלה",
+        "empty": "עדיין לא הועלו הערות",
+        "request": "בקשת ההערות האלה",
+        "label": "סיכומי הרצאות"
+      },
+      "exams": {
+        "error": "טעינת המבחנים הקודמים נכשלה",
+        "empty": "עדיין לא הועלו מבחנים קודמים",
+        "request": "בקשת מבחנים קודמים",
+        "label": "מבחנים קודמים"
+      }
+    },
+    "request": {
+      "title": "לבקש {{type}}?",
+      "body": "נודיע לסטודנטים בשנתון של הקורס להעלות {{type}}. כל מי שמעלה יקבל XP בונוס לאחר האישור.",
+      "confirm": "כן, לבקש",
+      "already": "כבר נשלחה בקשה — הסטודנטים קיבלו הודעה.",
+      "noted": "הבקשה נרשמה. נעדכן סטודנטים כשיצטרפו.",
+      "failed": "שליחת הבקשה נכשלה",
+      "sent_one": "הבקשה נשלחה! סטודנט {{count}} קיבל הודעה.",
+      "sent_two": "הבקשה נשלחה! {{count}} סטודנטים קיבלו הודעה.",
+      "sent_other": "הבקשה נשלחה! {{count}} סטודנטים קיבלו הודעה."
+    }
+  },
+  "courses": {
+    "title": "ספריית קורסים",
+    "subtitle": "עיון בחומרים לפי היררכיה",
+    "requestUploadAria": "בקשה להעלאת קובץ חדש",
+    "requestUpload": "בקשת קובץ",
+    "pinned": "קורסים מוצמדים",
+    "unpin": "ביטול הצמדת הקורס {{code}}",
+    "unpinShort": "ביטול הצמדה",
+    "pin": "הצמדת קורס",
+    "loadingCourse": "טוען קורס...",
+    "allTypes": "הכל",
+    "loadError": {
+      "title": "לא הצלחנו לטעון חומרים כרגע",
+      "body": "אפשר לנסות שוב?"
+    },
+    "open": "פתיחה",
+    "viewDetails": "פרטים",
+    "empty": {
+      "title": "אין לנו עדיין חומרים לזה",
+      "request": "רוצים לבקש אותם?"
+    },
+    "topContributors": "התורמים המובילים",
+    "noContributors": "אין עדיין תורמים.",
+    "pts": "נק׳",
+    "filters": {
+      "major": "מסלול",
+      "year": "שנה",
+      "semester": "סמסטר",
+      "course": "קורס",
+      "lecturer": "מרצה",
+      "type": "סוג",
+      "selectMajor": "בחירת מסלול",
+      "selectYear": "בחירת שנה",
+      "selectSemester": "בחירת סמסטר",
+      "selectCourse": "בחירת קורס",
+      "selectLecturer": "בחירת מרצה",
+      "selectType": "בחירת סוג"
+    },
+    "filesFound_one": "נמצא קובץ {{count}}",
+    "filesFound_two": "נמצאו {{count}} קבצים",
+    "filesFound_other": "נמצאו {{count}} קבצים"
+  },
+  "gamification": {
+    "tiers": {
+      "diamond": "יהלום",
+      "gold": "זהב",
+      "silver": "כסף",
+      "bronze": "ארד",
+      "newcomer": "חדש"
+    },
+    "celebration": {
+      "title": "כבשת את הקורס!",
+      "body": "סיימת את כל החומרים של <strong>{{course}}</strong>.",
+      "cta": "ממשיכים לצמוח",
+      "points_one": "+{{count}} נקודת מוניטין",
+      "points_two": "+{{count}} נקודות מוניטין",
+      "points_other": "+{{count}} נקודות מוניטין"
+    }
+  },
+  "recent": {
+    "empty": {
+      "title": "אין היסטוריה אחרונה",
+      "body": "קבצים שתצפו בהם יופיעו כאן כדי שתוכלו למצוא אותם שוב בקלות."
+    },
+    "subtitle": "המשיכו מאיפה שהפסקתם",
+    "clear": "ניקוי היסטוריה",
+    "history": "היסטוריית צפייה"
+  },
+  "uploads": {
+    "removed": "\"{{title}}\" הוסר",
+    "removeFailed": "הסרת הבקשה נכשלה. נסו שוב.",
+    "loadError": "טעינת ההעלאות שלך נכשלה.",
+    "backToDashboard": "חזרה ללוח הבקרה",
+    "title": "התרומות שלך",
+    "subtitle": "עקבו אחר ההשפעה שלכם ומצב בקשות הקבצים.",
+    "submitAria": "שליחת קובץ חדש",
+    "submit": "שליחת קובץ חדש",
+    "score": "ניקוד קהילתי",
+    "scoreHint": "סך נקודות ההשפעה",
+    "searchPlaceholder": "חיפוש לפי כותרת, קורס או מרצה...",
+    "noMatch": "אין העלאות שתואמות לחיפוש.",
+    "none": "אין עדיין העלאות.",
+    "status": {
+      "approved": "אושר",
+      "pendingReview": "ממתין לבדיקה",
+      "rejected": "נדחה",
+      "pending": "ממתין"
+    },
+    "points_one": "+{{count}} נק׳",
+    "points_two": "+{{count}} נק׳",
+    "points_other": "+{{count}} נק׳"
+  },
+  "files": {
+    "loadError": "שגיאה בטעינת הקובץ.",
+    "viewer": {
+      "completedTitle": "הקובץ הושלם!",
+      "notFound": {
+        "title": "הקובץ לא נמצא",
+        "body": "לא ניתן היה לטעון את הקובץ המבוקש."
+      },
+      "noPreview": {
+        "title": "אין תצוגה מקדימה לסוג קובץ זה",
+        "body": "לא ניתן להציג תצוגה מקדימה של הקובץ. אפשר להוריד אותו ולצפות בו במכשיר."
+      },
+      "download": "הורדת הקובץ",
+      "noDownload": "קישור ההורדה אינו זמין.",
+      "renderError": {
+        "title": "לא ניתן להציג את ה-PDF",
+        "body": "ייתכן שהקובץ פגום או שאינו נגיש. נסו להוריד אותו ישירות."
+      },
+      "downloadInstead": "הורדה במקום זאת",
+      "prevPage": "העמוד הקודם",
+      "nextPage": "העמוד הבא",
+      "pageOf": "{{page}} / {{total}}",
+      "zoomOut": "הקטנה",
+      "zoomIn": "הגדלה",
+      "rotate": "סיבוב",
+      "downloadPdf": "הורדת PDF",
+      "loadingPdf": "טוען PDF…",
+      "addToNotes": "הוספה להערות",
+      "askAi": "שאלו את ה-AI",
+      "completedBody_one": "כל הכבוד על קריאת החומר. +{{count}} נקודה!",
+      "completedBody_two": "כל הכבוד על קריאת החומר. +{{count}} נקודות!",
+      "completedBody_other": "כל הכבוד על קריאת החומר. +{{count}} נקודות!"
+    }
+  },
+  "requests": {
+    "toast": {
+      "submitted": "הקובץ נשלח בהצלחה",
+      "submitFailed": "לא הצלחנו לשלוח את הקובץ. נסו שוב או בחרו קובץ קטן יותר.",
+      "withdrawn": "הבקשה בוטלה",
+      "withdrawFailed": "לא הצלחנו לבטל את הבקשה. נסו שוב.",
+      "approved": "אושר: \"{{title}}\"",
+      "approvalUndone": "האישור בוטל",
+      "approveFailed": "לא הצלחנו לאשר את הבקשה. נסו שוב.",
+      "rejected": "נדחה: \"{{title}}\"",
+      "rejectionUndone": "הדחייה בוטלה",
+      "rejectFailed": "לא הצלחנו לדחות את הבקשה. נסו שוב.",
+      "renamed": "השם שונה ל-\"{{title}}\"",
+      "renameFailed": "לא הצלחנו לשנות את שם הקובץ. נסו שוב.",
+      "bulkApproveFailed": "לא הצלחנו לאשר את הבקשות. נסו שוב.",
+      "bulkRejectFailed": "לא הצלחנו לדחות את הבקשות. נסו שוב.",
+      "bulkApproved_one": "אושרה בקשה {{count}}",
+      "bulkApproved_two": "אושרו {{count}} בקשות",
+      "bulkApproved_other": "אושרו {{count}} בקשות",
+      "bulkRejected_one": "נדחתה בקשה {{count}}",
+      "bulkRejected_two": "נדחו {{count}} בקשות",
+      "bulkRejected_other": "נדחו {{count}} בקשות",
+      "skipped_one": "({{count}} דולגה)",
+      "skipped_two": "({{count}} דולגו)",
+      "skipped_other": "({{count}} דולגו)"
+    }
+  },
+  "feedback": {
+    "toast": {
+      "thanks": "תודה על המשוב!",
+      "thanksBody": "אנחנו קוראים כל תגובה.",
+      "failed": "לא הצלחנו לשלוח את המשוב."
+    },
+    "optional": "(לא חובה)",
+    "form": {
+      "title": "שליחת משוב",
+      "description": "ספרו לנו מה עובד, מה לא, ומה הייתם רוצים לראות.",
+      "category": "קטגוריה",
+      "scoreLabel": "עד כמה סביר שתמליצו על GeeksHub?",
+      "comment": "תגובה",
+      "commentPlaceholder": "שתפו את הפרטים...",
+      "submit": "שליחת משוב"
+    },
+    "categories": {
+      "idea": {
+        "label": "רעיון",
+        "hint": "הצעה או בקשה לפיצ׳ר."
+      },
+      "bug": {
+        "label": "באג",
+        "hint": "משהו שבור או לא עובד."
+      },
+      "praise": {
+        "label": "מחמאה",
+        "hint": "משהו שאתם אוהבים ב-GeeksHub."
+      },
+      "other": {
+        "label": "אחר",
+        "hint": "כל דבר אחר שעל ליבכם."
+      }
+    },
+    "nps": {
+      "title": "שאלה קצרה",
+      "question": "עד כמה סביר שתמליצו על GeeksHub לחבר או לחברה לכיתה?",
+      "reason": "מה הסיבה העיקרית?",
+      "placeholder": "ספרו לנו עוד...",
+      "later": "אולי אחר כך",
+      "submit": "שליחה"
+    },
+    "score": {
+      "notLikely": "לא סביר",
+      "veryLikely": "סביר מאוד"
+    }
+  },
+  "assistant": {
+    "title": "עוזר AI",
+    "open": "פתיחת עוזר ה-AI",
+    "collapse": "כיווץ העוזר",
+    "thisFile": "הקובץ הזה",
+    "tabs": {
+      "chat": "צ׳אט",
+      "notes": "הערות"
+    },
+    "welcome": "טענתי את **{{title}}**. שאלו אותי כל דבר עליו — אני יכול לסכם מושגי מפתח, להסביר נושאים קשים או לבחון אתכם על החומר.",
+    "chat": {
+      "copy": "העתקה",
+      "copied": "הועתק",
+      "error": "משהו השתבש. נסו שוב.",
+      "explainThis": "הסבר את זה: \"{{text}}\"",
+      "pinToNotes": "הצמדה להערות",
+      "searchedFiles": "חיפש בקבצי הקורס",
+      "placeholder": "שאלו על הקובץ הזה...",
+      "send": "שליחת הודעה",
+      "answeringFrom": "עונה מתוך",
+      "prompts": {
+        "summarize": "סכם את מושגי המפתח",
+        "quiz": "בחן אותי על החומר",
+        "explainHardest": "הסבר את הנושא הקשה ביותר כאן",
+        "takeaways": "מהן המסקנות העיקריות?"
+      }
+    },
+    "notes": {
+      "remove": "הסרת הערה",
+      "fullPin": "לוח ההערות מלא. הסירו כמה הערות לפני הצמדת הערות נוספות.",
+      "fullAdd": "לוח ההערות מלא. הסירו כמה הערות לפני הוספת הערות נוספות.",
+      "emptyTitle": "הלוח ריק",
+      "emptyBody": "כתבו למטה ולחצו <strong>+</strong> כדי להצמיד הערה",
+      "saving": "שומר…",
+      "saved": "נשמר",
+      "failed": "נכשל",
+      "placeholder": "כתבו הערה… Enter או + להצמדה",
+      "pin": "הצמדת הערה",
+      "notesFor": "הערות עבור"
+    }
+  },
+  "profile": {
+    "memberSince": "חבר/ה מאז {{date}}",
+    "undecidedMajor": "מסלול לא נקבע",
+    "roles": {
+      "admin": "מנהל/ת",
+      "moderator": "מנחה"
+    },
+    "toast": {
+      "resetSent": "נשלח מייל לאיפוס סיסמה. בדקו את תיבת הדואר.",
+      "resetFailed": "שליחת מייל האיפוס נכשלה."
+    },
+    "reputation": {
+      "title": "מוניטין ופעילות",
+      "description": "התרומות וההתקדמות שלך ב-GeeksHub.",
+      "totalPoints": "סך הנקודות",
+      "xp": "XP",
+      "pointsHint": "צברו XP על ידי השלמת קורסים ותרומת קבצים!",
+      "rank": "דרגה נוכחית",
+      "rankHint": "המשיכו להעלות כדי לפתוח את דרגות הכסף והזהב.",
+      "recentFiles": "קבצים שנצפו לאחרונה",
+      "noActivity": "אין עדיין פעילות בקורסים"
+    },
+    "uploads": {
+      "title": "היסטוריית העלאות",
+      "description": "מצב הקבצים שתרמת לפלטפורמה.",
+      "submitted": "נשלחו",
+      "approved": "אושרו",
+      "pending": "ממתינים",
+      "none": "עדיין לא תרמת קבצים.",
+      "viewAll_one": "צפייה בהעלאה {{count}}",
+      "viewAll_two": "צפייה ב-{{count}} ההעלאות",
+      "viewAll_other": "צפייה בכל {{count}} ההעלאות"
+    },
+    "security": {
+      "title": "אבטחת החשבון",
+      "description": "ניהול הסיסמה וההתחברויות שלך.",
+      "reset": "איפוס סיסמה",
+      "resetBody": "שליחת קישור מאובטח לאיפוס סיסמה למייל שלך",
+      "signOutBody": "התנתקות מאובטחת מההתחברות הנוכחית",
+      "confirmBody": "בטוח שברצונך להתנתק מ-GeeksHub? יהיה צורך בפרטי ההתחברות כדי להיכנס שוב.",
+      "confirm": "התנתקות מאובטחת"
+    }
+  },
+  "errors": {
+    "validation": {
+      "title": "בדקו את הפרטים",
+      "message": "חלק מהפרטים דורשים תיקון. בדקו את השדות המסומנים ונסו שוב."
+    },
+    "authentication": {
+      "title": "פג תוקף ההתחברות",
+      "message": "למען אבטחתך, התחברו שוב כדי להמשיך."
+    },
+    "authorization": {
+      "title": "אין לך הרשאה",
+      "message": "אין לך הרשאה לבצע פעולה זו. אם נראה לך שזו טעות, פנו למנהל."
+    },
+    "notFound": {
+      "title": "לא נמצא",
+      "message": "הפריט הוסר או שאינו קיים עוד. נסו לרענן את הדף."
+    },
+    "conflict": {
+      "title": "הפעולה לא בוצעה",
+      "message": "הפעולה מתנגשת במשהו שכבר קיים. בדקו את השינויים ונסו שוב."
+    },
+    "rateLimit": {
+      "title": "יותר מדי ניסיונות",
+      "message": "ניסית כמה פעמים. המתינו רגע ונסו שוב."
+    },
+    "network": {
+      "title": "בעיית חיבור",
+      "message": "לא הצלחנו להתחבר לשרת. בדקו את החיבור לאינטרנט ונסו שוב."
+    },
+    "server": {
+      "title": "משהו השתבש אצלנו",
+      "message": "הבעיה אצלנו, לא אצלך. נסו שוב בעוד רגע — אנחנו מטפלים בזה."
+    },
+    "payment": {
+      "title": "התשלום לא הושלם",
+      "message": "לא ניתן היה לעבד את התשלום. לא בוצע חיוב. בדקו את הפרטים ונסו שוב."
+    },
+    "upload": {
+      "title": "ההעלאה לא הושלמה",
+      "message": "לא הצלחנו להעלות את הקובץ. נסו שוב או בחרו קובץ קטן יותר."
+    },
+    "unknown": {
+      "title": "משהו השתבש",
+      "message": "משהו לא עבד כמצופה. נסו שוב בעוד רגע."
+    }
+  },
+  "errorsUi": {
+    "goHome": "לדף הבית",
+    "notFound": {
+      "title": "הדף לא נמצא",
+      "body": "הדף שחיפשתם אינו קיים או שהועבר."
+    },
+    "updating": {
+      "title": "מתעדכן לגרסה האחרונה…",
+      "body": "גרסה חדשה של GeeksHub שוחררה עכשיו. טוען מחדש."
+    },
+    "route": {
+      "title": "לא הצלחנו לטעון את {{name}}",
+      "body": "משהו השתבש בטעינת {{name}}. זו לא אשמתך — נסו שוב, ואם זה חוזר, חזרו לדף הבית.",
+      "names": {
+        "page": "הדף",
+        "course": "הקורס",
+        "admin area": "אזור הניהול",
+        "moderator area": "אזור המנחה",
+        "sign-in page": "דף ההתחברות"
+      }
+    },
+    "boundary": {
+      "title": "משהו השתבש",
+      "body": "האפליקציה נתקלה בבעיה לא צפויה — הבעיה אצלנו, לא אצלך. נסו שוב, ואם זה חוזר, פנו לתמיכה."
+    }
+  },
+  "command": {
+    "placeholder": "הקלידו פקודה או חפשו...",
+    "empty": "לא נמצאו תוצאות.",
+    "navigation": "ניווט",
+    "account": "חשבון",
+    "adminDashboard": "לוח ניהול",
+    "moderatorDashboard": "לוח מנחה"
   }
 }

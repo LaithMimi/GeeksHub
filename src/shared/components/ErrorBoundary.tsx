@@ -2,6 +2,7 @@ import { Component, type ReactNode, type ErrorInfo } from "react";
 import { AlertTriangle, RefreshCw } from "lucide-react";
 import { logger } from "@/lib/logger";
 import { reportError } from "@/lib/sentry";
+import i18n from "@/i18n";
 
 interface Props {
     children: ReactNode;
@@ -40,10 +41,9 @@ export default class ErrorBoundary extends Component<Props, State> {
                         <div className="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center mx-auto mb-6">
                             <AlertTriangle className="h-7 w-7 text-red-400" aria-hidden="true" />
                         </div>
-                        <h1 className="text-[24px] font-display font-bold text-foreground">Something went wrong</h1>
+                        <h1 className="text-[24px] font-display font-bold text-foreground">{i18n.t("errorsUi.boundary.title")}</h1>
                         <p className="text-[14px] text-muted-foreground mt-2 max-w-sm mx-auto">
-                            The app hit an unexpected problem — this is on us, not you. Try again, and if it keeps
-                            happening, please contact support.
+                            {i18n.t("errorsUi.boundary.body")}
                         </p>
                         {/* Raw error is shown only in development, never to real users. */}
                         {import.meta.env.DEV && this.state.error && (
@@ -56,7 +56,7 @@ export default class ErrorBoundary extends Component<Props, State> {
                             className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl gradient-bg text-foreground text-[14px] font-medium hover:opacity-90 transition-opacity"
                         >
                             <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                            Try again
+                            {i18n.t("common.tryAgain")}
                         </button>
                     </div>
                 </div>

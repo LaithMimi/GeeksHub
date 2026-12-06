@@ -21,6 +21,7 @@
 import { toast } from "sonner";
 import { ApiError, isNetworkError } from "@/lib/apiClient";
 import { logger } from "@/lib/logger";
+import i18n from "@/i18n";
 
 // ── Taxonomy ────────────────────────────────────────────────────────────────
 
@@ -52,6 +53,16 @@ export interface NormalizedError {
 
 // ── Default copy per kind ─────────────────────────────────────────────────────
 // Every fallback answers: what happened + what to do next. No blame, no codes.
+
+/** Default copy for a kind, in the active UI language (English is the fallback). */
+function defaultsFor(kind: ErrorKind) {
+    const base = DEFAULTS[kind];
+    return {
+        ...base,
+        title: i18n.t(`errors.${kind}.title`, { defaultValue: base.title }),
+        message: i18n.t(`errors.${kind}.message`, { defaultValue: base.message }),
+    };
+}
 
 const DEFAULTS: Record<ErrorKind, { title: string; message: string; retryable: boolean }> = {
     validation: {
@@ -256,7 +267,7 @@ export function normalizeError(err: unknown, opts: NormalizeOptions = {}): Norma
             detailToMessage(data?.detail) ?? data?.message ?? data?.error_description ?? undefined;
         const safeMessage = rawMessage ? rewriteKnownMessage(rawMessage) : undefined;
 
-        const base = DEFAULTS[kind];
+        const base = defaultsFor(kind);
         return {
             kind,
             title: base.title,
@@ -276,7 +287,7 @@ export function normalizeError(err: unknown, opts: NormalizeOptions = {}): Norma
 }
 
 function withFallback(kind: ErrorKind, opts: NormalizeOptions): NormalizedError {
-    const base = DEFAULTS[kind];
+    const base = defaultsFor(kind);
     return {
         kind,
         title: base.title,

@@ -1,6 +1,7 @@
 import { RefreshCw, AlertCircle } from "lucide-react";
 import { normalizeError } from "@/lib/errors";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 interface RetryNoticeProps {
     /** Raw error, normalized into safe copy internally. */
@@ -19,6 +20,7 @@ interface RetryNoticeProps {
  * over a disappearing toast when the user needs the action to stay visible.
  */
 export function RetryNotice({ error, message, onRetry, retryLabel, className }: RetryNoticeProps) {
+    const { t } = useTranslation();
     const n = normalizeError(error);
     return (
         <div
@@ -37,7 +39,7 @@ export function RetryNotice({ error, message, onRetry, retryLabel, className }: 
                 className="inline-flex items-center gap-1.5 shrink-0 text-[13px] font-medium text-foreground hover:opacity-80 transition-opacity"
             >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                {retryLabel ?? "Retry"}
+                {retryLabel ?? t("common.retry")}
             </button>
         </div>
     );

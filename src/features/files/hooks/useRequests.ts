@@ -25,6 +25,7 @@
  * ============================================================================
  */
 
+import i18n from "@/i18n";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
     createFileRequest,
@@ -78,12 +79,12 @@ export const useCreateRequest = () => {
         onSuccess: () => {
             // Stable key — no userId segment needed anymore
             queryClient.invalidateQueries({ queryKey: queryKeys.requests.mine() });
-            toast.success("File submitted successfully");
+            toast.success(i18n.t("requests.toast.submitted"));
         },
         onError: (err) => {
             toastError(err, {
                 context: "upload",
-                fallbackMessage: "We couldn't submit your file. Please try again, or choose a smaller file.",
+                fallbackMessage: i18n.t("requests.toast.submitFailed"),
             });
         },
     });
@@ -100,10 +101,10 @@ export const useWithdrawRequest = () => {
             withdrawRequest(requestId),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: queryKeys.requests.mine() });
-            toast.success("Request withdrawn");
+            toast.success(i18n.t("requests.toast.withdrawn"));
         },
         onError: (err) => {
-            toastError(err, { fallbackMessage: "We couldn't withdraw your request. Please try again." });
+            toastError(err, { fallbackMessage: i18n.t("requests.toast.withdrawFailed") });
         },
     });
 };
@@ -172,20 +173,20 @@ export const useApproveRequest = () => {
             invalidateAdmin();
 
             if (result) {
-                toast.success(`Approved "${result.title}"`, {
+                toast.success(i18n.t("requests.toast.approved", { title: result.title }), {
                     action: {
-                        label: "Undo",
+                        label: i18n.t("common.undo"),
                         onClick: async () => {
                             await undoApprove(variables.requestId);
                             invalidateAdmin();
-                            toast.info("Approval undone");
+                            toast.info(i18n.t("requests.toast.approvalUndone"));
                         },
                     },
                 });
             }
         },
         onError: (err) => {
-            toastError(err, { fallbackMessage: "We couldn't approve this request. Please try again." });
+            toastError(err, { fallbackMessage: i18n.t("requests.toast.approveFailed") });
         },
     });
 };
@@ -217,20 +218,20 @@ export const useRejectRequest = () => {
             invalidateAdmin();
 
             if (result) {
-                toast.success(`Rejected "${result.title}"`, {
+                toast.success(i18n.t("requests.toast.rejected", { title: result.title }), {
                     action: {
-                        label: "Undo",
+                        label: i18n.t("common.undo"),
                         onClick: async () => {
                             await undoReject(variables.requestId);
                             invalidateAdmin();
-                            toast.info("Rejection undone");
+                            toast.info(i18n.t("requests.toast.rejectionUndone"));
                         },
                     },
                 });
             }
         },
         onError: (err) => {
-            toastError(err, { fallbackMessage: "We couldn't reject this request. Please try again." });
+            toastError(err, { fallbackMessage: i18n.t("requests.toast.rejectFailed") });
         },
     });
 };
@@ -251,10 +252,10 @@ export const useRenameRequest = () => {
             // If the request was already approved, the catalog file lists/detail
             // carry the old title — invalidate the whole ["files"] prefix.
             queryClient.invalidateQueries({ queryKey: ["files"] });
-            toast.success(`Renamed to "${result.title}"`);
+            toast.success(i18n.t("requests.toast.renamed", { title: result.title }));
         },
         onError: (err) => {
-            toastError(err, { fallbackMessage: "We couldn't rename this file. Please try again." });
+            toastError(err, { fallbackMessage: i18n.t("requests.toast.renameFailed") });
         },
     });
 };
@@ -272,12 +273,12 @@ export const useBulkApprove = () => {
         onSuccess: (result) => {
             invalidateAdmin(queryClient);
             toast.success(
-                `Approved ${result.approved} request(s)` +
-                (result.skipped > 0 ? ` (${result.skipped} skipped)` : "")
+                i18n.t("requests.toast.bulkApproved", { count: result.approved }) +
+                (result.skipped > 0 ? " " + i18n.t("requests.toast.skipped", { count: result.skipped }) : "")
             );
         },
         onError: (err) => {
-            toastError(err, { fallbackMessage: "We couldn't approve those requests. Please try again." });
+            toastError(err, { fallbackMessage: i18n.t("requests.toast.bulkApproveFailed") });
         },
     });
 };
@@ -301,12 +302,12 @@ export const useBulkReject = () => {
         onSuccess: (result) => {
             invalidateAdmin(queryClient);
             toast.success(
-                `Rejected ${result.rejected} request(s)` +
-                (result.skipped > 0 ? ` (${result.skipped} skipped)` : "")
+                i18n.t("requests.toast.bulkRejected", { count: result.rejected }) +
+                (result.skipped > 0 ? " " + i18n.t("requests.toast.skipped", { count: result.skipped }) : "")
             );
         },
         onError: (err) => {
-            toastError(err, { fallbackMessage: "We couldn't reject those requests. Please try again." });
+            toastError(err, { fallbackMessage: i18n.t("requests.toast.bulkRejectFailed") });
         },
     });
 };
