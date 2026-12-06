@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { ResizableSidePanel } from "../ResizableSidePanel";
 import { PANEL_DEFAULT_WIDTH, PANEL_MAX_WIDTH, PANEL_MIN_WIDTH } from "@/features/files/hooks/useResizablePanel";
 
@@ -73,5 +73,16 @@ describe("ResizableSidePanel", () => {
         fireEvent.keyDown(handle(), { key: "Home" });
         fireEvent.keyDown(handle(), { key: "ArrowRight" });
         expect(frameWidth()).toBe(`${PANEL_MIN_WIDTH}px`);
+    });
+
+    it("resizes from the width on screen when the page caps the panel", () => {
+        localStorage.setItem(KEY, String(PANEL_MAX_WIDTH));
+        renderPanel();
+        const frame = screen.getByText("panel body").parentElement as HTMLElement;
+        // The page is narrow: 60% of it is 600px, so the 720px panel shows at 600px.
+        vi.spyOn(frame, "getBoundingClientRect").mockReturnValue({ width: 600 } as DOMRect);
+
+        fireEvent.keyDown(handle(), { key: "ArrowRight" }); // LTR: right shrinks
+        expect(frameWidth()).toBe(`${600 - 16}px`);
     });
 });

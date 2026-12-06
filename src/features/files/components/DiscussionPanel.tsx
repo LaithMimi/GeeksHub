@@ -393,6 +393,9 @@ function ListSkeleton({ label }: { label: string }) {
 /**
  * Textarea + submit. Keeps the draft when onSubmit throws (and shows why),
  * clears it on success. Ctrl/Cmd+Enter submits, Escape cancels.
+ * While a submit is in flight the text is read-only and Cancel/Escape do
+ * nothing, so the success path can't wipe text typed after sending or close
+ * a composer whose post is still going through.
  * compact: a one-line field that opens up once focused or holding text.
  */
 function Composer({ initialValue = "", placeholder, submitLabel, pending, onSubmit, onCancel, autoFocus, compact }: {
@@ -408,24 +411,30 @@ function Composer({ initialValue = "", placeholder, submitLabel, pending, onSubm
     const { t } = useTranslation();
     const [value, setValue] = useState(initialValue);
     const [focused, setFocused] = useState(false);
+    const [sending, setSending] = useState(false);
     const ref = useRef<HTMLTextAreaElement>(null);
+    const busy = pending || sending;
     const trimmed = value.trim();
     const tooLong = value.length > COMMENT_MAX_LENGTH;
-    const canSubmit = trimmed.length > 0 && !tooLong && !pending;
+    const canSubmit = trimmed.length > 0 && !tooLong && !busy;
     const open = !compact || focused || value.length > 0;
 
     const submit = async () => {
         if (!canSubmit) return;
+        setSending(true);
         try {
             await onSubmit(trimmed);
             setValue("");
             if (compact) ref.current?.blur();
         } catch (err) {
             toast.error(errorMessage(err, t));
+        } finally {
+            setSending(false);
         }
     };
 
     const cancel = () => {
+        if (busy) return;
         if (onCancel) onCancel();
         else {
             setValue("");
@@ -449,6 +458,8 @@ function Composer({ initialValue = "", placeholder, submitLabel, pending, onSubm
                 ref={ref}
                 dir="auto"
                 value={value}
+                readOnly={busy}
+                aria-busy={busy || undefined}
                 autoFocus={autoFocus}
                 placeholder={placeholder}
                 aria-label={placeholder ?? submitLabel}
@@ -461,6 +472,7 @@ function Composer({ initialValue = "", placeholder, submitLabel, pending, onSubm
                     "block w-full resize-none rounded-lg border border-border bg-background/60 px-3 py-2 text-sm leading-relaxed text-foreground",
                     "placeholder:text-muted-foreground transition-[border-color,box-shadow] duration-150",
                     "focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20",
+                    busy && "opacity-70",
                     tooLong && "border-destructive/70 focus:border-destructive focus:ring-destructive/20",
                 )}
             />
@@ -475,12 +487,12 @@ function Composer({ initialValue = "", placeholder, submitLabel, pending, onSubm
                     )}
                     {(onCancel || compact) && (
                         // onMouseDown keeps the field from blurring (and closing) before the click lands
-                        <Button variant="ghost" size="sm" className="h-7" onMouseDown={(e) => e.preventDefault()} onClick={cancel}>
+                        <Button variant="ghost" size="sm" className="h-7" disabled={busy} onMouseDown={(e) => e.preventDefault()} onClick={cancel}>
                             {t("discussion.cancel")}
                         </Button>
                     )}
                     <Button size="sm" className="h-7" disabled={!canSubmit} onMouseDown={(e) => e.preventDefault()} onClick={submit}>
-                        {pending && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />}
+                        {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />}
                         {submitLabel}
                     </Button>
                 </div>

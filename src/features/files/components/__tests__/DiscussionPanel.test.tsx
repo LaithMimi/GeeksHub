@@ -252,6 +252,62 @@ describe("DiscussionPanel", () => {
         await waitFor(() => expect(deleted).toBe(1));
     });
 
+    it("locks the draft while a post is sending, so success can't wipe newer typing", async () => {
+        let release!: () => void;
+        const gate = new Promise<void>((r) => { release = r; });
+        server.use(
+            http.get(URL_LIST, () => HttpResponse.json([])),
+            http.post(URL_LIST, async () => {
+                await gate;
+                return HttpResponse.json(post(), { status: 201 });
+            }),
+        );
+        const user = userEvent.setup();
+        renderPanel();
+        await screen.findByText("No questions yet");
+
+        await user.type(askBox(), "first question");
+        await user.click(screen.getByRole("button", { name: "Ask" }));
+
+        await waitFor(() => expect(askBox()).toHaveAttribute("readonly"));
+        await user.type(askBox(), " extra");
+        await user.keyboard("{Escape}");
+        expect(askBox()).toHaveValue("first question");
+        expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
+
+        release();
+        await waitFor(() => expect(askBox()).toHaveValue(""));
+        expect(askBox()).not.toHaveAttribute("readonly");
+    });
+
+    it("keeps an answer box open until its post finishes", async () => {
+        let release!: () => void;
+        const gate = new Promise<void>((r) => { release = r; });
+        server.use(
+            http.get(URL_LIST, () => HttpResponse.json([post()])),
+            http.post(URL_LIST, async () => {
+                await gate;
+                return HttpResponse.json(post({ id: "a1", parent_id: "q1" }), { status: 201 });
+            }),
+        );
+        const user = userEvent.setup();
+        renderPanel();
+
+        await user.click(await screen.findByRole("button", { name: "Answer" }));
+        const box = screen.getByRole("textbox", { name: "Write an answer…" });
+        await user.type(box, "Yes");
+        await user.click(screen.getByRole("button", { name: "Answer" }));
+
+        await waitFor(() => expect(box).toHaveAttribute("readonly"));
+        const article = box.closest("li")!;
+        expect(within(article).getByRole("button", { name: "Cancel" })).toBeDisabled();
+        await user.keyboard("{Escape}");
+        expect(screen.getByRole("textbox", { name: "Write an answer…" })).toBeInTheDocument();
+
+        release();
+        await waitFor(() => expect(screen.queryByRole("textbox", { name: "Write an answer…" })).not.toBeInTheDocument());
+    });
+
     it("keeps the draft and explains a rate limit", async () => {
         server.use(
             http.get(URL_LIST, () => HttpResponse.json([])),

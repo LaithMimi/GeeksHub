@@ -25,6 +25,16 @@ function store(width: number) {
     }
 }
 
+/**
+ * The width the panel actually renders at. It can be less than the stored
+ * width when the page is narrow (the frame caps itself at 60% of the page),
+ * and dragging must start from what the user sees, not from the stored value.
+ */
+function renderedWidth(handle: HTMLElement, stored: number): number {
+    const shown = handle.parentElement?.getBoundingClientRect().width;
+    return shown ? Math.min(stored, Math.round(shown)) : stored;
+}
+
 /** The panel sits at the inline end, so growing it means moving the handle toward the start. */
 const growSign = (el: Element) => (getComputedStyle(el).direction === "rtl" ? 1 : -1);
 
@@ -49,7 +59,8 @@ export function useResizablePanel() {
         if (e.button !== 0) return;
         e.preventDefault();
         e.currentTarget.setPointerCapture?.(e.pointerId);
-        drag.current = { startX: e.clientX, startWidth: width, sign: growSign(e.currentTarget), last: width };
+        const start = clamp(renderedWidth(e.currentTarget, width));
+        drag.current = { startX: e.clientX, startWidth: start, sign: growSign(e.currentTarget), last: start };
         setDragging(true);
     };
 
@@ -74,7 +85,7 @@ export function useResizablePanel() {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
             e.preventDefault();
             const toward = e.key === "ArrowLeft" ? -1 : 1;
-            commit(width + toward * sign * KEY_STEP);
+            commit(renderedWidth(e.currentTarget, width) + toward * sign * KEY_STEP);
         } else if (e.key === "Home") {
             e.preventDefault();
             commit(PANEL_MIN_WIDTH);
