@@ -37,3 +37,43 @@ services:
       - key: SENTRY_DSN
         sync: false
 
+  # A4: staging API for Vercel Preview deployments (vercel.ts sends them to
+  # STAGING_API_URL). Same image and env-var names as production; every secret
+  # must point at a staging-only resource (Neon development branch, staging GCS
+  # bucket + service account, separate Gemini key). See RUNBOOK.md §2.
+  - type: web
+    name: geekshub-api-staging
+    runtime: docker
+    dockerfilePath: ./Dockerfile.backend
+    dockerContext: .
+    region: frankfurt
+    plan: starter            # same as prod: the free plan sleeps and kills background embedding jobs
+    branch: main
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: staging
+      - key: FRONTEND_URL     # stable preview alias; previews normally call the API same-origin via vercel.ts
+        value: https://geeks-hub-git-main-laithmimis-projects.vercel.app
+      - key: CORS_ORIGIN_REGEX  # any preview URL of this Vercel team; only matters for direct (non-rewrite) calls
+        value: '^https://geeks(-hub)?-[a-z0-9-]+-laithmimis-projects\.vercel\.app$'
+      - key: DATABASE_URL     # Neon *development* branch pooled connection string, never production
+        sync: false
+      - key: AUTH0_DOMAIN
+        sync: false
+      - key: AUTH0_AUDIENCE
+        sync: false
+      - key: AUTH0_M2M_ID
+        sync: false
+      - key: AUTH0_M2M_SECRET
+        sync: false
+      - key: BUCKET_NAME      # staging bucket, never the production one
+        sync: false
+      - key: GEMINI_API_KEY   # separate key so staging can't use up production quota
+        sync: false
+      - key: GCP_KEY_JSON     # staging service account with access to the staging bucket only
+        sync: false
+      - key: SENTRY_DSN       # may reuse the prod DSN; events are tagged environment=staging
+        sync: false
+

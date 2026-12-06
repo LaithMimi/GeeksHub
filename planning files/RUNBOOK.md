@@ -6,19 +6,70 @@ Covers PRA-010. Keep this next to `PRODUCTION_READINESS_AUDIT.md` and update it 
 
 | Piece | Where | Notes |
 |---|---|---|
-| Frontend (React SPA) | Vercel | `vercel.ts` sends `/api/v1/*` to Render (`PRODUCTION_API_URL`, default `https://geekshub-api.onrender.com`). Production uses the prod API; Preview uses `STAGING_API_URL`. |
-| API (FastAPI) | Render, web service `geekshub-api` (`render.yaml`, Frankfurt) | `Dockerfile.backend` → `start.sh` runs `alembic upgrade head`, then uvicorn. Health check: `GET /api/v1/health` (503 when the DB is down). |
-| Database | Neon Postgres + pgvector | Schema is managed by Alembic (`server/migrations`). |
-| Files | GCS bucket `$BUCKET_NAME` | `pending_uploads/` → `<Course_Name>/` on approval. Rejected files go to `trash_bin/`. |
-| Auth | Auth0 | JWT in an httpOnly cookie `auth_token`. |
-| AI | Gemini (embeddings + chat), Cloud Vision (OCR) | Embedding jobs are tracked on `materials.embedding_status`. |
-| Errors | Sentry (backend `SENTRY_DSN`, frontend `VITE_SENTRY_DSN`) | Every response carries `X-Request-ID`. Search the logs for it. |
+| Frontend (React SPA) | Vercel project `geeks-hub` | `vercel.ts` rewrites `/api/v1/*` to Render. **Production** deployments use `PRODUCTION_API_URL` (set to `https://geekshub-api-q2jf.onrender.com`; code default `https://geekshub-api.onrender.com`). **Preview** deployments use `STAGING_API_URL`; if it is unset they fall back to production, and the build logs a warning. |
+| API, production (FastAPI) | Render web service `geekshub-api-q2jf` (`srv-dca5rhmk1f9s738sngmg`, Frankfurt), `ENVIRONMENT=production` | Managed by the Render Blueprint `geekshub` (`render.yaml`, auto-sync on `main`). `Dockerfile.backend` → `start.sh` runs `alembic upgrade head`, then uvicorn. Health check: `GET /api/v1/health` (503 when the DB is down). |
+| API, staging | Render web service `geekshub-api-staging` (`render.yaml`), `ENVIRONMENT=staging` | Same image, deploys `main` on every push. Serves Vercel Preview deployments only. |
+| Database | Neon project `wandering-hat-09093702` (Postgres + pgvector) | Branch `production` (`br-raspy-breeze-ag2otomo`) → production API. Branch `development` (`br-shiny-credit-aguxl6xc`) → staging API (and local development). Schema is managed by Alembic (`server/migrations`); each API migrates its own branch on boot. |
+| Files | GCS bucket `$BUCKET_NAME` | `pending_uploads/` → `<Course_Name>/` on approval. Rejected files go to `trash_bin/`. Production and staging use **different buckets and service accounts**. |
+| Auth | Auth0 tenant `dev-zcz3dvcxhx58zuxr.us.auth0.com` | JWT in an httpOnly cookie `auth_token`. Sign-in is server-side (password grant through the M2M app), so the browser never redirects to Auth0. |
+| AI | Gemini (embeddings + chat), Cloud Vision (OCR) | Embedding jobs are tracked on `materials.embedding_status`. Staging has its own Gemini key. |
+| Errors | Sentry (backend `SENTRY_DSN`, frontend `VITE_SENTRY_DSN`) | Events carry `environment=production` or `staging`. Every response carries `X-Request-ID`. Search the logs for it. |
+
+### What `ENVIRONMENT` changes (`server/runtime_env.py`)
+
+`production` and `staging` are both "deployed" and behave the same: `Secure` cookies, JSON logs, and embedding jobs resume on restart. Anything else (default `development`) means local/CI: plain-text logs and non-`Secure` cookies. Every other difference between production and staging comes from env-var **values**, never from code paths.
 
 ## 2. Environment variables
 
-**Render (API):** (set in the Render dashboard → service → Environment; `render.yaml` lists them) `DATABASE_URL`, `AUTH0_DOMAIN`, `AUTH0_AUDIENCE`, `AUTH0_M2M_ID`, `AUTH0_M2M_SECRET`, `BUCKET_NAME`, `GEMINI_API_KEY`, `GCP_KEY_JSON` (the whole service-account JSON), `FRONTEND_URL` (exact Vercel origin, for CORS), `ENVIRONMENT=production`, `SENTRY_DSN`. Optional: `LOG_LEVEL`, `SENTRY_TRACES_SAMPLE_RATE`, `COOKIE_SAMESITE`.
+**Render (API), both services:** set in the Render dashboard → service → Environment (`render.yaml` lists the names). `DATABASE_URL`, `AUTH0_DOMAIN`, `AUTH0_AUDIENCE`, `AUTH0_M2M_ID`, `AUTH0_M2M_SECRET`, `BUCKET_NAME`, `GEMINI_API_KEY`, `GCP_KEY_JSON` (the whole service-account JSON), `FRONTEND_URL` (exact Vercel origin, for CORS), `ENVIRONMENT`, `SENTRY_DSN`. Optional: `LOG_LEVEL`, `SENTRY_TRACES_SAMPLE_RATE`, `COOKIE_SAMESITE`, `CORS_ORIGIN_REGEX` (extra allowed origins as a regex; staging sets it to the team's `*.vercel.app` preview URLs).
 
-**Vercel (frontend):** `VITE_SENTRY_DSN`. Leave `VITE_API_URL` **unset** so the SPA calls `/api/v1` on its own origin. This is required for the `SameSite=Lax` cookie. Preview environment: `STAGING_API_URL`.
+**Vercel (frontend):** `VITE_SENTRY_DSN`. Leave `VITE_API_URL` **unset** so the SPA calls `/api/v1` on its own origin. This is required for the `SameSite=Lax` cookie, and it is why previews need no CORS or cookie changes: the browser only ever talks to the preview URL. `PRODUCTION_API_URL` (Production only) and `STAGING_API_URL` (Preview only).
+
+### Production vs staging values
+
+| Variable | Production (`geekshub-api-q2jf`) | Staging (`geekshub-api-staging`) |
+|---|---|---|
+| `ENVIRONMENT` | `production` | `staging` (in `render.yaml`) |
+| `FRONTEND_URL` | `https://geekshub.questagency.ai` | `https://geeks-hub-git-main-laithmimis-projects.vercel.app` (in `render.yaml`) |
+| `CORS_ORIGIN_REGEX` | unset | `^https://geeks(-hub)?-[a-z0-9-]+-laithmimis-projects\.vercel\.app$` (in `render.yaml`) |
+| `DATABASE_URL` | Neon `production` branch, pooled | Neon `development` branch, **pooled** connection string. Must never be the production host. |
+| `BUCKET_NAME` | production bucket | a **separate** staging bucket (for example `<prod-bucket>-staging`) |
+| `GCP_KEY_JSON` | production service account | a **separate** service account with Storage Object Admin on the staging bucket only (plus Vision API access), and **no** role on the production bucket |
+| `GEMINI_API_KEY` | production key | a **separate** key (ideally in its own Google Cloud / AI Studio project) so staging can't use up production quota |
+| `AUTH0_*` | tenant `dev-zcz3dvcxhx58zuxr` | see "Auth0 and staging" below |
+| `SENTRY_DSN` | backend DSN | the same DSN is fine (filter by `environment:staging`), or a separate project |
+
+The code has no bucket-prefix setting (`BUCKET_NAME` is used as-is, with fixed top-level folders), so separation **must** come from a separate bucket plus a service account that cannot reach the production bucket. Then even a wrong `BUCKET_NAME` fails with 403 instead of touching production files.
+
+### Auth0 and staging
+
+Users live in Auth0 **and** in the database. With one shared tenant, a staging sign-up creates a real user in the production `Username-Password-Authentication` connection, and a staging password reset changes that person's production password. Pick one:
+
+- **Recommended:** a separate Auth0 tenant for staging (for example `geekshub-staging`) with the same setup as production: a `Username-Password-Authentication` database connection, an API whose identifier becomes `AUTH0_AUDIENCE`, and an application with the **Password** grant enabled, which is authorized for the Management API with the same scopes as the production M2M app, with Tenant Settings → **Default Directory** = `Username-Password-Authentication`. Its domain, client ID and secret become staging's `AUTH0_*`.
+- **Acceptable for a small team:** reuse the production tenant's values. Only use test accounts on staging, and remember that resets and sign-ups there are real.
+
+Allowed Callback / Web Origin / Logout URLs are **not** used today, because nothing redirects the browser to Auth0. If the app later adopts Universal Login or the Auth0 SPA SDK, add `https://*-laithmimis-projects.vercel.app` (wildcard subdomain) to the staging application's Allowed Callback URLs, Allowed Logout URLs and Allowed Web Origins, never to the production application.
+
+### Staging setup checklist (manual, in the dashboards)
+
+Do steps 1–4 **before** merging the PR that adds `geekshub-api-staging` to `render.yaml`. The Blueprint auto-syncs `main`, so the merge itself creates the staging service (a billed Starter instance).
+
+1. **Neon** → project `wandering-hat-09093702` → branch `development` (`br-shiny-credit-aguxl6xc`) → **Connect** → check *Connection pooling* → copy the connection string. This is staging's `DATABASE_URL`. The branch has its own data (forked in Jan 2026, before production had real users); `alembic upgrade head` brings its schema up to date on the first boot. Don't use *Reset from parent*: that copies production user data into staging.
+2. **Google Cloud** → Cloud Storage → create the staging bucket (same region and settings as production). IAM → create a service account `geekshub-staging`, grant it *Storage Object Admin* on the staging bucket only and *Service Usage Consumer* on the project (for the Vision API), and create a JSON key. That JSON is staging's `GCP_KEY_JSON`, and the bucket name is `BUCKET_NAME`.
+3. **Google AI Studio** → create a new API key (preferably in a separate project). This is staging's `GEMINI_API_KEY`.
+4. **Auth0** → decide per "Auth0 and staging" above, and collect `AUTH0_DOMAIN`, `AUTH0_AUDIENCE`, `AUTH0_M2M_ID`, `AUTH0_M2M_SECRET`.
+5. **Merge** the PR. **Render** → Blueprints → `geekshub` → confirm that the sync created `geekshub-api-staging` (approve it if Render asks). If the Blueprint sync fails, check its error first (it showed status `error` in Dec 2026).
+6. **Render** → `geekshub-api-staging` → Environment: fill every empty `sync: false` variable with the values from steps 1–4, plus `SENTRY_DSN`. Save; Render redeploys. Wait for the deploy to go live (the health check must pass).
+7. Copy the service URL from the top of the Render service page (for example `https://geekshub-api-staging.onrender.com`; Render may append a suffix like `-xxxx`).
+8. **Vercel** → project `geeks-hub` → Settings → Environment Variables → add `STAGING_API_URL` = that URL, Environment **Preview** only (not Production, not Development). Save.
+9. **Vercel** → Deployments → redeploy the latest Preview deployment (env vars only apply to new builds). Its build log must **not** show `[vercel.ts] STAGING_API_URL is not set`.
+
+### Verifying staging
+
+1. `curl -s <staging-render-url>/api/v1/health` → `{"status":"online","database":"connected"}`.
+2. Open `https://<preview-url>/api/v1/health` in a browser that is logged in to Vercel (previews have Vercel Authentication on), or run `vercel curl <preview-url>/api/v1/health`. It should return the same JSON.
+3. Render → `geekshub-api-staging` → Logs: the request appears (JSON line with the `X-Request-ID` echoed in the response headers). Render → `geekshub-api-q2jf` → Logs: **nothing** for that request ID.
+4. Sign in on the preview with a staging/test account, then open a course. Uploads land in the staging bucket, and rows appear in the Neon `development` branch, not `production`.
 
 ## 3. Deploy
 
