@@ -169,8 +169,10 @@ class AIChatRequest(BaseModel):
 # --- Notification Payloads ---
 class NotificationResponse(BaseModel):
     id: UUID
+    kind: str
     title: str
     message: str
+    link: Optional[str]
     read: bool
     createdAt: datetime
 
@@ -185,6 +187,7 @@ class SettingsResponse(BaseModel):
     defaultYearId: Optional[int]
     notifyNewMaterials: bool
     notifyAdminUpdates: bool
+    notifyComments: bool
     reduceMotion: bool
     compactMode: bool
 
@@ -194,6 +197,7 @@ class SettingsPatch(BaseModel):
     defaultYearId: Optional[int] = Field(default=None, ge=1, le=4)
     notifyNewMaterials: Optional[bool] = None
     notifyAdminUpdates: Optional[bool] = None
+    notifyComments: Optional[bool] = None
     reduceMotion: Optional[bool] = None
     compactMode: Optional[bool] = None
 

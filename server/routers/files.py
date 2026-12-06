@@ -6,15 +6,16 @@ import re
 from uuid import UUID
 from sqlmodel import func
 from typing import List, Optional
-from fastapi import APIRouter, HTTPException, Depends, Query, Form, UploadFile, File
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends, Query, Form, UploadFile, File
 from fastapi.responses import StreamingResponse
 from sqlmodel import Session, select
 from database import get_session
-from models import Material, FileRequest, Course, Lecturer, User, PointsTransaction, MaterialRequest, MaterialType, UserSettings, UserNotification, AuditLog
+from models import Material, FileRequest, Course, Lecturer, User, PointsTransaction, MaterialRequest, MaterialType, UserSettings, AuditLog
 from schemas import FileRequestEnriched, MaterialRequestCreate, MaterialUpdatePayload
 from utils.auth_utils import get_verified_user, get_admin_user
 from utils.upload_utils import validate_uploaded_file
 from utils.shared import storage_client, BUCKET_NAME
+from utils.notify import notify, settings_map
 import logging
 logger = logging.getLogger("geekshub.files")
 
@@ -330,6 +331,7 @@ async def upload_course_file(
 def request_course_files(
     course_id: UUID,
     payload: MaterialRequestCreate,
+    background_tasks: BackgroundTasks,
     current_user: User = Depends(get_verified_user),
     session: Session = Depends(get_session),
 ):
@@ -345,7 +347,7 @@ def request_course_files(
         raise HTTPException(status_code=404, detail="Course not found.")
 
     type_id = payload.typeId
-    type_label = "materials"
+    type_label = None  # None = "materials", in each recipient's language
     if type_id is not None:
         mtype = session.get(MaterialType, type_id)
         if not mtype:
@@ -386,16 +388,14 @@ def request_course_files(
         )
     ).all()
 
-    message = (
-        f"A student requested {type_label} for {course.name}. "
-        f"Upload yours to help out and earn XP!"
-    )
+    settings = settings_map(session, [u.id for u in recipients])
     for u in recipients:
-        session.add(UserNotification(
-            user_id=u.id,
-            title="Materials requested",
-            message=message,
-        ))
+        notify(
+            session, background_tasks, u, "material_requested",
+            params={"type_label": type_label, "course": course.name},
+            link=f"/courses/{course.id}/materials",
+            settings=settings[u.id],
+        )
 
     session.commit()
     return {"notified": len(recipients)}

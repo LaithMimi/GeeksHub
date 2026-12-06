@@ -8,10 +8,11 @@ from fastapi.responses import StreamingResponse
 from sqlmodel import Session, select, func
 from sqlalchemy import update, delete, or_, and_
 from database import get_session, engine
-from models import FileRequest, Course, Material, MaterialChunk, PointsTransaction, User, AuditLog, Lecturer, MaterialType, UserNotification, MaterialRequest
+from models import FileRequest, Course, Material, MaterialChunk, PointsTransaction, User, AuditLog, Lecturer, MaterialType, MaterialRequest
 from schemas import AdminRejectPayload, AdminRequestUpdatePayload, BulkActionPayload, BulkRejectPayload
 from utils.auth_utils import get_admin_user
 from utils.shared import storage_client, BUCKET_NAME
+from utils.notify import notify
 from utils.ai_utils import process_and_embed_pdf
 from utils.pptx_utils import convert_pptx_to_pdf
 
@@ -270,11 +271,13 @@ def approve_file(
             mr.fulfilled_at = fulfilled_at
             session.add(mr)
             if mr.requested_by != request.user_id:
-                session.add(UserNotification(
-                    user_id=mr.requested_by,
-                    title="Your request was filled",
-                    message=f"The materials you requested for {course.name} were just added.",
-                ))
+                requester = session.get(User, mr.requested_by)
+                if requester:
+                    notify(
+                        session, background_tasks, requester, "request_fulfilled",
+                        params={"course": course.name},
+                        link=f"/courses/{course.id}/files/{request.id}",
+                    )
 
     request.status = "approved"
 
@@ -288,11 +291,13 @@ def approve_file(
     )
     session.add(audit)
 
-    session.add(UserNotification(
-        user_id=request.user_id,
-        title="Upload Approved",
-        message=f'Your upload "{request.title}" has been approved and is now live.',
-    ))
+    uploader = session.get(User, request.user_id)
+    if uploader:
+        notify(
+            session, background_tasks, uploader, "material_approved",
+            params={"title": request.title},
+            link=f"/courses/{request.course_id}/files/{request.id}",
+        )
 
     try:
         session.commit()
@@ -350,7 +355,8 @@ def retry_embeddings(
 @router.post("/api/v1/admin/requests/{request_id}/reject")
 def reject_request(
     request_id: UUID,
-    payload: AdminRejectPayload, 
+    payload: AdminRejectPayload,
+    background_tasks: BackgroundTasks,
     session: Session = Depends(get_session),
     admin: User = Depends(get_admin_user)
 ):
@@ -394,12 +400,13 @@ def reject_request(
     )
     session.add(audit)
 
-    note_text = f": {payload.note}" if payload and payload.note else ""
-    session.add(UserNotification(
-        user_id=request.user_id,
-        title="Upload Rejected",
-        message=f'Your upload "{request.title}" was rejected{note_text}.',
-    ))
+    uploader = session.get(User, request.user_id)
+    if uploader:
+        notify(
+            session, background_tasks, uploader, "material_rejected",
+            params={"title": request.title, "reason": payload.note if payload and payload.note else ""},
+            link="/uploads",
+        )
 
     session.commit()
     return {"message": "Request rejected and moved to trash for 3 days."}

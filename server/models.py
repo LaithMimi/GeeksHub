@@ -233,8 +233,10 @@ class UserNotification(SQLModel, table=True):
 
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     user_id: UUID = Field(foreign_key="users.id", index=True)
+    kind: str = Field(default="general")  # see utils.notify.KINDS; picks the email setting and template
     title: str
     message: str
+    link: str | None = None  # in-app path to open on click, e.g. /courses/<id>/files/<id>
     read: bool = Field(default=False)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), index=True)
 
@@ -272,6 +274,7 @@ class UserSettings(SQLModel, table=True):
     default_year_id: Optional[int] = Field(default=None)
     notify_new_materials: bool = Field(default=True)  # opt-out: on by default, user disables in Settings
     notify_admin_updates: bool = Field(default=False)
+    notify_comments: bool = Field(default=True)  # replies on files I uploaded or commented on (B2)
     reduce_motion: bool = Field(default=False)
     compact_mode: bool = Field(default=False)
 

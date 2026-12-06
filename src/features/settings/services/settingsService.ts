@@ -6,6 +6,7 @@ export interface UserSettings {
     defaultYearId: number | null;
     notifyNewMaterials: boolean;
     notifyAdminUpdates: boolean;
+    notifyComments: boolean;
     reduceMotion: boolean;
     compactMode: boolean;
 }

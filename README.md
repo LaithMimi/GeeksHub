@@ -86,6 +86,12 @@ BUCKET_NAME=your-gcs-bucket
 GOOGLE_APPLICATION_CREDENTIALS=gcp_key.json
 FRONTEND_URL=http://localhost:5173
 ENVIRONMENT=development
+
+# Optional — email notifications via Resend. Leave unset locally: in-app
+# notifications still work and emails are skipped with a log line.
+# RESEND_API_KEY=re_...
+# EMAIL_FROM=GeeksHub <notify@your-verified-domain>
+# EMAIL_TOKEN_SECRET=long-random-string   # signs unsubscribe links
 ```
 
 Frontend uses a Vite proxy in development — no `.env` needed unless deploying separately.

@@ -21,7 +21,7 @@ def get_notifications(
         .limit(50)
     ).all()
     return [NotificationResponse(
-        id=n.id, title=n.title, message=n.message,
+        id=n.id, kind=n.kind, title=n.title, message=n.message, link=n.link,
         read=n.read, createdAt=n.created_at,
     ) for n in rows]
 
