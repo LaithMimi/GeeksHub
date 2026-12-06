@@ -1,5 +1,7 @@
 ﻿import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { materialTypeLabel } from "@/i18n/labels";
 import { FileText, AlertCircle, FolderOpen, RefreshCw, FilePlus } from "lucide-react";
 import { useFiles } from "@/features/files/hooks/useFiles";
 import { useLecturers, useTypes } from "@/features/courses/hooks/useCatalog";
@@ -14,7 +16,9 @@ const typeBadgeColors: Record<string, string> = {
     "Past Papers": "bg-blue-500/15 text-blue-400 border-blue-500/20",
 };
 
-function FileCard({ file, courseId, typeName, lecturerName }: { file: CourseFile; courseId: string; typeName: string; lecturerName?: string }) {
+function FileCard({ file, courseId, typeName, lecturerName }: { file: CourseFile; courseId: string; typeName?: string; lecturerName?: string }) {
+    const { t } = useTranslation();
+    const typeLabel = materialTypeLabel(typeName);
     return (
         <Link
             to={`/courses/${courseId}/files/${file.id}`}
@@ -25,16 +29,16 @@ function FileCard({ file, courseId, typeName, lecturerName }: { file: CourseFile
             </div>
             <div className="flex-1 min-w-0">
                 <p className="text-[14px] font-medium text-foreground truncate group-hover:text-blue-300 transition-colors">
-                    {file.title}
+                    <span dir="auto">{file.title}</span>
                 </p>
                 <p className="text-[12px] text-muted-foreground/70 mt-0.5">
-                    {typeName} · {lecturerName ?? "Unknown lecturer"} · {file.materialYear}
+                    {typeLabel} · <span dir="auto">{lecturerName ?? t("course.list.unknownLecturer")}</span> · {file.materialYear}
                 </p>
             </div>
             <span
-                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border shrink-0 ${typeBadgeColors[typeName] ?? "bg-foreground/5 text-muted-foreground border-border"}`}
+                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border shrink-0 ${(typeName && typeBadgeColors[typeName]) ?? "bg-foreground/5 text-muted-foreground border-border"}`}
             >
-                {typeName}
+                {typeLabel}
             </span>
         </Link>
     );
@@ -58,6 +62,7 @@ function FileListSkeleton() {
 }
 
 export default function CourseMaterials() {
+    const { t } = useTranslation();
     const { courseId } = useParams<{ courseId: string }>();
     const { data: files, isLoading, error, refetch } = useFiles({ courseId: courseId! });
     const { data: lecturers = [] } = useLecturers({ courseId: courseId! });
@@ -79,15 +84,15 @@ export default function CourseMaterials() {
                     <AlertCircle className="h-6 w-6 text-red-400" />
                 </div>
                 <div className="space-y-1">
-                    <p className="text-[15px] font-medium text-foreground">Failed to load materials</p>
-                    <p className="text-[13px] text-muted-foreground">Something went wrong. Please try again.</p>
+                    <p className="text-[15px] font-medium text-foreground">{t("course.list.materials.error")}</p>
+                    <p className="text-[13px] text-muted-foreground">{t("course.list.errorBody")}</p>
                 </div>
                 <button
                     onClick={() => refetch()}
                     className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] text-blue-400 hover:bg-blue-500/10 transition-all"
                 >
                     <RefreshCw className="h-3.5 w-3.5" />
-                    Retry
+                    {t("common.retry")}
                 </button>
             </div>
         );
@@ -101,22 +106,22 @@ export default function CourseMaterials() {
                         <FolderOpen className="h-6 w-6 text-muted-foreground/30" />
                     </div>
                     <div className="space-y-1">
-                        <p className="text-[15px] font-medium text-foreground">No materials uploaded yet</p>
-                        <p className="text-[13px] text-muted-foreground">Be the first — or ask classmates to share theirs.</p>
+                        <p className="text-[15px] font-medium text-foreground">{t("course.list.materials.empty")}</p>
+                        <p className="text-[13px] text-muted-foreground">{t("course.list.emptyBody")}</p>
                     </div>
                     <button
                         onClick={() => setRequestOpen(true)}
                         className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] text-blue-400 hover:bg-blue-500/10 transition-all"
                     >
                         <FilePlus className="h-3.5 w-3.5" />
-                        Request materials
+                        {t("course.list.materials.request")}
                     </button>
                 </div>
                 <RequestFilesDialog
                     open={requestOpen}
                     onOpenChange={setRequestOpen}
                     pending={requestMaterials.isPending}
-                    typeLabel="materials"
+                    typeLabel={t("course.list.materials.label")}
                     onConfirm={() =>
                         requestMaterials.mutate(
                             { courseId: courseId! },
@@ -135,7 +140,7 @@ export default function CourseMaterials() {
                     key={file.id}
                     file={file}
                     courseId={courseId!}
-                    typeName={typeNameById.get(file.typeId) ?? "Unknown type"}
+                    typeName={typeNameById.get(file.typeId)}
                     lecturerName={lecturerNameById.get(file.lecturerId)}
                 />
             ))}

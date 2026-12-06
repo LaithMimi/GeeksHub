@@ -14,6 +14,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Bot, MessageCircle, StickyNote, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, useRef, forwardRef, useImperativeHandle } from "react";
+import { useTranslation } from "react-i18next";
 
 import { AssistantChat } from "./AssistantChat";
 import { NotesBoard } from "./NotesBoard";
@@ -35,12 +36,14 @@ interface AssistantPanelProps {
 
 const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(function AssistantPanel({
     fileId = "",
-    fileTitle = "this file",
+    fileTitle: fileTitleProp,
     selectedText = "",
     isOpen = true,
     onOpen,
     onClose,
 }, ref) {
+    const { t } = useTranslation();
+    const fileTitle = fileTitleProp || t("assistant.thisFile");
     const [activeTab, setActiveTab] = useState("chat");
     const [noteCount, setNoteCount] = useState(0);
     const notesBoardRef = useRef<NotesBoardRef>(null);
@@ -59,7 +62,8 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                     onClick={onOpen}
                     className="absolute inset-0 w-full flex flex-col items-center justify-center gap-3
                                bg-transparent hover:bg-foreground/5 transition-colors"
-                    title="Open AI Assistant"
+                    title={t("assistant.open")}
+                    aria-label={t("assistant.open")}
                 >
                     <div className="flex h-8 w-8 items-center justify-center rounded-xl
                                     bg-blue-600
@@ -70,7 +74,7 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                         className="text-[11px] font-medium text-muted-foreground select-none uppercase tracking-widest"
                         style={{ writingMode: "vertical-rl" }}
                     >
-                        AI Assistant
+                        {t("assistant.title")}
                     </span>
                     <ChevronLeft className="h-4 w-4 text-muted-foreground" />
                 </button>
@@ -86,12 +90,12 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                             <TabsTrigger value="chat"
                                 className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
                             >
-                                <MessageCircle className="h-3.5 w-3.5" />Chat
+                                <MessageCircle className="h-3.5 w-3.5" />{t("assistant.tabs.chat")}
                             </TabsTrigger>
                             <TabsTrigger value="notes"
                                 className="gap-1.5 text-xs data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground text-muted-foreground rounded-lg transition-all"
                             >
-                                <StickyNote className="h-3.5 w-3.5" />Notes
+                                <StickyNote className="h-3.5 w-3.5" />{t("assistant.tabs.notes")}
                                 {noteCount > 0 && (
                                     <span className="ms-1 text-[10px] bg-yellow-400/80 text-yellow-900 rounded-full px-1.5 font-semibold">
                                         {noteCount}
@@ -104,7 +108,8 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                             onClick={onClose}
                             className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl
                                        text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-all"
-                            title="Collapse assistant"
+                            title={t("assistant.collapse")}
+                            aria-label={t("assistant.collapse")}
                         >
                             <ChevronRight className="h-4 w-4" />
                         </button>

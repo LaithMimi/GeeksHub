@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Sparkles, X, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Trans, useTranslation } from "react-i18next";
 
 interface CourseCompletionCelebrationProps {
     open: boolean;
@@ -13,10 +14,11 @@ interface CourseCompletionCelebrationProps {
 export default function CourseCompletionCelebration({
     open,
     onClose,
-    courseName = "Course",
+    courseName,
     pointsAwarded = 0,
     quote,
 }: CourseCompletionCelebrationProps) {
+    const { t } = useTranslation();
     const [show, setShow] = useState(false);
 
     useEffect(() => {
@@ -47,6 +49,7 @@ export default function CourseCompletionCelebration({
                         setShow(false);
                         setTimeout(onClose, 300);
                     }}
+                    aria-label={t("common.close")}
                     className="absolute top-4 end-4 p-2 rounded-full text-muted-foreground hover:bg-foreground/10 hover:text-foreground transition-colors"
                 >
                     <X className="h-5 w-5" />
@@ -64,17 +67,21 @@ export default function CourseCompletionCelebration({
                 {/* Content */}
                 <div className="text-center space-y-4">
                     <h2 className="text-3xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-amber-300">
-                        Course Conquered!
+                        {t("gamification.celebration.title")}
                     </h2>
                     
                     <p className="text-[16px] text-foreground/80 font-medium">
-                        You have completed all materials for <strong className="text-foreground">{courseName}</strong>.
+                        <Trans
+                            i18nKey="gamification.celebration.body"
+                            values={{ course: courseName ?? t("dashboard.course") }}
+                            components={{ strong: <strong className="text-foreground" dir="auto" /> }}
+                        />
                     </p>
 
                     {pointsAwarded > 0 && (
                         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 font-display font-bold">
                             <Sparkles className="h-4 w-4" />
-                            +{pointsAwarded} Reputation Points
+                            {t("gamification.celebration.points", { count: pointsAwarded })}
                         </div>
                     )}
 
@@ -97,7 +104,7 @@ export default function CourseCompletionCelebration({
                         }}
                         className="w-full sm:w-auto px-8 py-6 rounded-2xl gradient-bg text-foreground font-display font-bold text-[16px] glow-blue-soft hover:-translate-y-1 transition-transform"
                     >
-                        Keep Growing
+                        {t("gamification.celebration.cta")}
                     </Button>
                 </div>
             </div>

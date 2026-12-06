@@ -9,6 +9,7 @@
 } from "@/components/ui/command"
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { useAuth } from "@/features/auth/context/AuthContext"
 import { useRecentFiles } from "@/features/files/hooks/useFiles"
 import {
@@ -24,6 +25,7 @@ import {
 } from "lucide-react"
 
 export function CommandPalette() {
+    const { t } = useTranslation()
     const [open, setOpen] = useState(false)
     const navigate = useNavigate()
     const { user, signOut } = useAuth()
@@ -48,37 +50,37 @@ export function CommandPalette() {
 
     return (
         <CommandDialog open={open} onOpenChange={setOpen}>
-            <CommandInput placeholder="Type a command or search..." />
+            <CommandInput placeholder={t("command.placeholder")} />
             <CommandList>
-                <CommandEmpty>No results found.</CommandEmpty>
+                <CommandEmpty>{t("command.empty")}</CommandEmpty>
 
-                <CommandGroup heading="Navigation">
+                <CommandGroup heading={t("command.navigation")}>
                     <CommandItem onSelect={() => runCommand(() => navigate("/"))}>
                         <Home className="me-2 h-4 w-4" />
-                        Dashboard
+                        {t("nav.dashboard")}
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/courses"))}>
                         <BookOpen className="me-2 h-4 w-4" />
-                        Courses
+                        {t("nav.courses")}
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/recent"))}>
                         <History className="me-2 h-4 w-4" />
-                        Recent
+                        {t("nav.recent")}
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/uploads"))}>
                         <Upload className="me-2 h-4 w-4" />
-                        Uploads
+                        {t("nav.uploads")}
                     </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => navigate("/settings"))}>
                         <Settings className="me-2 h-4 w-4" />
-                        Settings
+                        {t("shell.menu.settings")}
                     </CommandItem>
                 </CommandGroup>
 
                 {recentFiles && recentFiles.length > 0 && (
                     <>
                         <CommandSeparator />
-                        <CommandGroup heading="Recent Files">
+                        <CommandGroup heading={t("dashboard.recentFiles")}>
                             {recentFiles.slice(0, 3).map((file) => (
                                 <CommandItem
                                     key={file.id}
@@ -96,22 +98,22 @@ export function CommandPalette() {
 
                 <CommandSeparator />
 
-                <CommandGroup heading="Account">
+                <CommandGroup heading={t("command.account")}>
                     {(user?.role === "ADMIN" || user?.role === "MODERATOR") && (
                         <CommandItem onSelect={() => runCommand(() => navigate("/admin"))}>
                             <Shield className="me-2 h-4 w-4" />
-                            Admin Dashboard
+                            {t("command.adminDashboard")}
                         </CommandItem>
                     )}
                     {user?.role === "MODERATOR" && (
                         <CommandItem onSelect={() => runCommand(() => navigate("/moderator"))}>
                             <ShieldCheck className="me-2 h-4 w-4" />
-                            Moderator Dashboard
+                            {t("command.moderatorDashboard")}
                         </CommandItem>
                     )}
                     <CommandItem onSelect={() => runCommand(() => signOut())}>
                         <LogOut className="me-2 h-4 w-4" />
-                        Sign Out
+                        {t("shell.menu.signOut")}
                     </CommandItem>
                 </CommandGroup>
 

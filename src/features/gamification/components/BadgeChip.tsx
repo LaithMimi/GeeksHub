@@ -1,5 +1,6 @@
 import { Gem, Medal, Star } from "lucide-react";
 import type { BadgeTier } from "@/types/domain";
+import { useTranslation } from "react-i18next";
 
 /** Visual style + icon for each reputation tier.
  *  Light-mode uses darker metal tones so the chip stays legible on pale glass;
@@ -14,12 +15,14 @@ const TIER: Record<BadgeTier, { label: string; icon: typeof Medal; className: st
 
 /** Small pill showing a user's reputation tier (Diamond/Gold/Silver/Bronze/Newcomer). */
 export function BadgeChip({ tier, className = "" }: { tier: BadgeTier; className?: string }) {
-    const t = TIER[tier] ?? TIER.newcomer;
-    const Icon = t.icon;
+    const { t } = useTranslation();
+    const key = (tier in TIER ? tier : "newcomer") as BadgeTier;
+    const style = TIER[key];
+    const Icon = style.icon;
     return (
-        <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-medium ${t.className} ${className}`}>
+        <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-medium ${style.className} ${className}`}>
             <Icon className="h-3 w-3" />
-            {t.label}
+            {t(`gamification.tiers.${key}`, { defaultValue: style.label })}
         </span>
     );
 }

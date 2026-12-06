@@ -1,5 +1,7 @@
 ﻿import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { materialTypeLabel } from "@/i18n/labels";
 import { FileText, AlertCircle, FolderOpen, RefreshCw, FilePlus } from "lucide-react";
 import { useFiles } from "@/features/files/hooks/useFiles";
 import { useTypes, useLecturers } from "@/features/courses/hooks/useCatalog";
@@ -23,11 +25,12 @@ function FileListSkeleton() {
 }
 
 export default function CourseNotes() {
+    const { t } = useTranslation();
     const { courseId } = useParams<{ courseId: string }>();
     // The backend filters by type_id, not the display label, so map the type
     // name (per server/seed.py) -> id.
     const { data: types = [], isLoading: typesLoading } = useTypes();
-    const typeId = types.find((t) => t.displayName === "Lecture Notes")?.id;
+    const typeId = types.find((ty) => ty.displayName === "Lecture Notes")?.id;
     const { data: files, isLoading, error, refetch } = useFiles({ courseId: courseId!, type: typeId });
     const { data: lecturers = [] } = useLecturers({ courseId: courseId! });
     const lecturerNameById = new Map(lecturers.map((lecturer) => [lecturer.id, lecturer.name]));
@@ -47,15 +50,15 @@ export default function CourseNotes() {
                     <AlertCircle className="h-6 w-6 text-red-400" />
                 </div>
                 <div className="space-y-1">
-                    <p className="text-[15px] font-medium text-foreground">Failed to load notes</p>
-                    <p className="text-[13px] text-muted-foreground">Something went wrong. Please try again.</p>
+                    <p className="text-[15px] font-medium text-foreground">{t("course.list.notes.error")}</p>
+                    <p className="text-[13px] text-muted-foreground">{t("course.list.errorBody")}</p>
                 </div>
                 <button
                     onClick={() => refetch()}
                     className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] text-blue-400 hover:bg-blue-500/10 transition-all"
                 >
                     <RefreshCw className="h-3.5 w-3.5" />
-                    Retry
+                    {t("common.retry")}
                 </button>
             </div>
         );
@@ -69,22 +72,22 @@ export default function CourseNotes() {
                         <FolderOpen className="h-6 w-6 text-muted-foreground/30" />
                     </div>
                     <div className="space-y-1">
-                        <p className="text-[15px] font-medium text-foreground">No notes uploaded yet</p>
-                        <p className="text-[13px] text-muted-foreground">Be the first — or ask classmates to share theirs.</p>
+                        <p className="text-[15px] font-medium text-foreground">{t("course.list.notes.empty")}</p>
+                        <p className="text-[13px] text-muted-foreground">{t("course.list.emptyBody")}</p>
                     </div>
                     <button
                         onClick={() => setRequestOpen(true)}
                         className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] text-blue-400 hover:bg-blue-500/10 transition-all"
                     >
                         <FilePlus className="h-3.5 w-3.5" />
-                        Request these notes
+                        {t("course.list.notes.request")}
                     </button>
                 </div>
                 <RequestFilesDialog
                     open={requestOpen}
                     onOpenChange={setRequestOpen}
                     pending={requestMaterials.isPending}
-                    typeLabel="lecture notes"
+                    typeLabel={t("course.list.notes.label")}
                     onConfirm={() =>
                         requestMaterials.mutate(
                             { courseId: courseId!, typeId },
@@ -109,10 +112,10 @@ export default function CourseNotes() {
                     </div>
                     <div className="flex-1 min-w-0">
                         <p className="text-[14px] font-medium text-foreground truncate group-hover:text-blue-300 transition-colors">
-                            {file.title}
+                            <span dir="auto">{file.title}</span>
                         </p>
                         <p className="text-[12px] text-muted-foreground/70 mt-0.5">
-                            {typeNameById.get(file.typeId) ?? "Unknown type"} · {lecturerNameById.get(file.lecturerId) ?? "Unknown lecturer"} · {file.materialYear}
+                            {materialTypeLabel(typeNameById.get(file.typeId))} · <span dir="auto">{lecturerNameById.get(file.lecturerId) ?? t("course.list.unknownLecturer")}</span> · {file.materialYear}
                         </p>
                     </div>
                 </Link>

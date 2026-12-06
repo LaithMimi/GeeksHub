@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { getNotes, saveNotes } from "@/features/assistant/api/assistantService";
 import type { AssistantMessage } from "@/features/assistant/api/assistantService";
 import { useDebounce } from "@/shared/hooks/useDebounce";
+import { Trans, useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 
 const ROTATIONS = [-2, -1, 0, 1, 2, -1.5, 1.5, -0.5, 0.5, 2];
 
@@ -23,11 +25,12 @@ export interface StickyNoteCard {
 export const makeWelcome = (fileTitle: string): AssistantMessage => ({
     id: "1",
     role: "assistant",
-    content: `I've loaded **${fileTitle}**. Ask me anything about it — I can summarize key concepts, explain difficult topics, or quiz you on the material.`,
+    content: i18n.t("assistant.welcome", { title: fileTitle }),
     timestamp: new Date(),
 });
 
 function StickyCard({ note, onDelete }: { note: StickyNoteCard; onDelete: (id: string) => void }) {
+    const { t } = useTranslation();
     const [hovered, setHovered] = useState(false);
     return (
         <div
@@ -44,14 +47,15 @@ function StickyCard({ note, onDelete }: { note: StickyNoteCard; onDelete: (id: s
             <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-yellow-600/50" />
             <button
                 onClick={() => onDelete(note.id)}
-                className="absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100
+                className="absolute top-1.5 end-1.5 opacity-0 group-hover:opacity-100
                            w-5 h-5 flex items-center justify-center rounded-full
                            bg-black/10 hover:bg-red-400/40 transition-all"
-                title="Remove note"
+                title={t("assistant.notes.remove")}
+                aria-label={t("assistant.notes.remove")}
             >
                 <X className="h-2.5 w-2.5 text-yellow-900" />
             </button>
-            <p className="mt-3 text-[12px] leading-relaxed break-words font-medium text-yellow-900 font-sans max-h-[200px] overflow-y-auto pe-1">
+            <p dir="auto" className="mt-3 text-[12px] leading-relaxed break-words font-medium text-yellow-900 font-sans max-h-[200px] overflow-y-auto pe-1">
                 {note.text}
             </p>
         </div>
@@ -70,6 +74,7 @@ interface NotesBoardProps {
 
 export const NotesBoard = forwardRef<NotesBoardRef, NotesBoardProps>(
     ({ fileId, fileTitle, onCountChange }, ref) => {
+        const { t } = useTranslation();
         const [cards, setCards] = useState<StickyNoteCard[]>([]);
         const [noteInput, setNoteInput] = useState("");
         const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
@@ -92,7 +97,7 @@ export const NotesBoard = forwardRef<NotesBoardRef, NotesBoardProps>(
                     };
                     const next = [...prev, card];
                     if (JSON.stringify(next).length > MAX_NOTES_CONTENT) {
-                        toast.error("Notes board is full. Remove some notes before pinning more.");
+                        toast.error(i18n.t("assistant.notes.fullPin"));
                         return prev;
                     }
                     return next;
@@ -161,7 +166,7 @@ export const NotesBoard = forwardRef<NotesBoardRef, NotesBoardProps>(
                 createdAt: new Date().toISOString(),
             };
             if (JSON.stringify([...cards, card]).length > MAX_NOTES_CONTENT) {
-                toast.error("Notes board is full. Remove some notes before adding more.");
+                toast.error(t("assistant.notes.fullAdd"));
                 return;
             }
             setCards(prev => [...prev, card]);
@@ -191,9 +196,9 @@ export const NotesBoard = forwardRef<NotesBoardRef, NotesBoardProps>(
                                 <div className="w-14 h-14 rounded-sm flex items-center justify-center text-2xl shadow-md bg-gradient-to-br from-yellow-100 to-yellow-300 dark:from-yellow-200/90 dark:to-yellow-500/90"
                                 >📝</div>
                                 <div className="space-y-1">
-                                    <p className="text-[13px] font-semibold text-foreground/70 tracking-wide uppercase">Board is empty</p>
+                                    <p className="text-[13px] font-semibold text-foreground/70 tracking-wide uppercase">{t("assistant.notes.emptyTitle")}</p>
                                     <p className="text-[12px] text-muted-foreground">
-                                        Write below and press <strong className="text-foreground/60">+</strong> to pin a note
+                                        <Trans i18nKey="assistant.notes.emptyBody" components={{ strong: <strong className="text-foreground/60" /> }} />
                                     </p>
                                 </div>
                             </div>
@@ -214,17 +219,17 @@ export const NotesBoard = forwardRef<NotesBoardRef, NotesBoardProps>(
                         <div className="flex justify-end mb-2">
                             {saveStatus === "saving" && (
                                 <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold flex items-center gap-1">
-                                    <Loader2 className="h-3 w-3 animate-spin" />Saving…
+                                    <Loader2 className="h-3 w-3 animate-spin" />{t("assistant.notes.saving")}
                                 </span>
                             )}
                             {saveStatus === "saved" && (
                                 <span className="text-[10px] text-emerald-400 uppercase tracking-wider font-semibold flex items-center gap-1">
-                                    <CheckCircle className="h-3 w-3" />Saved
+                                    <CheckCircle className="h-3 w-3" />{t("assistant.notes.saved")}
                                 </span>
                             )}
                             {saveStatus === "error" && (
                                 <span className="text-[10px] text-red-400 uppercase tracking-wider font-semibold flex items-center gap-1">
-                                    <AlertCircle className="h-3 w-3" />Failed
+                                    <AlertCircle className="h-3 w-3" />{t("assistant.notes.failed")}
                                 </span>
                             )}
                         </div>
@@ -232,7 +237,7 @@ export const NotesBoard = forwardRef<NotesBoardRef, NotesBoardProps>(
 
                     <div className="flex items-end gap-2.5">
                         <Textarea
-                            placeholder="Write a note… Enter or + to pin"
+                            placeholder={t("assistant.notes.placeholder")}
                             maxLength={500}
                             className="flex-1 min-h-[60px] max-h-[120px] resize-none bg-foreground/5 border border-border
                                        focus-visible:ring-1 focus-visible:ring-yellow-500/50
@@ -247,14 +252,15 @@ export const NotesBoard = forwardRef<NotesBoardRef, NotesBoardProps>(
                             className={`flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center
                                        shadow-sm transition-all disabled:opacity-35 disabled:cursor-not-allowed
                                        hover:scale-105 active:scale-95 border ${noteInput.trim() ? "bg-gradient-to-br from-yellow-100 to-yellow-500 border-yellow-600 dark:from-yellow-200/90 dark:to-yellow-500/90" : "border-border/50"}`}
-                            title="Pin note"
+                            title={t("assistant.notes.pin")}
+                            aria-label={t("assistant.notes.pin")}
                         >
                             <Plus className={`h-5 w-5 ${noteInput.trim() ? "text-yellow-900" : "text-muted-foreground/50"}`} />
                         </button>
                     </div>
 
                     <p className="text-[10px] text-muted-foreground/50 mt-3 text-center uppercase tracking-widest font-medium">
-                        Notes for <span className="font-bold text-muted-foreground">{fileTitle}</span>
+                        {t("assistant.notes.notesFor")} <span className="font-bold text-muted-foreground" dir="auto">{fileTitle}</span>
                     </p>
                 </div>
             </div>

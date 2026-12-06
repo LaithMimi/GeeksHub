@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import { BookOpen, Bot } from "lucide-react";
 
@@ -9,6 +10,7 @@ interface SelectionPopupProps {
 }
 
 export function SelectionPopup({ containerRef, onPinToNotes, onAskAI }: SelectionPopupProps) {
+    const { t } = useTranslation();
     const [menu, setMenu] = useState<{ text: string; top: number; left: number } | null>(null);
     const menuRef = useRef<HTMLDivElement>(null);
 
@@ -54,7 +56,7 @@ export function SelectionPopup({ containerRef, onPinToNotes, onAskAI }: Selectio
                 }}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-background/20 text-[11px] font-medium transition-colors"
             >
-                <BookOpen className="h-3 w-3" /> Add to notes
+                <BookOpen className="h-3 w-3" /> {t("files.viewer.addToNotes")}
             </button>
             <div className="w-[1px] h-4 bg-background/20" />
             <button
@@ -66,7 +68,7 @@ export function SelectionPopup({ containerRef, onPinToNotes, onAskAI }: Selectio
                 }}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-background/20 text-[11px] font-medium transition-colors"
             >
-                <Bot className="h-3 w-3" /> Ask AI
+                <Bot className="h-3 w-3" /> {t("files.viewer.askAi")}
             </button>
             <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-foreground/90" />
         </div>,

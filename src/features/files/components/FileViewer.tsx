@@ -12,6 +12,7 @@ import { useFile, useAddRecentFile } from '@/features/files/hooks/useFiles';
 import { Button } from '@/components/ui/button';
 import { useViewerSession } from '@/features/files/hooks/useViewerSession';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 import CourseCompletionCelebration from '@/features/gamification/components/CourseCompletionCelebration';
 import { apiFetch } from '@/lib/apiClient';
 import { Skeleton } from "@/components/ui/skeleton";
@@ -81,6 +82,7 @@ export function FileViewerSkeleton() {
 }
 
 export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerProps) {
+    const { t, i18n } = useTranslation();
     const { courseId, fileId } = useParams();
     const { data: file, isLoading, isError } = useFile(fileId || "");
     const { mutate: addToRecent } = useAddRecentFile();
@@ -137,11 +139,11 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
     // Toast for individual file completion
     useEffect(() => {
         if (completed && pointsAwarded > 0 && !courseCompleted) {
-            toast.success("File Completed!", {
-                description: `Great job reading this material. +${pointsAwarded} Points!`,
+            toast.success(t("files.viewer.completedTitle"), {
+                description: t("files.viewer.completedBody", { count: pointsAwarded }),
             });
         }
-    }, [completed, pointsAwarded, courseCompleted]);
+    }, [completed, pointsAwarded, courseCompleted, t]);
 
     // Celebration modal for course completion
     useEffect(() => {
@@ -205,10 +207,10 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                 <div className="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center mb-4">
                     <AlertCircle className="h-7 w-7 text-red-400" />
                 </div>
-                <h2 className="text-xl font-display font-bold text-foreground">File not found</h2>
-                <p className="text-muted-foreground mt-2 text-[14px]">The requested file could not be loaded.</p>
+                <h2 className="text-xl font-display font-bold text-foreground">{t("files.viewer.notFound.title")}</h2>
+                <p className="text-muted-foreground mt-2 text-[14px]">{t("files.viewer.notFound.body")}</p>
                 <Button variant="link" onClick={() => window.history.back()} className="mt-4 text-blue-400 hover:text-blue-300">
-                    Go Back
+                    {t("common.goBack")}
                 </Button>
             </div>
         );
@@ -221,20 +223,20 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                 <div className="w-16 h-16 rounded-2xl bg-foreground/5 flex items-center justify-center mb-4">
                     <FileText className="h-7 w-7 text-muted-foreground/50" />
                 </div>
-                <h2 className="text-lg font-display font-bold text-foreground">Preview not available for this file type</h2>
+                <h2 className="text-lg font-display font-bold text-foreground">{t("files.viewer.noPreview.title")}</h2>
                 <p className="text-muted-foreground mt-2 text-[14px] max-w-sm">
-                    This file cannot be previewed. You can download it to view locally.
+                    {t("files.viewer.noPreview.body")}
                 </p>
                 {file.downloadUrl ? (
                     <a href={file.downloadUrl} target="_blank" rel="noopener noreferrer"
                         className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl gradient-bg text-foreground text-[14px] font-medium hover:opacity-90 transition-opacity"
                     >
                         <Download className="h-4 w-4" />
-                        Download File
+                        {t("files.viewer.download")}
                         <ExternalLink className="h-3 w-3 opacity-50" />
                     </a>
                 ) : (
-                    <p className="mt-4 text-[13px] text-muted-foreground/50">Download link not available.</p>
+                    <p className="mt-4 text-[13px] text-muted-foreground/50">{t("files.viewer.noDownload")}</p>
                 )}
             </div>
         );
@@ -252,15 +254,15 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                 <div className="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center mb-4">
                     <AlertCircle className="h-7 w-7 text-red-400" />
                 </div>
-                <h2 className="text-lg font-display font-bold text-foreground">Could not render PDF</h2>
+                <h2 className="text-lg font-display font-bold text-foreground">{t("files.viewer.renderError.title")}</h2>
                 <p className="text-muted-foreground mt-2 text-[14px] max-w-sm">
-                    The file may be corrupted or inaccessible. Try downloading it directly.
+                    {t("files.viewer.renderError.body")}
                 </p>
                 <a href={file.downloadUrl} target="_blank" rel="noopener noreferrer"
                     className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl gradient-bg text-foreground text-[14px] font-medium hover:opacity-90 transition-opacity"
                 >
                     <Download className="h-4 w-4" />
-                    Download Instead
+                    {t("files.viewer.downloadInstead")}
                 </a>
             </div>
         );
@@ -281,15 +283,15 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
 
                 {/* Page navigation */}
                 <div className="flex items-center gap-1">
-                    <button onClick={goToPrevPage} disabled={pageNumber <= 1}
+                    <button onClick={goToPrevPage} disabled={pageNumber <= 1} aria-label={t("files.viewer.prevPage")}
                         className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                     >
                         <ChevronLeft className="h-4 w-4" />
                     </button>
                     <span className="text-[13px] text-foreground/60 min-w-[80px] text-center tabular-nums">
-                        {pageNumber} / {numPages ?? '—'}
+                        {t("files.viewer.pageOf", { page: pageNumber, total: numPages ?? "—" })}
                     </span>
-                    <button onClick={goToNextPage} disabled={pageNumber >= (numPages ?? 1)}
+                    <button onClick={goToNextPage} disabled={pageNumber >= (numPages ?? 1)} aria-label={t("files.viewer.nextPage")}
                         className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                     >
                         <ChevronRight className="h-4 w-4" />
@@ -298,21 +300,21 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
 
                 {/* Zoom + rotate + download */}
                 <div className="flex items-center gap-1">
-                    <button onClick={zoomOut} disabled={scale <= 0.5}
+                    <button onClick={zoomOut} disabled={scale <= 0.5} aria-label={t("files.viewer.zoomOut")}
                         className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                     >
                         <ZoomOut className="h-4 w-4" />
                     </button>
                     <span className="text-[13px] text-foreground/60 min-w-[44px] text-center tabular-nums">
-                        {Math.round(scale * 100)}%
+                        {new Intl.NumberFormat(i18n.language, { style: "percent" }).format(scale)}
                     </span>
-                    <button onClick={zoomIn} disabled={scale >= 2.5}
+                    <button onClick={zoomIn} disabled={scale >= 2.5} aria-label={t("files.viewer.zoomIn")}
                         className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                     >
                         <ZoomIn className="h-4 w-4" />
                     </button>
                     <div className="w-px h-4 bg-foreground/10 mx-1" />
-                    <button onClick={rotate}
+                    <button onClick={rotate} aria-label={t("files.viewer.rotate")}
                         className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 transition-all"
                     >
                         <RotateCw className="h-4 w-4" />
@@ -320,7 +322,8 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                     <div className="w-px h-4 bg-foreground/10 mx-1" />
                     <a href={file.downloadUrl} target="_blank" rel="noopener noreferrer"
                         className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 transition-all"
-                        title="Download PDF"
+                        title={t("files.viewer.downloadPdf")}
+                        aria-label={t("files.viewer.downloadPdf")}
                     >
                         <Download className="h-4 w-4" />
                     </a>
@@ -344,7 +347,7 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                     loading={
                         <div className="flex items-center gap-3 text-muted-foreground mt-20">
                             <Loader2 className="h-5 w-5 animate-spin text-blue-400" />
-                            <span className="text-[14px]">Loading PDF…</span>
+                            <span className="text-[14px]">{t("files.viewer.loadingPdf")}</span>
                         </div>
                     }
                 >

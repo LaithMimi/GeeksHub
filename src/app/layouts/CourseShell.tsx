@@ -3,14 +3,16 @@ import { BookOpen, FileText, ClipboardList, GraduationCap, Loader2 } from "lucid
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useCourse } from "@/features/courses/hooks/useCatalog";
+import { useTranslation } from "react-i18next";
 
 const navItems = [
-    { path: "materials", label: "Materials", icon: BookOpen },
-    { path: "notes", label: "Notes", icon: FileText },
-    { path: "exams", label: "Past Exams", icon: ClipboardList },
+    { path: "materials", labelKey: "course.nav.materials", icon: BookOpen },
+    { path: "notes", labelKey: "course.nav.notes", icon: FileText },
+    { path: "exams", labelKey: "course.nav.exams", icon: ClipboardList },
 ];
 
 export default function CourseShell() {
+    const { t } = useTranslation();
     const { courseId } = useParams();
     const location = useLocation();
 
@@ -33,10 +35,10 @@ export default function CourseShell() {
     if (!course) {
         return (
             <div className="p-8 text-center">
-                <h2 className="text-xl font-bold">Course Not Found</h2>
-                <p>The requested course "{courseId}" does not exist.</p>
+                <h2 className="text-xl font-bold">{t("course.notFound.title")}</h2>
+                <p>{t("course.notFound.body", { id: courseId })}</p>
                 <div className="mt-4">
-                    <Link to="/courses" className="text-primary hover:underline">Back to Courses</Link>
+                    <Link to="/courses" className="text-primary hover:underline">{t("course.backToCourses")}</Link>
                 </div>
             </div>
         )
@@ -82,7 +84,7 @@ export default function CourseShell() {
                             )}
                         >
                             <Icon className="h-4 w-4" />
-                            {item.label}
+                            {t(item.labelKey)}
                         </Link>
                     );
                 })}

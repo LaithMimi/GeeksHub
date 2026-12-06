@@ -1,4 +1,5 @@
 import type { RejectReason } from "@/types/domain";
+import i18n from "@/i18n";
 
 /** Key used to persist the authenticated user session in localStorage */
 export const SESSION_KEY = "gh_user_session";
@@ -17,5 +18,7 @@ export const REJECT_REASON_LABELS: Record<RejectReason, string> = {
  * Unknown values (e.g. free-text notes from older records) pass through as-is.
  */
 export function rejectReasonLabel(reason: string): string {
-    return REJECT_REASON_LABELS[reason as RejectReason] ?? reason;
+    const label = REJECT_REASON_LABELS[reason as RejectReason];
+    // Only known enum values are translated; free text passes through untouched.
+    return label ? i18n.t(`rejectReasons.${reason}`, { defaultValue: label }) : reason;
 }

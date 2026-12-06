@@ -6,7 +6,16 @@
     "tryAgain": "Try Again",
     "viewAll": "View all",
     "clear": "Clear",
-    "close": "Close"
+    "close": "Close",
+    "cancel": "Cancel",
+    "sending": "Sending…",
+    "refresh": "Refresh",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "view": "View",
+    "goBack": "Go Back",
+    "undo": "Undo",
+    "retry": "Retry"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -306,5 +315,430 @@
       "minutes_other": "{{count}} min",
       "hoursMinutes": "{{h}}h {{m}}m"
     }
+  },
+  "catalog": {
+    "semesters": {
+      "1": "Semester A",
+      "2": "Semester B",
+      "3": "Summer"
+    },
+    "yearN": "Year {{n}}"
+  },
+  "materialTypes": {
+    "Summary": "Summary",
+    "Exam": "Exam",
+    "Lecture Notes": "Lecture Notes",
+    "Slides": "Slides",
+    "Homework": "Homework",
+    "Notes": "Notes"
+  },
+  "rejectReasons": {
+    "DUPLICATE": "Duplicate content",
+    "OUTDATED": "Outdated material",
+    "INCORRECT_COURSE": "Incorrect course/category",
+    "BAD_QUALITY": "Poor quality",
+    "OTHER": "Other reason"
+  },
+  "course": {
+    "nav": {
+      "materials": "Materials",
+      "notes": "Notes",
+      "exams": "Past Exams"
+    },
+    "notFound": {
+      "title": "Course Not Found",
+      "body": "The requested course \"{{id}}\" does not exist."
+    },
+    "backToCourses": "Back to Courses",
+    "list": {
+      "errorBody": "Something went wrong. Please try again.",
+      "emptyBody": "Be the first — or ask classmates to share theirs.",
+      "unknownLecturer": "Unknown lecturer",
+      "unknownType": "Unknown type",
+      "materials": {
+        "error": "Failed to load materials",
+        "empty": "No materials uploaded yet",
+        "request": "Request materials",
+        "label": "materials"
+      },
+      "notes": {
+        "error": "Failed to load notes",
+        "empty": "No notes uploaded yet",
+        "request": "Request these notes",
+        "label": "lecture notes"
+      },
+      "exams": {
+        "error": "Failed to load past exams",
+        "empty": "No past exams uploaded yet",
+        "request": "Request past exams",
+        "label": "past exams"
+      }
+    },
+    "request": {
+      "title": "Request {{type}}?",
+      "body": "We'll notify students in this course's year to upload {{type}}. Anyone who uploads earns bonus XP once it's approved.",
+      "confirm": "Yes, request",
+      "already": "Already requested — students have been notified.",
+      "noted": "Request noted. We'll alert students as they opt in.",
+      "failed": "Failed to send request",
+      "sent_one": "Request sent! Notified {{count}} student.",
+      "sent_other": "Request sent! Notified {{count}} students."
+    }
+  },
+  "courses": {
+    "title": "Course Library",
+    "subtitle": "Browse materials by hierarchy",
+    "requestUploadAria": "Request a new file upload",
+    "requestUpload": "Request File Add",
+    "pinned": "Pinned Courses",
+    "unpin": "Unpin course {{code}}",
+    "unpinShort": "Unpin course",
+    "pin": "Pin course",
+    "loadingCourse": "Loading Course...",
+    "allTypes": "All",
+    "loadError": {
+      "title": "Couldn't load materials right now",
+      "body": "Mind giving it another try?"
+    },
+    "open": "Open",
+    "viewDetails": "View Details",
+    "empty": {
+      "title": "We don't have materials for this yet",
+      "request": "Want to request them?"
+    },
+    "topContributors": "Top Contributors",
+    "noContributors": "No contributors yet.",
+    "pts": "pts",
+    "filters": {
+      "major": "Major",
+      "year": "Year",
+      "semester": "Semester",
+      "course": "Course",
+      "lecturer": "Lecturer",
+      "type": "Type",
+      "selectMajor": "Select Major",
+      "selectYear": "Select Year",
+      "selectSemester": "Select Semester",
+      "selectCourse": "Select Course",
+      "selectLecturer": "Select Lecturer",
+      "selectType": "Select Type"
+    },
+    "filesFound_one": "{{count}} file found",
+    "filesFound_other": "{{count}} files found"
+  },
+  "gamification": {
+    "tiers": {
+      "diamond": "Diamond",
+      "gold": "Gold",
+      "silver": "Silver",
+      "bronze": "Bronze",
+      "newcomer": "Newcomer"
+    },
+    "celebration": {
+      "title": "Course Conquered!",
+      "body": "You have completed all materials for <strong>{{course}}</strong>.",
+      "cta": "Keep Growing",
+      "points_one": "+{{count}} Reputation Point",
+      "points_other": "+{{count}} Reputation Points"
+    }
+  },
+  "recent": {
+    "empty": {
+      "title": "No Recent History",
+      "body": "Files you view will appear here so you can easily find them again."
+    },
+    "subtitle": "Pick up where you left off",
+    "clear": "Clear History",
+    "history": "Viewing History"
+  },
+  "uploads": {
+    "removed": "\"{{title}}\" removed",
+    "removeFailed": "Failed to remove request. Try again.",
+    "loadError": "Failed to load your uploads.",
+    "backToDashboard": "Back to Dashboard",
+    "title": "Your Contributions",
+    "subtitle": "Track your impact and file request status.",
+    "submitAria": "Submit a new file",
+    "submit": "Submit New File",
+    "score": "Community Score",
+    "scoreHint": "Total impact points",
+    "searchPlaceholder": "Search by title, course, or lecturer...",
+    "noMatch": "No uploads match your search.",
+    "none": "No uploads yet.",
+    "status": {
+      "approved": "Approved",
+      "pendingReview": "Pending Review",
+      "rejected": "Rejected",
+      "pending": "Pending"
+    },
+    "points_one": "+{{count}} pt",
+    "points_other": "+{{count}} pts"
+  },
+  "files": {
+    "loadError": "Error loading file.",
+    "viewer": {
+      "completedTitle": "File Completed!",
+      "notFound": {
+        "title": "File not found",
+        "body": "The requested file could not be loaded."
+      },
+      "noPreview": {
+        "title": "Preview not available for this file type",
+        "body": "This file cannot be previewed. You can download it to view locally."
+      },
+      "download": "Download File",
+      "noDownload": "Download link not available.",
+      "renderError": {
+        "title": "Could not render PDF",
+        "body": "The file may be corrupted or inaccessible. Try downloading it directly."
+      },
+      "downloadInstead": "Download Instead",
+      "prevPage": "Previous page",
+      "nextPage": "Next page",
+      "pageOf": "{{page}} / {{total}}",
+      "zoomOut": "Zoom out",
+      "zoomIn": "Zoom in",
+      "rotate": "Rotate",
+      "downloadPdf": "Download PDF",
+      "loadingPdf": "Loading PDF…",
+      "addToNotes": "Add to notes",
+      "askAi": "Ask AI",
+      "completedBody_one": "Great job reading this material. +{{count}} Point!",
+      "completedBody_other": "Great job reading this material. +{{count}} Points!"
+    }
+  },
+  "requests": {
+    "toast": {
+      "submitted": "File submitted successfully",
+      "submitFailed": "We couldn't submit your file. Please try again, or choose a smaller file.",
+      "withdrawn": "Request withdrawn",
+      "withdrawFailed": "We couldn't withdraw your request. Please try again.",
+      "approved": "Approved \"{{title}}\"",
+      "approvalUndone": "Approval undone",
+      "approveFailed": "We couldn't approve this request. Please try again.",
+      "rejected": "Rejected \"{{title}}\"",
+      "rejectionUndone": "Rejection undone",
+      "rejectFailed": "We couldn't reject this request. Please try again.",
+      "renamed": "Renamed to \"{{title}}\"",
+      "renameFailed": "We couldn't rename this file. Please try again.",
+      "bulkApproveFailed": "We couldn't approve those requests. Please try again.",
+      "bulkRejectFailed": "We couldn't reject those requests. Please try again.",
+      "bulkApproved_one": "Approved {{count}} request",
+      "bulkApproved_other": "Approved {{count}} requests",
+      "bulkRejected_one": "Rejected {{count}} request",
+      "bulkRejected_other": "Rejected {{count}} requests",
+      "skipped_one": "({{count}} skipped)",
+      "skipped_other": "({{count}} skipped)"
+    }
+  },
+  "feedback": {
+    "toast": {
+      "thanks": "Thanks for your feedback!",
+      "thanksBody": "We read every response.",
+      "failed": "Couldn't send your feedback."
+    },
+    "optional": "(optional)",
+    "form": {
+      "title": "Send feedback",
+      "description": "Tell us what's working, what's not, or what you'd love to see.",
+      "category": "Category",
+      "scoreLabel": "How likely are you to recommend GeeksHub?",
+      "comment": "Comment",
+      "commentPlaceholder": "Share the details...",
+      "submit": "Send feedback"
+    },
+    "categories": {
+      "idea": {
+        "label": "Idea",
+        "hint": "A suggestion or feature request."
+      },
+      "bug": {
+        "label": "Bug",
+        "hint": "Something is broken or not working."
+      },
+      "praise": {
+        "label": "Praise",
+        "hint": "Something you love about GeeksHub."
+      },
+      "other": {
+        "label": "Other",
+        "hint": "Anything else on your mind."
+      }
+    },
+    "nps": {
+      "title": "Quick question",
+      "question": "How likely are you to recommend GeeksHub to a friend or classmate?",
+      "reason": "What's the main reason?",
+      "placeholder": "Tell us more...",
+      "later": "Maybe later",
+      "submit": "Submit"
+    },
+    "score": {
+      "notLikely": "Not likely",
+      "veryLikely": "Very likely"
+    }
+  },
+  "assistant": {
+    "title": "AI Assistant",
+    "open": "Open AI Assistant",
+    "collapse": "Collapse assistant",
+    "thisFile": "this file",
+    "tabs": {
+      "chat": "Chat",
+      "notes": "Notes"
+    },
+    "welcome": "I've loaded **{{title}}**. Ask me anything about it — I can summarize key concepts, explain difficult topics, or quiz you on the material.",
+    "chat": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "error": "Something went wrong. Please try again.",
+      "explainThis": "Explain this: \"{{text}}\"",
+      "pinToNotes": "Pin to notes",
+      "searchedFiles": "searched course files",
+      "placeholder": "Ask about this file...",
+      "send": "Send message",
+      "answeringFrom": "Answering from",
+      "prompts": {
+        "summarize": "Summarize the key concepts",
+        "quiz": "Quiz me on this material",
+        "explainHardest": "Explain the hardest topic here",
+        "takeaways": "What are the main takeaways?"
+      }
+    },
+    "notes": {
+      "remove": "Remove note",
+      "fullPin": "Notes board is full. Remove some notes before pinning more.",
+      "fullAdd": "Notes board is full. Remove some notes before adding more.",
+      "emptyTitle": "Board is empty",
+      "emptyBody": "Write below and press <strong>+</strong> to pin a note",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "failed": "Failed",
+      "placeholder": "Write a note… Enter or + to pin",
+      "pin": "Pin note",
+      "notesFor": "Notes for"
+    }
+  },
+  "profile": {
+    "memberSince": "Member since {{date}}",
+    "undecidedMajor": "Undecided Major",
+    "roles": {
+      "admin": "Admin",
+      "moderator": "Moderator"
+    },
+    "toast": {
+      "resetSent": "Password reset email sent. Check your inbox.",
+      "resetFailed": "Failed to send reset email."
+    },
+    "reputation": {
+      "title": "Reputation & Activity",
+      "description": "Your contributions and progress across GeeksHub.",
+      "totalPoints": "Total Points",
+      "xp": "XP",
+      "pointsHint": "Earn XP by completing courses and contributing files!",
+      "rank": "Current Rank",
+      "rankHint": "Keep uploading to unlock Silver and Gold ranks.",
+      "recentFiles": "Recent Files Explored",
+      "noActivity": "No course activity yet"
+    },
+    "uploads": {
+      "title": "Upload History",
+      "description": "Status of any files you've contributed to the platform.",
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "pending": "Pending",
+      "none": "You haven't contributed any files yet.",
+      "viewAll_one": "View {{count}} upload",
+      "viewAll_other": "View all {{count}} uploads"
+    },
+    "security": {
+      "title": "Account Security",
+      "description": "Manage your password and authentication sessions.",
+      "reset": "Reset Password",
+      "resetBody": "Send a secure password reset link to your email",
+      "signOutBody": "Securely sign out of your current session",
+      "confirmBody": "Are you sure you want to securely sign out of GeeksHub? You will need your credentials to log back in.",
+      "confirm": "Sign out securely"
+    }
+  },
+  "errors": {
+    "validation": {
+      "title": "Check your details",
+      "message": "Some information needs a quick fix. Review the highlighted fields and try again."
+    },
+    "authentication": {
+      "title": "Your session expired",
+      "message": "For your security, please sign in again to continue."
+    },
+    "authorization": {
+      "title": "You don't have access",
+      "message": "You don't have permission to do this. If you think this is a mistake, contact an admin."
+    },
+    "notFound": {
+      "title": "Not found",
+      "message": "This item was already removed or no longer exists. Try refreshing the page."
+    },
+    "conflict": {
+      "title": "That didn't go through",
+      "message": "This conflicts with something that already exists. Review your changes and try again."
+    },
+    "rateLimit": {
+      "title": "Too many attempts",
+      "message": "You've tried that a few times. Please wait a moment, then try again."
+    },
+    "network": {
+      "title": "Connection problem",
+      "message": "We couldn't reach the server. Check your internet connection and try again."
+    },
+    "server": {
+      "title": "Something went wrong on our end",
+      "message": "This is on us, not you. Please try again in a moment — we're on it."
+    },
+    "payment": {
+      "title": "Payment didn't complete",
+      "message": "Your payment couldn't be processed. No charge was made. Check your details and try again."
+    },
+    "upload": {
+      "title": "Upload didn't finish",
+      "message": "We couldn't upload that file. Try again, or choose a smaller file."
+    },
+    "unknown": {
+      "title": "Something went wrong",
+      "message": "That didn't work as expected. Please try again in a moment."
+    }
+  },
+  "errorsUi": {
+    "goHome": "Go home",
+    "notFound": {
+      "title": "Page not found",
+      "body": "The page you're looking for doesn't exist or has been moved."
+    },
+    "updating": {
+      "title": "Updating to the latest version…",
+      "body": "A new version of GeeksHub was just released. Reloading now."
+    },
+    "route": {
+      "title": "This {{name}} didn't load",
+      "body": "Something went wrong while loading this {{name}}. It's not your fault — try again, and if it keeps happening, head back home.",
+      "names": {
+        "page": "page",
+        "course": "course",
+        "admin area": "admin area",
+        "moderator area": "moderator area",
+        "sign-in page": "sign-in page"
+      }
+    },
+    "boundary": {
+      "title": "Something went wrong",
+      "body": "The app hit an unexpected problem — this is on us, not you. Try again, and if it keeps happening, please contact support."
+    }
+  },
+  "command": {
+    "placeholder": "Type a command or search...",
+    "empty": "No results found.",
+    "navigation": "Navigation",
+    "account": "Account",
+    "adminDashboard": "Admin Dashboard",
+    "moderatorDashboard": "Moderator Dashboard"
   }
 }

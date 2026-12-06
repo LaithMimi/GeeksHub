@@ -1,5 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/shared/hooks/useLanguage";
 
 /**
  * NPS 0–10 selector rendered as a labelled radiogroup. Detractor (0–6) / passive
@@ -16,6 +18,8 @@ export function ScoreSelector({
     onChange: (score: number) => void;
     labelledBy?: string;
 }) {
+    const { t } = useTranslation();
+    const { isRtl } = useLanguage();
     const refs = React.useRef<(HTMLButtonElement | null)[]>([]);
 
     const focusScoreAt = (index: number) => {
@@ -25,7 +29,9 @@ export function ScoreSelector({
     };
 
     const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
-        switch (e.key) {
+        // In RTL the scale runs right-to-left, so horizontal arrows swap meaning.
+        const key = isRtl && e.key === "ArrowRight" ? "ArrowLeft" : isRtl && e.key === "ArrowLeft" ? "ArrowRight" : e.key;
+        switch (key) {
             case "ArrowRight":
             case "ArrowUp":
                 e.preventDefault();
@@ -87,8 +93,8 @@ export function ScoreSelector({
                 })}
             </div>
             <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground/70">
-                <span>Not likely</span>
-                <span>Very likely</span>
+                <span>{t("feedback.score.notLikely")}</span>
+                <span>{t("feedback.score.veryLikely")}</span>
             </div>
         </div>
     );
