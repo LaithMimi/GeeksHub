@@ -23,6 +23,7 @@ from database import get_session
 from models import (
     User,
     Major,
+    MaterialReport,
     Course,
     Lecturer,
     CourseLecturer,
@@ -193,7 +194,7 @@ def _purge_user_data(session: Session, user: User) -> set[str]:
     """
     Deletes every row that references the user so the account itself can go:
     uploads (materials + pending requests), points, activity, notes, settings,
-    tasks, notifications, pins, and audit entries. Comments are anonymized
+    tasks, notifications, pins, reports, and audit entries. Comments are anonymized
     instead of deleted, so replies under them keep their context. Other users'
     recents/notes/viewing sessions on the deleted uploads are removed too (the DB cascades
     them from the material), but their points and fulfilled material-requests
@@ -254,6 +255,7 @@ def _purge_user_data(session: Session, user: User) -> set[str]:
         (MaterialRequest, MaterialRequest.requested_by),
         (AuditLog, AuditLog.actor_id),
         (FeedbackSubmission, FeedbackSubmission.user_id),
+        (MaterialReport, MaterialReport.reporter_id),
     ):
         session.execute(delete(model).where(col == user.id))
 

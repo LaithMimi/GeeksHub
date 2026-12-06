@@ -48,6 +48,11 @@ export const queryKeys = {
         unstaffedCourses: () => ["directory", "course", "unstaffed"] as const, // under the "course" prefix so course mutations refresh it
         courses:         () => ["courses"] as const, // catalog course lists (shared root)
     },
+    reports:    {
+        root:  () => ["reports"] as const, // prefix for invalidating lists + count
+        list:  (status: string) => ["reports", "list", status] as const,
+        count: () => ["reports", "count"] as const,
+    },
     feedback:   {
         listRoot: () => ["feedback", "list"] as const, // prefix for invalidating all filtered lists
         list:     (f?: object) => ["feedback", "list", f ?? {}] as const,

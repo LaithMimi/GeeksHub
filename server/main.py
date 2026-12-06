@@ -25,7 +25,7 @@ from sqlmodel import Session, select
 from contextlib import asynccontextmanager
 from database import get_session
 from observability import configure_logging, init_sentry, RequestIdMiddleware
-from routers import auth, catalog, files, admin, gamification, activity, viewer, ai, tasks, settings, pinned_courses, notifications, directory, feedback, account, unsubscribe, comments
+from routers import auth, catalog, files, admin, gamification, activity, viewer, ai, tasks, settings, pinned_courses, notifications, directory, feedback, account, unsubscribe, comments, reports
 
 configure_logging()
 init_sentry()
@@ -120,6 +120,7 @@ app.include_router(feedback.router)
 app.include_router(account.router)
 app.include_router(unsubscribe.router)
 app.include_router(comments.router)
+app.include_router(reports.router)
 
 # --- Base System Routes ---
 @app.get("/api/v1/health", tags=["System"])

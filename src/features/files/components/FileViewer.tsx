@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import CourseCompletionCelebration from '@/features/gamification/components/CourseCompletionCelebration';
 import { apiFetch } from '@/lib/apiClient';
 import { Skeleton } from "@/components/ui/skeleton";
+import { ReportFileDialog } from "@/features/files/components/ReportFileDialog";
 
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
@@ -238,6 +239,7 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                 ) : (
                     <p className="mt-4 text-[13px] text-muted-foreground/50">{t("files.viewer.noDownload")}</p>
                 )}
+                <ReportFileDialog fileId={file.id} fileTitle={file.title} trigger="text" />
             </div>
         );
     }
@@ -264,6 +266,7 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                     <Download className="h-4 w-4" />
                     {t("files.viewer.downloadInstead")}
                 </a>
+                <ReportFileDialog fileId={file.id} fileTitle={file.title} trigger="text" />
             </div>
         );
     }
@@ -327,6 +330,7 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                     >
                         <Download className="h-4 w-4" />
                     </a>
+                    <ReportFileDialog fileId={file.id} fileTitle={file.title} />
                 </div>
             </div>
 

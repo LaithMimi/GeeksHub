@@ -19,7 +19,7 @@ import { useAuth } from "@/features/auth/context/AuthContext";
 import {
     Home, ClipboardList, FileSearch, BookOpen, Layers,
     Search, GraduationCap, FileText,
-    PanelLeftClose, PanelLeftOpen, Menu, Settings, ArrowLeft, MessageSquare,
+    PanelLeftClose, PanelLeftOpen, Menu, Settings, ArrowLeft, MessageSquare, Flag,
 } from "lucide-react";
 import BrandLogo from "@/shared/components/BrandLogo";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
@@ -46,6 +46,7 @@ import { useFeedbackWidget } from "@/features/feedback/context/FeedbackContext";
 const adminNavItems = [
     { labelKey: "adminNav.overview", icon: Home, href: "/admin" },
     { labelKey: "adminNav.queue", icon: ClipboardList, href: "/admin/requests" },
+    { labelKey: "adminNav.reports", icon: Flag, href: "/admin/reports" },
     { labelKey: "adminNav.audit", icon: FileSearch, href: "/admin/audit" },
 ];
 
@@ -59,6 +60,7 @@ const directoryNavItems = [
 const adminLabelMap: Record<string, string> = {
     admin: "breadcrumbs.admin",
     requests: "adminNav.queue",
+    reports: "adminNav.reports",
     audit: "adminNav.audit",
     majors: "adminNav.majors",
     lecturers: "adminNav.lecturers",

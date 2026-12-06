@@ -10,9 +10,8 @@ recipient's language) and the user setting that gates the email:
     material_requested    notify_new_materials    no   (cohort broadcast: in-app only)
     comment_on_upload     notify_comments         yes
     comment_reply         notify_comments         yes
+    report_outcome        notify_admin_updates    yes
     general               notify_admin_updates    yes
-
-B3 adds report_outcome (notify_admin_updates) to KINDS.
 
 The setting gates the email only; the in-app row is always written. A user
 who never opened Settings has no settings row and gets the model defaults.
@@ -85,6 +84,13 @@ KINDS: dict[str, Kind] = {
         "he": ("תגובה חדשה בדיון", '{name} השיב/ה בדיון על "{title}": {excerpt}'),
         "ar": ("رد جديد", 'ردّ {name} في النقاش حول "{title}": {excerpt}'),
     }),
+    # outcome is a marker ("removed" | "resolved" | "dismissed") turned into
+    # words by _localize; note is the staff note, if any.
+    "report_outcome": Kind("notify_admin_updates", True, {
+        "en": ("Your report was reviewed", 'Thanks for reporting "{title}": {outcome}{note}'),
+        "he": ("הדיווח שלך נבדק", 'תודה שדיווחת על "{title}": {outcome}{note}'),
+        "ar": ("تمت مراجعة بلاغك", 'شكرًا على الإبلاغ عن "{title}": {outcome}{note}'),
+    }),
     "general": Kind("notify_admin_updates", True, {
         "en": ("{title}", "{body}"),
         "he": ("{title}", "{body}"),
@@ -96,6 +102,12 @@ KINDS: dict[str, Kind] = {
 WORDS: dict[str, dict[str, str]] = {
     "materials": {"en": "materials", "he": "חומרים", "ar": "مواد"},
     "reason_sep": {"en": ": ", "he": ": ", "ar": ": "},
+    "outcome_removed": {"en": "the file was removed.", "he": "הקובץ הוסר.", "ar": "تمت إزالة الملف."},
+    "outcome_resolved": {"en": "the issue was fixed.", "he": "הבעיה טופלה.", "ar": "تم حل المشكلة."},
+    "outcome_dismissed": {"en": "we reviewed it and left the file as it is.",
+                          "he": "בדקנו והשארנו את הקובץ כפי שהוא.",
+                          "ar": "راجعناه وأبقينا الملف كما هو."},
+    "note_sep": {"en": " Note from the team: ", "he": " הערה מהצוות: ", "ar": " ملاحظة من الفريق: "},
 }
 
 # Email chrome, per language.
@@ -178,6 +190,10 @@ def _localize(params: dict, language: str) -> dict:
         out["type_label"] = word("materials", language)
     if "reason" in out:
         out["reason"] = f"{word('reason_sep', language)}{out['reason']}" if out["reason"] else ""
+    if "outcome" in out:
+        out["outcome"] = word(f"outcome_{out['outcome']}", language)
+    if "note" in out:
+        out["note"] = f"{word('note_sep', language)}{out['note']}" if out["note"] else ""
     return out
 
 

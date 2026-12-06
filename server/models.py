@@ -2,7 +2,7 @@ from typing import Optional
 from uuid import UUID, uuid4
 from datetime import datetime, timezone
 from sqlmodel import Relationship, SQLModel, Field, UniqueConstraint
-from sqlalchemy import Column, JSON, Index
+from sqlalchemy import Column, JSON, Index, text
 from pgvector.sqlalchemy import Vector
 from typing import List, Dict, Any
 
@@ -337,3 +337,38 @@ class FeedbackSubmission(SQLModel, table=True):
     page: Optional[str] = Field(default=None)           # route/context captured client-side
     source: str = Field(default="form")                 # form | nps_prompt
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), index=True)
+
+# Reports (B3)
+class MaterialReport(SQLModel, table=True):
+    """
+    A student's report that a file is wrong, outdated, a duplicate, a copyright
+    problem, or something else. Staff resolve it (optionally deleting the file)
+    or dismiss it; the reporter is notified either way.
+
+    reason and status are plain strings validated in the schemas, matching the
+    rest of the app. One open report per reporter per file (partial unique
+    index); once closed, the same student may report the file again.
+    The reports go with the file (CASCADE); reporter_id / resolved_by go NULL
+    when that account is deleted.
+    """
+    __tablename__ = "material_reports"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    material_id: UUID = Field(foreign_key="materials.id", index=True, ondelete="CASCADE")
+    reporter_id: UUID | None = Field(default=None, foreign_key="users.id", index=True, ondelete="SET NULL")
+    reason: str  # wrong | outdated | duplicate | copyright | other
+    details: str | None = None
+    status: str = Field(default="open", index=True)  # open | resolved | dismissed
+    resolved_by: UUID | None = Field(default=None, foreign_key="users.id", ondelete="SET NULL")
+    resolved_at: datetime | None = None
+    resolution_note: str | None = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+    __table_args__ = (
+        Index(
+            "uq_material_reports_open_per_reporter",
+            "reporter_id", "material_id",
+            unique=True,
+            postgresql_where=text("status = 'open'"),
+        ),
+    )
