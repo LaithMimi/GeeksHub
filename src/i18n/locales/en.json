@@ -173,6 +173,15 @@
       "doneBody": "Your password has been updated. You can now sign in with your new password.",
       "expiredTitle": "Link Expired",
       "expiredBody": "This link has expired or is invalid. Request a new one from the sign-in page."
+    },
+    "resend": {
+      "notVerified": "Your email isn't verified yet. Check your inbox for the verification link, or send a new one.",
+      "button": "Resend verification email",
+      "cooldown": "Resend available in {{seconds}}s",
+      "sent": "Verification email sent",
+      "sentDesc": "If {{email}} has an unverified account, a new link is on its way. Check your spam folder too.",
+      "tooMany": "Too many requests. Please wait a while before trying again.",
+      "failed": "We couldn't send the email right now. Please try again shortly."
     }
   },
   "dashboard": {

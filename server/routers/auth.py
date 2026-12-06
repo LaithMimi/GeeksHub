@@ -2,7 +2,9 @@ import os
 import jwt
 import requests
 import time
-from fastapi import APIRouter, HTTPException, Depends, Response, Request
+import threading
+from collections import deque
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends, Response, Request
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 from sqlmodel import Session, select
@@ -11,7 +13,7 @@ from auth0.management import Auth0
 from datetime import datetime, timezone
 from database import get_session
 from models import User
-from schemas import UserSignUp, UserSignIn, ForgotPassword
+from schemas import UserSignUp, UserSignIn, ForgotPassword, ResendVerification
 from utils.auth_utils import get_verified_user, revoke_token
 import logging
 logger = logging.getLogger("geekshub.auth")
@@ -277,6 +279,84 @@ def forgot_password(request: Request, payload: ForgotPassword):
     # If you return a 404 "User not found", hackers can use this to guess 
     # which emails are registered in your database (Email Enumeration).
     return {"message": "If an account with that email exists, a password reset link has been sent."}
+
+
+RESEND_VERIFICATION_MESSAGE = (
+    "If an unverified account with that email exists, a new verification email has been sent."
+)
+
+
+# Per-email throttle, on top of the per-IP slowapi limit, so one address can't be
+# spammed from many IPs. In-memory (per process) — enough for the single Render
+# instance; swap for Redis if the API is ever scaled out.
+RESEND_PER_EMAIL_LIMIT = 3
+RESEND_PER_EMAIL_WINDOW_SECONDS = 3600
+_resend_by_email: dict[str, deque] = {}
+_resend_lock = threading.Lock()
+
+
+def _per_email_allowed(email: str) -> bool:
+    now = time.monotonic()
+    with _resend_lock:
+        hits = _resend_by_email.setdefault(email, deque())
+        while hits and now - hits[0] > RESEND_PER_EMAIL_WINDOW_SECONDS:
+            hits.popleft()
+        if len(hits) >= RESEND_PER_EMAIL_LIMIT:
+            return False
+        hits.append(now)
+        return True
+
+
+def _send_verification_email(email: str) -> None:
+    """Background job: look the address up in Auth0 and trigger the email.
+
+    Only for the database-connection identity ("auth0|…"), only if it is not yet
+    verified and not blocked. Every failure is logged and swallowed; the email
+    itself is never logged (PII).
+    """
+    admin = get_auth0_admin()
+    if admin is None:
+        logger.error("resend-verification: Auth0 management client unavailable")
+        return
+    try:
+        users = admin.users.list_users_by_email(
+            email=email, fields="user_id,email_verified,blocked", include_fields=True
+        ) or []
+    except Exception as e:  # timeouts, 429, 5xx …
+        logger.warning(f"resend-verification: Auth0 lookup failed: {type(e).__name__}: {e}")
+        return
+
+    # One address can map to several Auth0 users (e.g. a Google login and a
+    # database user); only the database user has a password-flow verification.
+    for user in users:
+        user_id = getattr(user, "user_id", None)
+        if not user_id or not user_id.startswith("auth0|"):
+            continue
+        if getattr(user, "email_verified", False) or getattr(user, "blocked", False):
+            continue
+        try:
+            admin.jobs.verification_email.create(user_id=user_id)
+            logger.info("resend-verification: verification job created")
+        except Exception as e:
+            logger.warning(f"resend-verification: Auth0 job failed: {type(e).__name__}: {e}")
+
+
+@router.post("/api/v1/resend-verification")
+@limiter.limit("3/hour")  # Per-IP; each call can send an email
+def resend_verification(request: Request, payload: ResendVerification, background_tasks: BackgroundTasks):
+    """Re-send the Auth0 verification email.
+
+    Always the same generic 200, whether the account exists (in Auth0 or our DB),
+    is already verified, is blocked, is throttled per email, or Auth0 fails, so
+    it can't be used to enumerate emails. The Auth0 calls run after the response
+    is sent, so response time doesn't depend on the outcome either.
+    """
+    if _per_email_allowed(payload.email):
+        background_tasks.add_task(_send_verification_email, payload.email)
+    else:
+        logger.info("resend-verification: per-email limit reached")
+    return {"message": RESEND_VERIFICATION_MESSAGE}
+
 
 @router.get("/api/v1/me", response_model=User)
 def get_my_profile(current_user: User = Depends(get_verified_user)):
