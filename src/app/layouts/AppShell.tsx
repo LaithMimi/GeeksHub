@@ -62,6 +62,7 @@ import { useCourse } from "@/features/courses/hooks/useCatalog";
 import { useFile } from "@/features/files/hooks/useFiles";
 import { NotificationsMenu } from "@/shared/components/NotificationsMenu";
 import { useFeedbackWidget } from "@/features/feedback/context/FeedbackContext";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 // -- Static config -------------------------------------------------------------
 
@@ -76,6 +77,7 @@ const navItems = [
 
 const Breadcrumbs = () => {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const location = useLocation();
     const pathnames = location.pathname.split("/").filter((x) => x);
 
@@ -89,7 +91,7 @@ const Breadcrumbs = () => {
     const { data: file } = useFile(potentialFileId);
 
     const formatLabel = (value: string, index: number) => {
-        if (index === 1 && potentialCourseId === value && course) return course.code || course.name;
+        if (index === 1 && potentialCourseId === value && course) return course.code || localName(course);
         if (index === 3 && potentialFileId === value && file) return file.title.replace(/\.[^/.]+$/, "");
         if (value.startsWith("cs") || value.startsWith("math") || value.startsWith("phys")) return value.toUpperCase();
         if (value.length > 20 && value.includes("-")) return t("breadcrumbs.details");

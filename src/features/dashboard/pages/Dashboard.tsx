@@ -32,6 +32,7 @@ import { useCourses, useMajors } from "@/features/courses/hooks/useCatalog";
 import { useActivitySummary } from "@/features/gamification/hooks/useLearningPath";
 import { useDashboardData, DAY_LABELS } from "@/features/dashboard/hooks/useDashboardData";
 import { formatDistanceToNow, format, isToday, isTomorrow, isPast, type Locale } from "date-fns";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 
 // ────────────────────────────────────────────
@@ -78,6 +79,7 @@ function formatDeadline(dateStr: string, t: TFunction, locale: Locale): { label:
 // ────────────────────────────────────────────
 export default function Dashboard() {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const dateLocale = useDateLocale();
     const { user } = useAuth();
     const { data: recentFiles, isLoading: isLoadingRecent, isError: isErrorRecent } = useRecentFiles();
@@ -196,7 +198,7 @@ export default function Dashboard() {
                                 {lastFile.title}
                             </h2>
                             <p className="text-[12px] text-muted-foreground/70 mt-1 flex items-center gap-2">
-                                <span className="truncate max-w-[150px]">{lastFileCourse?.name ?? lastFile.courseId}</span>
+                                <span className="truncate max-w-[150px]">{localName(lastFileCourse) ?? lastFile.courseId}</span>
                                 <span>•</span>
                                 <Clock className="h-3 w-3" />
                                 <span>{formatDistanceToNow(new Date(lastFile.viewedAt), { addSuffix: true, locale: dateLocale })}</span>

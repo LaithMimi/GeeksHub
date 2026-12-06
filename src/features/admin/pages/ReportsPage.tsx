@@ -23,6 +23,7 @@ import {
     REPORT_NOTE_MAX_LENGTH, type FileReport, type ReportFilter,
 } from "@/features/admin/api/reportsService";
 import { useCloseReport, useOpenReportCount, useReports } from "@/features/admin/hooks/useReports";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 const FILTERS: ReportFilter[] = ["open", "resolved", "dismissed", "all"];
 
@@ -127,6 +128,7 @@ export default function ReportsPage() {
 
 function ReportCard({ report }: { report: FileReport }) {
     const { t } = useTranslation();
+    const { pick } = useLocalizedName();
     const dateLocale = useDateLocale();
     const queryClient = useQueryClient();
     const close = useCloseReport();
@@ -198,7 +200,7 @@ function ReportCard({ report }: { report: FileReport }) {
                 <span className="sr-only">{t("reports.opensNewTab")}</span>
             </Link>
             <p className="text-[12px] text-muted-foreground">
-                <span dir="auto">{report.courseName}</span>
+                <span dir="auto">{pick(report.courseName, report.courseNameHe, report.courseNameAr)}</span>
                 {report.uploader && <> · {t("reports.uploadedBy", { name: report.uploader.name })}</>}
             </p>
 

@@ -49,6 +49,7 @@ import {
 import { RejectDialog } from "./RejectDialog";
 import type { FileRequest, RejectReason } from "@/types/domain";
 import { rejectReasonLabel } from "@/lib/constants";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 interface RequestDetailSheetProps {
     request: FileRequest | null;
@@ -74,6 +75,7 @@ export function RequestDetailSheet({
     isRenaming = false,
 }: RequestDetailSheetProps) {
     const { t, i18n } = useTranslation();
+    const { pick } = useLocalizedName();
     const dateLocale = useDateLocale();
     const { data: previewData, isLoading: isLoadingPreview } = useRequestPreviewUrl(open && request ? request.id : undefined);
 
@@ -231,13 +233,13 @@ export function RequestDetailSheet({
                                     <BookOpen className="h-4 w-4" />
                                     <span>{t("courses.filters.course")}</span>
                                 </div>
-                                <div className="font-medium" dir="auto">{request.courseName ?? request.courseId}</div>
+                                <div className="font-medium" dir="auto">{request.courseName ? pick(request.courseName, request.courseNameHe, request.courseNameAr) : request.courseId}</div>
 
                                 <div className="flex items-center gap-2 text-muted-foreground">
                                     <User className="h-4 w-4" />
                                     <span>{t("courses.filters.lecturer")}</span>
                                 </div>
-                                <div className="font-medium" dir="auto">{request.lecturerName || t("course.list.unknownLecturer")}</div>
+                                <div className="font-medium" dir="auto">{request.lecturerName ? pick(request.lecturerName, request.lecturerNameHe, request.lecturerNameAr) : t("course.list.unknownLecturer")}</div>
 
                                 <div className="flex items-center gap-2 text-muted-foreground">
                                     <User className="h-4 w-4" />

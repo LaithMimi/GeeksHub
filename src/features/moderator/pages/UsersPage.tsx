@@ -25,6 +25,7 @@ import {
 } from "@/features/directory/hooks/useDirectory";
 import type { DirectoryUser } from "@/features/directory/api/directoryService";
 import type { Role } from "@/types/domain";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 const ROLES: Role[] = ["STUDENT", "MODERATOR", "ADMIN"];
 
@@ -51,6 +52,7 @@ const isStaff = (r: Role) => r === "ADMIN" || r === "MODERATOR";
 
 export default function UsersPage() {
     const { t, i18n } = useTranslation();
+    const { name: localName, pick } = useLocalizedName();
     const [search, setSearch] = useState("");
     const [roleFilter, setRoleFilter] = useState<string>(ALL);
     const [majorFilter, setMajorFilter] = useState<string>(ALL);
@@ -89,7 +91,9 @@ export default function UsersPage() {
         {
             accessorKey: "majorName",
             header: t("courses.filters.major"),
-            cell: ({ row }) => row.original.majorName ?? <span className="text-muted-foreground/50">—</span>,
+            cell: ({ row }) => row.original.majorName
+                ? <span dir="auto">{pick(row.original.majorName, row.original.majorNameHe, row.original.majorNameAr)}</span>
+                : <span className="text-muted-foreground/50">—</span>,
         },
         {
             accessorKey: "isSubscribed",
@@ -133,7 +137,7 @@ export default function UsersPage() {
                 </div>
             ),
         },
-    ], [t, i18n.language]);
+    ], [t, i18n.language, pick]);
 
     return (
         <div className="animate-fade-in pb-20">
@@ -173,12 +177,12 @@ export default function UsersPage() {
                 <Select value={majorFilter} onValueChange={setMajorFilter}>
                     <SelectTrigger className="w-full sm:w-[200px]">
                         <SelectValue placeholder={t("courses.filters.major")}>
-                            {majorFilter === ALL ? t("directory.users.allMajors") : (majors.find((m) => m.id === majorFilter)?.name ?? t("directory.users.allMajors"))}
+                            {majorFilter === ALL ? t("directory.users.allMajors") : (localName(majors.find((m) => m.id === majorFilter)) ?? t("directory.users.allMajors"))}
                         </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value={ALL}>{t("directory.users.allMajors")}</SelectItem>
-                        {majors.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+                        {majors.map((m) => <SelectItem key={m.id} value={m.id}>{localName(m)}</SelectItem>)}
                     </SelectContent>
                 </Select>
                 <Select value={subscriptionFilter} onValueChange={setSubscriptionFilter}>
@@ -254,6 +258,7 @@ function EditUserDialog({
     saving: boolean;
 }) {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const [name, setName] = useState("");
     const [role, setRole] = useState<Role>("STUDENT");
     const [majorId, setMajorId] = useState<string>(ALL);
@@ -309,12 +314,12 @@ function EditUserDialog({
                         <Select value={majorId} onValueChange={setMajorId}>
                             <SelectTrigger>
                                 <SelectValue placeholder={t("common.none")}>
-                                    {majorId === ALL ? t("common.none") : (majors.find((m) => m.id === majorId)?.name ?? t("common.none"))}
+                                    {majorId === ALL ? t("common.none") : (localName(majors.find((m) => m.id === majorId)) ?? t("common.none"))}
                                 </SelectValue>
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value={ALL}>{t("common.none")}</SelectItem>
-                                {majors.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+                                {majors.map((m) => <SelectItem key={m.id} value={m.id}>{localName(m)}</SelectItem>)}
                             </SelectContent>
                         </Select>
                     </div>

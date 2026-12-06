@@ -12,7 +12,7 @@ from models import FileRequest, Course, Material, MaterialChunk, PointsTransacti
 from schemas import AdminRejectPayload, AdminRequestUpdatePayload, BulkActionPayload, BulkRejectPayload
 from utils.auth_utils import get_admin_user
 from utils.shared import storage_client, BUCKET_NAME
-from utils.notify import notify
+from utils.notify import names_of, notify
 from utils.ai_utils import process_and_embed_pdf
 from utils.pptx_utils import convert_pptx_to_pdf
 
@@ -172,8 +172,12 @@ def list_admin_requests(
             "uploader_name": uploader.name,
             "course_id": req.course_id,
             "course_name": course.name,
+            "course_name_he": course.name_he,
+            "course_name_ar": course.name_ar,
             "lecturer_id": req.lecturer_id,
             "lecturer_name": lecturer.name,
+            "lecturer_name_he": lecturer.name_he,
+            "lecturer_name_ar": lecturer.name_ar,
             "type": material_type.display_name,
             "type_id": req.type_id,
             "title": req.title,
@@ -275,7 +279,7 @@ def approve_file(
                 if requester:
                     notify(
                         session, background_tasks, requester, "request_fulfilled",
-                        params={"course": course.name},
+                        params={"course": names_of(course)},
                         link=f"/courses/{course.id}/files/{request.id}",
                     )
 

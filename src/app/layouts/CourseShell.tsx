@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useCourse } from "@/features/courses/hooks/useCatalog";
 import { useTranslation } from "react-i18next";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 const navItems = [
     { path: "materials", labelKey: "course.nav.materials", icon: BookOpen },
@@ -13,6 +14,7 @@ const navItems = [
 
 export default function CourseShell() {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const { courseId } = useParams();
     const location = useLocation();
 
@@ -60,7 +62,7 @@ export default function CourseShell() {
                         </Badge>
                         {course.term && <span className="text-muted-foreground text-sm">{course.term}</span>}
                     </div>
-                    <h1 className="text-2xl font-bold text-foreground">{course.name}</h1>
+                    <h1 className="text-2xl font-bold text-foreground" dir="auto">{localName(course)}</h1>
                 </div>
 
                 {/* Decorative glow */}

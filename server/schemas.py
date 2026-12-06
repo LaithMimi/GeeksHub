@@ -2,7 +2,7 @@ import re
 from typing import Annotated, List, Literal, Optional, Self
 from uuid import UUID
 from datetime import date, datetime
-from pydantic import BaseModel, Field, StringConstraints, field_validator, model_validator
+from pydantic import BaseModel, BeforeValidator, Field, StringConstraints, field_validator, model_validator
 
 # --- Auth Payloads ---
 class UserSignUp(BaseModel):
@@ -88,7 +88,11 @@ class FileRequestEnriched(BaseModel):
     material_year: int
     course_id: UUID
     course_name: str
+    course_name_he: str | None = None
+    course_name_ar: str | None = None
     lecturer_name: str
+    lecturer_name_he: str | None = None
+    lecturer_name_ar: str | None = None
     material_id: UUID | None = None
     points_awarded: int
     created_at: datetime
@@ -211,15 +215,46 @@ class ModeratorUserUpdate(BaseModel):
     role: Optional[Literal["STUDENT", "MODERATOR", "ADMIN"]] = None
     isSubscribed: Optional[bool] = None
 
+def _blank_name_to_none(v):
+    if isinstance(v, str):
+        v = v.strip()
+        return v or None
+    return v
+
+
+# Optional Hebrew / Arabic catalog name (C3). Blank means "no translation".
+# On updates, a field left out of the body keeps its value; null or "" clears it.
+TranslatedName = Annotated[
+    Optional[Annotated[str, StringConstraints(max_length=200)]],
+    BeforeValidator(_blank_name_to_none),
+    Field(default=None),
+]
+TRANSLATED_NAME_FIELDS = ("nameHe", "nameAr")
+
+
+def apply_translated_names(payload: BaseModel, entity) -> None:
+    """Copy nameHe / nameAr onto a Major, Course or Lecturer, only if sent."""
+    if "nameHe" in payload.model_fields_set:
+        entity.name_he = payload.nameHe
+    if "nameAr" in payload.model_fields_set:
+        entity.name_ar = payload.nameAr
+
+
 class LecturerCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
+    nameHe: TranslatedName
+    nameAr: TranslatedName
 
 class LecturerUpdate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
+    nameHe: TranslatedName
+    nameAr: TranslatedName
 
 class CourseCreate(BaseModel):
     code: str = Field(min_length=1, max_length=40)
     name: str = Field(min_length=1, max_length=200)
+    nameHe: TranslatedName
+    nameAr: TranslatedName
     majorId: UUID
     yearId: int = Field(ge=1, le=4)
     semester: int = Field(ge=1, le=3)
@@ -247,6 +282,8 @@ class CourseCreate(BaseModel):
 class CourseUpdate(BaseModel):
     code: Optional[str] = Field(default=None, min_length=1, max_length=40)
     name: Optional[str] = Field(default=None, min_length=1, max_length=200)
+    nameHe: TranslatedName
+    nameAr: TranslatedName
     majorId: Optional[UUID] = None
     yearId: Optional[int] = Field(default=None, ge=1, le=4)
     semester: Optional[int] = Field(default=None, ge=1, le=3)
@@ -277,9 +314,13 @@ class CourseUpdate(BaseModel):
 
 class MajorCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
+    nameHe: TranslatedName
+    nameAr: TranslatedName
 
 class MajorUpdate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
+    nameHe: TranslatedName
+    nameAr: TranslatedName
 
 
 # --- Material Request Payloads ---
@@ -478,6 +519,8 @@ class ReportResponse(BaseModel):
     materialTitle: str
     courseId: UUID
     courseName: str
+    courseNameHe: Optional[str] = None
+    courseNameAr: Optional[str] = None
     uploader: Optional[ReportPerson]
     reporter: Optional[ReportPerson]  # None once the reporter's account is deleted
     reason: ReportReason

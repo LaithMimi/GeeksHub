@@ -17,6 +17,7 @@ import { usePinnedCourses } from "@/features/courses/hooks/usePinnedCourses";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { rejectReasonLabel } from "@/lib/constants";
 import { ACADEMIC_YEARS, SEMESTER_LABELS } from "@/lib/catalog";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 /** Rank-circle styling — gold/silver/bronze for the top three, muted otherwise.
  *  Light-mode uses darker medal tones so the numeral stays legible on pale glass;
@@ -30,6 +31,7 @@ const rankStyle = (index: number): string => {
 
 export default function Courses() {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const { user } = useAuth();
     const [searchParams] = useSearchParams();
     const initialCourseId = searchParams.get("course");
@@ -91,7 +93,7 @@ export default function Courses() {
     const semesterData = Object.keys(SEMESTER_LABELS).map((val) => ({ id: val, label: semesterLabel(val) }));
 
     const filteredCourses = selections.semester ? coursesInYear?.filter(c => c.semester === parseInt(selections.semester)) : coursesInYear;
-    const courseData = filteredCourses?.map(c => ({ id: c.id, label: `${c.code} - ${c.name}` }));
+    const courseData = filteredCourses?.map(c => ({ id: c.id, label: `${c.code} - ${localName(c)}` }));
 
     // -- Handler --
     const handleSelect = (key: string, value: string) => {
@@ -113,11 +115,11 @@ export default function Courses() {
     };
 
     const selectFields = [
-        { key: "major", label: t("courses.filters.major"), data: majors?.map(m => ({ id: m.id, label: m.name })), loading: bgMajors, step: 0, placeholder: t("courses.filters.selectMajor") },
+        { key: "major", label: t("courses.filters.major"), data: majors?.map(m => ({ id: m.id, label: localName(m) })), loading: bgMajors, step: 0, placeholder: t("courses.filters.selectMajor") },
         { key: "year", label: t("courses.filters.year"), data: yearData, loading: bgMajorCourses && !!selections.major, step: 1, placeholder: t("courses.filters.selectYear") },
         { key: "semester", label: t("courses.filters.semester"), data: semesterData, loading: bgMajorCourses && !!selections.major, step: 2, placeholder: t("courses.filters.selectSemester") },
         { key: "course", label: t("courses.filters.course"), data: courseData, loading: bgMajorCourses && !!selections.major, step: 3, placeholder: t("courses.filters.selectCourse") },
-        { key: "lecturer", label: t("courses.filters.lecturer"), data: lecturers?.map(l => ({ id: l.id, label: l.name })), loading: bgLecturers, step: 4, placeholder: t("courses.filters.selectLecturer") },
+        { key: "lecturer", label: t("courses.filters.lecturer"), data: lecturers?.map(l => ({ id: l.id, label: localName(l) })), loading: bgLecturers, step: 4, placeholder: t("courses.filters.selectLecturer") },
         { key: "type", label: t("courses.filters.type"), data: types?.map(ty => ({ id: ty.id, label: materialTypeLabel(ty.displayName) })), loading: bgTypes, step: -1, placeholder: t("courses.filters.selectType") },
     ];
 
@@ -185,7 +187,7 @@ export default function Courses() {
                                             {course.code}
                                         </p>
                                         <p dir="auto" className="text-[12px] text-muted-foreground mt-0.5 truncate text-start">
-                                            {course.name}
+                                            {localName(course)}
                                         </p>
                                         <p className="text-[11px] text-muted-foreground/50 mt-1">
                                             {course.term}
@@ -312,7 +314,7 @@ export default function Courses() {
                                             <div className="flex items-center gap-2 text-[12px] text-muted-foreground/70 mt-0.5">
                                                 <span>{materialTypeLabel(types?.find(ty => ty.id === file.typeId)?.displayName)}</span>
                                                 <span>•</span>
-                                                <span dir="auto">{lecturers?.find(l => l.id === file.lecturerId)?.name || t("course.list.unknownLecturer")}</span>
+                                                <span dir="auto">{localName(lecturers?.find(l => l.id === file.lecturerId)) || t("course.list.unknownLecturer")}</span>
                                                 <span>•</span>
                                                 <span>{file.materialYear}</span>
                                                 {file.status === "rejected" && file.rejectionReason && (

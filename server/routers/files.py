@@ -15,7 +15,7 @@ from schemas import FileRequestEnriched, MaterialRequestCreate, MaterialUpdatePa
 from utils.auth_utils import get_verified_user, get_admin_user
 from utils.upload_utils import validate_uploaded_file
 from utils.shared import storage_client, BUCKET_NAME
-from utils.notify import notify, settings_map
+from utils.notify import names_of, notify, settings_map
 import logging
 logger = logging.getLogger("geekshub.files")
 
@@ -269,7 +269,11 @@ def get_my_requests(
                 id=request.id, title=request.title, status=request.status,
                 academic_year=request.academic_year, material_year=request.material_year,
                 course_id=request.course_id, course_name=course.name if course else "Unknown Course",
+                course_name_he=course.name_he if course else None,
+                course_name_ar=course.name_ar if course else None,
                 lecturer_name=lecturer.name if lecturer else "Unknown Lecturer",
+                lecturer_name_he=lecturer.name_he if lecturer else None,
+                lecturer_name_ar=lecturer.name_ar if lecturer else None,
                 material_id=mat_id, points_awarded=pts, created_at=request.created_at,
                 admin_note=request.admin_note
             )
@@ -406,7 +410,7 @@ def request_course_files(
     for u in recipients:
         notify(
             session, background_tasks, u, "material_requested",
-            params={"type_label": type_label, "course": course.name},
+            params={"type_label": type_label, "course": names_of(course)},
             link=f"/courses/{course.id}/materials",
             settings=settings[u.id],
         )

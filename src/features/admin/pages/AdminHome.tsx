@@ -6,9 +6,11 @@ import { useRequestStats } from "@/features/files/hooks/useRequests";
 import { useUnstaffedCourses } from "@/features/directory/hooks/useDirectory";
 import { useOpenReportCount } from "@/features/admin/hooks/useReports";
 import { Trans, useTranslation } from "react-i18next";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 export default function AdminHome() {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const { data: stats, isLoading, error } = useRequestStats();
     const { data: unstaffed = [] } = useUnstaffedCourses();
     const { data: openReports = 0 } = useOpenReportCount();
@@ -69,7 +71,7 @@ export default function AdminHome() {
                             <ul className="text-[12px] text-muted-foreground space-y-0.5">
                                 {unstaffed.slice(0, 5).map((c) => (
                                     <li key={c.id}>
-                                        <span className="text-foreground" dir="auto">{c.name}</span> · <span dir="ltr">{c.code}</span>
+                                        <span className="text-foreground" dir="auto">{localName(c)}</span> · <span dir="ltr">{c.code}</span>
                                     </li>
                                 ))}
                                 {unstaffed.length > 5 && <li>{t("adminHome.unstaffed.more", { count: unstaffed.length - 5 })}</li>}

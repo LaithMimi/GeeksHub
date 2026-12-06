@@ -159,6 +159,8 @@ def list_reports(
             materialTitle=m.title,
             courseId=c.id,
             courseName=c.name,
+            courseNameHe=c.name_he,
+            courseNameAr=c.name_ar,
             uploader=_person(uploader),
             reporter=_person(reporter),
             reason=r.reason,

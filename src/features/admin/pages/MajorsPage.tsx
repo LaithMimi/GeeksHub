@@ -10,6 +10,9 @@ import {
     DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import { Avatar } from "@/features/directory/components/Avatar";
+import { TranslatedNameFields, TranslationsLine } from "@/features/directory/components/TranslatedNameFields";
+import { EMPTY_TRANSLATIONS, translationsOf, translationsPayload } from "@/features/directory/components/translations";
+import { Label } from "@/components/ui/label";
 import {
     useDirectoryMajors, useCreateMajor, useUpdateMajor, useDeleteMajor,
 } from "@/features/directory/hooks/useDirectory";
@@ -35,7 +38,7 @@ export default function MajorsPage() {
     }, [isError, error, t]);
 
     const filtered = useMemo(
-        () => majors.filter((m) => m.name.toLowerCase().includes(search.trim().toLowerCase())),
+        () => majors.filter((m) => [m.name, m.nameHe, m.nameAr].some((n) => n?.toLowerCase().includes(search.trim().toLowerCase()))),
         [majors, search],
     );
 
@@ -107,6 +110,7 @@ export default function MajorsPage() {
                                 <Avatar name={major.name} />
                                 <div className="flex-1 min-w-0">
                                     <p className="truncate text-[14px] text-foreground/90">{major.name}</p>
+                                    <TranslationsLine nameHe={major.nameHe} nameAr={major.nameAr} />
                                     <p className="text-[11px] text-muted-foreground/60">
                                         {t("directory.courseCount", { count: major.courseCount })}
                                     </p>
@@ -153,16 +157,17 @@ function CreateMajorDialog({
 }) {
     const { t } = useTranslation();
     const [newName, setNewName] = useState("");
+    const [translations, setTranslations] = useState(EMPTY_TRANSLATIONS);
     const createMajor = useCreateMajor();
 
     useEffect(() => {
-        if (open) setNewName("");
+        if (open) { setNewName(""); setTranslations(EMPTY_TRANSLATIONS); }
     }, [open]);
 
     const handleCreate = () => {
         const name = newName.trim();
         if (!name) { toast.error(t("directory.nameRequired")); return; }
-        createMajor.mutate(name, { onSuccess: () => onOpenChange(false) });
+        createMajor.mutate({ name, ...translationsPayload(translations) }, { onSuccess: () => onOpenChange(false) });
     };
 
     return (
@@ -172,13 +177,18 @@ function CreateMajorDialog({
                     <DialogTitle>{t("directory.majors.newTitle")}</DialogTitle>
                     <DialogDescription>{t("directory.majors.newBody")}</DialogDescription>
                 </DialogHeader>
-                <Input
-                    autoFocus
-                    placeholder={t("directory.majors.namePlaceholder")}
-                    value={newName}
-                    onChange={(e) => setNewName(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && handleCreate()}
-                />
+                <div className="space-y-1.5">
+                    <Label htmlFor="english-name">{t("directory.translations.en")}</Label>
+                    <Input
+                        id="english-name"
+                        autoFocus
+                        placeholder={t("directory.majors.namePlaceholder")}
+                        value={newName}
+                        onChange={(e) => setNewName(e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && handleCreate()}
+                    />
+                </div>
+                <TranslatedNameFields value={translations} onChange={setTranslations} onEnter={handleCreate} />
                 <DialogFooter>
                     <Button variant="outline" onClick={() => onOpenChange(false)}>{t("common.cancel")}</Button>
                     <Button onClick={handleCreate} disabled={createMajor.isPending}>{t("directory.create")}</Button>
@@ -197,17 +207,18 @@ function RenameMajorDialog({
 }) {
     const { t } = useTranslation();
     const [renameValue, setRenameValue] = useState("");
+    const [translations, setTranslations] = useState(EMPTY_TRANSLATIONS);
     const updateMajor = useUpdateMajor();
 
     useEffect(() => {
-        if (major) setRenameValue(major.name);
+        if (major) { setRenameValue(major.name); setTranslations(translationsOf(major)); }
     }, [major]);
 
     const handleRename = () => {
         if (!major) return;
         const name = renameValue.trim();
         if (!name) { toast.error(t("directory.nameRequired")); return; }
-        updateMajor.mutate({ id: major.id, name }, { onSuccess: onClose });
+        updateMajor.mutate({ id: major.id, name, ...translationsPayload(translations) }, { onSuccess: onClose });
     };
 
     return (
@@ -217,12 +228,17 @@ function RenameMajorDialog({
                     <DialogTitle>{t("directory.majors.renameTitle")}</DialogTitle>
                     <DialogDescription className="sr-only">{t("directory.majors.renameTitle")}</DialogDescription>
                 </DialogHeader>
-                <Input
-                    autoFocus
-                    value={renameValue}
-                    onChange={(e) => setRenameValue(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && handleRename()}
-                />
+                <div className="space-y-1.5">
+                    <Label htmlFor="english-name">{t("directory.translations.en")}</Label>
+                    <Input
+                        id="english-name"
+                        autoFocus
+                        value={renameValue}
+                        onChange={(e) => setRenameValue(e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && handleRename()}
+                    />
+                </div>
+                <TranslatedNameFields value={translations} onChange={setTranslations} onEnter={handleRename} />
                 <DialogFooter>
                     <Button variant="outline" onClick={onClose}>{t("common.cancel")}</Button>
                     <Button onClick={handleRename} disabled={updateMajor.isPending}>{t("directory.save")}</Button>

@@ -26,6 +26,7 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import React, { useState, useCallback } from "react";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 /**
  * Reusable flat Section component
@@ -62,6 +63,7 @@ const ProfileSection = ({
 
 export default function UserProfile() {
     const { t, i18n } = useTranslation();
+    const { name: localName, pick } = useLocalizedName();
     const dateLocale = useDateLocale();
     const { user, signOut } = useAuth();
     const { data: majors } = useMajors();
@@ -92,7 +94,7 @@ export default function UserProfile() {
 
     if (!user) return null;
 
-    const userMajor = majors?.find(m => m.id === user.majorId)?.name || t("profile.undecidedMajor");
+    const userMajor = localName(majors?.find(m => m.id === user.majorId)) || t("profile.undecidedMajor");
     const badge = reputation?.badge || activity?.badgeTier || "newcomer";
     const badgeLabel = t(`gamification.tiers.${String(badge).toLowerCase()}`, { defaultValue: badge });
     const points = new Intl.NumberFormat(i18n.language).format(reputation?.totalPoints ?? user.totalPoints ?? 0);
@@ -201,7 +203,7 @@ export default function UserProfile() {
                                         {activity?.courseActivity && activity.courseActivity.length > 0 ? (
                                             activity.courseActivity.slice(0, 3).map(c => (
                                                 <div key={c.courseId} className="flex items-center gap-4 text-sm group">
-                                                    <span className="text-foreground font-medium truncate max-w-[140px] transition-colors" dir="auto">{c.courseName}</span>
+                                                    <span className="text-foreground font-medium truncate max-w-[140px] transition-colors" dir="auto">{pick(c.courseName, c.courseNameHe, c.courseNameAr)}</span>
                                                     <div className="h-px bg-border flex-1 border-dashed group-hover:border-solid group-hover:bg-blue-500/30 transition-all"></div>
                                                     <span className="text-muted-foreground font-mono text-xs" dir="ltr">
                                                         {c.totalFiles > 0 ? `${c.filesCompleted}/${c.totalFiles}` : `${c.filesCompleted}`}
@@ -248,7 +250,7 @@ export default function UserProfile() {
                                         <div key={req.id} className="px-4 py-3 flex items-center justify-between border-b border-border/50 last:border-0 hover:bg-black/[0.02] dark:hover:bg-foreground/5 transition-colors">
                                             <div className="flex flex-col gap-0.5 truncate pe-4">
                                                 <span className="text-sm font-medium text-foreground truncate" dir="auto">{req.title}</span>
-                                                <span className="text-xs text-muted-foreground truncate" dir="auto">{req.courseName || req.courseId}</span>
+                                                <span className="text-xs text-muted-foreground truncate" dir="auto">{req.courseName ? pick(req.courseName, req.courseNameHe, req.courseNameAr) : req.courseId}</span>
                                             </div>
                                             <div className="shrink-0 flex items-center gap-1.5">
                                                 {req.status === 'approved' && <CheckCircle2 size={16} className="text-emerald-500" />}

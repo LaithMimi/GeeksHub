@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { FieldError, FormErrorSummary } from "@/shared/components/errors";
 import type { AuthError } from "@/features/auth/api/authService";
 import { cn } from "@/lib/utils";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 type FieldErrors = Partial<Record<"name" | "email" | "major" | "password" | "confirmPassword", string>>;
 
@@ -35,6 +36,7 @@ export default function SignUpForm() {
     };
 
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const { signUp } = useAuth();
     const navigate = useNavigate();
 
@@ -136,13 +138,13 @@ export default function SignUpForm() {
                     <Select value={majorId} onValueChange={(v) => { setMajorId(v); setFieldErrors((p) => ({ ...p, major: undefined })); }} disabled={isMajorsLoading || isMajorsError || isLoading}>
                         <SelectTrigger className="h-11" aria-invalid={!!fieldErrors.major || undefined} aria-describedby={fieldErrors.major ? "signup-major-error" : undefined}>
                             <SelectValue placeholder={isMajorsLoading ? t("auth.fields.majorsLoading") : isMajorsError ? t("auth.fields.majorsError") : t("auth.fields.majorPlaceholder")}>
-                                {majors?.find((m) => m.id === majorId)?.name}
+                                {localName(majors?.find((m) => m.id === majorId))}
                             </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
                             {majors?.map((major) => (
                                 <SelectItem key={major.id} value={major.id}>
-                                    {major.name}
+                                    {localName(major)}
                                 </SelectItem>
                             ))}
                         </SelectContent>

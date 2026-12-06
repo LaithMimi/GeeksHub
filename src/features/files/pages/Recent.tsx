@@ -5,9 +5,11 @@ import { BookOpen, Clock, FileText, Trash2, Loader2, History } from "lucide-reac
 import { Button } from "@/components/ui/button";
 import { useRecentFiles, useClearRecentFiles } from "@/features/files/hooks/useFiles";
 import { useCourses } from "@/features/courses/hooks/useCatalog";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 export default function Recent() {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const locale = useDateLocale();
     const { data: recentFiles, isLoading } = useRecentFiles();
     const { mutate: clearHistory } = useClearRecentFiles();
@@ -78,7 +80,7 @@ export default function Recent() {
                                 </div>
                                 <p className="text-[12px] text-muted-foreground/70 flex items-center gap-2">
                                     <BookOpen className="h-3 w-3" />
-                                    <span dir="auto" className="truncate">{courses?.find(c => c.id === file.courseId)?.name ?? file.courseId}</span>
+                                    <span dir="auto" className="truncate">{localName(courses?.find(c => c.id === file.courseId)) ?? file.courseId}</span>
                                 </p>
                             </div>
                             <div className="text-[12px] text-muted-foreground/50 flex items-center gap-1.5 whitespace-nowrap">

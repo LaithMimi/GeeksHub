@@ -8,6 +8,7 @@ import { useLecturers, useTypes } from "@/features/courses/hooks/useCatalog";
 import { useRequestMaterials } from "@/features/files/hooks/useMaterialRequests";
 import { RequestFilesDialog } from "@/features/courses/components/RequestFilesDialog";
 import type { File as CourseFile } from "@/types/domain";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 const typeBadgeColors: Record<string, string> = {
     Slides: "bg-blue-500/15 text-blue-400 border-blue-500/20",
@@ -63,11 +64,12 @@ function FileListSkeleton() {
 
 export default function CourseMaterials() {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const { courseId } = useParams<{ courseId: string }>();
     const { data: files, isLoading, error, refetch } = useFiles({ courseId: courseId! });
     const { data: lecturers = [] } = useLecturers({ courseId: courseId! });
     const { data: types = [] } = useTypes();
-    const lecturerNameById = new Map(lecturers.map((lecturer) => [lecturer.id, lecturer.name]));
+    const lecturerNameById = new Map(lecturers.map((lecturer) => [lecturer.id, localName(lecturer)]));
     const typeNameById = new Map(types.map((type) => [type.id, type.displayName]));
 
     const [requestOpen, setRequestOpen] = useState(false);

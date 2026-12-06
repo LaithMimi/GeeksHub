@@ -37,6 +37,7 @@ import {
     type UserFilters,
     type UserUpdateInput,
     type CourseInput,
+    type NameInput,
 } from "@/features/directory/api/directoryService";
 
 const k = queryKeys.directory;
@@ -96,7 +97,7 @@ export const useDirectoryMajors = () =>
 export const useCreateMajor = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: (name: string) => createMajor(name),
+        mutationFn: (input: NameInput) => createMajor(input),
         onSuccess: () => {
             invalidateMajors(qc);
             toast.success("Major created");
@@ -108,7 +109,7 @@ export const useCreateMajor = () => {
 export const useUpdateMajor = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: ({ id, name }: { id: string; name: string }) => updateMajor(id, name),
+        mutationFn: ({ id, ...input }: NameInput & { id: string }) => updateMajor(id, input),
         onSuccess: () => {
             invalidateMajors(qc);
             toast.success("Major renamed");
@@ -137,7 +138,7 @@ export const useDirectoryLecturers = () =>
 export const useCreateLecturer = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: (name: string) => createLecturer(name),
+        mutationFn: (input: NameInput) => createLecturer(input),
         onSuccess: () => {
             qc.invalidateQueries({ queryKey: k.lecturers() });
             qc.invalidateQueries({ queryKey: k.stats() });
@@ -150,7 +151,7 @@ export const useCreateLecturer = () => {
 export const useUpdateLecturer = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: ({ id, name }: { id: string; name: string }) => updateLecturer(id, name),
+        mutationFn: ({ id, ...input }: NameInput & { id: string }) => updateLecturer(id, input),
         onSuccess: () => {
             qc.invalidateQueries({ queryKey: k.lecturers() });
             toast.success("Lecturer renamed");

@@ -20,9 +20,11 @@ import { useTheme } from "@/shared/hooks/useTheme";
 import { useMajors, useYears } from "@/features/courses/hooks/useCatalog";
 import { getSettings, updateSettings, type SettingsPatch } from "../services/settingsService";
 import { PrivacySection } from "../components/PrivacySection";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 export default function Settings() {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     const { theme, setTheme } = useTheme();
     const { language, setLanguage: applyLanguage, languages } = useLanguage();
     const { data: majors = [] } = useMajors();
@@ -269,10 +271,10 @@ export default function Settings() {
                             label={t("settings.defaults.major")}
                             value={defaultMajor}
                             onValueChange={touch(setDefaultMajor)}
-                            displayValue={majors.find(m => m.id === defaultMajor)?.name || (defaultMajor === "none" ? t("common.none") : t("common.loading"))}
+                            displayValue={localName(majors.find(m => m.id === defaultMajor)) || (defaultMajor === "none" ? t("common.none") : t("common.loading"))}
                         >
                             <SelectItem value="none">{t("common.none")}</SelectItem>
-                            {majors.map(m => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+                            {majors.map(m => <SelectItem key={m.id} value={m.id}>{localName(m)}</SelectItem>)}
                         </GlassSelect>
                         <GlassSelect 
                             label={t("settings.defaults.year")}

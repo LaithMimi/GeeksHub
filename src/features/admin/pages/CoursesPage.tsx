@@ -18,6 +18,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { ACADEMIC_YEARS, SEMESTER_LABELS } from "@/lib/catalog";
 import { useCourses, useMajors } from "@/features/courses/hooks/useCatalog";
 import { AssignmentManager } from "@/features/directory/components/AssignmentManager";
+import { TranslatedNameFields, TranslationsLine } from "@/features/directory/components/TranslatedNameFields";
+import { translationsOf, translationsPayload } from "@/features/directory/components/translations";
+import { useLocalizedName } from "@/i18n/catalogName";
 import {
     useCreateCourse, useUpdateCourse, useDeleteCourse, useCourseLecturers,
     useDirectoryLecturers, useAssignLecturerCourse, useUnassignLecturerCourse, useUnstaffedCourses,
@@ -40,12 +43,13 @@ export default function CoursesPage() {
     const { data: unstaffed = [] } = useUnstaffedCourses();
     const unstaffedIds = useMemo(() => new Set(unstaffed.map((c) => c.id)), [unstaffed]);
 
-    const majorName = (id: string) => majors.find((m) => m.id === id)?.name ?? "—";
+    const { name: localName } = useLocalizedName();
+    const majorName = (id: string) => localName(majors.find((m) => m.id === id)) ?? "—";
 
+    const q = search.toLowerCase();
     const filtered = courses.filter((c) =>
         (!onlyUnstaffed || unstaffedIds.has(c.id)) &&
-        (c.name.toLowerCase().includes(search.toLowerCase()) ||
-         c.code.toLowerCase().includes(search.toLowerCase()))
+        [c.name, c.nameHe, c.nameAr, c.code].some((n) => n?.toLowerCase().includes(q))
     );
 
     const openCreate = () => { setEditing(null); setShowForm(true); };
@@ -136,6 +140,7 @@ export default function CoursesPage() {
                                             <AlertTriangle className="h-3 w-3" /> {t("directory.courses.noLecturer")}
                                         </span>
                                     )}
+                                    <TranslationsLine nameHe={course.nameHe} nameAr={course.nameAr} />
                                 </div>
                                 <span className="text-[11px] text-muted-foreground/60 shrink-0 hidden sm:inline">
                                     {majorName(course.majorId)} · {t("catalog.yearN", { n: course.yearId })} · {t(`catalog.semesters.${course.semester ?? 0}`, { defaultValue: "—" })}
@@ -243,13 +248,15 @@ function CourseFormDialog({
     course, majors, onClose,
 }: {
     course: Course | null;
-    majors: { id: string; name: string }[];
+    majors: { id: string; name: string; nameHe?: string | null; nameAr?: string | null }[];
     onClose: () => void;
 }) {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     // Mounted fresh per course (parent passes a key), so init directly from props.
     const [code, setCode] = useState(course?.code ?? "");
     const [name, setName] = useState(course?.name ?? "");
+    const [translations, setTranslations] = useState(() => translationsOf(course));
     const [majorId, setMajorId] = useState(course?.majorId ?? "");
     const [yearId, setYearId] = useState(course?.yearId ?? 1);
     const [semester, setSemester] = useState(course?.semester ?? 1);
@@ -291,7 +298,10 @@ function CourseFormDialog({
         if (!code.trim() || !name.trim()) { toast.error(t("directory.courses.codeNameRequired")); return; }
         if (!majorId) { toast.error(t("directory.courses.selectMajor")); return; }
         if (selectedLecturerIds.length === 0) { toast.error(t("directory.courses.lecturerRequired")); return; }
-        const payload: CourseInput = { code: code.trim(), name: name.trim(), majorId, yearId, semester, lecturerIds: selectedLecturerIds };
+        const payload: CourseInput = {
+            code: code.trim(), name: name.trim(), ...translationsPayload(translations),
+            majorId, yearId, semester, lecturerIds: selectedLecturerIds,
+        };
         if (course) {
             updateCourse.mutate({ id: course.id, data: payload }, { onSuccess: onClose });
         } else {
@@ -318,10 +328,11 @@ function CourseFormDialog({
                             <Input id="course-code" value={code} onChange={(e) => setCode(e.target.value)} placeholder="CS101" required aria-required="true" />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="course-name">{t("directory.name")} <span className="text-destructive">*</span></Label>
+                            <Label htmlFor="course-name">{t("directory.translations.en")} <span className="text-destructive">*</span></Label>
                             <Input id="course-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("directory.courses.namePlaceholder")} required aria-required="true" />
                         </div>
                     </div>
+                    <TranslatedNameFields value={translations} onChange={setTranslations} />
                     <div className="space-y-1.5">
                         <Label>{t("courses.filters.major")} <span className="text-destructive">*</span></Label>
                         <Select value={majorId} onValueChange={setMajorId} aria-required="true">
@@ -329,13 +340,13 @@ function CourseFormDialog({
                                 <SelectValue>
                                     <span className={`truncate ${majorId ? "" : "text-muted-foreground"}`}>
                                         {majorId
-                                            ? majors.find((m) => m.id === majorId)?.name ?? t("directory.courses.selectMajor")
+                                            ? localName(majors.find((m) => m.id === majorId)) ?? t("directory.courses.selectMajor")
                                             : t("directory.courses.selectMajor")}
                                     </span>
                                 </SelectValue>
                             </SelectTrigger>
                             <SelectContent>
-                                {majors.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+                                {majors.map((m) => <SelectItem key={m.id} value={m.id}>{localName(m)}</SelectItem>)}
                             </SelectContent>
                         </Select>
                     </div>

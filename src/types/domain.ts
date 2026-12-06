@@ -106,7 +106,9 @@ export interface User {
  */
 export interface Major {
     id: string; // e.g. "cs"
-    name: string; // "Computer Science"
+    name: string; // "Computer Science" (English, always set)
+    nameHe?: string | null; // translations (C3); show via useLocalizedName
+    nameAr?: string | null;
     slug: string;
 }
 
@@ -135,7 +137,9 @@ export interface Semester {
 export interface Course {
     id: string;
     code: string; // "CS101"
-    name: string;
+    name: string; // English, always set
+    nameHe?: string | null; // translations (C3); show via useLocalizedName
+    nameAr?: string | null;
     majorId: string;  // camelCase from snake_case major_id
     semesterId?: string; // Optional, not all courses have a separate semesterId
     term?: string; // Display string like "Fall 2024" (may not be in backend)
@@ -150,6 +154,8 @@ export interface Course {
 export interface CourseActivity {
     courseId: string;
     courseName?: string;
+    courseNameHe?: string | null;
+    courseNameAr?: string | null;
     courseCode?: string;
     status: CourseStatus;
     filesCompleted: number;
@@ -164,7 +170,9 @@ export interface CourseActivity {
  */
 export interface Lecturer {
     id: string;
-    name: string;
+    name: string; // English, always set
+    nameHe?: string | null; // translations (C3); show via useLocalizedName
+    nameAr?: string | null;
 }
 
 /**
@@ -208,8 +216,12 @@ export interface FileRequest {
     uploaderName?: string; // Denormalized for admin display
     courseId: string;
     courseName?: string; // Denormalized course name from backend
+    courseNameHe?: string | null;
+    courseNameAr?: string | null;
     lecturerId: string; // ID or custom name
     lecturerName: string; // Denormalized for display
+    lecturerNameHe?: string | null;
+    lecturerNameAr?: string | null;
     type: MaterialType;
     title: string;
     notes?: string; // Optional notes from submitter
@@ -302,6 +314,8 @@ export interface ActivitySummary {
     courseActivity: {
         courseId: string;
         courseName: string;
+        courseNameHe?: string | null;
+        courseNameAr?: string | null;
         status: CourseStatus;
         filesCompleted: number;
         totalFiles: number;

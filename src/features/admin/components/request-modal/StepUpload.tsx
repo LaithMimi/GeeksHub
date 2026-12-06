@@ -6,6 +6,7 @@ import { SummaryChip } from "./SummaryChip";
 import type { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
 import { materialTypeLabel } from "@/i18n/labels";
+import { useLocalizedName } from "@/i18n/catalogName";
 
 interface StepUploadProps {
     form: FormState;
@@ -29,6 +30,7 @@ export function StepUpload({
     selectedType
 }: StepUploadProps) {
     const { t } = useTranslation();
+    const { name: localName } = useLocalizedName();
     return (
         <div className="space-y-5">
             <div className="space-y-1">
@@ -37,9 +39,9 @@ export function StepUpload({
             </div>
             {/* Full summary before committing */}
             <div className="flex flex-wrap gap-2">
-                <SummaryChip label={t("courses.filters.major")} value={selectedMajor?.name} />
+                <SummaryChip label={t("courses.filters.major")} value={localName(selectedMajor)} />
                 <SummaryChip label={t("courses.filters.course")} value={selectedCourse?.code} />
-                <SummaryChip label={t("courses.filters.lecturer")} value={selectedLecturer?.name} />
+                <SummaryChip label={t("courses.filters.lecturer")} value={localName(selectedLecturer)} />
                 <SummaryChip label={t("courses.filters.type")} value={selectedType && materialTypeLabel(selectedType.displayName)} />
                 <SummaryChip label={t("courses.filters.year")} value={form.material_year} />
                 <SummaryChip label={t("requestModal.details.titleLabel")} value={form.title} />

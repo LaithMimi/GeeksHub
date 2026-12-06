@@ -569,7 +569,13 @@
     "courseCount_two": "مساقان ({{count}})",
     "courseCount_few": "{{count}} مساقات",
     "courseCount_many": "{{count}} مساقًا",
-    "courseCount_other": "{{count}} مساق"
+    "courseCount_other": "{{count}} مساق",
+    "translations": {
+      "en": "الاسم بالإنجليزية",
+      "he": "الاسم بالعبرية",
+      "ar": "الاسم بالعربية",
+      "hint": "اختياري. يرى الطلاب الذين يستخدمون العبرية أو العربية هذه الأسماء؛ وإذا تُركت فارغة، يظهر الاسم بالإنجليزية."
+    }
   },
   "queue": {
     "title": "قائمة المراجعة",

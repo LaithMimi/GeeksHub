@@ -63,6 +63,8 @@ def get_activity_summary(
         {
             "courseId": ca.course_id,
             "courseName": course.name,
+            "courseNameHe": course.name_he,
+            "courseNameAr": course.name_ar,
             "status": ca.status,
             "filesCompleted": ca.files_completed,
             "totalFiles": ca.total_files,

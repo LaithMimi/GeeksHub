@@ -551,7 +551,13 @@
     },
     "courseCount_one": "קורס {{count}}",
     "courseCount_two": "{{count}} קורסים",
-    "courseCount_other": "{{count}} קורסים"
+    "courseCount_other": "{{count}} קורסים",
+    "translations": {
+      "en": "שם באנגלית",
+      "he": "שם בעברית",
+      "ar": "שם בערבית",
+      "hint": "לא חובה. סטודנטים שמשתמשים בעברית או בערבית יראו את השמות האלה; אם השדה ריק, יוצג השם באנגלית."
+    }
   },
   "queue": {
     "title": "תור הבדיקה",
