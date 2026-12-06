@@ -18,7 +18,7 @@ import { useLanguage } from "@/shared/hooks/useLanguage";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import {
     Home, ClipboardList, FileSearch, BookOpen, Layers,
-    Bell, Search, GraduationCap, FileText,
+    Search, GraduationCap, FileText,
     PanelLeftClose, PanelLeftOpen, Menu, Settings, ArrowLeft, MessageSquare,
 } from "lucide-react";
 import BrandLogo from "@/shared/components/BrandLogo";
@@ -36,6 +36,7 @@ import {
     Tooltip, TooltipContent, TooltipProvider, TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { CommandPalette } from "@/shared/components/CommandPalette";
+import { NotificationsMenu } from "@/shared/components/NotificationsMenu";
 import { isMac } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { useFeedbackWidget } from "@/features/feedback/context/FeedbackContext";
@@ -536,18 +537,10 @@ export default function AdminShell() {
                             />
                             <span className="hidden sm:inline">{t("shell.search")}</span>
                             <kbd className="hidden sm:inline-flex h-5 items-center rounded border border-border/50 bg-foreground/5 px-1.5 font-mono text-[10px] text-muted-foreground/50">
-                                {isMac ? "?K" : "Ctrl+K"}
+                                {isMac ? "⌘K" : "Ctrl+K"}
                             </kbd>
                         </button>
-                        <button
-                            className="relative w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-colors"
-                            aria-label={t("notifications.title")}
-                        >
-                            <Bell
-                                className="h-5 w-5 sm:h-4 sm:w-4"
-                                aria-hidden="true"
-                            />
-                        </button>
+                        <NotificationsMenu />
                     </div>
                 </header>
 
