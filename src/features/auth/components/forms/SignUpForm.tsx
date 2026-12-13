@@ -12,7 +12,7 @@ import { FieldError, FormErrorSummary } from "@/shared/components/errors";
 import type { AuthError } from "@/features/auth/api/authService";
 import { cn } from "@/lib/utils";
 import { useLocalizedName } from "@/i18n/catalogName";
-import { useBrandVars } from "@/config/brand";
+import { brand } from "@/config/brand";
 
 type FieldErrors = Partial<Record<"name" | "email" | "major" | "password" | "confirmPassword", string>>;
 
@@ -38,7 +38,6 @@ export default function SignUpForm() {
 
     const { t } = useTranslation();
     const { name: localName } = useLocalizedName();
-    const brandVars = useBrandVars();
     const { signUp } = useAuth();
     const navigate = useNavigate();
 
@@ -55,7 +54,7 @@ export default function SignUpForm() {
         const errors: FieldErrors = {};
         const email = (data.email as string).toLowerCase().trim();
 
-        if (!email.endsWith("@post.jce.ac.il")) {
+        if (!email.endsWith(`@${brand.emailDomain}`)) {
             errors.email = t("auth.signUp.errors.email");
         }
         if ((data.password as string).length < 8) {
@@ -125,7 +124,7 @@ export default function SignUpForm() {
                         name="email"
                         type="email"
                         dir="ltr"
-                        placeholder="you@post.jce.ac.il"
+                        placeholder={`you@${brand.emailDomain}`}
                         className="h-11"
                         required
                         disabled={isLoading}
@@ -236,7 +235,6 @@ export default function SignUpForm() {
             <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
                 <Trans
                     i18nKey="auth.signUp.consent"
-                    values={brandVars}
                     components={{
                         terms: <Link to="/terms" target="_blank" className="underline hover:text-foreground" />,
                         privacy: <Link to="/privacy" target="_blank" className="underline hover:text-foreground" />,

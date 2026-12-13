@@ -63,6 +63,7 @@ import { useFile } from "@/features/files/hooks/useFiles";
 import { NotificationsMenu } from "@/shared/components/NotificationsMenu";
 import { useFeedbackWidget } from "@/features/feedback/context/FeedbackContext";
 import { useLocalizedName } from "@/i18n/catalogName";
+import { brand } from "@/config/brand";
 
 // -- Static config -------------------------------------------------------------
 
@@ -176,7 +177,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                             <Link to="/" className="flex items-center gap-3 group">
                                 <BrandLogo className="w-8 h-8 glow-blue-soft group-hover:scale-105 transition-transform" />
                                 <span className="font-display text-[14px] font-bold text-foreground tracking-[0.15em] uppercase">
-                                    GeeksHub
+                                    {brand.name}
                                 </span>
                             </Link>
                         )}

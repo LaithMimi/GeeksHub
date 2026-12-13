@@ -57,8 +57,20 @@ def _mock_gettoken(monkeypatch, email_verified=True, login_exc=None):
 def test_auth_001_signup_rejects_non_institutional_email(client, seed, db):
     r = client.post(SIGNUP, json=_payload(seed, email="student@gmail.com"))
     assert r.status_code == 400
-    assert "restricted to Azrieli College students" in r.json()["detail"]
+    assert "restricted to @post.jce.ac.il" in r.json()["detail"]
     assert db.exec(select(User).where(User.email == "student@gmail.com")).first() is None
+
+
+def test_auth_001b_signup_domain_follows_env(client, seed, db, monkeypatch, mock_auth0_admin):
+    """White-label: ALLOWED_EMAIL_DOMAINS replaces the default domain."""
+    monkeypatch.setenv("ALLOWED_EMAIL_DOMAINS", "foo.edu")
+    r = client.post(SIGNUP, json=_payload(seed, email="someone@post.jce.ac.il"))
+    assert r.status_code == 400
+    assert "@foo.edu" in r.json()["detail"]
+
+    r = client.post(SIGNUP, json=_payload(seed, email="someone@foo.edu"))
+    assert r.status_code == 200, r.text
+    assert db.exec(select(User).where(User.email == "someone@foo.edu")).first() is not None
 
 
 # --- AUTH-002 (P1) — Auth0 boundary mocked ---

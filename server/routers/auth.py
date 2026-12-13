@@ -15,6 +15,7 @@ from database import get_session
 from models import User
 from schemas import UserSignUp, UserSignIn, ForgotPassword, ResendVerification
 from utils.auth_utils import get_verified_user, revoke_token
+from utils.brand import allowed_email_domains, is_allowed_email
 import logging
 logger = logging.getLogger("geekshub.auth")
 
@@ -61,11 +62,10 @@ def sign_up(request: Request, payload: UserSignUp, session: Session = Depends(ge
     clean_email = payload.email.lower().strip()
     
     # --- DOMAIN CHECK ---
-    ALLOWED_DOMAINS = ["@post.jce.ac.il"]
-    if not any(clean_email.endswith(domain) for domain in ALLOWED_DOMAINS):
+    if not is_allowed_email(clean_email):
         raise HTTPException(
-            status_code=400, 
-            detail=f"Registration is currently restricted to Azrieli College students ({ALLOWED_DOMAINS})."
+            status_code=400,
+            detail=f"Registration is restricted to {', '.join(allowed_email_domains())} email addresses."
         )
 
     # 1. Check Neon DB first

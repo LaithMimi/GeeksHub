@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authService } from "@/features/auth/api/authService";
 import { Loader2, CheckCircle2, ArrowLeft } from "lucide-react";
+import { brand } from "@/config/brand";
 
 interface ForgotFormProps {
     onBack?: () => void;
@@ -66,7 +67,7 @@ export default function ForgotForm({ onBack }: ForgotFormProps) {
                         name="email"
                         type="email"
                         dir="ltr"
-                        placeholder="you@post.jce.ac.il"
+                        placeholder={`you@${brand.emailDomain}`}
                         className="h-11"
                         required
                         autoFocus

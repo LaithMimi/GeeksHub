@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { brand } from "@/config/brand";
 
 interface BrandLogoProps {
     className?: string;
@@ -6,7 +7,7 @@ interface BrandLogoProps {
 }
 
 /**
- * GeeksHub logo mark.
+ * Brand logo mark (VITE_BRAND_LOGO / VITE_BRAND_LOGO_DARK).
  *
  * The mark has a black outline that vanishes on dark backgrounds, so in
  * light mode it sits on a white chip. In dark mode the chip becomes
@@ -24,8 +25,8 @@ export default function BrandLogo({ className, imgClassName }: BrandLogoProps) {
         >
             {/* Light mode: black-outlined mark on white chip */}
             <img
-                src="/logo.svg"
-                alt="GeeksHub"
+                src={brand.logo}
+                alt={brand.name}
                 className={cn(
                     "w-[115%] h-[115%] max-w-none object-contain block dark:hidden",
                     imgClassName
@@ -33,8 +34,8 @@ export default function BrandLogo({ className, imgClassName }: BrandLogoProps) {
             />
             {/* Dark mode: white-outlined mark on transparent chip */}
             <img
-                src="/logo-dark.svg"
-                alt="GeeksHub"
+                src={brand.logoDark}
+                alt={brand.name}
                 aria-hidden="true"
                 className={cn(
                     "w-[115%] h-[115%] max-w-none object-contain hidden dark:block",

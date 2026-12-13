@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft } from "lucide-react";
-import { brand, useBrandVars } from "@/config/brand";
+import { brand } from "@/config/brand";
 
 /** Bump when the text of either document changes meaningfully. */
 const LEGAL_LAST_UPDATED = "2026-12-13";
@@ -20,8 +20,7 @@ interface LegalPageProps {
  */
 export default function LegalPage({ doc, sections }: LegalPageProps) {
     const { t, i18n } = useTranslation();
-    const vars = useBrandVars();
-    const title = t(`legal.${doc}.title`, vars);
+    const title = t(`legal.${doc}.title`);
 
     useEffect(() => {
         const previous = document.title;
@@ -50,19 +49,19 @@ export default function LegalPage({ doc, sections }: LegalPageProps) {
                     className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                     <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-                    {t("legal.back", vars)}
+                    {t("legal.back")}
                 </Link>
 
                 <h1 className="mt-8 text-4xl font-display font-bold tracking-tight">{title}</h1>
                 <p className="mt-2 text-sm text-muted-foreground">{t("legal.updated", { date: updated })}</p>
-                <p className="mt-6 text-base leading-relaxed text-foreground/80">{t(`legal.${doc}.intro`, vars)}</p>
+                <p className="mt-6 text-base leading-relaxed text-foreground/80">{t(`legal.${doc}.intro`)}</p>
 
                 {sections.map((id) => (
                     <section key={id} aria-labelledby={`legal-${id}`} className="mt-10">
                         <h2 id={`legal-${id}`} className="text-xl font-semibold">
-                            {t(`legal.${doc}.sections.${id}.title`, vars)}
+                            {t(`legal.${doc}.sections.${id}.title`)}
                         </h2>
-                        {t(`legal.${doc}.sections.${id}.body`, vars).split("\n\n").map((para, i) => (
+                        {t(`legal.${doc}.sections.${id}.body`).split("\n\n").map((para, i) => (
                             <p key={i} className="mt-3 text-[15px] leading-relaxed text-foreground/80">{para}</p>
                         ))}
                         {id === "contact" && brand.contactEmail && (

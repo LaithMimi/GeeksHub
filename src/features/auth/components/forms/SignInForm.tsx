@@ -9,6 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { FormErrorSummary } from "@/shared/components/errors";
 import type { AuthError } from "@/features/auth/api/authService";
 import { useResendVerification } from "@/features/auth/hooks/useResendVerification";
+import { brand } from "@/config/brand";
 
 interface SignInFormProps {
     onForgotPassword?: () => void;
@@ -68,7 +69,7 @@ export default function SignInForm({ onForgotPassword }: SignInFormProps) {
                         name="email"
                         type="email"
                         dir="ltr"
-                        placeholder="you@post.jce.ac.il"
+                        placeholder={`you@${brand.emailDomain}`}
                         className="h-11"
                         required
                         autoFocus

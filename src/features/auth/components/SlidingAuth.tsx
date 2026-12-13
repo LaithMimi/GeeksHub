@@ -7,6 +7,7 @@ import ForgotForm from "@/features/auth/components/forms/ForgotForm";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import BrandLogo from "@/shared/components/BrandLogo";
+import { brand } from "@/config/brand";
 
 export default function SlidingAuth() {
     const { t } = useTranslation();
@@ -22,7 +23,7 @@ export default function SlidingAuth() {
                     <div className="flex items-center gap-3 mb-6">
                         <BrandLogo className="w-12 h-12" />
                         <span className="font-display text-base font-bold text-foreground tracking-[0.15em] uppercase">
-                            GeeksHub
+                            {brand.name}
                         </span>
                     </div>
                     <div className="flex w-full mb-6 border-b z-10 relative">

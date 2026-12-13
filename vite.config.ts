@@ -22,6 +22,7 @@ function brandHtml(env: Record<string, string>): Plugin {
     __BRAND_SITE_URL__: `${brand.siteUrl}/`,
     __BRAND_OG_IMAGE__: absolute(brand.ogImage),
     __BRAND_THEME_COLOR__: brand.themeColor,
+    __BRAND_FAVICON__: brand.favicon,
   }
   return {
     name: "brand-html",
