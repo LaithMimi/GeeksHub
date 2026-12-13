@@ -46,6 +46,15 @@ describe("legal pages", () => {
         expect(container.textContent).toContain("GeeksHub");
     });
 
+    it("declares a page-specific canonical and removes it on unmount", () => {
+        const { unmount } = renderAt(<TermsPage />);
+        const links = document.head.querySelectorAll('link[rel="canonical"]');
+        expect(links).toHaveLength(1);
+        expect(links[0]).toHaveAttribute("href", "https://geekshub.questagency.ai/terms");
+        unmount();
+        expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
+    });
+
     it("links back to sign-in and between the two documents", () => {
         renderAt(<TermsPage />);
         expect(screen.getByRole("link", { name: /back to geekshub/i })).toHaveAttribute("href", "/auth");

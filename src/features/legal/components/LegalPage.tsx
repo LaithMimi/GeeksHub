@@ -29,6 +29,16 @@ export default function LegalPage({ doc, sections }: LegalPageProps) {
         return () => { document.title = previous; };
     }, [title]);
 
+    // index.html is shared by every route, so it carries no canonical; each
+    // public document declares its own while it is mounted.
+    useEffect(() => {
+        const link = document.createElement("link");
+        link.rel = "canonical";
+        link.href = `${brand.siteUrl}/${doc}`;
+        document.head.appendChild(link);
+        return () => link.remove();
+    }, [doc]);
+
     const updated = new Intl.DateTimeFormat(i18n.language, { dateStyle: "long" })
         .format(new Date(`${LEGAL_LAST_UPDATED}T00:00:00`));
 
