@@ -4,7 +4,27 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GeeksHub</title>
+    <!-- The BRAND tokens are filled at build time from src/config/brandDefaults.ts
+         plus VITE_BRAND_* env overrides (see the brand-html plugin in vite.config.ts). -->
+    <title>__BRAND_TITLE__</title>
+    <meta name="description" content="__BRAND_DESCRIPTION__" />
+    <meta name="theme-color" content="__BRAND_THEME_COLOR__" />
+
+    <!-- Link previews (WhatsApp, LinkedIn, Facebook, X). Bots don't run JS, so
+         these must be static. Image URLs must be absolute. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="__BRAND_NAME__" />
+    <meta property="og:url" content="__BRAND_SITE_URL__" />
+    <meta property="og:title" content="__BRAND_TITLE__" />
+    <meta property="og:description" content="__BRAND_DESCRIPTION__" />
+    <meta property="og:image" content="__BRAND_OG_IMAGE__" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="__BRAND_TITLE__" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="__BRAND_TITLE__" />
+    <meta name="twitter:description" content="__BRAND_DESCRIPTION__" />
+    <meta name="twitter:image" content="__BRAND_OG_IMAGE__" />
   </head>
   <body>
     <div id="root"></div>

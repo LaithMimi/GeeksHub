@@ -1,0 +1,12 @@
+# GeeksHub is a signed-in app: only the public pages are worth indexing.
+# /assets/ holds the built JS/CSS; crawlers need it to render the pages.
+User-agent: *
+Allow: /$
+Allow: /auth$
+Allow: /privacy$
+Allow: /terms$
+Allow: /assets/
+Allow: /og-image.png
+Allow: /logo.svg
+Allow: /logo-dark.svg
+Disallow: /
