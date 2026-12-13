@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/features/auth/context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Loader2, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useMajors } from "@/features/courses/hooks/useCatalog";
@@ -12,6 +12,7 @@ import { FieldError, FormErrorSummary } from "@/shared/components/errors";
 import type { AuthError } from "@/features/auth/api/authService";
 import { cn } from "@/lib/utils";
 import { useLocalizedName } from "@/i18n/catalogName";
+import { useBrandVars } from "@/config/brand";
 
 type FieldErrors = Partial<Record<"name" | "email" | "major" | "password" | "confirmPassword", string>>;
 
@@ -37,6 +38,7 @@ export default function SignUpForm() {
 
     const { t } = useTranslation();
     const { name: localName } = useLocalizedName();
+    const brandVars = useBrandVars();
     const { signUp } = useAuth();
     const navigate = useNavigate();
 
@@ -230,6 +232,17 @@ export default function SignUpForm() {
             >
                 {isLoading ? <Loader2 className="animate-spin h-4 w-4" /> : <><span>{t("auth.signUp.submit")}</span><ArrowRight className="ms-2 h-4 w-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" /></>}
             </Button>
+
+            <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
+                <Trans
+                    i18nKey="auth.signUp.consent"
+                    values={brandVars}
+                    components={{
+                        terms: <Link to="/terms" target="_blank" className="underline hover:text-foreground" />,
+                        privacy: <Link to="/privacy" target="_blank" className="underline hover:text-foreground" />,
+                    }}
+                />
+            </p>
         </form>
     );
 }

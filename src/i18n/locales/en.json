@@ -192,7 +192,8 @@
         "passwordLength": "Your password must be at least 8 characters.",
         "passwordMatch": "Both passwords need to match. Re-enter them to be sure.",
         "major": "Choose your major to continue."
-      }
+      },
+      "consent": "By signing up you agree to the <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy>. Questions you ask the AI assistant are sent to Google Gemini."
     },
     "forgot": {
       "title": "Forgot password?",
@@ -1338,5 +1339,84 @@
     },
     "showMore": "Show more",
     "loadingMore": "Loading…"
+  },
+  "legal": {
+    "updated": "Last updated: {{date}}",
+    "back": "Back to {{brand}}",
+    "privacyLink": "Privacy",
+    "termsLink": "Terms",
+    "contactEmail": "You can also email us at {{email}}.",
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "{{brand}} is a study platform for {{institution}} students. This page explains what we collect, why, and who else handles it.",
+      "sections": {
+        "collect": {
+          "title": "What we collect",
+          "body": "Your account: your name, your college email address and your major.\n\nWhat you add: files you upload, comments, notes, tasks, reports and feedback.\n\nHow you use {{brand}}: the courses and files you open, how long you spend on them, your points and your settings. We use this for your dashboard, streaks and recent files."
+        },
+        "use": {
+          "title": "How we use it",
+          "body": "To run your account, show you the right courses and materials, review uploads before they go live, send the emails you've turned on, and fix problems. We don't sell your data and we don't show ads."
+        },
+        "ai": {
+          "title": "The AI assistant",
+          "body": "When you ask the AI assistant a question, we send your question, your recent messages in that chat, and text from the file you have open and related course materials to Google's Gemini API to generate the answer. Don't put personal or sensitive information in your questions.\n\nWe don't store your chat on our servers. It stays in your browser. Approved course files are also processed by Gemini to build the search index the assistant uses."
+        },
+        "providers": {
+          "title": "Services we rely on",
+          "body": "Auth0 (sign-in), Neon (database), Google Cloud Storage (files), Google Gemini (AI answers and search), Render and Vercel (hosting), Resend (email) and Sentry (error reports). They process data only to provide their service to us."
+        },
+        "retention": {
+          "title": "How long we keep it",
+          "body": "We keep your data while your account exists. Approved uploads are shown to other students as course material. When you delete your account, we delete your profile, uploads, notes, tasks, activity and feedback. Your comments are emptied and no longer linked to you, so replies under them still make sense."
+        },
+        "rights": {
+          "title": "Your choices",
+          "body": "In Settings → Privacy you can download a copy of your data or delete your account at any time. You can turn email notifications on or off in Settings."
+        },
+        "contact": {
+          "title": "Contact",
+          "body": "Questions about your data? Use Send feedback inside {{brand}} and we'll get back to you."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "intro": "By creating an account or using {{brand}}, you agree to these terms.",
+      "sections": {
+        "eligibility": {
+          "title": "Who can use {{brand}}",
+          "body": "{{brand}} is for {{institution}} students with a @{{domain}} email address. Keep your password to yourself; you're responsible for what happens on your account."
+        },
+        "content": {
+          "title": "What you upload",
+          "body": "You keep ownership of what you upload. By uploading, you let us store it and show it to other {{brand}} users as course material.\n\nOnly upload material you have the right to share. Don't upload anything a lecturer or the college has said must not be shared. Staff review uploads and may reject or remove anything."
+        },
+        "conduct": {
+          "title": "Using it fairly",
+          "body": "Don't harass other users, post offensive or misleading content, try to break or overload the service, scrape it, or use it to cheat in a way your course forbids. We may suspend accounts that do."
+        },
+        "ai": {
+          "title": "AI answers can be wrong",
+          "body": "The AI assistant can make mistakes. Check important answers against your course materials and lecturers. Don't rely on it for graded work where AI help isn't allowed."
+        },
+        "availability": {
+          "title": "No guarantees",
+          "body": "We provide {{brand}} as is. We work to keep it running and accurate, but we can't promise it will always be available or that every file is correct or complete."
+        },
+        "termination": {
+          "title": "Ending your account",
+          "body": "You can delete your account at any time in Settings → Privacy. We may suspend or close accounts that break these terms."
+        },
+        "changes": {
+          "title": "Changes",
+          "body": "We may update these terms. If the changes are significant, we'll tell you in the app. Continuing to use {{brand}} means you accept the updated terms."
+        },
+        "contact": {
+          "title": "Contact",
+          "body": "Questions about these terms? Use Send feedback inside {{brand}}."
+        }
+      }
+    }
   }
 }

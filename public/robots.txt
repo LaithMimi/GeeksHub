@@ -1,0 +1,9 @@
+# GeeksHub is a signed-in app: only the public pages are worth indexing.
+User-agent: *
+Allow: /$
+Allow: /auth$
+Allow: /privacy$
+Allow: /terms$
+Allow: /og-image.png
+Allow: /logo.svg
+Disallow: /

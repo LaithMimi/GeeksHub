@@ -68,6 +68,12 @@ const ResetPasswordPage = Loadable(
 const NotFound = Loadable(
   React.lazy(() => import("@/shared/components/NotFound")),
 );
+const PrivacyPage = Loadable(
+  React.lazy(() => import("@/features/legal/pages/PrivacyPage")),
+);
+const TermsPage = Loadable(
+  React.lazy(() => import("@/features/legal/pages/TermsPage")),
+);
 
 // Course Pages
 const CourseMaterials = Loadable(
@@ -129,6 +135,15 @@ export const router = createBrowserRouter([
   {
     path: "/auth/reset-password",
     element: <ResetPasswordPage />,
+  },
+  // Public legal pages (reachable signed out, linked from /auth)
+  {
+    path: "/privacy",
+    element: <PrivacyPage />,
+  },
+  {
+    path: "/terms",
+    element: <TermsPage />,
   },
   // Signed-in area — App, Admin, and Moderator shells all live under
   // FeedbackRoot so the feedback widget + NPS prompt exist everywhere.
