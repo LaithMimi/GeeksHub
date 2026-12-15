@@ -87,7 +87,7 @@ export default function ForgotForm({ onBack }: ForgotFormProps) {
             <button
                 type="button"
                 onClick={onBack}
-                className="flex items-center text-sm text-muted-foreground mt-4 hover:text-primary transition-colors bg-transparent border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center text-sm text-muted-foreground mt-4 hover:text-primary-ink transition-colors bg-transparent border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={isLoading}
             >
                 <ArrowLeft className="me-2 h-4 w-4" />

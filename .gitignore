@@ -44,3 +44,4 @@ gcp_key.json
 
 # graphify knowledge graph (regenerate with `graphify update .`)
 graphify-out/
+server/gcp_key*.json

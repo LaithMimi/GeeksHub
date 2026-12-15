@@ -19,7 +19,8 @@ from sqlmodel import Session, select
 from contextlib import asynccontextmanager
 from database import get_session
 from observability import configure_logging, init_sentry, RequestIdMiddleware
-from routers import auth, catalog, files, admin, gamification, activity, viewer, ai, tasks, settings, pinned_courses, notifications, directory, feedback, account, unsubscribe, comments, reports
+from proxy_guard import ProxySecretMiddleware, warn_if_unconfigured
+from routers import auth, catalog, files, admin, gamification, activity, viewer, ai, tasks, settings, pinned_courses, notifications, directory, feedback, account, unsubscribe, comments, reports, licenses
 
 configure_logging()
 init_sentry()
@@ -33,6 +34,7 @@ limiter = Limiter(key_func=get_remote_address)
 async def lifespan(app: FastAPI):
     # Schema is managed by Alembic (`alembic upgrade head` runs in start.sh).
     logger.info("Starting up GeeksHub API")
+    warn_if_unconfigured()
     # RAG embedding runs in the separate worker process (embed_worker.py), which
     # also resumes jobs a crash or redeploy interrupted.
     yield
@@ -77,6 +79,9 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
         },
     )
 
+# Innermost: requests that skipped the Vercel proxy are refused before any route,
+# while the outer middlewares still add security headers and a request id.
+app.add_middleware(ProxySecretMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(RequestIdMiddleware)
 
@@ -108,6 +113,7 @@ app.include_router(account.router)
 app.include_router(unsubscribe.router)
 app.include_router(comments.router)
 app.include_router(reports.router)
+app.include_router(licenses.router)
 
 # --- Base System Routes ---
 @app.get("/api/v1/health", tags=["System"])

@@ -298,8 +298,8 @@ def delete_my_account(
     _delete_blobs(blob_paths)
     _revoke_current_token(session, request)
 
-    # Audit trail without PII: ids only. Not an AuditLog row, because that table's
-    # actor_id is a foreign key to the user that was just deleted.
+    # Audit trail without PII: ids only. Not an AuditLog row: that table records
+    # staff actions on others, by name, and this is the user erasing themselves.
     audit_logger.info(
         "account_self_deleted user_id=%s auth0_deleted=%s uploads_removed=%d",
         user_id, auth0_deleted, len(blob_paths),

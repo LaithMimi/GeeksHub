@@ -68,7 +68,7 @@ export default function AddTaskModal({ onClose, onAdd, initialDate, initialStart
                             onChange={e => setTitle(e.target.value)}
                             maxLength={200}
                             placeholder={t("dashboard.addTask.placeholder")}
-                            className="w-full h-12 rounded-xl bg-card/60 px-4 text-sm text-foreground placeholder:text-muted-foreground/50 border border-border hover:border-border/50 focus:bg-background focus:border-primary/50 focus:ring-2 focus:ring-primary/20 outline-none transition-colors"
+                            className="w-full h-12 rounded-xl bg-card/60 px-4 text-sm text-foreground placeholder:text-muted-foreground border border-border hover:border-border/50 focus:bg-background focus:border-primary/50 focus:ring-2 focus:ring-primary/20 outline-none transition-colors"
                         />
                     </div>
 
@@ -131,10 +131,10 @@ export default function AddTaskModal({ onClose, onAdd, initialDate, initialStart
                                     onClick={() => setPriority(p)}
                                     className={`flex-1 h-10 rounded-xl text-[13px] font-medium capitalize transition-all border ${priority === p
                                         ? p === "urgent"
-                                            ? "bg-destructive/20 text-destructive border-destructive/30"
+                                            ? "bg-destructive/20 text-destructive-ink border-destructive/30"
                                             : p === "high"
                                                 ? "bg-amber-500/20 text-amber-500 border-amber-500/30"
-                                                : "bg-primary/20 text-primary border-primary/30"
+                                                : "bg-primary/20 text-primary-ink border-primary/30"
                                         : "border-border text-muted-foreground hover:bg-foreground/5"
                                         }`}
                                 >

@@ -82,7 +82,7 @@ export default function UsersPage() {
             cell: ({ row }) => {
                 const role = row.original.role;
                 return (
-                    <Badge variant="outline" className={`text-[10px] uppercase tracking-wider ${roleBadgeClass[role]}`}>
+                    <Badge variant="outline" className={`text-xs uppercase tracking-wider ${roleBadgeClass[role]}`}>
                         {roleLabel(t, role)}
                     </Badge>
                 );
@@ -93,19 +93,19 @@ export default function UsersPage() {
             header: t("courses.filters.major"),
             cell: ({ row }) => row.original.majorName
                 ? <span dir="auto">{pick(row.original.majorName, row.original.majorNameHe, row.original.majorNameAr)}</span>
-                : <span className="text-muted-foreground/50">—</span>,
+                : <span className="text-muted-foreground">—</span>,
         },
         {
             accessorKey: "isSubscribed",
             header: t("directory.users.plan"),
             cell: ({ row }) => row.original.isSubscribed ? (
-                <Badge variant="outline" className="text-[10px] uppercase tracking-wider gap-1 border-violet-500/30 text-violet-300">
+                <Badge variant="outline" className="text-xs uppercase tracking-wider gap-1 border-violet-500/30 text-violet-300">
                     <Sparkles className="h-3 w-3" />{t("directory.users.planSubscribed")}
                 </Badge>
             ) : isStaff(row.original.role) ? (
                 <span className="text-[12px] text-muted-foreground">{t("directory.users.planStaff")}</span>
             ) : (
-                <span className="text-[12px] text-muted-foreground/50">{t("directory.users.planFree")}</span>
+                <span className="text-[12px] text-muted-foreground">{t("directory.users.planFree")}</span>
             ),
         },
         { accessorKey: "totalPoints", header: t("directory.users.xp") },
@@ -157,7 +157,7 @@ export default function UsersPage() {
             {/* Toolbar */}
             <div className="flex flex-col sm:flex-row gap-3 mb-5">
                 <div className="relative flex-1">
-                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/70 pointer-events-none" />
                     <Input
                         placeholder={t("directory.users.search")}
                         value={search}

@@ -53,7 +53,7 @@ export default function MajorsPage() {
                             {t("directory.majors.title")}
                         </h1>
                         {!isLoading && (
-                            <span className="text-[12px] font-medium text-muted-foreground/70 bg-foreground/5 rounded-full px-2.5 py-0.5">
+                            <span className="text-[12px] font-medium text-muted-foreground bg-foreground/5 rounded-full px-2.5 py-0.5">
                                 {majors.length}
                             </span>
                         )}
@@ -69,7 +69,7 @@ export default function MajorsPage() {
 
             <div className="max-w-2xl liquid-glass-subtle rounded-2xl p-2.5 flex flex-col">
                 <div className="relative mb-2.5">
-                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/70 pointer-events-none" />
                     <Input
                         placeholder={t("directory.majors.search")}
                         value={search}
@@ -91,14 +91,14 @@ export default function MajorsPage() {
                         ))
                     ) : majors.length === 0 ? (
                         <div className="flex flex-col items-center justify-center text-center py-12 px-4">
-                            <Layers className="h-9 w-9 text-muted-foreground/30 mb-3" />
+                            <Layers className="h-9 w-9 text-muted-foreground/70 mb-3" />
                             <p className="text-[13px] text-muted-foreground mb-3">{t("directory.majors.empty")}</p>
                             <Button size="sm" onClick={() => setCreating(true)} className="gap-1.5">
                                 <Plus className="h-3.5 w-3.5" /> {t("directory.addFirst")}
                             </Button>
                         </div>
                     ) : filtered.length === 0 ? (
-                        <p className="text-center text-muted-foreground/60 py-10 text-[13px]">
+                        <p className="text-center text-muted-foreground py-10 text-[13px]">
                             {t("directory.majors.noMatch", { search })}
                         </p>
                     ) : (
@@ -111,21 +111,21 @@ export default function MajorsPage() {
                                 <div className="flex-1 min-w-0">
                                     <p className="truncate text-[14px] text-foreground/90">{major.name}</p>
                                     <TranslationsLine nameHe={major.nameHe} nameAr={major.nameAr} />
-                                    <p className="text-[11px] text-muted-foreground/60">
+                                    <p className="text-xs text-muted-foreground">
                                         {t("directory.courseCount", { count: major.courseCount })}
                                     </p>
                                 </div>
                                 <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
                                     <button
                                         onClick={() => setRenaming(major)}
-                                        className="p-1.5 rounded-lg text-muted-foreground/60 hover:text-foreground hover:bg-foreground/10 transition-colors"
+                                        className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 transition-colors"
                                         aria-label={t("directory.renameX", { name: major.name })}
                                     >
                                         <Pencil className="h-3.5 w-3.5" />
                                     </button>
                                     <button
                                         onClick={() => setDeleting(major)}
-                                        className="p-1.5 rounded-lg text-muted-foreground/60 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                                        className="p-1.5 rounded-lg text-muted-foreground hover:text-red-400 hover:bg-red-500/10 transition-colors"
                                         aria-label={t("directory.deleteX", { name: major.name })}
                                     >
                                         <Trash2 className="h-3.5 w-3.5" />

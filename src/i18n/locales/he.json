@@ -149,7 +149,8 @@
         "tooMany": "יותר מדי ניסיונות. נסו שוב מאוחר יותר.",
         "failed": "לא הצלחנו למחוק את החשבון. נסו שוב."
       }
-    }
+    },
+    "saveFailed": "לא הצלחנו לשמור את ההגדרות. בדקו את החיבור ונסו שוב."
   },
   "auth": {
     "fields": {
@@ -601,7 +602,9 @@
       "grant_subscription": "מנוי הוענק",
       "revoke_subscription": "מנוי בוטל",
       "resolve_report": "דיווח טופל",
-      "dismiss_report": "דיווח נדחה"
+      "dismiss_report": "דיווח נדחה",
+      "change_role": "תפקיד שונה",
+      "delete_user": "משתמש נמחק"
     },
     "desc": {
       "approve": "{{actor}} אישר את „{{target}}”",
@@ -620,7 +623,9 @@
       "grant_subscription": "{{actor}} העניק/ה מנוי AI ל-{{target}}",
       "revoke_subscription": "{{actor}} ביטל/ה את מנוי ה-AI של {{target}}",
       "resolve_report": "{{actor}} טיפל/ה בדיווח על \"{{target}}\"",
-      "dismiss_report": "{{actor}} דחה/תה דיווח על \"{{target}}\""
+      "dismiss_report": "{{actor}} דחה/תה דיווח על \"{{target}}\"",
+      "change_role": "{{actor}} שינה את התפקיד של {{target}}: {{from}} ← {{to}}",
+      "delete_user": "{{actor}} מחק את החשבון של {{target}}"
     },
     "xp_one": "+{{count}} XP",
     "xp_two": "+{{count}} XP",
@@ -676,11 +681,6 @@
     "previewFailed": "טעינת התצוגה המקדימה נכשלה. ודאו שהקובץ תקין.",
     "rendering": "מציג עמוד...",
     "noPreview": "אין תצוגה מקדימה",
-    "duplicate": {
-      "title": "בדיקת כפילויות",
-      "detected": "נמצאו קבצים דומים:",
-      "body": "התכונה תבדוק כפילויות לאחר חיבור לשרת."
-    },
     "rejectionReason": "סיבת הדחייה",
     "reviewedOn": "ב-{{date}}",
     "approving": "מאשר...",
@@ -754,8 +754,25 @@
     }
   },
   "modHome": {
+    "attention": {
+      "title": "דורש טיפול",
+      "pending": "העלאות ממתינות",
+      "oldest": "הוותיקה ממתינה {{age}}",
+      "queueClear": "התור ריק",
+      "reports": "דיווחים פתוחים",
+      "reportsHint": "קבצים שסטודנטים דיווחו עליהם",
+      "embeddings": "אינדוקס AI שנכשל",
+      "embeddingsHint": "קבצים שעוזר ה-AI לא יכול לחפש בהם",
+      "loadFailed": "הטעינה נכשלה"
+    },
+    "activity": {
+      "title": "פעילות הצוות",
+      "viewAll": "ליומן הביקורת",
+      "empty": "עדיין אין פעולות צוות.",
+      "loadFailed": "טעינת הפעילות האחרונה נכשלה."
+    },
     "title": "לוח בקרה למנחה",
-    "subtitle": "ניהול משתמשי הפלטפורמה — צפייה בחשבונות, עריכת תפקידים והסרת חברים.",
+    "subtitle": "בריאות הפלטפורמה, פעילות הצוות וניהול משתמשים.",
     "kpi": {
       "totalUsers": "סך המשתמשים",
       "totalUsersHint": "חשבונות רשומים",
@@ -954,7 +971,8 @@
       "noDownload": "קישור ההורדה אינו זמין.",
       "renderError": {
         "title": "לא ניתן להציג את ה-PDF",
-        "body": "ייתכן שהקובץ פגום או שאינו נגיש. נסו להוריד אותו ישירות."
+        "body": "ייתכן שהקובץ פגום או שאינו נגיש. נסו להוריד אותו ישירות.",
+        "imageTitle": "לא ניתן להציג את התמונה"
       },
       "downloadInstead": "הורדה במקום זאת",
       "prevPage": "העמוד הקודם",

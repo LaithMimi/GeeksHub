@@ -15,6 +15,7 @@ from utils.shared import storage_client, BUCKET_NAME
 from utils.notify import names_of, notify
 from utils.embed_queue import find_embeddings_to_retry, requeue
 from utils.pptx_utils import convert_pptx_to_pdf
+from utils.upload_utils import media_type_for_path
 
 router = APIRouter(tags=["Admin Moderation"])
 logger = logging.getLogger("geekshub.admin")
@@ -649,6 +650,14 @@ def undo_reject(
 # guard). The former /api/v1/admin/courses/{id}/lecturers endpoints were retired
 # along with the Catalog page.
 
+def _iso_utc(ts: datetime.datetime) -> str:
+    """ISO string that always carries UTC: the DB columns are timezone-naive UTC,
+    and a bare timestamp would be read as local time by the browser."""
+    if ts.tzinfo is None:
+        ts = ts.replace(tzinfo=datetime.timezone.utc)
+    return ts.isoformat()
+
+
 @router.get("/api/v1/admin/requests/stats")
 def get_request_stats(
     session: Session = Depends(get_session),
@@ -658,6 +667,10 @@ def get_request_stats(
     # Count how many requests are currently pending
     statement = select(func.count(FileRequest.id)).where(FileRequest.status == "pending")
     pending_count = session.exec(statement).one()
+    # How long the queue's oldest item has waited, for the moderator's "needs attention" view.
+    oldest_pending_at = session.exec(
+        select(func.min(FileRequest.created_at)).where(FileRequest.status == "pending")
+    ).one()
     
     today_start = datetime.datetime.now(datetime.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     
@@ -678,7 +691,8 @@ def get_request_stats(
     return {
         "pending": pending_count,
         "approvedToday": approved_count_today, 
-        "rejectedToday": rejected_count_today
+        "rejectedToday": rejected_count_today,
+        "oldestPendingAt": _iso_utc(oldest_pending_at) if oldest_pending_at else None,
     }
 
 @router.get("/api/v1/admin/audit-logs")
@@ -713,17 +727,12 @@ def list_audit_logs(
             or None
         )
 
-        # Ensure the ISO string always carries UTC info so the browser
-        # doesn't misinterpret it as local time.
-        ts = log.timestamp
-        iso_ts = ts.isoformat()
-        if not iso_ts.endswith("Z") and "+" not in iso_ts and "-" not in iso_ts[10:]:
-            iso_ts += "Z"
+        iso_ts = _iso_utc(log.timestamp)
 
         enriched.append({
             "id": str(log.id),
             "timestamp": iso_ts,
-            "actorId": str(log.actor_id),
+            "actorId": str(log.actor_id) if log.actor_id else None,
             "actorName": log.actor_name,
             "action": log.action,
             "targetType": log.target_type,
@@ -786,7 +795,7 @@ def proxy_admin_request_preview(
             with blob.open("rb") as f:
                 while chunk := f.read(256 * 1024):  # 256 KB chunks
                     yield chunk
-        return StreamingResponse(iter_blob(), media_type="application/pdf")
+        return StreamingResponse(iter_blob(), media_type=media_type_for_path(request.file_url))
     except Exception as e:
         logger.exception(f"GCS Admin Preview Proxy Error: {e}")
         raise HTTPException(status_code=500, detail="Failed to fetch preview.")

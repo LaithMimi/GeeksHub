@@ -145,7 +145,7 @@ export default function FeedbackDashboard() {
 
             {/* Promoter / passive / detractor split */}
             <div className="liquid-glass-subtle rounded-xl px-5 py-4 mb-6">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                     Response Breakdown
                 </p>
                 {statsLoading ? (
@@ -172,7 +172,7 @@ export default function FeedbackDashboard() {
             <div className="grid gap-4 lg:grid-cols-2 mb-6">
                 {/* NPS trend */}
                 <div className="liquid-glass-subtle rounded-xl px-5 py-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                         NPS Trend (weekly)
                     </p>
                     {statsLoading ? (
@@ -196,7 +196,7 @@ export default function FeedbackDashboard() {
 
                 {/* Score distribution */}
                 <div className="liquid-glass-subtle rounded-xl px-5 py-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                         Score Distribution
                     </p>
                     {statsLoading ? (
@@ -226,7 +226,7 @@ export default function FeedbackDashboard() {
 
             {/* Category breakdown */}
             <div className="liquid-glass-subtle rounded-xl px-5 py-4 mb-8">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                     By Category
                 </p>
                 {statsLoading ? (

@@ -71,7 +71,7 @@ export default function CourseExams() {
             <>
                 <div className="flex flex-col items-center justify-center py-16 text-center space-y-3">
                     <div className="w-14 h-14 rounded-2xl bg-foreground/5 flex items-center justify-center">
-                        <FolderOpen className="h-6 w-6 text-muted-foreground/30" />
+                        <FolderOpen className="h-6 w-6 text-muted-foreground/70" />
                     </div>
                     <div className="space-y-1">
                         <p className="text-[15px] font-medium text-foreground">{t("course.list.exams.empty")}</p>
@@ -116,7 +116,7 @@ export default function CourseExams() {
                         <p className="text-[14px] font-medium text-foreground truncate group-hover:text-blue-300 transition-colors">
                             <span dir="auto">{file.title}</span>
                         </p>
-                        <p className="text-[12px] text-muted-foreground/70 mt-0.5">
+                        <p className="text-[12px] text-muted-foreground mt-0.5">
                             {materialTypeLabel(typeNameById.get(file.typeId))} · <span dir="auto">{lecturerNameById.get(file.lecturerId) ?? t("course.list.unknownLecturer")}</span> · {file.materialYear}
                         </p>
                     </div>

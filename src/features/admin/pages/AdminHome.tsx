@@ -88,17 +88,17 @@ export default function AdminHome() {
             <div className="mb-6">
                 <div className="liquid-glass-subtle rounded-xl px-5 py-4 flex items-center justify-between">
                     <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
                             {t("adminHome.pending")}
                         </p>
                         {isLoading ? (
                             <Skeleton className="h-8 w-16" />
                         ) : error ? (
-                            <span className="text-destructive text-2xl font-bold">—</span>
+                            <span className="text-destructive-ink text-2xl font-bold">—</span>
                         ) : (
                             <div className="text-2xl font-bold text-foreground">{stats?.pending ?? 0}</div>
                         )}
-                        <p className="text-[12px] text-muted-foreground/60 mt-0.5">{t("adminHome.awaiting")}</p>
+                        <p className="text-[12px] text-muted-foreground mt-0.5">{t("adminHome.awaiting")}</p>
                     </div>
                     <ClipboardList className="h-8 w-8 text-amber-400/60" />
                 </div>
@@ -129,7 +129,7 @@ export default function AdminHome() {
                     <div className="text-[13px] text-muted-foreground space-y-2">
                         <p><kbd className="px-2 py-1 bg-foreground/10 rounded text-xs">{t("adminHome.shortcuts.clickRow")}</kbd> → {t("adminHome.shortcuts.clickRowHint")}</p>
                         <p><kbd className="px-2 py-1 bg-foreground/10 rounded text-xs">{t("adminHome.shortcuts.checkbox")}</kbd> → {t("adminHome.shortcuts.checkboxHint")}</p>
-                        <p className="text-muted-foreground/50">{t("adminHome.shortcuts.soon")}</p>
+                        <p className="text-muted-foreground">{t("adminHome.shortcuts.soon")}</p>
                     </div>
                 </div>
                 <div className="liquid-glass-subtle rounded-xl px-5 py-4 border border-dashed border-border/60">

@@ -109,7 +109,7 @@ const Breadcrumbs = () => {
                         <span className="hidden sm:inline">{t("breadcrumbs.home")}</span>
                     </BreadcrumbLink>
                 </BreadcrumbItem>
-                {pathnames.length > 0 && <BreadcrumbSeparator className="text-muted-foreground/30" />}
+                {pathnames.length > 0 && <BreadcrumbSeparator className="text-muted-foreground" />}
                 {pathnames.map((value, index) => {
                     const to = `/${pathnames.slice(0, index + 1).join("/")}`;
                     const isLast = index === pathnames.length - 1;
@@ -119,7 +119,7 @@ const Breadcrumbs = () => {
                         <div key={to} className="flex items-center gap-1.5 sm:gap-2 animate-in fade-in slide-in-from-left-2 duration-300">
                             <BreadcrumbItem>
                                 {isLast || isNonCl ? (
-                                    <BreadcrumbPage className={`px-2 py-1 rounded-md text-xs sm:text-sm ${isNonCl ? "text-muted-foreground" : "text-primary font-semibold bg-primary/10"}`}>
+                                    <BreadcrumbPage className={`px-2 py-1 rounded-md text-xs sm:text-sm ${isNonCl ? "text-muted-foreground" : "text-primary-ink font-semibold bg-primary/10"}`}>
                                         {label}
                                     </BreadcrumbPage>
                                 ) : (
@@ -128,7 +128,7 @@ const Breadcrumbs = () => {
                                     </BreadcrumbLink>
                                 )}
                             </BreadcrumbItem>
-                            {!isLast && <BreadcrumbSeparator className="text-muted-foreground/30" />}
+                            {!isLast && <BreadcrumbSeparator className="text-muted-foreground" />}
                         </div>
                     );
                 })}
@@ -191,7 +191,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                         {!collapsed && (
                             <button
                                 onClick={onToggle}
-                                className="w-11 h-11 rounded-lg flex items-center justify-center text-muted-foreground/50 hover:text-foreground/70 hover:bg-foreground/5 transition-colors -me-2"
+                                className="w-11 h-11 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-colors -me-2"
                                 aria-label={t("shell.closeSidebar")}
                             >
                                 <PanelLeftClose className="h-5 w-5" />
@@ -203,7 +203,7 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                     {collapsed && (
                         <button
                             onClick={onToggle}
-                            className="w-11 h-11 mx-auto rounded-lg flex items-center justify-center text-muted-foreground/30 hover:text-foreground/60 hover:bg-foreground/5 transition-all mb-4"
+                            className="w-11 h-11 mx-auto rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/60 hover:bg-foreground/5 transition-all mb-4"
                             aria-label={t("shell.openSidebar")}
                         >
                             <PanelLeftOpen className="h-5 w-5" />
@@ -321,13 +321,13 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                             <div className="liquid-glass-subtle rounded-xl p-4 space-y-3">
                                 <div className="flex items-center gap-2">
                                     <Sparkles className="h-3.5 w-3.5 text-blue-400" />
-                                    <span className="text-[11px] font-display font-bold text-blue-400 uppercase tracking-[0.15em]">{t("shell.pro.badge")}</span>
+                                    <span className="text-xs font-display font-bold text-blue-400 uppercase tracking-[0.1em]">{t("shell.pro.badge")}</span>
                                 </div>
                                 <p className="text-[14px] font-display font-semibold text-foreground leading-tight">{t("shell.pro.title")}</p>
-                                <p className="text-[11px] text-muted-foreground leading-relaxed">{t("shell.pro.body")}</p>
+                                <p className="text-xs text-muted-foreground leading-relaxed">{t("shell.pro.body")}</p>
                                 <button
                                     onClick={() => setUpgradeOpen(true)}
-                                    className="w-full h-8 rounded-lg bg-blue-600 hover:bg-blue-500 text-foreground text-[12px] font-display font-semibold transition-all"
+                                    className="w-full h-8 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[12px] font-display font-semibold transition-all"
                                 >
                                     {t("shell.pro.cta")}
                                 </button>
@@ -359,13 +359,13 @@ function GlassSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: (
                                     flex items-center hover:bg-foreground/5 rounded-xl transition-colors outline-none w-full
                                     ${collapsed ? "justify-center p-1" : "gap-3 px-2 py-2"}
                                 `}>
-                                    <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center text-foreground text-[12px] font-display font-semibold shrink-0">
+                                    <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center text-white text-[12px] font-display font-semibold shrink-0">
                                         {initials}
                                     </div>
                                     {!collapsed && (
                                         <div className="flex-1 min-w-0 text-start">
                                             <p className="text-[13px] font-medium text-foreground truncate">{user?.displayName ?? t("shell.guest")}</p>
-                                            <p className="text-[11px] text-muted-foreground/70 truncate">{user?.email ?? ""}</p>
+                                            <p className="text-xs text-muted-foreground truncate">{user?.email ?? ""}</p>
                                         </div>
                                     )}
                                 </button>
@@ -439,7 +439,7 @@ export default function AppShell() {
         <div className="flex h-screen overflow-hidden relative">
             <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:start-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-foreground focus:rounded-lg focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white"
+                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:start-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white"
             >
                 {t("shell.skipToContent")}
             </a>
@@ -476,7 +476,7 @@ export default function AppShell() {
                         >
                             <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                             <span className="hidden sm:inline">{t("shell.search")}</span>
-                            <kbd className="hidden sm:inline-flex h-5 items-center rounded border border-border/50 bg-foreground/5 px-1.5 font-mono text-[10px] text-muted-foreground/50">
+                            <kbd className="hidden sm:inline-flex h-5 items-center rounded border border-border/50 bg-foreground/5 px-1.5 font-mono text-xs text-muted-foreground">
                                 {isMac ? "⌘K" : "Ctrl+K"}
                             </kbd>
                         </button>

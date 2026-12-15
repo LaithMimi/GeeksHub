@@ -92,6 +92,12 @@ ENVIRONMENT=development
 # RESEND_API_KEY=re_...
 # EMAIL_FROM=GeeksHub <notify@your-verified-domain>
 # EMAIL_TOKEN_SECRET=long-random-string   # signs unsubscribe links
+
+# Production/staging only. Same value in Vercel (Production + Preview) and the
+# matching Render service; Render then refuses requests that skip the Vercel
+# proxy (403), so rate limits can't be dodged with a forged X-Forwarded-For.
+# Leave unset locally. Rollout: set it in Vercel first, redeploy, then Render.
+# PROXY_SHARED_SECRET=long-random-string
 ```
 
 Frontend uses a Vite proxy in development — no `.env` needed unless deploying separately.

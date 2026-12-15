@@ -7,12 +7,8 @@
 
 import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import type { TFunction } from "i18next";
 import { safeFormat, safeDistanceToNow, useDateLocale } from "@/i18n/dateLocale";
-import {
-    FileSearch, Search, Filter, CheckCircle2, XCircle, Undo2,
-    Pencil, Trash2, Settings2, ShieldCheck, Sparkles, Ban, Flag,
-} from "lucide-react";
+import { FileSearch, Search, Filter } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
@@ -20,76 +16,7 @@ import {
     Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { useAuditLogs } from "@/features/admin/hooks/useAudit";
-import type { AuditLogEntry } from "@/types/domain";
-
-/* ------------------------------------------------------------------ */
-/* Action config                                                       */
-/* ------------------------------------------------------------------ */
-
-const actionConfig: Record<string, {
-    icon: typeof CheckCircle2;
-    color: string;       // tailwind text color
-    bgColor: string;     // tailwind bg color for icon circle
-    badgeVariant: "default" | "secondary" | "destructive" | "outline";
-}> = {
-    approve:      { icon: CheckCircle2, color: "text-emerald-400", bgColor: "bg-emerald-500/15", badgeVariant: "default" },
-    reject:       { icon: XCircle,      color: "text-red-400",     bgColor: "bg-red-500/15",     badgeVariant: "destructive" },
-    bulk_approve: { icon: CheckCircle2, color: "text-emerald-400", bgColor: "bg-emerald-500/15", badgeVariant: "default" },
-    bulk_reject:  { icon: XCircle,      color: "text-red-400",     bgColor: "bg-red-500/15",     badgeVariant: "destructive" },
-    withdraw:     { icon: Undo2,        color: "text-amber-400",   bgColor: "bg-amber-500/15",   badgeVariant: "secondary" },
-    undo_approve: { icon: Undo2,        color: "text-slate-400",   bgColor: "bg-slate-500/15",   badgeVariant: "outline" },
-    undo_reject:  { icon: Undo2,        color: "text-slate-400",   bgColor: "bg-slate-500/15",   badgeVariant: "outline" },
-    rename:       { icon: Pencil,       color: "text-blue-400",    bgColor: "bg-blue-500/15",    badgeVariant: "secondary" },
-    Update:       { icon: Settings2,    color: "text-blue-400",    bgColor: "bg-blue-500/15",    badgeVariant: "secondary" },
-    Delete:       { icon: Trash2,       color: "text-red-400",     bgColor: "bg-red-500/15",     badgeVariant: "destructive" },
-    grant_subscription:  { icon: Sparkles, color: "text-violet-400", bgColor: "bg-violet-500/15", badgeVariant: "secondary" },
-    revoke_subscription: { icon: Ban,      color: "text-slate-400",  bgColor: "bg-slate-500/15",  badgeVariant: "outline" },
-    resolve_report:      { icon: Flag,     color: "text-emerald-400", bgColor: "bg-emerald-500/15", badgeVariant: "default" },
-    dismiss_report:      { icon: Flag,     color: "text-slate-400",  bgColor: "bg-slate-500/15",  badgeVariant: "outline" },
-};
-
-const fallbackConfig = { icon: ShieldCheck, color: "text-muted-foreground", bgColor: "bg-muted/50", badgeVariant: "outline" as const };
-
-/* ------------------------------------------------------------------ */
-/* Helpers                                                             */
-/* ------------------------------------------------------------------ */
-
-/** Build a human-readable sentence from a log entry. */
-/** Localized label for an action (falls back to the raw action name). */
-function actionLabel(t: TFunction, action: string): string {
-    return t(`audit.actions.${action}`, { defaultValue: t("audit.actions.fallback") });
-}
-
-function buildDescription(t: TFunction, log: AuditLogEntry): string {
-    const meta = log.metaData ?? {};
-    const target = meta.targetName ?? t("audit.aFile");
-    const actor = log.actorName ?? t("audit.anAdmin");
-    const reason = meta.reason || meta.note;
-    const opts = { actor, target, reason, from: meta.from, to: meta.to };
-
-    switch (log.action) {
-        case "reject":
-            return reason ? t("audit.desc.rejectReason", opts) : t("audit.desc.reject", opts);
-        case "rename":
-            return meta.from && meta.to ? t("audit.desc.renameFromTo", opts) : t("audit.desc.rename", opts);
-        case "approve":
-        case "bulk_approve":
-        case "bulk_reject":
-        case "withdraw":
-        case "undo_approve":
-        case "undo_reject":
-        case "Update":
-        case "Delete":
-        case "resolve_report":
-        case "dismiss_report":
-            return t(`audit.desc.${log.action}`, opts);
-        case "grant_subscription":
-        case "revoke_subscription":
-            return t(`audit.desc.${log.action}`, { ...opts, target: meta.targetName ?? t("audit.aUser") });
-        default:
-            return t("audit.desc.other", { ...opts, action: log.action });
-    }
-}
+import { actionConfig, actionLabel, buildDescription, fallbackConfig } from "@/features/admin/lib/auditFormat";
 
 /* ------------------------------------------------------------------ */
 /* Component                                                           */
@@ -134,7 +61,7 @@ export default function AuditLog() {
             {/* Filters */}
             <div className="flex flex-col sm:flex-row gap-3 mb-5">
                 <div className="relative flex-1">
-                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/70 pointer-events-none" />
                     <Input
                         placeholder={t("audit.search")}
                         value={searchQuery}
@@ -179,7 +106,7 @@ export default function AuditLog() {
                 </div>
             ) : filtered.length === 0 ? (
                 <div className="text-center py-16">
-                    <FileSearch className="h-10 w-10 mx-auto text-muted-foreground/30 mb-3" />
+                    <FileSearch className="h-10 w-10 mx-auto text-muted-foreground/70 mb-3" />
                     <p className="text-[14px] text-muted-foreground">
                         {logs && logs.length > 0
                             ? t("audit.noMatch")
@@ -214,22 +141,22 @@ export default function AuditLog() {
                                         {(meta.courseName || meta.lecturerName || meta.filename || meta.pointsAwarded) && (
                                             <div className="flex flex-wrap gap-1.5 mt-1.5">
                                                 {meta.courseName && (
-                                                    <span className="text-[11px] text-muted-foreground bg-foreground/5 px-2 py-0.5 rounded-md">
+                                                    <span className="text-xs text-muted-foreground bg-foreground/5 px-2 py-0.5 rounded-md">
                                                         {meta.courseName}
                                                     </span>
                                                 )}
                                                 {meta.lecturerName && (
-                                                    <span className="text-[11px] text-muted-foreground bg-foreground/5 px-2 py-0.5 rounded-md">
+                                                    <span className="text-xs text-muted-foreground bg-foreground/5 px-2 py-0.5 rounded-md">
                                                         {meta.lecturerName}
                                                     </span>
                                                 )}
                                                 {meta.filename && (
-                                                    <span className="text-[11px] text-muted-foreground bg-foreground/5 px-2 py-0.5 rounded-md font-mono">
+                                                    <span className="text-xs text-muted-foreground bg-foreground/5 px-2 py-0.5 rounded-md font-mono">
                                                         {meta.filename}
                                                     </span>
                                                 )}
                                                 {meta.pointsAwarded && (
-                                                    <span className="text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">
+                                                    <span className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">
                                                         {t("audit.xp", { count: Number(meta.pointsAwarded) })}
                                                     </span>
                                                 )}
@@ -239,11 +166,11 @@ export default function AuditLog() {
 
                                     {/* Right side: badge + time */}
                                     <div className="shrink-0 flex flex-col items-end gap-1.5">
-                                        <Badge variant={config.badgeVariant} className="text-[10px]">
+                                        <Badge variant={config.badgeVariant} className="text-xs">
                                             {actionLabel(t, log.action)}
                                         </Badge>
                                         <span
-                                            className="text-[11px] text-muted-foreground/60 whitespace-nowrap"
+                                            className="text-xs text-muted-foreground whitespace-nowrap"
                                             title={safeFormat(log.timestamp, "PPpp", dateLocale)}
                                         >
                                             {safeDistanceToNow(log.timestamp, dateLocale)}

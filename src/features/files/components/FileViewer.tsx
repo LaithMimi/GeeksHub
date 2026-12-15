@@ -14,7 +14,8 @@ import { useViewerSession } from '@/features/files/hooks/useViewerSession';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import CourseCompletionCelebration from '@/features/gamification/components/CourseCompletionCelebration';
-import { fetchPdfBlob } from '@/features/files/api/fileService';
+import { fetchFileBlob } from '@/features/files/api/fileService';
+import { fileKind } from '@/features/files/lib/fileKind';
 import { Skeleton } from "@/components/ui/skeleton";
 import { ReportFileDialog } from "@/features/files/components/ReportFileDialog";
 
@@ -29,19 +30,6 @@ pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/b
 // drop its log level to errors only. Module-level constant keeps the reference
 // stable — react-pdf reloads the document if `options` changes identity each render.
 const PDF_OPTIONS = { verbosity: pdfjs.VerbosityLevel.ERRORS } as const;
-
-function isPdf(title: string, downloadUrl?: string): boolean {
-    if (title.toLowerCase().endsWith('.pdf')) return true;
-    if (downloadUrl) {
-        try {
-            const url = new URL(downloadUrl);
-            return url.pathname.toLowerCase().endsWith('.pdf');
-        } catch {
-            return downloadUrl.toLowerCase().includes('.pdf');
-        }
-    }
-    return true; // We only allow PDF uploads via the backend
-}
 
 // ---------------------------------------------------------------------------
 // Types
@@ -92,37 +80,39 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
     const [pageNumber, setPageNumber] = useState(1);
     const [scale, setScale] = useState(1.0);
     const [rotation, setRotation] = useState(0);
-    const [pdfError, setPdfError] = useState(false);
-    const [pdfBlobUrl, setPdfBlobUrl] = useState<string | null>(null);
+    const [loadError, setLoadError] = useState(false);
+    const [fileBlobUrl, setFileBlobUrl] = useState<string | null>(null);
 
-    const fileTitle = file?.title;
     const fileDownloadUrl = file?.downloadUrl;
+    // PDFs and images are fetched and rendered in-app; anything else gets a
+    // download card.
+    const kind = file ? fileKind(file) : null;
     // Clear the previous file's blob URL/error as soon as the route changes, before
     // the new file's metadata resolves — otherwise <Document> renders the old,
     // already-revoked object URL and flashes a spurious "Could not render PDF".
     useEffect(() => {
-        setPdfBlobUrl(null);
-        setPdfError(false);
+        setFileBlobUrl(null);
+        setLoadError(false);
     }, [fileId]);
 
     useEffect(() => {
-        if (!fileId || !fileTitle || !isPdf(fileTitle, fileDownloadUrl)) return;
+        if (!fileId || (kind !== "pdf" && kind !== "image")) return;
         let objectUrl: string | undefined;
         // The route reuses this component across fileId changes: ignore a
         // download that finishes after the user has moved to another file.
         let cancelled = false;
-        fetchPdfBlob(fileId, fileDownloadUrl)
+        fetchFileBlob(fileId, fileDownloadUrl)
             .then(blob => {
                 if (cancelled) return;
                 objectUrl = URL.createObjectURL(blob);
-                setPdfBlobUrl(objectUrl);
+                setFileBlobUrl(objectUrl);
             })
-            .catch(() => { if (!cancelled) setPdfError(true); });
+            .catch(() => { if (!cancelled) setLoadError(true); });
         return () => {
             cancelled = true;
             if (objectUrl) URL.revokeObjectURL(objectUrl);
         };
-    }, [fileId, fileTitle, fileDownloadUrl]);
+    }, [fileId, kind, fileDownloadUrl]);
 
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -164,10 +154,10 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
     const onDocumentLoadSuccess = useCallback(({ numPages }: { numPages: number }) => {
         setNumPages(numPages);
         setPageNumber(1);
-        setPdfError(false);
+        setLoadError(false);
     }, []);
 
-    const onDocumentLoadError = useCallback(() => setPdfError(true), []);
+    const onDocumentLoadError = useCallback(() => setLoadError(true), []);
 
     const goToPrevPage = () => setPageNumber(p => Math.max(1, p - 1));
     const goToNextPage = () => setPageNumber(p => Math.min(numPages ?? 1, p + 1));
@@ -223,8 +213,8 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
         );
     }
 
-    // ── Non-PDF ───────────────────────────────────────────────────────────────
-    if (!isPdf(file.title, file.downloadUrl)) {
+    // ── Not previewable ───────────────────────────────────────────────────────
+    if (kind === "other") {
         return (
             <div className="h-full flex flex-col items-center justify-center p-8 text-center">
                 <div className="w-16 h-16 rounded-2xl bg-foreground/5 flex items-center justify-center mb-4">
@@ -250,19 +240,17 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
         );
     }
 
-    // ── Waiting for blob URL (PDF is being fetched via proxy) ─────────────────
-    if (!pdfBlobUrl) {
-        return <FileViewerSkeleton />;
-    }
-
-    // ── PDF render error ──────────────────────────────────────────────────────
-    if (pdfError) {
+    // ── Download or render error ──────────────────────────────────────────────
+    // Checked before the blob wait: a failed download never produces a blob URL.
+    if (loadError) {
         return (
             <div className="h-full flex flex-col items-center justify-center p-8 text-center">
                 <div className="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center mb-4">
                     <AlertCircle className="h-7 w-7 text-red-400" />
                 </div>
-                <h2 className="text-lg font-display font-bold text-foreground">{t("files.viewer.renderError.title")}</h2>
+                <h2 className="text-lg font-display font-bold text-foreground">
+                    {kind === "image" ? t("files.viewer.renderError.imageTitle") : t("files.viewer.renderError.title")}
+                </h2>
                 <p className="text-muted-foreground mt-2 text-[14px] max-w-sm">
                     {t("files.viewer.renderError.body")}
                 </p>
@@ -277,7 +265,12 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
         );
     }
 
-    // ── PDF viewer ────────────────────────────────────────────────────────────
+    // ── Waiting for the file's bytes (signed GCS URL or the API stream) ───────
+    if (!fileBlobUrl) {
+        return <FileViewerSkeleton />;
+    }
+
+    // ── PDF / image viewer ────────────────────────────────────────────────────────────
     return (
         <div className="h-full flex flex-col bg-background">
             <CourseCompletionCelebration
@@ -290,8 +283,8 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
             {/* Toolbar */}
             <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-foreground/5 backdrop-blur-sm shrink-0">
 
-                {/* Page navigation */}
-                <div className="flex items-center gap-1">
+                {/* Page navigation (an image is a single page) */}
+                <div className={kind === "image" ? "invisible flex items-center gap-1" : "flex items-center gap-1"} aria-hidden={kind === "image" || undefined}>
                     <button onClick={goToPrevPage} disabled={pageNumber <= 1} aria-label={t("files.viewer.prevPage")}
                         className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                     >
@@ -331,8 +324,8 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                     <div className="w-px h-4 bg-foreground/10 mx-1" />
                     <a href={file.downloadUrl} target="_blank" rel="noopener noreferrer"
                         className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 transition-all"
-                        title={t("files.viewer.downloadPdf")}
-                        aria-label={t("files.viewer.downloadPdf")}
+                        title={kind === "image" ? t("files.viewer.download") : t("files.viewer.downloadPdf")}
+                        aria-label={kind === "image" ? t("files.viewer.download") : t("files.viewer.downloadPdf")}
                     >
                         <Download className="h-4 w-4" />
                     </a>
@@ -340,7 +333,19 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                 </div>
             </div>
 
-            {/* PDF canvas */}
+            {/* Image */}
+            {kind === "image" ? (
+                <div ref={containerRef} className="flex-1 overflow-auto flex justify-center items-start py-6 px-4">
+                    <img
+                        src={fileBlobUrl}
+                        alt={file.title}
+                        onError={() => setLoadError(true)}
+                        style={{ width: `${scale * 100}%`, transform: `rotate(${rotation}deg)` }}
+                        className="max-w-none h-auto shadow-2xl shadow-black/50 rounded-sm transition-transform"
+                    />
+                </div>
+            ) : (
+            /* PDF canvas */
             <div ref={containerRef} onWheel={handleWheel} className="flex-1 overflow-auto flex justify-center py-6 px-4 relative">
 
                 <SelectionPopup
@@ -350,7 +355,7 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                 />
 
                 <Document
-                    file={pdfBlobUrl}
+                    file={fileBlobUrl}
                     options={PDF_OPTIONS}
                     onLoadSuccess={onDocumentLoadSuccess}
                     onLoadError={onDocumentLoadError}
@@ -376,6 +381,7 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                     />
                 </Document>
             </div>
+            )}
         </div>
     );
 }

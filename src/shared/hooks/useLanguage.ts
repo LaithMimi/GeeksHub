@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import i18n, { isSupportedLanguage, languageDir, LANGUAGES, type LanguageCode } from "@/i18n";
 import { getSettings } from "@/features/settings/services/settingsService";
+import { applyDisplayPreferences } from "@/shared/lib/displayPreferences";
 
 /** Active language, its direction, and a setter. */
 export function useLanguage() {
@@ -18,8 +19,8 @@ export function useLanguage() {
 }
 
 /**
- * Once per signed-in session, adopt the language stored on the server
- * (`user_settings.language`) so the choice follows the user across devices.
+ * Once per signed-in session, adopt the language and display preferences stored
+ * on the server (`user_settings`) so the choices follow the user across devices.
  */
 export function useSyncLanguageFromSettings(userId: string | null | undefined) {
     const syncedFor = useRef<string | null>(null);
@@ -31,6 +32,7 @@ export function useSyncLanguageFromSettings(userId: string | null | undefined) {
                 if (isSupportedLanguage(s.language) && s.language !== i18n.language) {
                     void i18n.changeLanguage(s.language);
                 }
+                applyDisplayPreferences({ reduceMotion: s.reduceMotion, compactMode: s.compactMode });
             })
             .catch(() => { /* keep local choice */ });
     }, [userId]);

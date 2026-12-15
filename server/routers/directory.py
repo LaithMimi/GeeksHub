@@ -157,6 +157,12 @@ def update_user(
     if user.id == mod.id and payload.role is not None and payload.role != user.role:
         raise HTTPException(status_code=400, detail="You cannot change your own role.")
 
+    role_change = payload.role is not None and payload.role != user.role
+    if role_change:
+        user = _lock_actor_and_target(session, mod, user_id)
+
+    old_role = user.role
+    old_name = user.name
     if payload.name is not None:
         user.name = payload.name
     # Distinguish "field omitted" (leave unchanged) from "field set to null"
@@ -165,8 +171,16 @@ def update_user(
         if payload.majorId is not None and not session.get(Major, payload.majorId):
             raise HTTPException(status_code=400, detail="Major not found.")
         user.major_id = payload.majorId
-    if payload.role is not None:
+    if role_change:
         user.role = payload.role
+        session.add(AuditLog(
+            actor_id=mod.id,
+            actor_name=mod.name,
+            action="change_role",
+            target_type="user",
+            target_ids=[str(user.id)],
+            meta_data={"targetName": old_name, "from": old_role, "to": payload.role},
+        ))
     if payload.isSubscribed is not None and payload.isSubscribed != user.is_subscribed:
         user.is_subscribed = payload.isSubscribed
         session.add(AuditLog(
@@ -193,11 +207,41 @@ def update_user(
     }
 
 
+def _lock_actor_and_target(session: Session, mod: User, target_id: UUID) -> User:
+    """
+    Locks the acting moderator's row and the target's row, in id order so two
+    moderators acting on each other queue up instead of deadlocking, then
+    re-checks the actor is still a moderator.
+
+    Without this, two moderators demoting (or deleting) each other at the same
+    moment would both pass the role gate and leave no moderator at all; the
+    self-change guards only protect against acting on yourself.
+
+    Returns the target as freshly read under the lock.
+    """
+    rows = session.exec(
+        select(User)
+        .where(User.id.in_([mod.id, target_id]))
+        .order_by(User.id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    ).all()
+    by_id = {u.id: u for u in rows}
+    actor = by_id.get(mod.id)
+    if actor is None or actor.role != "MODERATOR":
+        raise HTTPException(status_code=403, detail="Moderator privileges required.")
+    target = by_id.get(target_id)
+    if target is None:
+        raise HTTPException(status_code=404, detail="User not found.")
+    return target
+
+
 def _purge_user_data(session: Session, user: User) -> set[str]:
     """
     Deletes every row that references the user so the account itself can go:
     uploads (materials + pending requests), points, activity, notes, settings,
-    tasks, notifications, pins, reports, and audit entries. Comments are anonymized
+    tasks, notifications, pins, and reports. Audit entries the user wrote as staff
+    are kept: the DB nulls actor_id and actor_name stays. Comments are anonymized
     instead of deleted, so replies under them keep their context. Other users'
     recents/notes/viewing sessions on the deleted uploads are removed too (the DB cascades
     them from the material), but their points and fulfilled material-requests
@@ -256,7 +300,6 @@ def _purge_user_data(session: Session, user: User) -> set[str]:
         (UserSettings, UserSettings.user_id),
         (UserTask, UserTask.user_id),
         (MaterialRequest, MaterialRequest.requested_by),
-        (AuditLog, AuditLog.actor_id),
         (FeedbackSubmission, FeedbackSubmission.user_id),
         (MaterialReport, MaterialReport.reporter_id),
     ):
@@ -279,6 +322,17 @@ def delete_user(
         raise HTTPException(status_code=404, detail="User not found.")
     if user.id == mod.id:
         raise HTTPException(status_code=400, detail="You cannot delete your own account.")
+
+    user = _lock_actor_and_target(session, mod, user_id)
+    # Name and role only: the account is being erased, so its email is not kept.
+    session.add(AuditLog(
+        actor_id=mod.id,
+        actor_name=mod.name,
+        action="delete_user",
+        target_type="user",
+        target_ids=[str(user.id)],
+        meta_data={"targetName": user.name, "role": user.role},
+    ))
 
     try:
         blob_paths = _purge_user_data(session, user)

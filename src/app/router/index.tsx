@@ -18,7 +18,7 @@ const FeedbackRoot = () => (
 
 const PageLoader = () => (
   <div className="flex bg-background text-foreground h-full w-full items-center justify-center p-8 min-h-[50vh]">
-    <Loader2 className="h-8 w-8 animate-spin text-primary/60" />
+    <Loader2 className="h-8 w-8 animate-spin text-primary-ink/60" />
   </div>
 );
 

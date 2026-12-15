@@ -20,7 +20,7 @@ export function StepMajor({ form, handleCascadeSelect, majors, selectedMajor }: 
         <div className="space-y-5">
             <div className="space-y-1">
                 <p className="text-foreground text-[15px] font-semibold">{t("requestModal.major.title")}</p>
-                <p className="text-muted-foreground/70 text-[12px]">{t("requestModal.major.body")}</p>
+                <p className="text-muted-foreground text-[12px]">{t("requestModal.major.body")}</p>
             </div>
             <div className="space-y-3">
                 <div className="space-y-2">

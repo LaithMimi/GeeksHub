@@ -89,7 +89,7 @@ const AdminBreadcrumbs = () => {
                 </BreadcrumbItem>
 
                 {pathnames.length > 0 && (
-                    <BreadcrumbSeparator className="text-muted-foreground/30" />
+                    <BreadcrumbSeparator className="text-muted-foreground" />
                 )}
 
                 {pathnames.map((value, index) => {
@@ -119,7 +119,7 @@ const AdminBreadcrumbs = () => {
                                 )}
                             </BreadcrumbItem>
                             {!isLast && (
-                                <BreadcrumbSeparator className="text-muted-foreground/30" />
+                                <BreadcrumbSeparator className="text-muted-foreground" />
                             )}
                         </div>
                     );
@@ -184,7 +184,7 @@ function AdminGlassSidebar({
                                     </span>
                                     <Badge
                                         variant="outline"
-                                        className="text-[9px] px-1.5 py-0 border-rose-500/30 text-rose-400 font-semibold uppercase tracking-wider"
+                                        className="text-xs px-1.5 py-0 border-rose-500/30 text-rose-400 font-semibold uppercase tracking-wider"
                                     >
                                         {t("nav.admin")}
                                     </Badge>
@@ -205,7 +205,7 @@ function AdminGlassSidebar({
                         {!collapsed && (
                             <button
                                 onClick={onToggle}
-                                className="w-11 h-11 rounded-lg flex items-center justify-center text-muted-foreground/50 hover:text-foreground/70 hover:bg-foreground/5 transition-colors -me-2"
+                                className="w-11 h-11 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5 transition-colors -me-2"
                                 aria-label={t("shell.closeSidebar")}
                             >
                                 <PanelLeftClose className="h-5 w-5" />
@@ -216,7 +216,7 @@ function AdminGlassSidebar({
                     {collapsed && (
                         <button
                             onClick={onToggle}
-                            className="w-11 h-11 mx-auto rounded-lg flex items-center justify-center text-muted-foreground/30 hover:text-foreground/60 hover:bg-foreground/5 transition-all mb-4"
+                            className="w-11 h-11 mx-auto rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/60 hover:bg-foreground/5 transition-all mb-4"
                             aria-label={t("shell.openSidebar")}
                         >
                             <PanelLeftOpen className="h-5 w-5" />
@@ -256,7 +256,7 @@ function AdminGlassSidebar({
                     {/* Moderation section label */}
                     {!collapsed && (
                         <div className="px-3 mb-2">
-                            <span className="text-[11px] font-display font-semibold text-muted-foreground/50 uppercase tracking-[0.15em]">
+                            <span className="text-xs font-display font-semibold text-muted-foreground uppercase tracking-[0.1em]">
                                 {t("adminNav.moderation")}
                             </span>
                         </div>
@@ -320,7 +320,7 @@ function AdminGlassSidebar({
                         {/* Directory section */}
                         {!collapsed && (
                             <div className="px-3 mt-6 mb-2">
-                                <span className="text-[11px] font-display font-semibold text-muted-foreground/50 uppercase tracking-[0.15em]">
+                                <span className="text-xs font-display font-semibold text-muted-foreground uppercase tracking-[0.1em]">
                                     {t("adminNav.directory")}
                                 </span>
                             </div>
@@ -383,7 +383,7 @@ function AdminGlassSidebar({
                                         ${collapsed ? "justify-center p-1" : "gap-3 px-2 py-2"}
                                     `}
                                 >
-                                    <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center text-foreground text-[12px] font-display font-semibold shrink-0">
+                                    <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center text-white text-[12px] font-display font-semibold shrink-0">
                                         {initials}
                                     </div>
                                     {!collapsed && (
@@ -391,7 +391,7 @@ function AdminGlassSidebar({
                                             <p className="text-[13px] font-medium text-foreground truncate">
                                                 {user?.displayName ?? t("nav.admin")}
                                             </p>
-                                            <p className="text-[11px] text-muted-foreground/70 truncate">
+                                            <p className="text-xs text-muted-foreground truncate">
                                                 {user?.email ?? ""}
                                             </p>
                                         </div>
@@ -476,7 +476,7 @@ export default function AdminShell() {
         <div className="flex h-screen overflow-hidden relative">
             <a
                 href="#admin-main-content"
-                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:start-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-foreground focus:rounded-lg focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white"
+                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:start-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white"
             >
                 {t("shell.skipToContent")}
             </a>
@@ -538,7 +538,7 @@ export default function AdminShell() {
                                 aria-hidden="true"
                             />
                             <span className="hidden sm:inline">{t("shell.search")}</span>
-                            <kbd className="hidden sm:inline-flex h-5 items-center rounded border border-border/50 bg-foreground/5 px-1.5 font-mono text-[10px] text-muted-foreground/50">
+                            <kbd className="hidden sm:inline-flex h-5 items-center rounded border border-border/50 bg-foreground/5 px-1.5 font-mono text-xs text-muted-foreground">
                                 {isMac ? "⌘K" : "Ctrl+K"}
                             </kbd>
                         </button>

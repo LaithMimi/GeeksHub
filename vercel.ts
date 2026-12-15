@@ -7,7 +7,7 @@
  * by a Neon branch). Set STAGING_API_URL in the Vercel project for the
  * Preview environment.
  */
-import { routes, type VercelConfig } from '@vercel/config/v1';
+import { deploymentEnv, routes, type VercelConfig } from '@vercel/config/v1';
 
 // Render web service (render.yaml). PRODUCTION_API_URL in Vercel overrides it.
 const PRODUCTION_API =
@@ -25,9 +25,21 @@ if (!isProduction && !stagingApi) {
 const apiOrigin = isProduction ? PRODUCTION_API : (stagingApi ?? PRODUCTION_API);
 
 const config: VercelConfig = {
-  rewrites: [
-    routes.rewrite('/api/v1/:path*', `${apiOrigin}/api/v1/:path*`),
-    routes.rewrite('/(.*)', '/index.html'),
+  // `routes` (not `rewrites`): a rewrite that sets request headers compiles to a
+  // src/dest route with transforms, and Vercel forbids mixing the two formats.
+  routes: [
+    // X-Proxy-Secret proves to the backend that the request came through this
+    // proxy (server/proxy_guard.py). deploymentEnv resolves at request time, so
+    // the secret never lands in build output. Set PROXY_SHARED_SECRET in Vercel
+    // (Production + Preview) and the same value on the matching Render service.
+    // "set" also overwrites any x-proxy-secret a client sends.
+    routes.rewrite('/api/v1/:path*', `${apiOrigin}/api/v1/:path*`, {
+      requestHeaders: { 'x-proxy-secret': deploymentEnv('PROXY_SHARED_SECRET') },
+    }),
+    // Serve real files (assets, robots.txt, legal pages) before the SPA fallback,
+    // matching what `rewrites` did implicitly.
+    { handle: 'filesystem' },
+    { src: '/(.*)', dest: '/index.html' },
   ],
 };
 

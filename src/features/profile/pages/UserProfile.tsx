@@ -36,7 +36,7 @@ const ProfileSection = ({
     icon: Icon,
     description,
     children,
-    headerColor = "text-violet-500 dark:text-violet-400"
+    headerColor = "text-primary-ink"
 }: {
     title: string;
     icon: React.ElementType;
@@ -107,14 +107,14 @@ export default function UserProfile() {
     return (
         <div className="min-h-full w-full flex flex-col overflow-x-hidden p-6 sm:p-10 mb-20 animate-in fade-in slide-in-from-bottom-4 duration-500">
             {/* Header Ambient Glow */}
-            <div className="fixed top-0 start-0 end-0 h-[300px] bg-violet-600/10 blur-[120px] pointer-events-none -z-10" />
+            <div className="fixed top-0 start-0 end-0 h-[300px] bg-primary/10 blur-[120px] pointer-events-none -z-10" />
 
             <div className="w-full max-w-4xl mx-auto flex flex-col gap-8">
 
                 {/* 1. PROFILE HEADER */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 pb-6 border-b border-border">
                     {/* Avatar */}
-                    <div className="h-24 w-24 shrink-0 rounded-2xl liquid-glass flex items-center justify-center text-3xl font-bold text-violet-700 dark:text-violet-100 border border-violet-500/30 shadow-[0_0_30px_-5px_rgba(139,92,246,0.3)]">
+                    <div className="h-24 w-24 shrink-0 rounded-2xl liquid-glass flex items-center justify-center text-3xl font-bold text-primary-ink border border-primary/30 shadow-[var(--glass-shadow)]">
                         {user.avatarInitials}
                     </div>
 
@@ -180,15 +180,15 @@ export default function UserProfile() {
                                 {/* Badge Tier Card */}
                                 <div className="flex flex-col gap-1.5 flex-1 py-4 md:py-0 md:px-8 lg:px-12">
                                     <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
-                                        <ShieldAlert size={16} className="text-violet-500 dark:text-violet-400" /> {t("profile.reputation.rank")}
+                                        <ShieldAlert size={16} className="text-primary-ink" /> {t("profile.reputation.rank")}
                                     </span>
                                     <Tooltip>
                                         <TooltipTrigger asChild>
                                             <div className="flex items-baseline gap-1.5 cursor-default group w-fit">
-                                                <span className="text-3xl font-light font-display text-foreground capitalize tracking-tight group-hover:text-violet-500 transition-colors">{badgeLabel}</span>
+                                                <span className="text-3xl font-light font-display text-foreground capitalize tracking-tight group-hover:text-primary-ink transition-colors">{badgeLabel}</span>
                                             </div>
                                         </TooltipTrigger>
-                                        <TooltipContent side="bottom" className="text-xs bg-violet-500 border-violet-500 text-foreground font-medium">
+                                        <TooltipContent side="bottom" className="text-xs bg-primary border-primary text-primary-foreground font-medium">
                                             {t("profile.reputation.rankHint")}
                                         </TooltipContent>
                                     </Tooltip>
@@ -263,7 +263,7 @@ export default function UserProfile() {
                                         </div>
                                     ))}
                                     {uploads.length > 5 && (
-                                        <button className="text-sm px-4 pt-3 pb-1 text-violet-500 hover:text-violet-600 dark:hover:text-violet-400 transition-colors w-fit flex items-center gap-1">
+                                        <button className="text-sm px-4 pt-3 pb-1 text-primary-ink hover:text-primary-ink/80 transition-colors w-fit flex items-center gap-1">
                                             {t("profile.uploads.viewAll", { count: uploads.length })} <ChevronRight size={14} />
                                         </button>
                                     )}

@@ -185,8 +185,9 @@ export const undoReject = async (requestId: string): Promise<void> => {
  * once it is no longer rendered, or the blob leaks for the page's lifetime.
  * @backend GET /api/v1/admin/requests/{request_id}/preview
  */
-export const getRequestPreviewUrl = async (requestId: string): Promise<{ url: string }> => {
+export const getRequestPreviewUrl = async (requestId: string): Promise<{ url: string; isImage: boolean }> => {
     const res = await apiFetch(`/admin/requests/${requestId}/preview`);
     const blob = await res.blob();
-    return { url: URL.createObjectURL(blob) };
+    // The preview endpoint sends the stored file's real MIME type.
+    return { url: URL.createObjectURL(blob), isImage: blob.type.startsWith("image/") };
 };

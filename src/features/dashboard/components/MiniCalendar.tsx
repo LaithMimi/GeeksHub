@@ -57,7 +57,7 @@ export default function MiniCalendar({ taskDates, selectedDate, onSelectDate }: 
             </div>
             <div className="grid grid-cols-7 gap-0.5 text-center">
                 {[0, 1, 2, 3, 4, 5, 6].map(i => t(`dashboard.daysShort.${i}`)).map((d, i) => (
-                    <div key={i} className="text-[10px] font-display font-semibold text-muted-foreground/50 py-1">{d}</div>
+                    <div key={i} className="text-xs font-display font-semibold text-muted-foreground py-1">{d}</div>
                 ))}
             </div>
             <div className="grid grid-cols-7 gap-0.5">
@@ -73,12 +73,12 @@ export default function MiniCalendar({ taskDates, selectedDate, onSelectDate }: 
                             key={dateStr}
                             onClick={() => onSelectDate(dateStr)}
                             className={`relative w-full aspect-square rounded-lg flex items-center justify-center text-[12px] transition-all ${isSelected
-                                ? "bg-blue-500 text-foreground font-semibold shadow-[0_0_12px_rgba(37,99,235,0.4)]"
+                                ? "bg-blue-500 text-white font-semibold shadow-[0_0_12px_rgba(37,99,235,0.4)]"
                                 : isTodayDate
                                     ? "bg-foreground/10 text-foreground font-semibold"
                                     : isThisMonth
                                         ? "text-foreground/60 hover:bg-foreground/5"
-                                        : "text-muted-foreground/30"
+                                        : "text-muted-foreground"
                                 }`}
                         >
                             {format(day, "d")}

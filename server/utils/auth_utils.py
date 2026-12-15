@@ -9,6 +9,8 @@ from sqlmodel import Session, select
 from sqlalchemy import delete
 from models import User, RevokedToken
 from database import get_session
+from dataclasses import dataclass
+from utils.ai_access import AiEntitlement, ai_entitlement
 import logging
 logger = logging.getLogger("geekshub.auth_utils")
 
@@ -133,14 +135,30 @@ def get_moderator_user(current_user: User = Depends(get_verified_user)):
     return current_user
 
 
-def has_ai_access(user: User) -> bool:
-    """Single source of truth for AI entitlement. Staff always have access;
-    everyone else needs an active subscription. Extend here (expiry, payment
-    status) when the payment gateway lands. Mirrored by useHasAiAccess() on the frontend."""
-    return user.role in ("ADMIN", "MODERATOR") or bool(user.is_subscribed)
+def has_ai_access(user: User, session: Session) -> bool:
+    """Single source of truth for AI entitlement: staff, a personal subscription,
+    or an active institution license for the user's email domain (see
+    utils/ai_access.py). The frontend reads the result from /me (hasAiAccess)."""
+    return ai_entitlement(user, session).allowed
 
-def get_subscribed_user(current_user: User = Depends(get_verified_user)):
+
+@dataclass(frozen=True)
+class AiAccess:
+    user: User
+    entitlement: AiEntitlement
+
+
+def get_ai_access(
+    current_user: User = Depends(get_verified_user),
+    session: Session = Depends(get_session),
+) -> AiAccess:
     """AI gate. 402 (not 401) so the frontend doesn't treat it as a logout."""
-    if not has_ai_access(current_user):
+    entitlement = ai_entitlement(current_user, session)
+    if not entitlement.allowed:
         raise HTTPException(status_code=402, detail="An active subscription is required to use AI features.")
-    return current_user
+    return AiAccess(current_user, entitlement)
+
+
+def get_subscribed_user(access: AiAccess = Depends(get_ai_access)) -> User:
+    """Same gate as get_ai_access, for routes that only need the user."""
+    return access.user
