@@ -41,11 +41,6 @@ def no_email_env(monkeypatch):
         monkeypatch.delenv(k, raising=False)
 
 
-@pytest.fixture()
-def embed_stub(monkeypatch):
-    monkeypatch.setattr(admin_module, "embed_single", lambda *a: None)
-
-
 def _settings(db, user_id, **values):
     s = db.get(UserSettings, user_id) or UserSettings(user_id=user_id)
     for k, v in values.items():
@@ -186,7 +181,7 @@ def test_email_html_escapes_user_text(seed, db, email_env):
 
 # --- endpoints that notify -------------------------------------------------
 
-def test_approve_emails_opted_in_uploader(client, seed, as_user, db, email_env, embed_stub):
+def test_approve_emails_opted_in_uploader(client, seed, as_user, db, email_env):
     _settings(db, seed.student_a_id, notify_admin_updates=True)
     req = _pending_request(db, seed)
     as_user(seed.admin_id)
@@ -199,7 +194,7 @@ def test_approve_emails_opted_in_uploader(client, seed, as_user, db, email_env, 
     assert [m["to"] for m in email_env] == ["student.a@post.jce.ac.il"]
 
 
-def test_approve_skips_email_by_default(client, seed, as_user, db, email_env, embed_stub):
+def test_approve_skips_email_by_default(client, seed, as_user, db, email_env):
     req = _pending_request(db, seed)
     as_user(seed.admin_id)
     assert client.post(f"/api/v1/admin/requests/{req.id}/approve").status_code == 200
@@ -207,7 +202,7 @@ def test_approve_skips_email_by_default(client, seed, as_user, db, email_env, em
     assert email_env == []
 
 
-def test_failed_approve_sends_nothing(client, seed, as_user, db, email_env, embed_stub):
+def test_failed_approve_sends_nothing(client, seed, as_user, db, email_env):
     """notify() runs before commit; if the commit fails the email must not go out."""
     _settings(db, seed.student_a_id, notify_admin_updates=True)
     req = _pending_request(db, seed)
@@ -235,7 +230,7 @@ def test_reject_notifies_with_reason(client, seed, as_user, db, email_env):
     assert len(email_env) == 1
 
 
-def test_fulfilled_request_emails_requester(client, seed, as_user, db, email_env, embed_stub):
+def test_fulfilled_request_emails_requester(client, seed, as_user, db, email_env):
     db.add(MaterialRequest(course_id=seed.course_id, type_id=None,
                            requested_by=seed.student_b_id, status="open"))
     db.commit()

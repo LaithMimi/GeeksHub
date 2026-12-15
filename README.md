@@ -66,7 +66,7 @@ python seed.py
 ### Run both together
 
 ```bash
-npm run dev:all      # Vite :5173 + Uvicorn :8000 via concurrently
+npm run dev:all      # Vite :5173 + Uvicorn :8000 + embedding worker via concurrently
 ```
 
 ---

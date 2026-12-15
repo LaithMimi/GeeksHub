@@ -14,7 +14,7 @@ import { useViewerSession } from '@/features/files/hooks/useViewerSession';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import CourseCompletionCelebration from '@/features/gamification/components/CourseCompletionCelebration';
-import { apiFetch } from '@/lib/apiClient';
+import { fetchPdfBlob } from '@/features/files/api/fileService';
 import { Skeleton } from "@/components/ui/skeleton";
 import { ReportFileDialog } from "@/features/files/components/ReportFileDialog";
 
@@ -107,15 +107,21 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
 
     useEffect(() => {
         if (!fileId || !fileTitle || !isPdf(fileTitle, fileDownloadUrl)) return;
-        let objectUrl: string;
-        apiFetch(`/files/${encodeURIComponent(fileId)}/stream`)
-            .then(res => res.blob())
+        let objectUrl: string | undefined;
+        // The route reuses this component across fileId changes: ignore a
+        // download that finishes after the user has moved to another file.
+        let cancelled = false;
+        fetchPdfBlob(fileId, fileDownloadUrl)
             .then(blob => {
+                if (cancelled) return;
                 objectUrl = URL.createObjectURL(blob);
                 setPdfBlobUrl(objectUrl);
             })
-            .catch(() => setPdfError(true));
-        return () => { if (objectUrl) URL.revokeObjectURL(objectUrl); };
+            .catch(() => { if (!cancelled) setPdfError(true); });
+        return () => {
+            cancelled = true;
+            if (objectUrl) URL.revokeObjectURL(objectUrl);
+        };
     }, [fileId, fileTitle, fileDownloadUrl]);
 
     const containerRef = useRef<HTMLDivElement>(null);
@@ -222,7 +228,7 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
         return (
             <div className="h-full flex flex-col items-center justify-center p-8 text-center">
                 <div className="w-16 h-16 rounded-2xl bg-foreground/5 flex items-center justify-center mb-4">
-                    <FileText className="h-7 w-7 text-muted-foreground/50" />
+                    <FileText className="h-7 w-7 text-muted-foreground/70" />
                 </div>
                 <h2 className="text-lg font-display font-bold text-foreground">{t("files.viewer.noPreview.title")}</h2>
                 <p className="text-muted-foreground mt-2 text-[14px] max-w-sm">
@@ -230,14 +236,14 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                 </p>
                 {file.downloadUrl ? (
                     <a href={file.downloadUrl} target="_blank" rel="noopener noreferrer"
-                        className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl gradient-bg text-foreground text-[14px] font-medium hover:opacity-90 transition-opacity"
+                        className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl gradient-bg text-white text-[14px] font-medium hover:opacity-90 transition-opacity"
                     >
                         <Download className="h-4 w-4" />
                         {t("files.viewer.download")}
                         <ExternalLink className="h-3 w-3 opacity-50" />
                     </a>
                 ) : (
-                    <p className="mt-4 text-[13px] text-muted-foreground/50">{t("files.viewer.noDownload")}</p>
+                    <p className="mt-4 text-[13px] text-muted-foreground">{t("files.viewer.noDownload")}</p>
                 )}
                 <ReportFileDialog fileId={file.id} fileTitle={file.title} trigger="text" />
             </div>
@@ -261,7 +267,7 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
                     {t("files.viewer.renderError.body")}
                 </p>
                 <a href={file.downloadUrl} target="_blank" rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl gradient-bg text-foreground text-[14px] font-medium hover:opacity-90 transition-opacity"
+                    className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl gradient-bg text-white text-[14px] font-medium hover:opacity-90 transition-opacity"
                 >
                     <Download className="h-4 w-4" />
                     {t("files.viewer.downloadInstead")}

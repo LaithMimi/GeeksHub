@@ -13,6 +13,14 @@ if [ -n "${GCP_KEY_JSON:-}" ]; then
   export GOOGLE_APPLICATION_CREDENTIALS=/tmp/gcp_key.json
 fi
 
+# Role: "web" (default) serves the API; "worker" runs the RAG embedding worker.
+ROLE="${1:-web}"
+
+if [ "$ROLE" = "worker" ]; then
+  # The web service owns migrations; the worker must not race it.
+  exec python server/embed_worker.py
+fi
+
 # --app-dir puts server/ on sys.path so `main:app` and its `import database`
 # / `import routers` resolve. $PORT is provided by Render.
 #

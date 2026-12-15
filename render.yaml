@@ -40,6 +40,37 @@ services:
         sync: false
       - key: EMAIL_FROM       # e.g. GeeksHub <notify@notify.questagency.ai>; domain verified in Resend
         sync: false
+      - key: PROXY_SHARED_SECRET  # same value as in Vercel; unset = direct (non-Vercel) requests allowed
+        sync: false
       - key: EMAIL_TOKEN_SECRET  # signs unsubscribe links; 32+ random bytes; rotating it breaks links in sent emails
         sync: false
 
+
+  # RAG embedding worker (server/embed_worker.py): PDF rendering, OCR and Gemini
+  # embedding run here, off the API's CPU and memory. It polls the materials
+  # table for jobs, so it needs no queue service. Same image; start.sh picks the
+  # role. Background workers take no inbound traffic and have no health check.
+  - type: worker
+    name: geekshub-embed-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile.backend
+    dockerContext: .
+    dockerCommand: bash start.sh worker
+    region: frankfurt
+    plan: starter            # OCR of image-heavy PDFs needs the 512 MB
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: EMBED_POLL_SECONDS
+        value: "5"
+      - key: DATABASE_URL     # same Neon pooled connection string as the API
+        sync: false
+      - key: BUCKET_NAME
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GCP_KEY_JSON
+        sync: false
+      - key: SENTRY_DSN
+        sync: false

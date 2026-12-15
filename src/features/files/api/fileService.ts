@@ -1,4 +1,4 @@
-import { api } from "@/lib/apiClient";
+import { api, apiFetch } from "@/lib/apiClient";
 import type { BadgeTier, Contributor, File } from "@/types/domain";
 
 export interface FileFilters {
@@ -54,6 +54,30 @@ export const listFiles = async (filters: FileFilters): Promise<File[]> => {
  */
 export const getFile = async (fileId: string): Promise<File | null> => {
     return await api<File>(`/files/${fileId}`);
+};
+
+/**
+ * Downloads a file's PDF bytes for the in-app viewer.
+ *
+ * Prefers the short-lived signed GCS URL from getFile(), so the bytes come
+ * straight from Cloud Storage instead of through the API server. Falls back to
+ * the API's streaming endpoint when there is no signed URL, it has expired
+ * (cached metadata), or the bucket's CORS doesn't allow this origin.
+ * @backend GET <signed GCS URL>, fallback GET /api/v1/files/:fileId/stream
+ */
+export const fetchPdfBlob = async (fileId: string, signedUrl?: string | null): Promise<Blob> => {
+    if (signedUrl) {
+        try {
+            // No credentials: the signature is the authorization, and GCS CORS
+            // responses don't allow credentialed requests.
+            const res = await fetch(signedUrl, { credentials: "omit" });
+            if (res.ok) return await res.blob();
+        } catch {
+            // CORS rejection or network error: fall through to the API stream.
+        }
+    }
+    const res = await apiFetch(`/files/${encodeURIComponent(fileId)}/stream`);
+    return await res.blob();
 };
 
 /**
