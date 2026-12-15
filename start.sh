@@ -27,7 +27,9 @@ fi
 # Apply pending database migrations before serving traffic (see server/migrations).
 (cd server && alembic upgrade head)
 
-# --proxy-headers: trust X-Forwarded-For from Render's edge so rate limits key
-# on the real client IP, not the proxy's.
+# --proxy-headers: rate limits key on the leftmost X-Forwarded-For entry, the
+# client IP Vercel writes. Only honest on the Vercel path, so set
+# PROXY_SHARED_SECRET to reject requests sent straight to Render
+# (server/utils/proxy_guard.py).
 exec uvicorn main:app --app-dir server --host 0.0.0.0 --port "${PORT:-8000}" \
   --proxy-headers --forwarded-allow-ips='*'

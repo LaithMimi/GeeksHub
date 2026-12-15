@@ -155,7 +155,7 @@ class ViewerSessionEndPayload(BaseModel):
 
 class ViewerHeartbeatPayload(BaseModel):
     session_id: UUID
-    visited_pages: List[int] = []
+    visited_pages: List[int] = Field(default=[], max_length=5000)
     active_seconds_to_add: int = 10
 
 class NotePayload(BaseModel):

@@ -2,6 +2,7 @@
 plus VIEW-004 (P2) and the XP-farming regression that motivated the
 per-user+file source_id fix (relates to VIEW-006's idempotency concern).
 """
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 import pytest
@@ -11,6 +12,7 @@ from models import (
     FileViewingSession, Material, MaterialChunk, PointsTransaction, User,
     UserCourseActivity,
 )
+from routers.viewer import credited_active_seconds
 
 SESSION_START = "/api/v1/me/viewer/session-start"
 HEARTBEAT = "/api/v1/me/viewer/heartbeat"
@@ -33,12 +35,21 @@ def _add_chunks(db, material_id, pages):
     db.commit()
 
 
+def _backdate(db, session_id, seconds=3600):
+    """Move the session's start into the past: active time is capped by the
+    real time elapsed since the start, so instant test beats would earn 0s."""
+    vs = db.get(FileViewingSession, UUID(session_id))
+    vs.started_at = datetime.now(timezone.utc) - timedelta(seconds=seconds)
+    db.add(vs); db.commit()
+
+
 def _force_session(db, session_id, *, required=100, pages=10):
     """Pin the formula inputs so expected scores are exact (VIEW-003 test data)."""
     vs = db.get(FileViewingSession, UUID(session_id))
     vs.required_active_seconds = required
     vs.total_pages = pages
     db.add(vs); db.commit()
+    _backdate(db, session_id)
 
 
 # --- VIEW-001 (P1) — server-authoritative page count ---
@@ -65,6 +76,7 @@ def test_view_001b_session_start_falls_back_to_10_pages(client, seed, as_user, d
 def test_view_002_heartbeat_clamps_active_seconds(client, seed, as_user, db, material):
     as_user(seed.student_a_id)
     session_id = client.post(SESSION_START, json={"file_id": str(material.id)}).json()["sessionId"]
+    _backdate(db, session_id)
 
     r = client.post(HEARTBEAT, json={"session_id": session_id,
                                      "active_seconds_to_add": 300, "visited_pages": [1]})
@@ -157,3 +169,38 @@ def test_view_xp_not_farmable_via_new_sessions(client, seed, as_user, db, materi
     assert db.get(User, seed.student_a_id).total_points == 10
     activity = db.get(UserCourseActivity, (seed.student_a_id, seed.course_id))
     assert activity.files_completed == 1
+
+
+# --- Regression: back-to-back beats can't outrun the clock (XP farming) ---
+def test_view_rapid_heartbeats_capped_by_elapsed_time(client, seed, as_user, db, material):
+    as_user(seed.student_a_id)
+    session_id = client.post(SESSION_START, json={"file_id": str(material.id)}).json()["sessionId"]
+    _force_session(db, session_id, required=30, pages=1)
+    _backdate(db, session_id, seconds=5)  # the session is only 5 seconds old
+
+    for _ in range(10):  # a script firing beats as fast as it can
+        r = client.post(HEARTBEAT, json={"session_id": session_id,
+                                         "active_seconds_to_add": 30, "visited_pages": [1]})
+    assert r.status_code == 200
+    assert 5 <= r.json()["activeSeconds"] <= 7, "credited time must not exceed elapsed time"
+    assert r.json()["isComplete"] is False
+
+    db.expire_all()
+    assert db.exec(select(PointsTransaction)).first() is None
+    assert db.get(User, seed.student_a_id).total_points == 0
+
+
+@pytest.mark.parametrize("current,to_add,elapsed,expected", [
+    (0, 10, 100, 10),      # normal beat
+    (0, 300, 100, 30),     # per-beat cap
+    (90, 30, 100, 100),    # elapsed-time cap
+    (100, 30, 100, 100),   # already at the cap: no credit
+    (50, -40, 100, 50),    # negative claims never reduce or add time
+    (120, 10, 100, 120),   # never decreases, even if already above the cap
+])
+def test_credited_active_seconds(current, to_add, elapsed, expected):
+    now = datetime(2026, 1, 1, 12, 0, 0, tzinfo=timezone.utc)
+    started = now - timedelta(seconds=elapsed)
+    assert credited_active_seconds(current, to_add, started, now) == expected
+    # stored naive (UTC) values behave the same
+    assert credited_active_seconds(current, to_add, started.replace(tzinfo=None), now) == expected

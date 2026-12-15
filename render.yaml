@@ -40,7 +40,7 @@ services:
         sync: false
       - key: EMAIL_FROM       # e.g. GeeksHub <notify@notify.questagency.ai>; domain verified in Resend
         sync: false
-      - key: PROXY_SHARED_SECRET  # same value as in Vercel; unset = direct (non-Vercel) requests allowed
+      - key: PROXY_SHARED_SECRET  # same value as in Vercel (sent as x-geekshub-proxy-secret); unset = direct requests allowed. Set it in Vercel first: see server/utils/proxy_guard.py
         sync: false
       - key: EMAIL_TOKEN_SECRET  # signs unsubscribe links; 32+ random bytes; rotating it breaks links in sent emails
         sync: false

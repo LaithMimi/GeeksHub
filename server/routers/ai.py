@@ -57,48 +57,13 @@ CHAT_MODEL = "gemini-3.1-flash-lite"
 def _send_chat_message_with_retry(chat, message):
     return chat.send_message(message)
 
-@router.post("/api/v1/assistant/chat")
-@limiter.limit("20/minute")  # Basic rate limit to prevent abuse; adjust as needed
-def ask_ai_tutor(
-    request: Request,
-    payload: AIChatRequest,
-    session: Session = Depends(get_session),
-    access: AiAccess = Depends(get_ai_access)
-):
-    current_user = access.user
-    today = utc_today()  # one date for reserve + refund, even across midnight
-    reserved = False
-    try:
-        # 1. Look up the Material to get course_id (frontend only sends fileId)
-        material = session.get(Material, payload.fileId)
-        if not material:
-            raise HTTPException(status_code=404, detail="Material not found")
-        
-        course_id = str(material.course_id)
+def build_system_prompt(base_context: str, course_id: str) -> str:
+    """The tutor's instructions plus the open document.
 
-        # Count this message; license users stop at their monthly cap.
-        if not reserve_ai_message(session, current_user.id, access.entitlement.monthly_quota, today):
-            raise HTTPException(
-                status_code=429,
-                detail="You've used all your AI messages for this month. They reset on the 1st.",
-            )
-        reserved = True
-
-        # 2. Fetch ALL chunks for the current file, ordered by page number
-        #    so the AI reads the document in the correct order.
-        #    Gemini's 1M token context window can easily handle full lectures.
-        current_file_chunks = session.exec(
-            select(MaterialChunk)
-            .where(MaterialChunk.material_id == payload.fileId)
-            .order_by(MaterialChunk.page_number)
-        ).all()
-        
-        base_context = "\n".join([chunk.content for chunk in current_file_chunks])
-
-        # 3. Build the system prompt
-        system_prompt = f"""You are the {brand_name()} AI Study Companion — a knowledgeable, supportive tutor for university students at {brand_institution()}.
-
-You are currently helping **{current_user.name}** study.
+    Shared by every student on the material (it is cached per material for
+    large documents), so it must hold nothing about the person asking.
+    """
+    return f"""You are the {brand_name()} AI Study Companion — a knowledgeable, supportive tutor for university students at {brand_institution()}.
 
 ─────────────────────────────
 CURRENT DOCUMENT (on their screen right now):
@@ -138,6 +103,49 @@ You have access to the `search_course_knowledge` tool which can search across AL
 7. **Boundaries.** If a question is completely unrelated to the course or academic work, politely redirect: "I'm here to help with your coursework! Could you rephrase your question in relation to the material?"
 
 8. **Be encouraging.** Students are stressed. Acknowledge good questions, celebrate when they understand something, and never be condescending."""
+
+
+@router.post("/api/v1/assistant/chat")
+@limiter.limit("20/minute")  # Basic rate limit to prevent abuse; adjust as needed
+def ask_ai_tutor(
+    request: Request,
+    payload: AIChatRequest,
+    session: Session = Depends(get_session),
+    access: AiAccess = Depends(get_ai_access)
+):
+    current_user = access.user
+    today = utc_today()  # one date for reserve + refund, even across midnight
+    reserved = False
+    try:
+        # 1. Look up the Material to get course_id (frontend only sends fileId)
+        material = session.get(Material, payload.fileId)
+        if not material:
+            raise HTTPException(status_code=404, detail="Material not found")
+        
+        course_id = str(material.course_id)
+
+        # Count this message; license users stop at their monthly cap.
+        if not reserve_ai_message(session, current_user.id, access.entitlement.monthly_quota, today):
+            raise HTTPException(
+                status_code=429,
+                detail="You've used all your AI messages for this month. They reset on the 1st.",
+            )
+        reserved = True
+
+        # 2. Fetch ALL chunks for the current file, ordered by page number
+        #    so the AI reads the document in the correct order.
+        #    Gemini's 1M token context window can easily handle full lectures.
+        current_file_chunks = session.exec(
+            select(MaterialChunk)
+            .where(MaterialChunk.material_id == payload.fileId)
+            .order_by(MaterialChunk.page_number)
+        ).all()
+        
+        base_context = "\n".join([chunk.content for chunk in current_file_chunks])
+
+        # 3. Build the system prompt. Nothing user-specific goes in it: for large
+        #    documents it is cached per material and reused for every student.
+        system_prompt = build_system_prompt(base_context, course_id)
 
         # 4. Convert frontend history into Gemini Content objects (Sliding Window)
         # IMPORTANT: Gemini requires history to alternate user/model starting with 'user'.

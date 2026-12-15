@@ -1,9 +1,7 @@
 import os
-import random
-import string
 import datetime
 import re
-from uuid import UUID
+from uuid import UUID, uuid4
 from sqlmodel import func
 from typing import List, Optional
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends, Query, Form, UploadFile, File
@@ -44,6 +42,12 @@ async def upload_to_gcs(file: UploadFile, destination_blob_name: str):
     except Exception as e:
         logger.exception(f"FATAL GCS ERROR: {e}")
         raise HTTPException(status_code=500, detail="Failed to upload file to cloud storage.")
+
+def pending_upload_name(original: str | None, safe_ext: str) -> str:
+    """Blob name for an upload: the sanitized original name plus a random UUID."""
+    base_name = re.sub(r'[^\w\-]', '_', os.path.splitext(original or "")[0])[:100] or "upload"
+    return f"{base_name}_{uuid4().hex}{safe_ext}"
+
 
 def sanitize_like(value: str) -> str:
     """Escape SQL LIKE wildcard characters."""
@@ -319,10 +323,9 @@ async def upload_course_file(
     # This will throw a 400/413 error if it's a virus, too big, or fake extension
     safe_ext = await validate_uploaded_file(file)
 
-    # 2. FILENAME KEEP ORIGINAL NAME (with a tiny random string to prevent overwrites)
-    base_name = re.sub(r'[^\w\-]', '_', os.path.splitext(file.filename)[0])[:100]
-    random_suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
-    file_name = f"{base_name}_{random_suffix}{safe_ext}"
+    # 2. FILENAME: keep the original name for readability, plus a UUID so two
+    #    uploads of the same name never share (and overwrite) one blob.
+    file_name = pending_upload_name(file.filename, safe_ext)
     
     # 3. CLOUD ISOLATION (The "Pending" Folder)
     # We save it in a specific 'pending' folder so it doesn't mix with approved files
