@@ -29,7 +29,13 @@ export function useSyncLanguageFromSettings(userId: string | null | undefined) {
     const activeUser = useRef<string | null | undefined>(userId);
     useEffect(() => {
         activeUser.current = userId;
-        if (!userId || syncedFor.current === userId) return;
+        if (!userId) {
+            // Signing out ends the session: the next sign-in, even to the same
+            // account, syncs again (a pending response for it is dropped above).
+            syncedFor.current = null;
+            return;
+        }
+        if (syncedFor.current === userId) return;
         syncedFor.current = userId;
         // Anything the user changes while the request is in flight is newer than
         // the response: keep it rather than overwrite it with stale values.

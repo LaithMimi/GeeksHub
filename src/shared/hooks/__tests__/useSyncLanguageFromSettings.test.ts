@@ -81,6 +81,24 @@ describe("useSyncLanguageFromSettings", () => {
         expect(document.body).toHaveClass("compact");
     });
 
+    it("syncs again when the same account signs back in after a dropped response", async () => {
+        const first = deferredSettings();
+        const second = deferredSettings();
+        const { rerender } = renderHook(({ id }: { id: string | null }) => useSyncLanguageFromSettings(id), {
+            initialProps: { id: "user-a" as string | null },
+        });
+        rerender({ id: null });
+        await first.resolve({ language: "he", reduceMotion: true, compactMode: false });
+        expect(i18n.language).toBe("en");
+
+        rerender({ id: "user-a" });
+        await second.resolve({ language: "he", reduceMotion: true, compactMode: false });
+
+        await waitFor(() => expect(i18n.language).toBe("he"));
+        expect(document.body).toHaveClass("reduce-motion");
+        expect(getSettings).toHaveBeenCalledTimes(2);
+    });
+
     it("applies the new account's settings when the old response lands first", async () => {
         const first = deferredSettings();
         const second = deferredSettings();
