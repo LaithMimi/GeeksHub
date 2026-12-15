@@ -19,7 +19,7 @@ from sqlmodel import Session, select
 from contextlib import asynccontextmanager
 from database import get_session
 from observability import configure_logging, init_sentry, RequestIdMiddleware
-from utils.proxy_guard import ProxySecretMiddleware
+from utils.proxy_guard import ProxySecretMiddleware, warn_if_unconfigured
 from routers import auth, catalog, files, admin, gamification, activity, viewer, ai, tasks, settings, pinned_courses, notifications, directory, feedback, account, unsubscribe, comments, reports, licenses
 
 configure_logging()
@@ -34,6 +34,7 @@ limiter = Limiter(key_func=get_remote_address)
 async def lifespan(app: FastAPI):
     # Schema is managed by Alembic (`alembic upgrade head` runs in start.sh).
     logger.info("Starting up GeeksHub API")
+    warn_if_unconfigured()
     # RAG embedding runs in the separate worker process (embed_worker.py), which
     # also resumes jobs a crash or redeploy interrupted.
     yield

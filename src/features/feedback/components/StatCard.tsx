@@ -23,7 +23,7 @@ export function StatCard({
     return (
         <div className="liquid-glass-subtle rounded-xl px-5 py-4 flex items-center justify-between">
             <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
                     {label}
                 </p>
                 {loading ? (
@@ -31,7 +31,7 @@ export function StatCard({
                 ) : (
                     <div className="text-2xl font-bold text-foreground">{value ?? "—"}</div>
                 )}
-                {hint && <p className="text-[12px] text-muted-foreground/60 mt-0.5">{hint}</p>}
+                {hint && <p className="text-[12px] text-muted-foreground mt-0.5">{hint}</p>}
             </div>
             <Icon className={`h-8 w-8 shrink-0 ${accent}`} />
         </div>

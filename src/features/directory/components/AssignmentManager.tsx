@@ -52,17 +52,17 @@ export function AssignmentManager<A, P>({
         <div className="space-y-6">
             {/* Assigned */}
             <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-2.5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2.5">
                     {assignedHeading}
                     {!isLoading && assigned.length > 0 && (
-                        <span className="ms-1.5 text-muted-foreground/50">({assigned.length})</span>
+                        <span className="ms-1.5 text-muted-foreground">({assigned.length})</span>
                     )}
                 </p>
                 {isLoading ? (
                     <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
                 ) : assigned.length === 0 ? (
                     <div className="rounded-xl border border-dashed border-border/60 px-4 py-5 text-center">
-                        <p className="text-[13px] text-muted-foreground/70">{emptyAssigned}</p>
+                        <p className="text-[13px] text-muted-foreground">{emptyAssigned}</p>
                     </div>
                 ) : (
                     <div className="flex flex-wrap gap-2">
@@ -87,11 +87,11 @@ export function AssignmentManager<A, P>({
 
             {/* Add */}
             <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-2.5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2.5">
                     {addHeading}
                 </p>
                 <div className="relative mb-3 max-w-sm">
-                    <Search className="absolute start-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/40 pointer-events-none" />
+                    <Search className="absolute start-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/70 pointer-events-none" />
                     <Input
                         placeholder={searchPlaceholder}
                         value={search}
@@ -101,9 +101,9 @@ export function AssignmentManager<A, P>({
                 </div>
                 <div className="flex flex-wrap gap-2 max-h-[240px] overflow-auto pe-0.5">
                     {pool.length === 0 ? (
-                        <p className="text-[13px] text-muted-foreground/50">{emptyPool}</p>
+                        <p className="text-[13px] text-muted-foreground">{emptyPool}</p>
                     ) : available.length === 0 ? (
-                        <p className="text-[13px] text-muted-foreground/50">
+                        <p className="text-[13px] text-muted-foreground">
                             {query ? t("directory.noMatches") : t("directory.allAssigned")}
                         </p>
                     ) : (

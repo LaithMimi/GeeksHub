@@ -33,7 +33,7 @@ export function StepCourse({
         <div className="space-y-5">
             <div className="space-y-1">
                 <p className="text-foreground text-[15px] font-semibold">{t("requestModal.course.title")}</p>
-                <p className="text-muted-foreground/70 text-[12px]">{t("requestModal.course.body")}</p>
+                <p className="text-muted-foreground text-[12px]">{t("requestModal.course.body")}</p>
             </div>
             <div className="flex flex-wrap gap-2">
                 <SummaryChip label={t("courses.filters.major")} value={localName(selectedMajor)} />

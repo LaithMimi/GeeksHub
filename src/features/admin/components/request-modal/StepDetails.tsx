@@ -42,7 +42,7 @@ export function StepDetails({
         <div className="space-y-5">
             <div className="space-y-1">
                 <p className="text-foreground text-[15px] font-semibold">{t("requestModal.details.title")}</p>
-                <p className="text-muted-foreground/70 text-[12px]">{t("requestModal.details.body")}</p>
+                <p className="text-muted-foreground text-[12px]">{t("requestModal.details.body")}</p>
             </div>
             <div className="flex flex-wrap gap-2">
                 <SummaryChip label={t("courses.filters.major")} value={localName(selectedMajor)} />
@@ -95,7 +95,7 @@ export function StepDetails({
                     <div className="space-y-2">
                         <Label className="text-foreground/60 text-[12px]">
                             {t("requestModal.details.fileYear")} <span className="text-red-400">*</span>
-                            <span className="text-muted-foreground/50 ms-1 font-normal">{t("requestModal.details.fileYearHint")}</span>
+                            <span className="text-muted-foreground ms-1 font-normal">{t("requestModal.details.fileYearHint")}</span>
                         </Label>
                         <Select value={form.material_year} onValueChange={(v) => set("material_year", v)}>
                             <SelectTrigger className="liquid-glass-subtle h-11">

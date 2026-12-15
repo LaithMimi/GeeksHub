@@ -16,7 +16,10 @@ ignored), then set it on Render. The reverse order locks every user out until
 Vercel catches up.
 """
 import hmac
+import logging
 import os
+
+logger = logging.getLogger("geekshub.proxy_guard")
 
 PROXY_SECRET_HEADER = "x-geekshub-proxy-secret"
 
@@ -26,6 +29,15 @@ EXEMPT_PATHS = frozenset({"/api/v1/health"})
 
 def proxy_secret() -> str:
     return (os.getenv("PROXY_SHARED_SECRET") or "").strip()
+
+
+def warn_if_unconfigured() -> None:
+    """Log once at startup when production runs without the guard."""
+    if os.getenv("ENVIRONMENT", "development") == "production" and not proxy_secret():
+        logger.warning(
+            "PROXY_SHARED_SECRET is not set: the API accepts requests that bypass the "
+            "Vercel proxy, so per-IP rate limits can be evaded with a forged X-Forwarded-For."
+        )
 
 
 class ProxySecretMiddleware:

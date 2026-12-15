@@ -9,7 +9,7 @@ const getInitials = (name: string): string =>
 
 /** Small initials avatar used in directory lists/panels. */
 export function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md" }) {
-    const dim = size === "sm" ? "h-8 w-8 text-[11px]" : "h-10 w-10 text-[13px]";
+    const dim = size === "sm" ? "h-8 w-8 text-xs" : "h-10 w-10 text-[13px]";
     return (
         <div
             className={`${dim} shrink-0 rounded-lg bg-blue-500/15 border border-blue-500/20 flex items-center justify-center font-display font-semibold text-blue-300`}

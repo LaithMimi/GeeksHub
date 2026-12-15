@@ -50,7 +50,9 @@
   --motion-standard: 250ms;
   --motion-slow: 350ms;
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Confident arrival (ease-out-expo-ish); exits use --ease-exit and run shorter. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
 
   /* Glass Tokens — Deep Navy / Indigo
      Shifted from cyber teal to indigo for edtech trust signal */
@@ -82,8 +84,8 @@
   /* Semantic Colors */
   --text-primary: rgba(255, 255, 255, 0.9);
   --text-secondary: rgba(255, 255, 255, 0.65);
-  --text-tertiary: rgba(255, 255, 255, 0.4);
-  --text-muted: rgba(255, 255, 255, 0.3);
+  --text-tertiary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.45);
   --heading-color: #ffffff;
   --divider: rgba(255, 255, 255, 0.06);
   --scrollbar-thumb: rgba(255, 255, 255, 0.1);
@@ -118,8 +120,8 @@
 
   --text-primary: rgba(10, 15, 40, 0.9);
   --text-secondary: rgba(10, 15, 40, 0.6);
-  --text-tertiary: rgba(10, 15, 40, 0.4);
-  --text-muted: rgba(10, 15, 40, 0.25);
+  --text-tertiary: rgba(10, 15, 40, 0.62);
+  --text-muted: rgba(10, 15, 40, 0.45);
   --heading-color: #0f1535;
   /* Deep navy heading — authoritative */
   --divider: rgba(0, 0, 0, 0.06);
@@ -181,8 +183,11 @@ body {
     --popover-foreground: 0 0% 98%;
 
     /* Indigo Primary — academic trust signal */
-    --primary: 220 85% 60%;
+    /* Fill: white label at 5:1. Ink: the same hue lifted for text/icons on navy (6:1). */
+    --primary: 220 85% 53%;
     --primary-foreground: 0 0% 100%;
+    --primary-ink: 220 90% 66%;
+    --primary-deep: 220 85% 40%;
 
     /* Navy Dark secondary */
     --secondary: 225 25% 12%;
@@ -192,35 +197,36 @@ body {
     --muted-foreground: 225 15% 60%;
 
     /* Blue accent — interactive highlights */
-    --accent: 217 91% 60%;
+    --accent: 220 85% 53%;
     --accent-foreground: 0 0% 100%;
 
     /* Semantic states — critical for edtech feedback */
     --success: 142 70% 42%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+    --warning-foreground: 225 40% 10%;
     --info: 217 91% 60%;
     --info-foreground: 0 0% 100%;
 
     /* Rose destructive — used sparingly (viva fail, delete) */
-    --destructive: 345 80% 58%;
+    --destructive: 345 80% 48%;
     --destructive-foreground: 0 0% 100%;
+    --destructive-ink: 345 90% 70%;
 
     --border: 225 20% 18%;
     --input: 225 20% 18%;
-    --ring: 220 85% 60%;
+    --ring: 220 90% 66%;
     --radius: 1rem;
 
     /* Sidebar */
     --sidebar-background: 225 35% 4%;
     --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 220 85% 60%;
+    --sidebar-primary: 220 85% 53%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 225 25% 12%;
     --sidebar-accent-foreground: 0 0% 98%;
     --sidebar-border: 225 20% 18%;
-    --sidebar-ring: 220 85% 60%;
+    --sidebar-ring: 220 90% 66%;
 
     /* Chart Colors — edtech semantic palette
        1 Indigo   → primary metric / progress
@@ -249,8 +255,10 @@ body {
     --popover: 0 0% 100%;
     --popover-foreground: 225 40% 10%;
 
-    --primary: 220 85% 55%;
+    --primary: 220 85% 48%;
     --primary-foreground: 0 0% 100%;
+    --primary-ink: 220 85% 45%;
+    --primary-deep: 220 85% 38%;
 
     --secondary: 222 35% 92%;
     --secondary-foreground: 225 40% 20%;
@@ -258,18 +266,19 @@ body {
     --muted: 222 30% 93%;
     --muted-foreground: 225 20% 40%;
 
-    --accent: 220 85% 55%;
+    --accent: 220 85% 48%;
     --accent-foreground: 0 0% 100%;
 
     --success: 142 65% 38%;
     --success-foreground: 0 0% 100%;
     --warning: 38 85% 44%;
-    --warning-foreground: 0 0% 100%;
+    --warning-foreground: 225 40% 10%;
     --info: 217 85% 55%;
     --info-foreground: 0 0% 100%;
 
-    --destructive: 345 75% 52%;
+    --destructive: 345 75% 46%;
     --destructive-foreground: 0 0% 100%;
+    --destructive-ink: 345 75% 42%;
 
     --border: 222 25% 85%;
     --input: 222 25% 87%;
@@ -278,7 +287,7 @@ body {
     /* Sidebar */
     --sidebar-background: 220 15% 97%;
     --sidebar-foreground: 225 40% 15%;
-    --sidebar-primary: 220 85% 55%;
+    --sidebar-primary: 220 85% 48%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 220 15% 93%;
     --sidebar-accent-foreground: 225 40% 20%;
@@ -310,6 +319,11 @@ body {
     color: var(--heading-color);
   }
 
+  /* Headings on a solid brand fill take the fill's label colour, not the page heading colour. */
+  :is(.bg-primary, .gradient-bg, .bg-blue-500, .bg-blue-600, .bg-blue-700) :is(h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+  }
+
   h1 {
     font-size: var(--text-3xl);
   }
@@ -325,6 +339,17 @@ body {
   p {
     line-height: 1.6;
     color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+
+  /* Arabic is a joining script: letter-spacing pulls connected letters apart,
+     and uppercase eyebrow tracking has no meaning there. Display tracking is Latin-only. */
+  :lang(ar) :is(h1, h2, h3, h4, h5, h6, [class*="tracking-"]) {
+    letter-spacing: normal;
   }
 }
 
@@ -447,12 +472,13 @@ body {
   }
 
   /* Fade In Animation */
+  /* Page and list entrances: short enough that nobody waits on them (Operate surfaces). */
   .animate-fade-in {
-    animation: fadeIn 0.6s var(--ease-standard) forwards;
+    animation: fadeIn var(--motion-standard) var(--ease-out) both;
   }
 
   .animate-fade-in-up {
-    animation: fadeInUp 0.6s var(--ease-standard) forwards;
+    animation: fadeInUp var(--motion-slow) var(--ease-out) both;
   }
 
   /* Smooth transitions */
@@ -501,7 +527,7 @@ body {
   @keyframes fadeInUp {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(8px);
     }
 
     to {
@@ -511,24 +537,40 @@ body {
   }
 
   /* Staggered animation delays */
+  /* Capped at 160ms total so the last card is never late. */
   .stagger-1 {
-    animation-delay: 0.05s;
+    animation-delay: 0ms;
   }
 
   .stagger-2 {
-    animation-delay: 0.1s;
+    animation-delay: 40ms;
   }
 
   .stagger-3 {
-    animation-delay: 0.15s;
+    animation-delay: 80ms;
   }
 
   .stagger-4 {
-    animation-delay: 0.2s;
+    animation-delay: 120ms;
   }
 
   .stagger-5 {
-    animation-delay: 0.25s;
+    animation-delay: 160ms;
+  }
+
+  /* "Assistant is typing": an opacity pulse, not a bounce. */
+  @keyframes typing-dot {
+    0%, 80%, 100% {
+      opacity: 0.3;
+    }
+
+    40% {
+      opacity: 1;
+    }
+  }
+
+  .typing-dot {
+    animation: typing-dot 1.2s ease-in-out infinite;
   }
 }
 
@@ -579,7 +621,8 @@ body {
   background: hsl(142, 70%, 42%);
 }
 
-/* Floating shapes on overlay — CSS-only ambient motion */
+/* Soft light shapes on the auth overlay: static texture. They used to drift on an
+   infinite loop, which repainted a 40px blur every frame for a barely visible effect. */
 .auth-floating-shape {
   position: absolute;
   border-radius: 50%;
@@ -587,26 +630,6 @@ body {
   background: currentColor;
   filter: blur(40px);
   pointer-events: none;
-  animation: auth-float 12s var(--ease-standard) infinite alternate;
-}
-
-.auth-floating-shape:nth-child(2) {
-  animation-delay: -4s;
-  animation-duration: 16s;
-}
-
-.auth-floating-shape:nth-child(3) {
-  animation-delay: -8s;
-  animation-duration: 20s;
-}
-
-@keyframes auth-float {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(30px, -20px) scale(1.15);
-  }
 }
 
 /* Success icon pulse */
@@ -629,15 +652,6 @@ body {
   animation: success-pulse 2s var(--ease-standard) 1;
 }
 
-/* Reduced motion: disable auth animations */
-@media (prefers-reduced-motion: reduce) {
-  .auth-floating-shape {
-    animation: none !important;
-  }
-  .auth-success-pulse {
-    animation: none !important;
-  }
-}
 
 /* ============================================
    SCROLLBAR — Glass Style
@@ -753,7 +767,7 @@ body {
 
 .light input::placeholder,
 .light textarea::placeholder {
-  color: rgba(10, 15, 40, 0.35);
+  color: rgba(10, 15, 40, 0.6);
 }
 
 /* ---- Skeleton Shimmer in light mode ---- */
@@ -767,27 +781,53 @@ body {
 
 /* ============================================
    ACCESSIBILITY: REDUCED MOTION
+   Applies for the OS setting (media query) and for Settings → Reduce motion
+   (body.reduce-motion). Movement goes; fades, colour changes and loading
+   spinners stay, so state changes are still visible.
    ============================================ */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
 
-  *,
-  ::before,
-  ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  /* Decorative loops and attention pulses: off. */
+  .auth-success-pulse,
+  .skeleton-shimmer,
+  .animate-bounce { animation: none !important; }
+
+  /* Entrances keep their fade but lose travel and zoom. */
+  .animate-fade-in-up { animation-name: fadeIn !important; }
+  /* [class*=]: shadcn applies them as data-[state=open]:animate-in etc. */
+  [class*="animate-in"],
+  [class*="animate-out"] {
+    --tw-enter-translate-x: 0 !important; --tw-enter-translate-y: 0 !important;
+    --tw-enter-scale: 1 !important; --tw-enter-rotate: 0 !important;
+    --tw-exit-translate-x: 0 !important; --tw-exit-translate-y: 0 !important;
+    --tw-exit-scale: 1 !important; --tw-exit-rotate: 0 !important;
   }
+
+  /* Hover and press feedback by colour/shadow only. */
+  .hover-lift:hover { transform: none !important; }
+  [class*="hover:scale-"]:hover,
+  [class*="active:scale-"]:active { --tw-scale-x: 1 !important; --tw-scale-y: 1 !important; }
+  [class*="hover:-translate-y-"]:hover { --tw-translate-y: 0 !important; }
+
+  /* Sliding panels jump into place; only their opacity crossfades. */
+  .motion-slide { transition-property: opacity !important; transition-duration: var(--motion-fast) !important; }
 }
 
-.reduce-motion *,
-.reduce-motion ::before,
-.reduce-motion ::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-  scroll-behavior: auto !important;
+body.reduce-motion { scroll-behavior: auto; }
+body.reduce-motion :is(.auth-success-pulse, .skeleton-shimmer, .animate-bounce) { animation: none !important; }
+body.reduce-motion .animate-fade-in-up { animation-name: fadeIn !important; }
+body.reduce-motion :is([class*="animate-in"], [class*="animate-out"]) {
+  --tw-enter-translate-x: 0 !important; --tw-enter-translate-y: 0 !important;
+  --tw-enter-scale: 1 !important; --tw-enter-rotate: 0 !important;
+  --tw-exit-translate-x: 0 !important; --tw-exit-translate-y: 0 !important;
+  --tw-exit-scale: 1 !important; --tw-exit-rotate: 0 !important;
 }
+body.reduce-motion .hover-lift:hover { transform: none !important; }
+body.reduce-motion :is([class*="hover:scale-"]:hover, [class*="active:scale-"]:active) { --tw-scale-x: 1 !important; --tw-scale-y: 1 !important; }
+body.reduce-motion [class*="hover:-translate-y-"]:hover { --tw-translate-y: 0 !important; }
+body.reduce-motion .motion-slide { transition-property: opacity !important; transition-duration: var(--motion-fast) !important; }
+
 /* RTL: mirror directional icons */
 [dir="rtl"] .lucide-chevron-right,
 [dir="rtl"] .lucide-chevron-left,

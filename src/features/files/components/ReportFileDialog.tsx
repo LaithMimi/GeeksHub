@@ -161,7 +161,7 @@ export function ReportFileDialog({ fileId, fileTitle, trigger = "icon" }: Report
                                             >
                                                 <span className={cn(
                                                     "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-                                                    selected ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground",
+                                                    selected ? "bg-primary/15 text-primary-ink" : "bg-muted text-muted-foreground",
                                                 )}>
                                                     <Icon className="h-4 w-4" />
                                                 </span>
@@ -173,7 +173,7 @@ export function ReportFileDialog({ fileId, fileTitle, trigger = "icon" }: Report
                                                         {t(`reportFile.reasons.${r}.hint`)}
                                                     </span>
                                                 </span>
-                                                {selected && <Check className="h-4 w-4 shrink-0 text-primary" />}
+                                                {selected && <Check className="h-4 w-4 shrink-0 text-primary-ink" />}
                                             </button>
                                         );
                                     })}
@@ -204,7 +204,7 @@ export function ReportFileDialog({ fileId, fileTitle, trigger = "icon" }: Report
                             </div>
 
                             {error && (
-                                <p role="alert" className="text-sm text-destructive">{error}</p>
+                                <p role="alert" className="text-sm text-destructive-ink">{error}</p>
                             )}
                         </div>
 
