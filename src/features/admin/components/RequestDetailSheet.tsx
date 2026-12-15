@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 import { materialTypeLabel } from "@/i18n/labels";
 import { FileText, Calendar, User, BookOpen, Tag, CheckCircle2, XCircle, Maximize2, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCw, Pencil, Check, X } from "lucide-react";
 import { Document, Page, pdfjs } from "react-pdf";
+import { RotatableImage } from "@/shared/components/image-viewer/RotatableImage";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
@@ -449,11 +450,13 @@ export function RequestDetailSheet({
                         {/* PDF canvas */}
                         <div className="flex-1 overflow-auto flex justify-center py-6 px-4">
                             {previewData.isImage ? (
-                                <img
+                                <RotatableImage
                                     src={previewData.url}
                                     alt={request.title}
-                                    style={{ width: `${scale * 60}%`, transform: `rotate(${rotation}deg)` }}
-                                    className="max-w-none h-auto self-start shadow-2xl shadow-black/50 rounded-sm"
+                                    scale={scale}
+                                    rotation={rotation}
+                                    fitFraction={0.6}
+                                    className="shadow-2xl shadow-black/50 rounded-sm"
                                 />
                             ) : (
                             <Document

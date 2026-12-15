@@ -211,8 +211,13 @@ def end_viewer_session(
         raise HTTPException(status_code=404, detail="Viewing session not found")
 
     if view_session.ended_at is None:
-        view_session.ended_at = datetime.now(timezone.utc)
-        session.add(view_session)
+        # Conditional UPDATE so two overlapping calls can't both write: only
+        # the one that still sees NULL sets the time; the other re-reads it.
+        session.exec(
+            update(FileViewingSession)
+            .where(FileViewingSession.id == view_session.id, FileViewingSession.ended_at.is_(None))
+            .values(ended_at=datetime.now(timezone.utc))
+        )
         session.commit()
         session.refresh(view_session)
 

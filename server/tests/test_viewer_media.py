@@ -5,6 +5,7 @@
 - An image is a single page, so a viewing session over it can complete.
 - POST /me/viewer/session-end stamps ended_at once.
 """
+from datetime import datetime
 from unittest.mock import MagicMock
 from uuid import UUID
 
@@ -142,3 +143,38 @@ def test_session_end_rejects_other_users_session(client, seed, as_user, db):
     assert r.status_code == 404
     db.expire_all()
     assert db.get(FileViewingSession, UUID(session_id)).ended_at is None
+
+
+
+def test_session_end_does_not_overwrite_a_concurrent_first_end(client, seed, as_user, db, monkeypatch):
+    """Another request stamps ended_at after this one has read the row as
+    unended: the conditional UPDATE must keep that first timestamp."""
+    from sqlalchemy import update
+    from sqlalchemy.orm.attributes import set_committed_value
+    import routers.viewer as viewer_router
+
+    mat = _material(db, seed, "Intro_to_SE/lecture.pdf")
+    as_user(seed.student_a_id)
+    session_id = client.post(SESSION_START, json={"file_id": str(mat.id)}).json()["sessionId"]
+
+    first_end = datetime(2026, 1, 1, 12, 0, 0)
+    real_get = viewer_router.Session.get
+
+    def get_then_race(self, model, ident, *args, **kwargs):
+        row = real_get(self, model, ident, *args, **kwargs)
+        if model is FileViewingSession and row is not None:
+            # The overlapping request commits its end time first...
+            self.exec(update(FileViewingSession)
+                      .where(FileViewingSession.id == row.id).values(ended_at=first_end))
+            self.commit()
+            # ...but this request still holds the stale "not ended" read.
+            set_committed_value(row, "ended_at", None)
+        return row
+
+    monkeypatch.setattr(viewer_router.Session, "get", get_then_race)
+    r = client.post(SESSION_END, json={"session_id": session_id})
+    monkeypatch.undo()
+
+    assert r.status_code == 200, r.text
+    db.expire_all()
+    assert db.get(FileViewingSession, UUID(session_id)).ended_at == first_end

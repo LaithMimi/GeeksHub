@@ -44,3 +44,19 @@ describe("MarkdownMessage", () => {
         expect(link).toHaveAttribute("rel", "noopener noreferrer");
     });
 });
+
+describe("MarkdownMessage list numbering and footnotes", () => {
+    it("keeps an ordered list's starting number", () => {
+        const { container } = render(<MarkdownMessage content={"3. third\n4. fourth"} />);
+        expect(container.querySelector("ol")).toHaveAttribute("start", "3");
+    });
+
+    it("links footnote references to their notes in the same tab", () => {
+        const { container } = render(<MarkdownMessage content={"Claim[^1]\n\n[^1]: Source."} />);
+        const ref = container.querySelector('a[href^="#"]');
+        expect(ref).not.toBeNull();
+        expect(ref).not.toHaveAttribute("target");
+        const targetId = decodeURIComponent(ref!.getAttribute("href")!.slice(1));
+        expect(container.querySelector(`[id="${targetId}"]`)).not.toBeNull();
+    });
+});

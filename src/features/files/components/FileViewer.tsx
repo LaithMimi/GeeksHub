@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import CourseCompletionCelebration from '@/features/gamification/components/CourseCompletionCelebration';
 import { fetchFileBlob } from '@/features/files/api/fileService';
 import { fileKind } from '@/features/files/lib/fileKind';
+import { RotatableImage } from '@/shared/components/image-viewer/RotatableImage';
 import { Skeleton } from "@/components/ui/skeleton";
 import { ReportFileDialog } from "@/features/files/components/ReportFileDialog";
 
@@ -335,13 +336,14 @@ export default function FileViewer({ onTextSelect, onPinToNotes }: FileViewerPro
 
             {/* Image */}
             {kind === "image" ? (
-                <div ref={containerRef} className="flex-1 overflow-auto flex justify-center items-start py-6 px-4">
-                    <img
+                <div ref={containerRef} className="flex-1 overflow-auto py-6 px-4">
+                    <RotatableImage
                         src={fileBlobUrl}
                         alt={file.title}
+                        scale={scale}
+                        rotation={rotation}
                         onError={() => setLoadError(true)}
-                        style={{ width: `${scale * 100}%`, transform: `rotate(${rotation}deg)` }}
-                        className="max-w-none h-auto shadow-2xl shadow-black/50 rounded-sm transition-transform"
+                        className="shadow-2xl shadow-black/50 rounded-sm"
                     />
                 </div>
             ) : (
