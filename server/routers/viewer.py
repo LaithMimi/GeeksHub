@@ -8,6 +8,7 @@ from database import get_session
 from models import User, Material, MaterialChunk, UserNote, FileViewingSession, PointsTransaction, UserCourseActivity
 from schemas import NotePayload, ViewerSessionStartPayload, ViewerHeartbeatPayload, ViewerSessionEndPayload
 from utils.auth_utils import get_verified_user
+from utils.upload_utils import is_image_path
 
 router = APIRouter(tags=["Document Viewer & Study Tools"])
 
@@ -73,11 +74,16 @@ def start_viewer_session(
     if not material:
         raise HTTPException(status_code=404, detail="Material not found")
 
-    # Server-authoritative page count — never trust the client value
-    page_count = session.exec(
-        select(func.max(MaterialChunk.page_number))
-        .where(MaterialChunk.material_id == payload.file_id)
-    ).first() or 10
+    # Server-authoritative page count — never trust the client value. An image
+    # is always a single page (without this it would fall back to 10 and could
+    # never reach the completion threshold).
+    if is_image_path(material.file_url):
+        page_count = 1
+    else:
+        page_count = session.exec(
+            select(func.max(MaterialChunk.page_number))
+            .where(MaterialChunk.material_id == payload.file_id)
+        ).first() or 10
 
     # Formula: Pages * 45 seconds * 0.60 effort threshold
     target_seconds = int(page_count * 45 * 0.60)
@@ -195,16 +201,23 @@ def end_viewer_session(
     session: Session = Depends(get_session),
     current_user: User = Depends(get_verified_user)
 ):
-    """Finalizes the reading session and returns the total score to the frontend."""
-    
+    """Records when the reading session ended and returns its final stats.
+
+    Idempotent: the client may send this more than once (unmount + page hide),
+    so only the first call stamps ended_at.
+    """
     view_session = session.get(FileViewingSession, payload.session_id)
     if not view_session or view_session.user_id != current_user.id:
         raise HTTPException(status_code=404, detail="Viewing session not found")
 
-    # Here you could add an "ended_at" timestamp to the database if you wanted, 
-    # but for now, we just return the final stats so the UI can show a summary screen!
-    
+    if view_session.ended_at is None:
+        view_session.ended_at = datetime.now(timezone.utc)
+        session.add(view_session)
+        session.commit()
+        session.refresh(view_session)
+
     return {
+        "endedAt": view_session.ended_at,
         "message": "Session ended successfully",
         "activeSeconds": view_session.active_seconds,
         "score": view_session.completion_score,

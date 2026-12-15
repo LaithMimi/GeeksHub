@@ -16,23 +16,11 @@ import type { AssistantMessage } from "@/features/assistant/api/assistantService
 import { makeWelcome } from "./NotesBoard";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
+import { MarkdownMessage } from "@/features/assistant/components/MarkdownMessage";
 
 const SUGGESTED_PROMPT_KEYS = ["summarize", "quiz", "explainHardest", "takeaways"] as const;
 
 const explainThis = (text: string) => i18n.t("assistant.chat.explainThis", { text });
-
-function RichContent({ content }: { content: string }) {
-    const parts = content.split(/(\*\*[^*]+\*\*)/g);
-    return (
-        <p className="whitespace-pre-wrap leading-relaxed" dir="auto">
-            {parts.map((part, i) =>
-                part.startsWith("**") && part.endsWith("**")
-                    ? <strong key={i}>{part.slice(2, -2)}</strong>
-                    : part
-            )}
-        </p>
-    );
-}
 
 function CopyButton({ text }: { text: string }) {
     const { t } = useTranslation();
@@ -199,7 +187,10 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
                                     : "bg-foreground/5 border border-border text-foreground/90 rounded-2xl rounded-ss-sm"
                                     } p-4 text-[13px] leading-relaxed backdrop-blur-sm`}
                                 >
-                                    <RichContent content={msg.content} />
+                                    {msg.role === "assistant"
+                                        ? <MarkdownMessage content={msg.content} />
+                                        // The user's own text is shown exactly as typed.
+                                        : <p className="whitespace-pre-wrap leading-relaxed" dir="auto">{msg.content}</p>}
                                 </div>
 
                                 {msg.role === "assistant" && msg.id !== "1" && (

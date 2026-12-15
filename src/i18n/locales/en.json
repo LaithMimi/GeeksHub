@@ -149,7 +149,8 @@
         "tooMany": "Too many attempts. Please try again later.",
         "failed": "Couldn't delete your account. Please try again."
       }
-    }
+    },
+    "saveFailed": "Couldn't save your settings. Check your connection and try again."
   },
   "auth": {
     "fields": {
@@ -931,7 +932,8 @@
       "noDownload": "Download link not available.",
       "renderError": {
         "title": "Could not render PDF",
-        "body": "The file may be corrupted or inaccessible. Try downloading it directly."
+        "body": "The file may be corrupted or inaccessible. Try downloading it directly.",
+        "imageTitle": "Could not display image"
       },
       "downloadInstead": "Download Instead",
       "prevPage": "Previous page",

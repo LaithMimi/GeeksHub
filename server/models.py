@@ -186,6 +186,7 @@ class FileViewingSession(SQLModel, table=True):
     total_pages: int = Field(default=10) # Server-authoritative page count, never from client
     completion_score: float = Field(default=0.0)
     is_complete: bool = Field(default=False)
+    ended_at: datetime | None = None  # set by POST /me/viewer/session-end
 
 class UserNote(SQLModel, table=True):
     __tablename__ = "user_notes"

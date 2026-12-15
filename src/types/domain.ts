@@ -204,6 +204,8 @@ export interface File {
     points?: number;
     rejectionReason?: string;
     downloadUrl?: string;
+    /** MIME type the file is served as, e.g. "application/pdf" or "image/png". */
+    contentType?: string;
 }
 
 /**

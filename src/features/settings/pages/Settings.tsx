@@ -11,6 +11,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { useLanguage } from "@/shared/hooks/useLanguage";
 import { isSupportedLanguage, type LanguageCode } from "@/i18n";
 import { Monitor, Globe, CheckCircle, Sun, Moon, Laptop, Palette, BookOpen, Bell, ShieldCheck } from "lucide-react";
@@ -97,10 +98,16 @@ export default function Settings() {
         };
 
         if (debounceRef.current) clearTimeout(debounceRef.current);
-        debounceRef.current = setTimeout(() => updateSettings(patch).catch(() => {}), 600);
+        debounceRef.current = setTimeout(() => {
+            // A fixed toast id collapses repeated failures (e.g. offline while
+            // flipping several toggles) into one message.
+            updateSettings(patch).catch(() => {
+                toast.error(t("settings.saveFailed"), { id: "settings-save-failed" });
+            });
+        }, 600);
 
         return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
-    }, [hydrated, language, defaultMajor, defaultYear, notifications, reduceMotion, compactMode]);
+    }, [hydrated, language, defaultMajor, defaultYear, notifications, reduceMotion, compactMode, t]);
 
     // Apply CSS classes when toggles change
     useEffect(() => {

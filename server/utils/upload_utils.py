@@ -76,3 +76,22 @@ async def validate_uploaded_file(file: UploadFile):
         )
 
     return ext # We return the safe extension so we can use it to rename the file later
+
+
+# Extension -> MIME type, derived from ALLOWED_TYPES (".jpeg" kept for older uploads).
+_MEDIA_TYPES_BY_EXT = {info["ext"]: mime for mime, info in ALLOWED_TYPES.items()}
+_MEDIA_TYPES_BY_EXT[".jpeg"] = "image/jpeg"
+
+
+def media_type_for_path(path: str | None) -> str:
+    """The MIME type a stored file is served as, from its GCS path's extension.
+
+    Unknown extensions fall back to application/octet-stream rather than
+    claiming PDF, so a browser never tries to render bytes as the wrong type.
+    """
+    ext = os.path.splitext(path or "")[1].lower()
+    return _MEDIA_TYPES_BY_EXT.get(ext, "application/octet-stream")
+
+
+def is_image_path(path: str | None) -> bool:
+    return media_type_for_path(path).startswith("image/")
