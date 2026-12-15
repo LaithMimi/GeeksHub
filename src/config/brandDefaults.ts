@@ -11,6 +11,12 @@ export interface BrandConfig {
     name: string;
     /** Institution name per UI language ("en" is the fallback). */
     institution: { en: string; he?: string; ar?: string };
+    /** Logo mark for light mode (path under public/ or absolute URL). */
+    logo: string;
+    /** Logo mark for dark mode; defaults to `logo` when only that is overridden. */
+    logoDark: string;
+    /** Browser tab icon; defaults to `logo` when that is overridden. */
+    favicon: string;
     /** Allowed sign-up email domain, without the "@". */
     emailDomain: string;
     /** Public origin, no trailing slash. Used for canonical and og:url. */
@@ -30,6 +36,9 @@ export const BRAND_DEFAULTS: BrandConfig = {
         he: "המכללה האקדמית עזריאלי (JCE)",
         ar: "كلية عزرائيلي الأكاديمية (JCE)",
     },
+    logo: "/logo.svg",
+    logoDark: "/logo-dark.svg",
+    favicon: "/logo.svg",
     emailDomain: "post.jce.ac.il",
     siteUrl: "https://geekshub.questagency.ai",
     ogImage: "/og-image.png",
@@ -43,6 +52,10 @@ type Env = Record<string, string | undefined>;
 export function resolveBrand(env: Env): BrandConfig {
     const pick = (key: string, fallback: string) => env[key]?.trim() || fallback;
     const d = BRAND_DEFAULTS;
+    const logo = pick("VITE_BRAND_LOGO", d.logo);
+    // A custom logo without its own dark variant or favicon is used for those
+    // too, rather than mixing it with the default marks.
+    const customLogo = Boolean(env.VITE_BRAND_LOGO?.trim());
     return {
         name: pick("VITE_BRAND_NAME", d.name),
         institution: {
@@ -52,7 +65,10 @@ export function resolveBrand(env: Env): BrandConfig {
             he: env.VITE_BRAND_INSTITUTION_HE?.trim() || (env.VITE_BRAND_INSTITUTION?.trim() ? undefined : d.institution.he),
             ar: env.VITE_BRAND_INSTITUTION_AR?.trim() || (env.VITE_BRAND_INSTITUTION?.trim() ? undefined : d.institution.ar),
         },
-        emailDomain: pick("VITE_BRAND_EMAIL_DOMAIN", d.emailDomain).replace(/^@/, ""),
+        logo,
+        logoDark: pick("VITE_BRAND_LOGO_DARK", customLogo ? logo : d.logoDark),
+        favicon: pick("VITE_BRAND_FAVICON", customLogo ? logo : d.favicon),
+        emailDomain: pick("VITE_BRAND_EMAIL_DOMAIN", d.emailDomain).replace(/^@/, "").toLowerCase(),
         siteUrl: pick("VITE_SITE_URL", d.siteUrl).replace(/\/$/, ""),
         ogImage: pick("VITE_BRAND_OG_IMAGE", d.ogImage),
         themeColor: pick("VITE_BRAND_THEME_COLOR", d.themeColor),

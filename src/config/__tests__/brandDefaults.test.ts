@@ -13,7 +13,7 @@ describe("resolveBrand", () => {
     it("applies overrides and normalises domain and site URL", () => {
         const b = resolveBrand({
             VITE_BRAND_NAME: "StudyNest",
-            VITE_BRAND_EMAIL_DOMAIN: "@uni.example.edu",
+            VITE_BRAND_EMAIL_DOMAIN: "@Uni.Example.EDU",
             VITE_SITE_URL: "https://nest.example.edu/",
             VITE_CONTACT_EMAIL: "help@example.edu",
         });

@@ -13,6 +13,7 @@ from database import engine, get_session
 from models import User, Material, MaterialChunk
 from utils.auth_utils import get_subscribed_user
 from utils.ai_utils import client, search_material_context
+from utils.brand import brand_institution, brand_name
 import logging
 logger = logging.getLogger("geekshub.ai")
 
@@ -83,7 +84,7 @@ def ask_ai_tutor(
         base_context = "\n".join([chunk.content for chunk in current_file_chunks])
 
         # 3. Build the system prompt
-        system_prompt = f"""You are the GeeksHub AI Study Companion — a knowledgeable, supportive tutor for university students at Azrieli College of Engineering.
+        system_prompt = f"""You are the {brand_name()} AI Study Companion — a knowledgeable, supportive tutor for university students at {brand_institution()}.
 
 You are currently helping **{current_user.name}** study.
 

@@ -28,6 +28,7 @@ from fastapi import BackgroundTasks
 from sqlmodel import Session, select
 
 from models import User, UserNotification, UserSettings
+from utils.brand import brand_name
 from utils.email import (
     email_enabled,
     frontend_url,
@@ -112,9 +113,9 @@ WORDS: dict[str, dict[str, str]] = {
 
 # Email chrome, per language.
 EMAIL_TEXT: dict[str, dict[str, str]] = {
-    "en": {"open": "Open in GeeksHub", "unsubscribe": "Don't want these emails? Unsubscribe"},
-    "he": {"open": "פתיחה ב-GeeksHub", "unsubscribe": "לא רוצים לקבל את המיילים האלה? להסרה"},
-    "ar": {"open": "افتح في GeeksHub", "unsubscribe": "لا تريد هذه الرسائل؟ إلغاء الاشتراك"},
+    "en": {"open": "Open in {brand}", "unsubscribe": "Don't want these emails? Unsubscribe"},
+    "he": {"open": "פתיחה ב-{brand}", "unsubscribe": "לא רוצים לקבל את המיילים האלה? להסרה"},
+    "ar": {"open": "افتح في {brand}", "unsubscribe": "لا تريد هذه الرسائل؟ إلغاء الاشتراك"},
 }
 
 
@@ -206,7 +207,8 @@ def _localize(params: dict, language: str) -> dict:
 def build_email(user_id: UUID, setting: str, language: str, title: str, body: str,
                 link: str | None) -> tuple[str, str, str, str]:
     """(subject, html, text, unsubscribe_url) for one notification email."""
-    chrome = EMAIL_TEXT.get(language, EMAIL_TEXT["en"])
+    brand = brand_name()
+    chrome = {k: v.replace("{brand}", brand) for k, v in EMAIL_TEXT.get(language, EMAIL_TEXT["en"]).items()}
     unsub = unsubscribe_url(make_unsubscribe_token(user_id, setting))
     open_url = f"{frontend_url()}{link}" if link else frontend_url()
     direction = "rtl" if language in RTL_LANGUAGES else "ltr"
@@ -216,7 +218,7 @@ def build_email(user_id: UUID, setting: str, language: str, title: str, body: st
 <html lang="{language}" dir="{direction}">
 <body style="margin:0;padding:24px;background:#f6f7f9;font-family:Arial,Helvetica,sans-serif;color:#111;">
   <div style="max-width:520px;margin:0 auto;background:#fff;border-radius:12px;padding:28px;" dir="{direction}">
-    <p style="margin:0 0 4px;font-size:13px;color:#6b7280;">GeeksHub</p>
+    <p style="margin:0 0 4px;font-size:13px;color:#6b7280;">{e(brand)}</p>
     <h1 style="margin:0 0 12px;font-size:20px;">{e(title)}</h1>
     <p style="margin:0 0 24px;font-size:15px;line-height:1.5;">{e(body)}</p>
     <a href="{e(open_url)}" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px;">{e(chrome["open"])}</a>
@@ -227,4 +229,4 @@ def build_email(user_id: UUID, setting: str, language: str, title: str, body: st
 </body>
 </html>"""
     text = f"{title}\n\n{body}\n\n{chrome['open']}: {open_url}\n\n{chrome['unsubscribe']}: {unsub}\n"
-    return f"GeeksHub: {title}", html, text, unsub
+    return f"{brand}: {title}", html, text, unsub

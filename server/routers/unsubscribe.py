@@ -14,6 +14,7 @@ from sqlmodel import Session
 
 from database import get_session
 from models import User, UserSettings
+from utils.brand import brand_name
 from utils.email import read_unsubscribe_token
 from utils.notify import LANGUAGES, RTL_LANGUAGES, settings_for
 
@@ -75,10 +76,10 @@ def _page(language: str, title: str, body: str, form_token: str | None = None, s
         content=f"""<!DOCTYPE html>
 <html lang="{language}" dir="{direction}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>GeeksHub</title></head>
+<meta name="robots" content="noindex"><title>{e(brand_name())}</title></head>
 <body style="margin:0;padding:24px;background:#f6f7f9;font-family:Arial,Helvetica,sans-serif;color:#111;">
   <div style="max-width:480px;margin:40px auto;background:#fff;border-radius:12px;padding:28px;">
-    <p style="margin:0 0 4px;font-size:13px;color:#6b7280;">GeeksHub</p>
+    <p style="margin:0 0 4px;font-size:13px;color:#6b7280;">{e(brand_name())}</p>
     <h1 style="margin:0 0 12px;font-size:20px;">{e(title)}</h1>
     <p style="margin:0 0 20px;font-size:15px;line-height:1.5;">{e(body)}</p>
     {form}

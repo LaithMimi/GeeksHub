@@ -92,6 +92,11 @@ ENVIRONMENT=development
 # RESEND_API_KEY=re_...
 # EMAIL_FROM=GeeksHub <notify@your-verified-domain>
 # EMAIL_TOKEN_SECRET=long-random-string   # signs unsubscribe links
+
+# Optional — white-labelling (see "White-labelling" below).
+# BRAND_NAME=GeeksHub
+# BRAND_INSTITUTION=Azrieli College of Engineering
+# ALLOWED_EMAIL_DOMAINS=post.jce.ac.il
 ```
 
 Frontend uses a Vite proxy in development — no `.env` needed unless deploying separately.
@@ -111,7 +116,42 @@ npm run lint           # ESLint
 
 ## Access control
 
-Registration is restricted to `@post.jce.ac.il` email addresses. To use a different domain, change the `ALLOWED_DOMAINS` list in `server/routers/auth.py`.
+Registration is restricted to `@post.jce.ac.il` email addresses by default. To use another domain, set `ALLOWED_EMAIL_DOMAINS` on the backend and `VITE_BRAND_EMAIL_DOMAIN` on the frontend to the same value (see below).
+
+---
+
+## White-labelling
+
+The name, institution, sign-up domain, logo and link-preview tags come from configuration, so the same code can run for another college. Defaults are the GeeksHub / Azrieli values in `src/config/brandDefaults.ts`; blank values count as unset.
+
+**Frontend** (build-time; set in Vercel or a root `.env`, then rebuild):
+
+| Variable | Default | Used for |
+| --- | --- | --- |
+| `VITE_BRAND_NAME` | `GeeksHub` | Product name in the UI (`{{brand}}` in translations), page titles, link previews |
+| `VITE_BRAND_INSTITUTION` | `Azrieli College (JCE)` | Institution in English (`{{institution}}`). Also used in Hebrew and Arabic unless the next two are set |
+| `VITE_BRAND_INSTITUTION_HE` | Hebrew Azrieli name | Institution in Hebrew. Not inherited from the default when `VITE_BRAND_INSTITUTION` is set |
+| `VITE_BRAND_INSTITUTION_AR` | Arabic Azrieli name | Institution in Arabic. Same rule |
+| `VITE_BRAND_EMAIL_DOMAIN` | `post.jce.ac.il` | Sign-up validation, email placeholders, `{{domain}}`. Must match `ALLOWED_EMAIL_DOMAINS` |
+| `VITE_BRAND_LOGO` | `/logo.svg` | Logo mark (path under `public/` or absolute URL) |
+| `VITE_BRAND_LOGO_DARK` | `/logo-dark.svg`, or `VITE_BRAND_LOGO` when that is set | Logo in dark mode |
+| `VITE_BRAND_FAVICON` | `/logo.svg`, or `VITE_BRAND_LOGO` when that is set | Browser tab icon |
+| `VITE_BRAND_OG_IMAGE` | `/og-image.png` | 1200×630 link-preview image |
+| `VITE_BRAND_THEME_COLOR` | `#0a0d14` | Browser chrome colour |
+| `VITE_SITE_URL` | `https://geekshub.questagency.ai` | Canonical URL and `og:url` |
+| `VITE_CONTACT_EMAIL` | empty | Contact address on the privacy and terms pages (hidden when empty) |
+
+Translations use `{{brand}}`, `{{institution}}` and `{{domain}}`; i18next fills them in every `t()` call through `interpolation.defaultVariables` (`src/i18n/index.ts`), so components don't pass them. Write new copy with these placeholders instead of the product or college name.
+
+**Backend** (runtime; `server/.env` or Render):
+
+| Variable | Default | Used for |
+| --- | --- | --- |
+| `ALLOWED_EMAIL_DOMAINS` | `post.jce.ac.il` | Comma-separated sign-up domains, with or without `@` |
+| `BRAND_NAME` | `GeeksHub` | Notification emails, the unsubscribe page, the AI tutor's prompt |
+| `BRAND_INSTITUTION` | `Azrieli College of Engineering` | The AI tutor's prompt |
+
+Example: `VITE_BRAND_NAME=Foo VITE_BRAND_INSTITUTION="Foo U" VITE_BRAND_EMAIL_DOMAIN=foo.edu npm run build`, with `ALLOWED_EMAIL_DOMAINS=foo.edu BRAND_NAME=Foo BRAND_INSTITUTION="Foo U"` on the API.
 
 ---
 
