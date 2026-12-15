@@ -5,14 +5,17 @@ call is ever made. Claiming runs for real against Postgres, including
 FOR UPDATE SKIP LOCKED.
 """
 import datetime
+import os
 import threading
+import time
 from uuid import uuid4
 
 import pytest
-from sqlmodel import Session
+from sqlmodel import Session, select
 
 import database
 import embed_worker
+import runtime_setup
 import utils.embed_queue as q
 from models import Material, MaterialChunk
 
@@ -63,7 +66,7 @@ def test_claim_marks_oldest_pending_processing(db, seed):
 
     job = q.claim_next_job(db)
 
-    assert job == (str(older.id), older.file_url)
+    assert job == (str(older.id), older.file_url, 1)
     db.expire_all()
     claimed = db.get(Material, older.id)
     assert claimed.embedding_status == "processing"
@@ -85,7 +88,7 @@ def test_claim_marks_oldest_pending_processing(db, seed):
 def test_claim_eligibility(db, seed, status, attempts, updated_ago, claimable):
     m = _material(db, seed, status=status, attempts=attempts, updated_ago=updated_ago)
     job = q.claim_next_job(db)
-    assert (job == (str(m.id), m.file_url)) is claimable
+    assert (job == (str(m.id), m.file_url, attempts + 1)) is claimable
 
 
 def test_concurrent_claims_never_share_a_job(db, seed):
@@ -102,7 +105,7 @@ def test_concurrent_claims_never_share_a_job(db, seed):
         job2 = q.claim_next_job(s2)
         s1.rollback()
 
-    assert job2 == (str(b.id), b.file_url)
+    assert job2 == (str(b.id), b.file_url, 1)
 
 
 # --- running --------------------------------------------------------------
@@ -232,3 +235,127 @@ def test_worker_loop_survives_unexpected_errors(monkeypatch):
     embed_worker.run(stop, 0)
 
     assert len(calls) == 2
+
+
+# --- lease and fencing (a claim is identified by its attempt number) --------
+
+def _fresh(material_id):
+    """Reads the row through a new Session, bypassing `db`'s identity map."""
+    with Session(database.engine) as s:
+        return s.get(Material, material_id)
+
+
+def test_renew_lease_only_while_claim_is_held(db, seed):
+    m = _material(db, seed)
+    _, _, attempt = q.claim_next_job(db)
+
+    assert q.renew_lease(db, str(m.id), attempt) is True
+    assert q.renew_lease(db, str(m.id), attempt + 1) is False  # someone else's claim
+
+
+def test_long_job_keeps_renewing_its_lease(db, seed, monkeypatch):
+    """A job running past the renew interval pushes its stale deadline forward,
+    so another worker never sees it as stalled."""
+    monkeypatch.setattr(q, "EMBED_LEASE_RENEW_EVERY", datetime.timedelta(milliseconds=50))
+    m = _material(db, seed)
+    seen = {}
+
+    def slow_embed(file_bytes, material_id, session):
+        seen["claimed_at"] = _fresh(m.id).embedding_updated_at
+        time.sleep(0.4)
+        seen["renewed_at"] = _fresh(m.id).embedding_updated_at
+        return 1
+
+    monkeypatch.setattr(q, "process_and_embed_pdf", slow_embed)
+    q.process_next_job(db)
+
+    assert seen["renewed_at"] > seen["claimed_at"]
+    assert _fresh(m.id).embedding_status == "done"
+
+
+def test_outcome_not_recorded_after_admin_requeue_mid_job(db, seed, monkeypatch):
+    """If the row is re-queued while a worker runs it, that worker's late
+    'done' must not overwrite the new pending state."""
+    m = _material(db, seed)
+
+    def embed_while_requeued(file_bytes, material_id, session):
+        with Session(database.engine) as other:
+            other.exec(q.update(Material).where(Material.id == m.id)
+                       .values(embedding_status="pending"))
+            other.commit()
+        return 1
+
+    monkeypatch.setattr(q, "process_and_embed_pdf", embed_while_requeued)
+    q.process_next_job(db)
+
+    assert _fresh(m.id).embedding_status == "pending"
+
+
+def test_outcome_not_recorded_after_reclaim_by_another_worker(db, seed, monkeypatch):
+    """A worker whose lease lapsed and was re-claimed (attempt bumped) records
+    nothing; the newer claim owns the row."""
+    m = _material(db, seed)
+
+    def embed_while_reclaimed(file_bytes, material_id, session):
+        with Session(database.engine) as other:
+            other.exec(q.update(Material).where(Material.id == m.id)
+                       .values(embedding_attempts=Material.embedding_attempts + 1))
+            other.commit()
+        raise RuntimeError("late failure from the old claim")
+
+    monkeypatch.setattr(q, "process_and_embed_pdf", embed_while_reclaimed)
+    q.process_next_job(db)
+
+    row = _fresh(m.id)
+    assert row.embedding_status == "processing"
+    assert row.embedding_error is None
+    assert row.embedding_attempts == 2
+
+
+def test_requeue_skips_rows_claimed_after_they_were_read(db, seed):
+    """Admin retry reads a stalled row, a worker claims it in between, then the
+    retry runs: the live claim must be left alone."""
+    m = _material(db, seed, status="processing", attempts=1,
+                  updated_ago=datetime.timedelta(minutes=20))
+    batch = q.find_embeddings_to_retry(db)
+    assert [x.id for x in batch] == [m.id]
+
+    with Session(database.engine) as worker:
+        assert q.claim_next_job(worker) is not None   # attempt 2, fresh timestamp
+
+    assert q.requeue(db, batch) == 0
+    row = _fresh(m.id)
+    assert (row.embedding_status, row.embedding_attempts) == ("processing", 2)
+
+
+def test_requeue_returns_count_of_rows_changed(db, seed):
+    a = _material(db, seed, status="failed", attempts=1,
+                  updated_ago=datetime.timedelta(minutes=1))
+    b = _material(db, seed, status="pending", attempts=0)  # never touched: NULL timestamp
+    assert q.requeue(db, q.find_embeddings_to_retry(db)) == 2
+    assert _fresh(a.id).embedding_status == "pending"
+    assert _fresh(b.id).embedding_updated_at is not None
+
+
+# --- runtime setup --------------------------------------------------------
+
+def test_gcp_credentials_path_from_server_env_file_is_respected(tmp_path, monkeypatch):
+    """A path set only in server/.env wins over the gcp_key.json default."""
+    (tmp_path / ".env").write_text("GOOGLE_APPLICATION_CREDENTIALS=keys/custom.json\n")
+    monkeypatch.setattr(runtime_setup, "_SERVER_DIR", tmp_path)
+    monkeypatch.delenv("GOOGLE_APPLICATION_CREDENTIALS", raising=False)
+
+    runtime_setup.resolve_gcp_credentials()
+
+    assert os.environ["GOOGLE_APPLICATION_CREDENTIALS"] == str(tmp_path / "keys/custom.json")
+
+
+def test_gcp_credentials_env_var_beats_env_file(tmp_path, monkeypatch):
+    (tmp_path / ".env").write_text("GOOGLE_APPLICATION_CREDENTIALS=from_file.json\n")
+    monkeypatch.setattr(runtime_setup, "_SERVER_DIR", tmp_path)
+    from_env = str(tmp_path / "from_env.json")  # absolute on every OS
+    monkeypatch.setenv("GOOGLE_APPLICATION_CREDENTIALS", from_env)
+
+    runtime_setup.resolve_gcp_credentials()
+
+    assert os.environ["GOOGLE_APPLICATION_CREDENTIALS"] == from_env

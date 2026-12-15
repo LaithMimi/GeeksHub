@@ -7,6 +7,8 @@ import os
 import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 _SERVER_DIR = Path(__file__).parent
 
 
@@ -21,7 +23,13 @@ def force_utf8_stdio() -> None:
 
 def resolve_gcp_credentials() -> None:
     """Make a relative GOOGLE_APPLICATION_CREDENTIALS path relative to server/,
-    so it works from any working directory. Absolute paths (start.sh) are kept."""
+    so it works from any working directory. Absolute paths (start.sh) are kept.
+
+    server/.env is loaded first: otherwise the default below would be set
+    before database.py's load_dotenv() runs, and since load_dotenv never
+    overrides a set variable, a path configured only in .env would be ignored.
+    """
+    load_dotenv(_SERVER_DIR / ".env")
     cred = os.getenv("GOOGLE_APPLICATION_CREDENTIALS", "gcp_key.json")
     if not Path(cred).is_absolute():
         os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = str(_SERVER_DIR / cred)

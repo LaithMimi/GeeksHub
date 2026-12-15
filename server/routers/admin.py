@@ -259,8 +259,7 @@ def retry_embeddings(
     """Re-queues failed and stalled embedding jobs now, skipping the worker's
     automatic retry backoff (max 10 per call)."""
     batch = find_embeddings_to_retry(session, limit=BULK_APPROVE_LIMIT)
-    requeue(session, batch)
-    return {"queued": len(batch)}
+    return {"queued": requeue(session, batch)}
 
 
 @router.post("/api/v1/admin/requests/{request_id}/reject")
