@@ -21,6 +21,7 @@ import { useMajors, useYears } from "@/features/courses/hooks/useCatalog";
 import { getSettings, updateSettings, type SettingsPatch } from "../services/settingsService";
 import { PrivacySection } from "../components/PrivacySection";
 import { useLocalizedName } from "@/i18n/catalogName";
+import { applyDisplayPreferences, getStoredDisplayPreferences } from "@/shared/lib/displayPreferences";
 
 export default function Settings() {
     const { t } = useTranslation();
@@ -69,8 +70,9 @@ export default function Settings() {
                     const saved = localStorage.getItem("geekshub-notifications");
                     if (saved) setNotifications(JSON.parse(saved));
                 } catch { /* ignore */ }
-                setReduceMotion(localStorage.getItem("geekshub-reduce-motion") === "true");
-                setCompactMode(localStorage.getItem("geekshub-compact-mode") === "true");
+                const stored = getStoredDisplayPreferences();
+                setReduceMotion(stored.reduceMotion);
+                setCompactMode(stored.compactMode);
             })
             .finally(() => setHydrated(true));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -102,14 +104,12 @@ export default function Settings() {
         return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
     }, [hydrated, language, defaultMajor, defaultYear, notifications, reduceMotion, compactMode]);
 
-    // Apply CSS classes when toggles change
+    // Apply (and cache) the toggles once the stored values are loaded, so the
+    // pre-hydration defaults never switch off a preference the user has on.
     useEffect(() => {
-        document.body.classList.toggle("reduce-motion", reduceMotion);
-    }, [reduceMotion]);
-
-    useEffect(() => {
-        document.body.classList.toggle("compact", compactMode);
-    }, [compactMode]);
+        if (!hydrated) return;
+        applyDisplayPreferences({ reduceMotion, compactMode });
+    }, [hydrated, reduceMotion, compactMode]);
 
     useEffect(() => {
         if (notifications.adminUpdates && "Notification" in window && Notification.permission === "default") {
@@ -236,7 +236,7 @@ export default function Settings() {
                                             <div className="flex items-center justify-between w-full gap-4">
                                                 <span>{lang.name}</span>
                                                 {lang.dir === 'rtl' && (
-                                                    <span className="text-[10px] px-1.5 py-0.5 rounded border border-border/50 text-muted-foreground">RTL</span>
+                                                    <span className="text-xs px-1.5 py-0.5 rounded border border-border/50 text-muted-foreground">RTL</span>
                                                 )}
                                             </div>
                                         </SelectItem>
@@ -359,9 +359,9 @@ function GlassToggle({ id, label, desc, checked, onCheckedChange, disabled }: {
         <div className="flex flex-row items-center justify-between min-h-[44px] py-1.5 gap-3">
             <div className="space-y-0.5 flex-1 min-w-0 pe-2">
                 <div className="flex items-center gap-2">
-                    <label htmlFor={id} className={`text-[14px] font-medium cursor-pointer select-none block truncate ${disabled ? 'text-muted-foreground/50' : 'text-foreground'}`}>{label}</label>
+                    <label htmlFor={id} className={`text-[14px] font-medium cursor-pointer select-none block truncate ${disabled ? 'text-muted-foreground' : 'text-foreground'}`}>{label}</label>
                 </div>
-                <p className={`text-[12px] leading-snug break-words ${disabled ? 'text-muted-foreground/40' : 'text-muted-foreground'}`}>{desc}</p>
+                <p className={`text-[12px] leading-snug break-words ${disabled ? 'text-muted-foreground' : 'text-muted-foreground'}`}>{desc}</p>
             </div>
             <div className="shrink-0 flex items-center">
                 <Switch id={id} aria-label={label} checked={checked} onCheckedChange={onCheckedChange} disabled={disabled} />
@@ -383,7 +383,7 @@ function GlassSelect({ label, value, onValueChange, children, disabled, displayV
     return (
         <div className="space-y-2">
             <div className="flex items-center gap-2">
-                <label className={`text-[12px] font-display font-semibold uppercase tracking-wider block ${disabled ? 'text-muted-foreground/50' : 'text-muted-foreground'}`}>{label}</label>
+                <label className={`text-[12px] font-display font-semibold uppercase tracking-wider block ${disabled ? 'text-muted-foreground' : 'text-muted-foreground'}`}>{label}</label>
             </div>
             <Select value={value} onValueChange={onValueChange} disabled={disabled}>
                 <SelectTrigger aria-label={defaultAriaLabel} className={`liquid-glass-subtle transition-all [&>span]:text-[13px] h-10 ${disabled ? 'opacity-50 cursor-not-allowed' : 'text-foreground hover:bg-foreground/5 dark:hover:bg-foreground/5 hover:bg-black/[0.02]'}`}>

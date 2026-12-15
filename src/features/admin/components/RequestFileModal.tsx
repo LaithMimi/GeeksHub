@@ -49,7 +49,7 @@ function StepperBar({ current }: { current: number }) {
                 const isLast = idx === STEPS.length - 1;
 
                 const bg = done ? "bg-blue-600" : active ? "bg-blue-500" : "bg-white/[0.05]";
-                const textColor = done || active ? "text-foreground" : "text-muted-foreground/50";
+                const textColor = done || active ? "text-foreground" : "text-muted-foreground";
 
                 return (
                     <div key={step.id} className="relative flex-1 flex items-center">
@@ -67,7 +67,7 @@ function StepperBar({ current }: { current: number }) {
                             }}
                         >
                             <span className={`
-                                w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0
+                                w-5 h-5 rounded-full flex items-center justify-center text-xs shrink-0
                                 ${done || active ? "bg-foreground/20" : "bg-foreground/10"}
                             `}>
                                 {done
@@ -182,7 +182,7 @@ export default function RequestFileModal({ open, onOpenChange, initialData }: Re
                         <DialogTitle className="text-foreground text-[18px] font-display font-bold">
                             {t("requestModal.title")}
                         </DialogTitle>
-                        <DialogDescription className="text-muted-foreground/70 text-[13px]">
+                        <DialogDescription className="text-muted-foreground text-[13px]">
                             {t("requestModal.stepOf", { step, total: STEPS.length })}
                         </DialogDescription>
                     </DialogHeader>
@@ -211,7 +211,7 @@ export default function RequestFileModal({ open, onOpenChange, initialData }: Re
                                 type="button"
                                 onClick={handleSubmit}
                                 disabled={!canProceed() || isSubmitting}
-                                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-foreground text-[13px] font-semibold hover:bg-blue-500 transition-colors disabled:opacity-40 disabled:pointer-events-none"
+                                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-[13px] font-semibold hover:bg-blue-500 transition-colors disabled:opacity-40 disabled:pointer-events-none"
                             >
                                 {isSubmitting
                                     ? <><Loader2 className="h-3.5 w-3.5 animate-spin" />{t("requestModal.submitting")}</>
@@ -223,7 +223,7 @@ export default function RequestFileModal({ open, onOpenChange, initialData }: Re
                                 type="button"
                                 onClick={() => setStep((s) => s + 1)}
                                 disabled={!canProceed()}
-                                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-foreground text-[13px] font-semibold hover:bg-blue-500 transition-colors disabled:opacity-40 disabled:pointer-events-none"
+                                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-[13px] font-semibold hover:bg-blue-500 transition-colors disabled:opacity-40 disabled:pointer-events-none"
                             >
                                 {t("requestModal.next")}
                                 <ChevronRight className="h-3.5 w-3.5" />

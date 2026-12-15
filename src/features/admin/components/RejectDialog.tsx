@@ -126,7 +126,7 @@ export function RejectDialog({
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                         <div className="grid gap-2">
-                            <Label id="reject-reason-label">{t("rejectDialog.reason")} <span className="text-destructive">*</span></Label>
+                            <Label id="reject-reason-label">{t("rejectDialog.reason")} <span className="text-destructive-ink">*</span></Label>
                             <div
                                 role="radiogroup"
                                 aria-labelledby="reject-reason-label"
@@ -160,7 +160,7 @@ export function RejectDialog({
                                                 className={cn(
                                                     "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors",
                                                     selected
-                                                        ? "bg-destructive/15 text-destructive"
+                                                        ? "bg-destructive/15 text-destructive-ink"
                                                         : "bg-muted text-muted-foreground",
                                                 )}
                                             >
@@ -170,7 +170,7 @@ export function RejectDialog({
                                                 <span className="block text-sm font-medium text-foreground">{rejectReasonLabel(r.value)}</span>
                                                 <span className="block text-xs text-muted-foreground">{t(`rejectDialog.hints.${r.value}`, { defaultValue: r.hint })}</span>
                                             </span>
-                                            {selected && <Check className="h-4 w-4 shrink-0 text-destructive" />}
+                                            {selected && <Check className="h-4 w-4 shrink-0 text-destructive-ink" />}
                                         </button>
                                     );
                                 })}

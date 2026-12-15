@@ -32,12 +32,12 @@ function FileCard({ file, courseId, typeName, lecturerName }: { file: CourseFile
                 <p className="text-[14px] font-medium text-foreground truncate group-hover:text-blue-300 transition-colors">
                     <span dir="auto">{file.title}</span>
                 </p>
-                <p className="text-[12px] text-muted-foreground/70 mt-0.5">
+                <p className="text-[12px] text-muted-foreground mt-0.5">
                     {typeLabel} · <span dir="auto">{lecturerName ?? t("course.list.unknownLecturer")}</span> · {file.materialYear}
                 </p>
             </div>
             <span
-                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border shrink-0 ${(typeName && typeBadgeColors[typeName]) ?? "bg-foreground/5 text-muted-foreground border-border"}`}
+                className={`text-xs font-medium px-2.5 py-1 rounded-lg border shrink-0 ${(typeName && typeBadgeColors[typeName]) ?? "bg-foreground/5 text-muted-foreground border-border"}`}
             >
                 {typeLabel}
             </span>
@@ -105,7 +105,7 @@ export default function CourseMaterials() {
             <>
                 <div className="flex flex-col items-center justify-center py-16 text-center space-y-3">
                     <div className="w-14 h-14 rounded-2xl bg-foreground/5 flex items-center justify-center">
-                        <FolderOpen className="h-6 w-6 text-muted-foreground/30" />
+                        <FolderOpen className="h-6 w-6 text-muted-foreground/70" />
                     </div>
                     <div className="space-y-1">
                         <p className="text-[15px] font-medium text-foreground">{t("course.list.materials.empty")}</p>

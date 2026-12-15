@@ -64,7 +64,7 @@ export default function RouteError({ name = "page" }: RouteErrorProps) {
                 <div className="flex items-center justify-center gap-3 mt-6">
                     <button
                         onClick={() => window.location.reload()}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl gradient-bg text-foreground text-[14px] font-medium hover:opacity-90 transition-opacity"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl gradient-bg text-white text-[14px] font-medium hover:opacity-90 transition-opacity"
                     >
                         <RefreshCw className="h-4 w-4" aria-hidden="true" />
                         {t("common.tryAgain")}

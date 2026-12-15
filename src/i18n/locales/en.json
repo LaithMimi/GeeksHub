@@ -596,7 +596,9 @@
       "grant_subscription": "Subscription Granted",
       "revoke_subscription": "Subscription Revoked",
       "resolve_report": "Report Resolved",
-      "dismiss_report": "Report Dismissed"
+      "dismiss_report": "Report Dismissed",
+      "change_role": "Role Changed",
+      "delete_user": "User Deleted"
     },
     "desc": {
       "approve": "{{actor}} approved \"{{target}}\"",
@@ -615,7 +617,9 @@
       "grant_subscription": "{{actor}} granted an AI subscription to {{target}}",
       "revoke_subscription": "{{actor}} revoked the AI subscription of {{target}}",
       "resolve_report": "{{actor}} resolved a report on \"{{target}}\"",
-      "dismiss_report": "{{actor}} dismissed a report on \"{{target}}\""
+      "dismiss_report": "{{actor}} dismissed a report on \"{{target}}\"",
+      "change_role": "{{actor}} changed the role of {{target}}: {{from}} → {{to}}",
+      "delete_user": "{{actor}} deleted the account of {{target}}"
     },
     "xp_one": "+{{count}} XP",
     "xp_other": "+{{count}} XP",
@@ -736,8 +740,25 @@
     }
   },
   "modHome": {
+    "attention": {
+      "title": "Needs attention",
+      "pending": "Pending uploads",
+      "oldest": "Oldest waiting {{age}}",
+      "queueClear": "Queue is clear",
+      "reports": "Open reports",
+      "reportsHint": "Files students flagged",
+      "embeddings": "Failed AI indexing",
+      "embeddingsHint": "Files the AI assistant can't search",
+      "loadFailed": "Couldn't load"
+    },
+    "activity": {
+      "title": "Staff activity",
+      "viewAll": "View audit log",
+      "empty": "No staff actions yet.",
+      "loadFailed": "Couldn't load recent activity."
+    },
     "title": "Moderator Dashboard",
-    "subtitle": "Manage platform users — view accounts, edit roles, and remove members.",
+    "subtitle": "Platform health, staff activity, and user management.",
     "kpi": {
       "totalUsers": "Total Users",
       "totalUsersHint": "Registered accounts",

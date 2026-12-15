@@ -123,7 +123,7 @@ export default function UserUploads() {
                     </div>
                     <button
                         onClick={() => setIsRequestOpen(true)}
-                        className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-foreground text-[13px] font-display font-semibold transition-all"
+                        className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-[13px] font-display font-semibold transition-all"
                         aria-label={t("uploads.submitAria")}
                     >
                         <Plus className="h-4 w-4" />
@@ -142,7 +142,7 @@ export default function UserUploads() {
                         <Zap className="h-4 w-4 text-blue-400" />
                     </div>
                     <div className="text-[28px] font-display font-bold text-foreground">{totalPoints}</div>
-                    <p className="text-[11px] text-muted-foreground/70 mt-0.5">{t("uploads.scoreHint")}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{t("uploads.scoreHint")}</p>
                 </div>
 
                 {/* Status breakdown — normalizeStatus guards against uppercase from backend */}
@@ -166,13 +166,13 @@ export default function UserUploads() {
             {/* Search */}
             <div className="flex items-center gap-3">
                 <div className="relative flex-1 max-w-sm">
-                    <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/50" />
+                    <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/70" />
                     <input
                         placeholder={t("uploads.searchPlaceholder")}
                         aria-label={t("uploads.searchPlaceholder")}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full h-10 rounded-xl liquid-glass-subtle ps-10 pe-4 text-[14px] text-foreground placeholder:text-muted-foreground/50 outline-none focus:border-blue-500/40 transition-colors"
+                        className="w-full h-10 rounded-xl liquid-glass-subtle ps-10 pe-4 text-[14px] text-foreground placeholder:text-muted-foreground outline-none focus:border-blue-500/40 transition-colors"
                     />
                 </div>
             </div>
@@ -180,7 +180,7 @@ export default function UserUploads() {
             {/* List */}
             <div className="liquid-glass rounded-2xl overflow-hidden">
                 {filteredRequests.length === 0 ? (
-                    <div className="text-center py-16 text-muted-foreground/50">
+                    <div className="text-center py-16 text-muted-foreground">
                         <FileText className="mx-auto h-10 w-10 opacity-30 mb-3" />
                         <p className="text-[14px]">
                             {searchQuery.trim() ? t("uploads.noMatch") : t("uploads.none")}
@@ -206,13 +206,13 @@ export default function UserUploads() {
                                                 <span dir="auto" className="font-display font-semibold text-foreground text-[14px]">
                                                     {file.title}
                                                 </span>
-                                                <span className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-md border ${getStatusBg(status)}`}>
+                                                <span className={`inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-md border ${getStatusBg(status)}`}>
                                                     {getStatusIcon(status)}
                                                     <span>{t(`uploads.status.${status}`, { defaultValue: status })}</span>
                                                 </span>
                                                 {/* Points badge — only shown when approved and points exist */}
                                                 {status === "approved" && file.pointsAwarded ? (
-                                                    <span className="inline-flex items-center gap-1 text-[11px] text-blue-400 px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20">
+                                                    <span className="inline-flex items-center gap-1 text-xs text-blue-400 px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20">
                                                         <Zap className="h-3 w-3" />
                                                         {t("uploads.points", { count: file.pointsAwarded })}
                                                     </span>
@@ -220,7 +220,7 @@ export default function UserUploads() {
                                             </div>
 
                                             {/* Subtitle: course name (falls back to ID if backend hasn't enriched yet) + timestamp */}
-                                            <p className="text-[12px] text-muted-foreground/70">
+                                            <p className="text-[12px] text-muted-foreground">
                                                 <span dir="auto">{file.courseName ? pick(file.courseName, file.courseNameHe, file.courseNameAr) : file.courseId}</span>
                                                 {" • "}
                                                 {safeDistanceToNow(file.createdAt, locale)}
@@ -277,7 +277,7 @@ export default function UserUploads() {
                                                 {t("common.view")}
                                             </Link>
                                         ) : (
-                                            <span className="text-[12px] px-3 py-1.5 rounded-lg border border-border text-muted-foreground/30 cursor-not-allowed">
+                                            <span className="text-[12px] px-3 py-1.5 rounded-lg border border-border text-muted-foreground cursor-not-allowed">
                                                 {status === "pending" ? t("uploads.status.pending") : t("common.view")}
                                             </span>
                                         )}

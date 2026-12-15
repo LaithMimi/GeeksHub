@@ -75,7 +75,7 @@ function MoveGhostBlock({ task, dragState, colorMap, totalSlots, MIN_HOUR }: Mov
                 <span className="text-[12px] font-display font-semibold text-foreground truncate leading-tight">
                     {task.title}
                 </span>
-                <span className="text-[10px] text-foreground/80 truncate">
+                <span className="text-xs text-foreground/80 truncate">
                     {formatHour(ghostStart)}–{formatHour(ghostEnd)}
                 </span>
             </div>
@@ -287,7 +287,7 @@ export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMo
                     <h3 className="text-[18px] font-display font-bold text-foreground">
                         {t("dashboard.plan.title")}
                     </h3>
-                    <p className="text-[11px] text-muted-foreground/50 mt-0.5">{t("dashboard.plan.hint")}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{t("dashboard.plan.hint")}</p>
                 </div>
                 <div className="flex items-center gap-1">
                     <button
@@ -320,7 +320,7 @@ export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMo
                     <div className="grid gap-0 [grid-template-columns:60px_repeat(15,1fr)]">
                         <div /> {/* Spacer for day label column */}
                         {hours.map(h => (
-                            <div key={h} className="text-[11px] text-muted-foreground/50 text-center pb-3 font-medium">
+                            <div key={h} className="text-xs text-muted-foreground text-center pb-3 font-medium">
                                 {new Date(2000, 0, 1, h).toLocaleTimeString(i18n.language, { hour: "numeric", minute: "2-digit" })}
                             </div>
                         ))}
@@ -426,7 +426,7 @@ export default function LearningPlan({ tasks, onOpenAddModal, onToggleTask, onMo
                                                         {task.title}
                                                     </span>
                                                     {task.duration >= 1.5 && (
-                                                        <span className="text-[10px] text-foreground/60 truncate">
+                                                        <span className="text-xs text-foreground/60 truncate">
                                                             {formatHour(task.startHour)}–{formatHour(endHour)}
                                                         </span>
                                                     )}

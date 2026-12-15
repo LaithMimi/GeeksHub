@@ -67,7 +67,7 @@ export function NotificationsMenu() {
                                     {!notif.read && <span className="h-2 w-2 mt-1.5 shrink-0 rounded-full bg-blue-500" />}
                                 </div>
                                 <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{notif.message}</p>
-                                <p className="text-[10px] text-muted-foreground/50 mt-2">
+                                <p className="text-xs text-muted-foreground mt-2">
                                     {new Date(notif.createdAt).toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit" })}
                                 </p>
                             </div>

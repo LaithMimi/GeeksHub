@@ -220,7 +220,9 @@ class AuditLog(SQLModel, table=True):
     __tablename__ = "audit_logs"
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), index=True)
-    actor_id: UUID = Field(foreign_key="users.id", index=True)
+    # Audit rows outlive the actor: deleting a staff account nulls actor_id and
+    # keeps actor_name, so the trail of what they did stays readable.
+    actor_id: UUID | None = Field(default=None, foreign_key="users.id", index=True, ondelete="SET NULL")
     actor_name: str
     action: str = Field(index=True) # approve, reject, bulk_approve, bulk_reject, undo_approve, undo_reject
     target_type: str # e.g. "file_request"

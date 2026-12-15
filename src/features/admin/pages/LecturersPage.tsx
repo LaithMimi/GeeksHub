@@ -61,7 +61,7 @@ export default function LecturersPage() {
                             {t("directory.lecturers.title")}
                         </h1>
                         {!isLoading && (
-                            <span className="text-[12px] font-medium text-muted-foreground/70 bg-foreground/5 rounded-full px-2.5 py-0.5">
+                            <span className="text-[12px] font-medium text-muted-foreground bg-foreground/5 rounded-full px-2.5 py-0.5">
                                 {lecturers.length}
                             </span>
                         )}
@@ -79,7 +79,7 @@ export default function LecturersPage() {
                 {/* Left: searchable lecturer list */}
                 <div className="liquid-glass-subtle rounded-2xl p-2.5 flex flex-col">
                     <div className="relative mb-2.5">
-                        <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
+                        <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/70 pointer-events-none" />
                         <Input
                             placeholder={t("directory.lecturers.search")}
                             value={search}
@@ -101,14 +101,14 @@ export default function LecturersPage() {
                             ))
                         ) : lecturers.length === 0 ? (
                             <div className="flex flex-col items-center justify-center text-center py-12 px-4">
-                                <GraduationCap className="h-9 w-9 text-muted-foreground/30 mb-3" />
+                                <GraduationCap className="h-9 w-9 text-muted-foreground/70 mb-3" />
                                 <p className="text-[13px] text-muted-foreground mb-3">{t("directory.lecturers.empty")}</p>
                                 <Button size="sm" onClick={() => setCreating(true)} className="gap-1.5">
                                     <Plus className="h-3.5 w-3.5" /> {t("directory.addFirst")}
                                 </Button>
                             </div>
                         ) : filtered.length === 0 ? (
-                            <p className="text-center text-muted-foreground/60 py-10 text-[13px]">
+                            <p className="text-center text-muted-foreground py-10 text-[13px]">
                                 {t("directory.lecturers.noMatch", { search })}
                             </p>
                         ) : (
@@ -133,21 +133,21 @@ export default function LecturersPage() {
                                                 {lec.name}
                                             </p>
                                             <TranslationsLine nameHe={lec.nameHe} nameAr={lec.nameAr} />
-                                            <p className="text-[11px] text-muted-foreground/60">
+                                            <p className="text-xs text-muted-foreground">
                                                 {t("directory.courseCount", { count: lec.courseCount })}
                                             </p>
                                         </div>
                                         <div className={`flex items-center gap-0.5 transition-opacity ${active ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-within:opacity-100"}`}>
                                             <button
                                                 onClick={(e) => { e.stopPropagation(); setRenaming(lec); }}
-                                                className="p-1.5 rounded-lg text-muted-foreground/60 hover:text-foreground hover:bg-foreground/10 transition-colors"
+                                                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/10 transition-colors"
                                                 aria-label={t("directory.renameX", { name: lec.name })}
                                             >
                                                 <Pencil className="h-3.5 w-3.5" />
                                             </button>
                                             <button
                                                 onClick={(e) => { e.stopPropagation(); setDeleting(lec); }}
-                                                className="p-1.5 rounded-lg text-muted-foreground/60 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                                                className="p-1.5 rounded-lg text-muted-foreground hover:text-red-400 hover:bg-red-500/10 transition-colors"
                                                 aria-label={t("directory.deleteX", { name: lec.name })}
                                             >
                                                 <Trash2 className="h-3.5 w-3.5" />
@@ -171,7 +171,7 @@ export default function LecturersPage() {
                     ) : (
                         <div className="flex flex-col items-center justify-center h-full text-center py-20">
                             <div className="h-14 w-14 rounded-2xl bg-foreground/5 flex items-center justify-center mb-4">
-                                <Users className="h-7 w-7 text-muted-foreground/40" />
+                                <Users className="h-7 w-7 text-muted-foreground/70" />
                             </div>
                             <p className="text-[15px] font-medium text-foreground/80 mb-1">{t("directory.lecturers.noneSelected")}</p>
                             <p className="text-[13px] text-muted-foreground max-w-xs">

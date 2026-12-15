@@ -25,6 +25,7 @@ export const queryKeys = {
         types:     () => ["material-types"] as const,
     },
     pinnedCourses: { all: () => ["pinned-courses"] as const },
+    embeddings: { status: () => ["embeddings", "status"] as const },
     audit:      {
         all:      () => ["audit-logs"] as const,
         filtered: (f?: object) => ["audit-logs", f] as const,

@@ -60,7 +60,7 @@ export function PageErrorState({ error, title, message, onRetry, retryLabel, cla
             {showRetry && (
                 <button
                     onClick={onRetry}
-                    className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl gradient-bg text-foreground text-[13px] font-medium hover:opacity-90 transition-opacity"
+                    className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl gradient-bg text-white text-[13px] font-medium hover:opacity-90 transition-opacity"
                 >
                     <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                     {retryLabel ?? t("common.tryAgain")}
