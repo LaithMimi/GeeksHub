@@ -1,19 +1,13 @@
+from runtime_setup import force_utf8_stdio, resolve_gcp_credentials
+
+# Before anything logs or imports utils.shared (which builds the GCS client).
+force_utf8_stdio()
+resolve_gcp_credentials()
+
 import os
-import sys
-
-# Force UTF-8 stdout/stderr. Windows consoles default to the cp1252 codepage,
-# which can't encode Hebrew/non-Latin characters in course names or filenames —
-# any print() containing one crashes the process (this killed embed_single /
-# embed_batch mid-flight, silently dropping chunking for approved files).
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-
 import logging
-import threading
 import sentry_sdk
 import traceback
-from pathlib import Path
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
@@ -32,11 +26,6 @@ init_sentry()
 logger = logging.getLogger("geekshub")
 
 limiter = Limiter(key_func=get_remote_address)
-# Resolve GCP key path relative to this file so it works from any CWD
-_server_dir = Path(__file__).parent
-_gcp_cred = os.getenv("GOOGLE_APPLICATION_CREDENTIALS", "gcp_key.json")
-if not Path(_gcp_cred).is_absolute():
-    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = str(_server_dir / _gcp_cred)
 
 
 # --- App Setup & Lifespan ---
@@ -44,10 +33,8 @@ if not Path(_gcp_cred).is_absolute():
 async def lifespan(app: FastAPI):
     # Schema is managed by Alembic (`alembic upgrade head` runs in start.sh).
     logger.info("Starting up GeeksHub API")
-    # Resume embedding jobs interrupted by the previous shutdown/crash (PRA-009).
-    # Runs in a daemon thread so it never delays the healthcheck.
-    if os.getenv("ENVIRONMENT", "development") == "production":
-        threading.Thread(target=admin.requeue_stale_embeddings, daemon=True).start()
+    # RAG embedding runs in the separate worker process (embed_worker.py), which
+    # also resumes jobs a crash or redeploy interrupted.
     yield
     logger.info("Shutting down GeeksHub API")
 

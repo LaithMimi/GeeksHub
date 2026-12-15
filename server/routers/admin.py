@@ -6,14 +6,14 @@ from typing import List, Optional
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends, Query, Response
 from fastapi.responses import StreamingResponse
 from sqlmodel import Session, select, func
-from sqlalchemy import update, delete, or_, and_
-from database import get_session, engine
-from models import FileRequest, Course, Material, MaterialChunk, PointsTransaction, User, AuditLog, Lecturer, MaterialType, MaterialRequest
+from sqlalchemy import update, or_
+from database import get_session
+from models import FileRequest, Course, Material, PointsTransaction, User, AuditLog, Lecturer, MaterialType, MaterialRequest
 from schemas import AdminRejectPayload, AdminRequestUpdatePayload, BulkActionPayload, BulkRejectPayload
 from utils.auth_utils import get_admin_user
 from utils.shared import storage_client, BUCKET_NAME
 from utils.notify import names_of, notify
-from utils.ai_utils import process_and_embed_pdf
+from utils.embed_queue import find_embeddings_to_retry, requeue
 from utils.pptx_utils import convert_pptx_to_pdf
 
 router = APIRouter(tags=["Admin Moderation"])
@@ -22,97 +22,6 @@ logger = logging.getLogger("geekshub.admin")
 # --- Setup ---
 XP_UPLOAD_APPROVAL = 25
 XP_REQUESTED_UPLOAD_BONUS = 25  # extra XP when an approved upload fulfills a student request
-
-# ---------------------------------------------------------------------------
-# Background embedding helpers
-# These functions MUST open their own Session because FastAPI closes the
-# request-scoped session before any BackgroundTask runs.
-# ---------------------------------------------------------------------------
-
-EMBED_MAX_ATTEMPTS = 5
-EMBED_STALE_AFTER = datetime.timedelta(minutes=15)
-
-
-def _run_embedding(material_id: str, gcs_path: str, bg_session: Session) -> None:
-    """Embeds one material and records the outcome on Material.embedding_status.
-
-    Status flow: pending -> processing -> done | empty | failed. A crash or
-    redeploy mid-run leaves the row in pending/processing, which
-    requeue_stale_embeddings() picks up again (PRA-009).
-    """
-    material = bg_session.get(Material, UUID(material_id))
-    if not material:
-        logger.warning("embed: material %s no longer exists, skipping", material_id)
-        return
-    material.embedding_status = "processing"
-    material.embedding_attempts = (material.embedding_attempts or 0) + 1
-    material.embedding_updated_at = datetime.datetime.now(datetime.timezone.utc)
-    bg_session.add(material)
-    bg_session.commit()
-
-    try:
-        blob = storage_client.bucket(BUCKET_NAME).blob(gcs_path)
-        file_bytes = blob.download_as_bytes()
-        # Retries must not duplicate chunks from an earlier partial/complete run.
-        bg_session.exec(delete(MaterialChunk).where(MaterialChunk.material_id == material.id))
-        chunk_count = process_and_embed_pdf(file_bytes, material_id, bg_session)
-        material.embedding_status = "done" if chunk_count else "empty"
-        material.embedding_error = None
-        logger.info("embed: %s finished (%s chunks)", material_id, chunk_count or 0)
-    except Exception as e:
-        bg_session.rollback()
-        material = bg_session.get(Material, UUID(material_id))
-        material.embedding_status = "failed"
-        material.embedding_error = f"{type(e).__name__}: {e}"[:500]
-        logger.exception("embed: %s failed", material_id)
-    material.embedding_updated_at = datetime.datetime.now(datetime.timezone.utc)
-    bg_session.add(material)
-    bg_session.commit()
-
-
-def embed_single(material_id: str, gcs_path: str) -> None:
-    """Background task: embed one approved material (opens its own Session)."""
-    with Session(engine) as bg_session:
-        _run_embedding(material_id, gcs_path, bg_session)
-
-
-def embed_batch(approved_materials: list[tuple[str, str]]) -> None:
-    """Background task: embed a batch sequentially to stay under Gemini's RPM."""
-    with Session(engine) as bg_session:
-        for material_id, gcs_path in approved_materials:
-            _run_embedding(material_id, gcs_path, bg_session)
-
-
-def find_embeddings_to_retry(session: Session, limit: int = 10) -> list[tuple[str, str]]:
-    """Failed jobs, plus pending/processing jobs that stalled (crash, redeploy)."""
-    stale_before = datetime.datetime.now(datetime.timezone.utc) - EMBED_STALE_AFTER
-    rows = session.exec(
-        select(Material).where(
-            Material.embedding_attempts < EMBED_MAX_ATTEMPTS,
-            or_(
-                Material.embedding_status == "failed",
-                and_(
-                    Material.embedding_status.in_(["pending", "processing"]),
-                    or_(Material.embedding_updated_at == None,  # noqa: E711
-                        Material.embedding_updated_at < stale_before),
-                ),
-            ),
-        ).order_by(Material.created_at).limit(limit)
-    ).all()
-    return [(str(m.id), m.file_url) for m in rows]
-
-
-def requeue_stale_embeddings() -> None:
-    """Called once at startup: resume embedding jobs interrupted by a restart."""
-    try:
-        with Session(engine) as session:
-            batch = find_embeddings_to_retry(session)
-        if batch:
-            logger.info("embed: resuming %d stalled/failed embedding jobs", len(batch))
-            embed_batch(batch)
-    except Exception:
-        logger.exception("embed: startup requeue failed")
-
 
 # ---------------------------------------------------------------------------
 # GCS staging helpers (PRA-006)
@@ -314,9 +223,8 @@ def approve_file(
     # Commit succeeded: now it's safe to remove the pending original.
     _delete_blobs_quietly(bucket, [source_path], "approve cleanup")
 
-    # Admin gets an instant response; embedding runs in the background and its
-    # outcome is tracked on Material.embedding_status (retryable).
-    background_tasks.add_task(embed_single, str(request_id), final_gcs_path)
+    # The new Material starts with embedding_status="pending"; the embedding
+    # worker (embed_worker.py) picks it up, so the admin gets an instant response.
 
     return {"message": "File approved!"}
 
@@ -345,14 +253,13 @@ def embedding_status_summary(
 
 @router.post("/api/v1/admin/embeddings/retry")
 def retry_embeddings(
-    background_tasks: BackgroundTasks,
     session: Session = Depends(get_session),
     admin: User = Depends(get_admin_user)
 ):
-    """Re-queues failed and stalled embedding jobs (max 10 per call — Gemini RPM)."""
+    """Re-queues failed and stalled embedding jobs now, skipping the worker's
+    automatic retry backoff (max 10 per call)."""
     batch = find_embeddings_to_retry(session, limit=BULK_APPROVE_LIMIT)
-    if batch:
-        background_tasks.add_task(embed_batch, batch)
+    requeue(session, batch)
     return {"queued": len(batch)}
 
 
@@ -490,7 +397,6 @@ def bulk_approve_requests(
 
     approved_count = 0
     bucket = storage_client.bucket(BUCKET_NAME)
-    approved_materials: list[tuple[str, str]] = []  # (material_id, final_gcs_path)
     staged_paths: list[str] = []   # new blobs written this request
     source_paths: list[str] = []   # pending originals, deleted only after commit
 
@@ -550,7 +456,6 @@ def bulk_approve_requests(
         
         request.status = "approved"
         approved_count += 1
-        approved_materials.append((str(new_material.id), final_gcs_path))
         
     if approved_count > 0:
         audit = AuditLog(
@@ -573,11 +478,8 @@ def bulk_approve_requests(
 
     _delete_blobs_quietly(bucket, source_paths, "bulk-approve cleanup")
 
-    # Register ONE background task for the entire batch.
-    # embed_batch opens its own Session and processes files sequentially
-    # so we never exceed ~10 RPM even for a full 10-file batch.
-    if approved_materials:
-        background_tasks.add_task(embed_batch, approved_materials)
+    # New Materials start embedding_status="pending"; the embedding worker
+    # processes them one at a time, which keeps Gemini under its RPM limit.
 
     # Tell the frontend: "if you have more files, wait 60 s before the next batch"
     response.headers["Retry-After"] = "60"

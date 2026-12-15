@@ -1,8 +1,8 @@
 """STD Module: Admin Approval Workflow — ADMIN-001..005 (004/005 are P2, included:
 they validate the undo-approve and reject-guard fixes).
 
-GCS is a MagicMock; the Gemini embedding background task is replaced with a
-recording stub so ADMIN-001 can still assert "embedding job enqueued".
+GCS is a MagicMock. Approval only queues the embedding job (the worker runs
+it), so ADMIN-001 asserts the new Material is left "pending" for the worker.
 """
 import pytest
 from sqlmodel import select
@@ -12,15 +12,6 @@ from models import (
     AuditLog, FileRequest, Material, MaterialRequest, PointsTransaction,
     User, UserNotification,
 )
-
-
-@pytest.fixture()
-def embed_stub(monkeypatch):
-    calls = []
-    monkeypatch.setattr(admin_module, "embed_single",
-                        lambda material_id, gcs_path: calls.append((material_id, gcs_path)))
-    monkeypatch.setattr(admin_module, "embed_batch", lambda batch: calls.extend(batch))
-    return calls
 
 
 def _pending_request(db, seed, filename="upload_ab12.pdf", user_id=None):
@@ -35,7 +26,7 @@ def _pending_request(db, seed, filename="upload_ab12.pdf", user_id=None):
 
 
 # --- ADMIN-001 (P1) — approval happy path: every side effect verified ---
-def test_admin_001_approve_happy_path_all_side_effects(client, seed, as_user, db, embed_stub):
+def test_admin_001_approve_happy_path_all_side_effects(client, seed, as_user, db):
     req = _pending_request(db, seed)
     as_user(seed.admin_id)
 
@@ -64,13 +55,14 @@ def test_admin_001_approve_happy_path_all_side_effects(client, seed, as_user, db
     notif = db.exec(select(UserNotification).where(
         UserNotification.user_id == seed.student_a_id)).first()
     assert notif is not None and notif.title == "Upload Approved"
-    # 6. Embedding job enqueued for the new material
-    assert embed_stub == [(str(req.id), "Intro_to_SE/upload_ab12.pdf")]
+    # 6. Embedding job queued for the worker
+    assert material.embedding_status == "pending"
+    assert material.embedding_attempts == 0
 
 
 # --- ADMIN-002 (P1) — PPTX approval converts to PDF ---
 def test_admin_002_pptx_approval_converts_to_pdf(client, seed, as_user, db,
-                                                 embed_stub, monkeypatch):
+                                                 monkeypatch):
     monkeypatch.setattr(admin_module, "convert_pptx_to_pdf",
                         lambda pptx_bytes: b"%PDF-1.4 converted")
     req = _pending_request(db, seed, filename="slides_xy99.pptx")
@@ -94,7 +86,7 @@ def test_admin_002_pptx_approval_converts_to_pdf(client, seed, as_user, db,
 
 
 # --- ADMIN-003 (P1) — double approval rejected, no double XP ---
-def test_admin_003_double_approval_conflict(client, seed, as_user, db, embed_stub):
+def test_admin_003_double_approval_conflict(client, seed, as_user, db):
     req = _pending_request(db, seed)
     as_user(seed.admin_id)
 
@@ -111,7 +103,7 @@ def test_admin_003_double_approval_conflict(client, seed, as_user, db, embed_stu
 
 
 # --- ADMIN-004 (P2) — approval fulfills an open material request + bonus XP ---
-def test_admin_004_approval_fulfills_material_request(client, seed, as_user, db, embed_stub):
+def test_admin_004_approval_fulfills_material_request(client, seed, as_user, db):
     mr = MaterialRequest(course_id=seed.course_id, type_id=None,  # None = any type
                          requested_by=seed.student_b_id, status="open")
     db.add(mr); db.commit(); db.refresh(mr)
@@ -137,7 +129,7 @@ def test_admin_004_approval_fulfills_material_request(client, seed, as_user, db,
 
 
 # --- ADMIN-005 (P2) — reject/undo state machine, incl. the new guards ---
-def test_admin_005_reject_and_undo_state_machine(client, seed, as_user, db, embed_stub):
+def test_admin_005_reject_and_undo_state_machine(client, seed, as_user, db):
     as_user(seed.admin_id)
 
     # pending → rejected → (undo) → pending

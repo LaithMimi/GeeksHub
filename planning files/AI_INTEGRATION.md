@@ -45,7 +45,7 @@ The 1536 dimension is deliberate: it keeps embedding quality high while staying 
 
 ## 4. Ingestion — Embedding a Document
 
-Runs **once, in the background, when an admin approves an upload** (`admin.py` → `embed_single`/`embed_batch` → `ai_utils.process_and_embed_pdf`). It opens its own DB session because the request session is already closed by the time the background task runs.
+Runs **once per approved upload, in the separate embedding worker** (`embed_worker.py` → `utils/embed_queue.py` → `ai_utils.process_and_embed_pdf`). Approval only leaves the new Material at `embedding_status="pending"`; the worker claims it with `FOR UPDATE SKIP LOCKED`, so the API never spends CPU or memory on PDF rendering, OCR or Gemini calls.
 
 Steps (`process_and_embed_pdf`):
 

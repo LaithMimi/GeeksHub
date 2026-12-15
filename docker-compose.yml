@@ -29,6 +29,25 @@ services:
       retries: 3
       start_period: 40s
 
+  # RAG embedding worker: same image, runs server/embed_worker.py instead of the API.
+  worker:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    command: ["python", "embed_worker.py"]
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - GOOGLE_APPLICATION_CREDENTIALS=${GOOGLE_APPLICATION_CREDENTIALS}
+      - BUCKET_NAME=${BUCKET_NAME}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - ./server:/app
+      - ./server/gcp_key.json:/app/gcp_key.json:ro
+    networks:
+      - geekshub-network
+    depends_on:
+      - backend
+
   frontend:
     build:
       context: .

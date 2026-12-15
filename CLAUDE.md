@@ -10,7 +10,7 @@ Frontend (repo root, Node 24):
 
 ```bash
 npm run dev            # Vite on :5173, proxies /api -> localhost:8000
-npm run dev:all        # Vite + Uvicorn together (dev:back expects server\venv on Windows)
+npm run dev:all        # Vite + Uvicorn + embedding worker (dev:back/dev:worker expect server\venv on Windows)
 npm run build          # tsc -b && vite build  (what CI runs)
 npm run lint           # ESLint
 npm run test:run       # Vitest once (npm test = watch mode)
@@ -44,7 +44,7 @@ CI (`.github/workflows/ci.yml`) runs `alembic upgrade head` + `alembic check` on
 - Data: SQLModel models in `models.py`, Pydantic schemas in `schemas.py`, Neon Postgres + pgvector. Schema is owned by Alembic (`server/migrations/versions/`); the app never calls `create_all`. Some request bodies (e.g. directory) are camelCase by design.
 - Auth: Auth0 issues the JWT; the backend sets it as an **HttpOnly `auth_token` cookie** (Bearer header accepted as fallback). `utils/auth_utils.get_verified_user` verifies via JWKS, rejects revoked tokens (`RevokedToken`, written at signout), and loads the local `User`. Signup is restricted to `ALLOWED_DOMAINS` in `routers/auth.py` (`@post.jce.ac.il`).
 - Roles: `STUDENT < ADMIN < MODERATOR`. Gate routes with the dependencies in `auth_utils`: `get_admin_user` (ADMIN + MODERATOR), `get_moderator_user` (MODERATOR only), `get_subscribed_user` (AI features: staff or `user.is_subscribed`, see `has_ai_access`).
-- Files live in Google Cloud Storage (module-level client in `utils/shared.py`). Uploads go through a moderation queue (FileRequest → admin approve/reject); approval triggers background chunking + Gemini embeddings for RAG (`utils/ai_utils.py`). In production, stale embedding jobs are re-queued on startup.
+- Files live in Google Cloud Storage (module-level client in `utils/shared.py`). The PDF viewer downloads straight from GCS with the 15-minute signed URL that `GET /files/{id}` returns (needs bucket CORS from `server/gcs-cors.json`: `gcloud storage buckets update gs://$BUCKET_NAME --cors-file=server/gcs-cors.json`), and falls back to the API's `/files/{id}/stream` for origins not listed there (Vercel previews) or expired URLs. Uploads go through a moderation queue (FileRequest → admin approve/reject); approval only marks the new Material `embedding_status="pending"`. A separate worker process (`server/embed_worker.py`, Render `geekshub-embed-worker`) claims jobs from that column (`utils/embed_queue.py`, `FOR UPDATE SKIP LOCKED`) and does chunking + OCR + Gemini embeddings for RAG (`utils/ai_utils.py`), retrying stalled/failed jobs itself. Without the worker running, nothing gets embedded.
 - AI chat (`routers/ai.py`) uses Gemini 2.5 Flash grounded in the open document plus RAG over course materials.
 - `main.py` forces UTF-8 stdout — Hebrew course/file names crash `print()` on Windows cp1252 consoles otherwise.
 
@@ -61,7 +61,7 @@ CI (`.github/workflows/ci.yml`) runs `alembic upgrade head` + `alembic check` on
 
 ### Deployment
 - Frontend on Vercel. `vercel.ts` (not `vercel.json`) rewrites `/api/v1/*` to the backend so the auth cookie stays same-origin: production → Render (`PRODUCTION_API_URL`, default `geekshub-api.onrender.com`); previews → `STAGING_API_URL` (staging Render service on a Neon branch).
-- Backend on Render (`render.yaml`) via `Dockerfile.backend` + `start.sh`, which materializes `$GCP_KEY_JSON` to a key file, runs `alembic upgrade head`, and starts uvicorn with proxy headers. `docker-compose.yml` is an alternative full-stack local setup.
+- Backend on Render (`render.yaml`) via `Dockerfile.backend` + `start.sh`, which materializes `$GCP_KEY_JSON` to a key file, runs `alembic upgrade head`, and starts uvicorn with proxy headers (`start.sh worker` runs the embedding worker instead, without migrating). `docker-compose.yml` is an alternative full-stack local setup.
 
 ## Workflow
 
