@@ -13,8 +13,9 @@ from auth0.management import Auth0
 from datetime import datetime, timezone
 from database import get_session
 from models import User
-from schemas import UserSignUp, UserSignIn, ForgotPassword, ResendVerification
+from schemas import MeResponse, UserSignUp, UserSignIn, ForgotPassword, ResendVerification
 from utils.auth_utils import get_verified_user, revoke_token
+from utils.ai_access import ai_entitlement, messages_used
 from utils.brand import allowed_email_domains, is_allowed_email
 import logging
 logger = logging.getLogger("geekshub.auth")
@@ -358,9 +359,17 @@ def resend_verification(request: Request, payload: ResendVerification, backgroun
     return {"message": RESEND_VERIFICATION_MESSAGE}
 
 
-@router.get("/api/v1/me", response_model=User)
-def get_my_profile(current_user: User = Depends(get_verified_user)):
+@router.get("/api/v1/me", response_model=MeResponse)
+def get_my_profile(current_user: User = Depends(get_verified_user), session: Session = Depends(get_session)):
     """
-    Returns the current user's profile based on the JWT in the Authorization header.
+    Returns the current user's profile based on the JWT in the Authorization header,
+    plus their AI entitlement (the frontend shows or hides AI features from it).
     """
-    return current_user
+    entitlement = ai_entitlement(current_user, session)
+    return MeResponse(
+        **current_user.model_dump(),
+        has_ai_access=entitlement.allowed,
+        ai_access_source=entitlement.source,
+        ai_monthly_quota=entitlement.monthly_quota,
+        ai_messages_used=messages_used(session, current_user.id),
+    )

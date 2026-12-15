@@ -1,6 +1,6 @@
 from typing import Optional
 from uuid import UUID, uuid4
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from sqlmodel import Relationship, SQLModel, Field, UniqueConstraint
 from sqlalchemy import Column, JSON, Index, text
 from pgvector.sqlalchemy import Vector
@@ -380,3 +380,27 @@ class MaterialReport(SQLModel, table=True):
             postgresql_where=text("status = 'open'"),
         ),
     )
+
+
+class InstitutionLicense(SQLModel, table=True):
+    """An institution (e.g. a student council) paying for AI access for all its
+    students. Every non-staff account whose email ends in @email_domain gets the
+    AI companion from starts_on through ends_on (inclusive, UTC dates).
+    Overlapping licenses for one domain are refused by the API."""
+    __tablename__ = "institution_licenses"
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    name: str  # who pays, e.g. "JCE Student Council 2026-27"
+    email_domain: str = Field(index=True)  # lowercase, no "@", e.g. "post.jce.ac.il"
+    starts_on: date
+    ends_on: date
+    monthly_ai_quota: Optional[int] = None  # AI messages per student per calendar month; None = no cap
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class AiUsage(SQLModel, table=True):
+    """AI chat messages a user sent in one calendar month (UTC). Counted for
+    everyone (for usage reports); a cap is enforced only for license users."""
+    __tablename__ = "ai_usage"
+    user_id: UUID = Field(foreign_key="users.id", primary_key=True, ondelete="CASCADE")
+    month: date = Field(primary_key=True)  # first day of the month
+    messages: int = Field(default=0)

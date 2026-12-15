@@ -11,7 +11,8 @@ from slowapi.util import get_remote_address
 from sqlmodel import Session, select
 from database import engine, get_session
 from models import User, Material, MaterialChunk
-from utils.auth_utils import get_subscribed_user
+from utils.auth_utils import AiAccess, get_ai_access
+from utils.ai_access import refund_ai_message, reserve_ai_message, utc_today
 from utils.ai_utils import client, search_material_context
 from utils.brand import brand_institution, brand_name
 import logging
@@ -62,8 +63,11 @@ def ask_ai_tutor(
     request: Request,
     payload: AIChatRequest,
     session: Session = Depends(get_session),
-    current_user: User = Depends(get_subscribed_user)
+    access: AiAccess = Depends(get_ai_access)
 ):
+    current_user = access.user
+    today = utc_today()  # one date for reserve + refund, even across midnight
+    reserved = False
     try:
         # 1. Look up the Material to get course_id (frontend only sends fileId)
         material = session.get(Material, payload.fileId)
@@ -71,6 +75,14 @@ def ask_ai_tutor(
             raise HTTPException(status_code=404, detail="Material not found")
         
         course_id = str(material.course_id)
+
+        # Count this message; license users stop at their monthly cap.
+        if not reserve_ai_message(session, current_user.id, access.entitlement.monthly_quota, today):
+            raise HTTPException(
+                status_code=429,
+                detail="You've used all your AI messages for this month. They reset on the 1st.",
+            )
+        reserved = True
 
         # 2. Fetch ALL chunks for the current file, ordered by page number
         #    so the AI reads the document in the correct order.
@@ -204,6 +216,11 @@ You have access to the `search_course_knowledge` tool which can search across AL
 
     except Exception as e:
         logger.exception(f"[AI CHAT ERROR] {type(e).__name__}: {e}")
+        if reserved:
+            try:
+                refund_ai_message(session, current_user.id, today)
+            except Exception:
+                logger.exception("Could not refund AI message after a failed call")
         raise HTTPException(
             status_code=503, 
             detail="The AI Tutor is currently helping a lot of students! Please take a deep breath and try again in a few seconds."

@@ -537,3 +537,101 @@ class ReportResponse(BaseModel):
 class ReportCreated(BaseModel):
     id: UUID
     status: ReportStatus
+
+
+# --- Current user (/me) ---
+class MeResponse(BaseModel):
+    """The User row plus the AI entitlement the frontend gates on."""
+    id: UUID
+    auth0_id: str
+    email: str
+    name: str
+    role: str
+    major_id: Optional[UUID] = None
+    total_points: int
+    is_subscribed: bool
+    created_at: datetime
+    has_ai_access: bool
+    ai_access_source: Optional[Literal["staff", "subscription", "license"]] = None
+    ai_monthly_quota: Optional[int] = None  # None = no cap
+    ai_messages_used: int  # this calendar month (UTC)
+
+
+# --- Institution licenses ---
+_DOMAIN_RE = re.compile(r"^(?=.{4,253}$)([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$")
+LICENSE_NAME_MAX_LENGTH = 120
+LICENSE_QUOTA_MAX = 100_000
+
+
+def _clean_domain(v: Optional[str]) -> Optional[str]:
+    if v is None:
+        return None
+    v = v.strip().lower().lstrip("@")
+    if not _DOMAIN_RE.match(v):
+        raise ValueError("Enter an email domain like post.jce.ac.il")
+    return v
+
+
+def _clean_name(v: Optional[str]) -> Optional[str]:
+    if v is None:
+        return None
+    v = v.strip()
+    if not v:
+        raise ValueError("Name can't be empty")
+    return v
+
+
+class LicenseCreate(BaseModel):
+    name: str = Field(max_length=LICENSE_NAME_MAX_LENGTH)
+    email_domain: str
+    starts_on: date
+    ends_on: date
+    monthly_ai_quota: Optional[int] = Field(default=None, ge=1, le=LICENSE_QUOTA_MAX)
+
+    _clean_domain = field_validator("email_domain")(classmethod(lambda cls, v: _clean_domain(v)))
+    _clean_name = field_validator("name")(classmethod(lambda cls, v: _clean_name(v)))
+
+    @model_validator(mode="after")
+    def ends_after_start(self) -> Self:
+        if self.ends_on < self.starts_on:
+            raise ValueError("ends_on must be on or after starts_on")
+        return self
+
+
+class LicenseUpdate(BaseModel):
+    """Only the fields sent change. Send monthly_ai_quota: null to remove the cap."""
+    name: Optional[str] = Field(default=None, max_length=LICENSE_NAME_MAX_LENGTH)
+    email_domain: Optional[str] = None
+    starts_on: Optional[date] = None
+    ends_on: Optional[date] = None
+    monthly_ai_quota: Optional[int] = Field(default=None, ge=1, le=LICENSE_QUOTA_MAX)
+
+    _clean_domain = field_validator("email_domain")(classmethod(lambda cls, v: _clean_domain(v)))
+    _clean_name = field_validator("name")(classmethod(lambda cls, v: _clean_name(v)))
+
+    @model_validator(mode="after")
+    def required_fields_not_null(self) -> Self:
+        for f in ("name", "email_domain", "starts_on", "ends_on"):
+            if f in self.model_fields_set and getattr(self, f) is None:
+                raise ValueError(f"{f} can't be null")
+        return self
+
+
+class LicenseResponse(BaseModel):
+    id: UUID
+    name: str
+    email_domain: str
+    starts_on: date
+    ends_on: date
+    monthly_ai_quota: Optional[int]
+    status: Literal["scheduled", "active", "expired"]
+    created_at: datetime
+
+
+class LicenseUsage(BaseModel):
+    license_id: UUID
+    month: date  # first day of the reported month
+    eligible_students: int  # student accounts on the license's domain
+    active_students: int  # of those, sent at least one AI message this month
+    ai_messages: int
+    students_at_quota: int  # 0 when the license has no cap
