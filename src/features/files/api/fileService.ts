@@ -50,14 +50,14 @@ export const listFiles = async (filters: FileFilters): Promise<File[]> => {
  * Fetches a single file by ID.
  * @param fileId - The file ID to fetch
  * @backend GET /api/v1/files/:fileId
- * @returns File object with downloadUrl for PDF viewer
+ * @returns File object with downloadUrl and contentType for the viewer
  */
 export const getFile = async (fileId: string): Promise<File | null> => {
     return await api<File>(`/files/${fileId}`);
 };
 
 /**
- * Downloads a file's PDF bytes for the in-app viewer.
+ * Downloads a file's bytes (PDF or image) for the in-app viewer.
  *
  * Prefers the short-lived signed GCS URL from getFile(), so the bytes come
  * straight from Cloud Storage instead of through the API server. Falls back to
@@ -65,7 +65,7 @@ export const getFile = async (fileId: string): Promise<File | null> => {
  * (cached metadata), or the bucket's CORS doesn't allow this origin.
  * @backend GET <signed GCS URL>, fallback GET /api/v1/files/:fileId/stream
  */
-export const fetchPdfBlob = async (fileId: string, signedUrl?: string | null): Promise<Blob> => {
+export const fetchFileBlob = async (fileId: string, signedUrl?: string | null): Promise<Blob> => {
     if (signedUrl) {
         try {
             // No credentials: the signature is the authorization, and GCS CORS

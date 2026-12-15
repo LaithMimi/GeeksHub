@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 import { materialTypeLabel } from "@/i18n/labels";
 import { FileText, Calendar, User, BookOpen, Tag, CheckCircle2, XCircle, Maximize2, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCw, Pencil, Check, X } from "lucide-react";
 import { Document, Page, pdfjs } from "react-pdf";
+import { RotatableImage } from "@/shared/components/image-viewer/RotatableImage";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
@@ -289,6 +290,9 @@ export function RequestDetailSheet({
                                     onClick={handleFullscreenOpen}
                                     title={t("requestSheet.clickFullScreen")}
                                 >
+                                    {previewData.isImage ? (
+                                        <img src={previewData.url} alt={request.title} className="max-w-[400px] w-full h-auto shadow-xl" />
+                                    ) : (
                                     <Document
                                         file={previewData.url}
                                         options={PDF_OPTIONS}
@@ -304,6 +308,7 @@ export function RequestDetailSheet({
                                             className="shadow-xl"
                                         />
                                     </Document>
+                                    )}
                                 </div>
                             ) : (
                                 <div className="border-2 border-dashed rounded-lg p-8 flex flex-col items-center justify-center text-muted-foreground">
@@ -383,7 +388,8 @@ export function RequestDetailSheet({
                             </div>
 
                             <div className="flex items-center gap-1 pe-8">
-                                {/* Page navigation */}
+                                {/* Page navigation (PDFs only) */}
+                                {!previewData.isImage && (<>
                                 <button
                                     onClick={() => setPageNumber(p => Math.max(1, p - 1))}
                                     disabled={pageNumber <= 1}
@@ -405,6 +411,7 @@ export function RequestDetailSheet({
                                 </button>
 
                                 <div className="w-px h-4 bg-foreground/10 mx-1" />
+                                </>)}
 
                                 {/* Zoom */}
                                 <button
@@ -442,6 +449,16 @@ export function RequestDetailSheet({
 
                         {/* PDF canvas */}
                         <div className="flex-1 overflow-auto flex justify-center py-6 px-4">
+                            {previewData.isImage ? (
+                                <RotatableImage
+                                    src={previewData.url}
+                                    alt={request.title}
+                                    scale={scale}
+                                    rotation={rotation}
+                                    fitFraction={0.6}
+                                    className="shadow-2xl shadow-black/50 rounded-sm"
+                                />
+                            ) : (
                             <Document
                                 file={previewData.url}
                                 options={PDF_OPTIONS}
@@ -472,6 +489,7 @@ export function RequestDetailSheet({
                                     }
                                 />
                             </Document>
+                            )}
                         </div>
                     </DialogContent>
                 </Dialog>
