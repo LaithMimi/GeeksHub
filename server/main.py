@@ -19,6 +19,7 @@ from sqlmodel import Session, select
 from contextlib import asynccontextmanager
 from database import get_session
 from observability import configure_logging, init_sentry, RequestIdMiddleware
+from utils.proxy_guard import ProxySecretMiddleware
 from routers import auth, catalog, files, admin, gamification, activity, viewer, ai, tasks, settings, pinned_courses, notifications, directory, feedback, account, unsubscribe, comments, reports, licenses
 
 configure_logging()
@@ -86,8 +87,12 @@ app.add_middleware(
     allow_origins=[os.getenv("FRONTEND_URL", "http://localhost:5173")],
     allow_credentials=True,   
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Content-Type", "Authorization", "Cookie"], 
+    allow_headers=["Content-Type", "Authorization", "Cookie"],
 )
+
+# Added last, so it runs first: rejects requests that bypassed the Vercel proxy
+# (and could spoof X-Forwarded-For). No-op while PROXY_SHARED_SECRET is unset.
+app.add_middleware(ProxySecretMiddleware)
 
 # --- Include All Routers ---
 app.include_router(auth.router)

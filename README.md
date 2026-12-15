@@ -93,6 +93,11 @@ ENVIRONMENT=development
 # EMAIL_FROM=GeeksHub <notify@your-verified-domain>
 # EMAIL_TOKEN_SECRET=long-random-string   # signs unsubscribe links
 
+# Production only — leave unset locally. Same value in Vercel and on Render;
+# the API then rejects requests that didn't come through the Vercel proxy.
+# Set it in Vercel first (see server/utils/proxy_guard.py).
+# PROXY_SHARED_SECRET=long-random-string
+
 # Optional — white-labelling (see "White-labelling" below).
 # BRAND_NAME=GeeksHub
 # BRAND_INSTITUTION=Azrieli College of Engineering

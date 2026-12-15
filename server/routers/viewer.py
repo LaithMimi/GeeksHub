@@ -11,6 +11,20 @@ from utils.auth_utils import get_verified_user
 
 router = APIRouter(tags=["Document Viewer & Study Tools"])
 
+# The heartbeat fires every ~10 seconds, so 30s is a generous upper bound per beat.
+MAX_HEARTBEAT_SECONDS = 30
+
+
+def credited_active_seconds(current: int, to_add: int, started_at: datetime, now: datetime | None = None) -> int:
+    """Active time after one heartbeat: the reported seconds, capped per beat
+    and by the real time elapsed since the session started. Never decreases."""
+    now = now or datetime.now(timezone.utc)
+    if started_at.tzinfo is None:
+        started_at = started_at.replace(tzinfo=timezone.utc)  # stored as naive UTC
+    elapsed = max(int((now - started_at).total_seconds()), 0)
+    proposed = current + min(max(to_add, 0), MAX_HEARTBEAT_SECONDS)
+    return max(current, min(proposed, elapsed))
+
 @router.get("/api/v1/me/notes")
 def get_notes(
     fileId: UUID,  # Note the capital 'I' here to match Laith's query parameter!
@@ -99,10 +113,15 @@ def viewer_heartbeat(
     if view_session.is_complete:
         return {"message": "Already complete", "score": 1.0, "isComplete": True}
 
-    # 2. Add the time the frontend told us to add (CLAMPED to prevent cheating)
-    # The heartbeat fires every ~10 seconds, so 30s is a generous upper bound
-    MAX_HEARTBEAT_SECONDS = 30
-    view_session.active_seconds += min(payload.active_seconds_to_add, MAX_HEARTBEAT_SECONDS)
+    # 2. Add the time the frontend reports, clamped twice: at most 30s per beat,
+    #    and never more in total than the wall-clock time since the session
+    #    started. The per-beat cap alone let a script send beats back to back
+    #    and "finish" any file in seconds for XP.
+    view_session.active_seconds = credited_active_seconds(
+        view_session.active_seconds,
+        payload.active_seconds_to_add,
+        view_session.started_at,
+    )
 
     # 3. Calculate the score based on Laith's formula (Time x Pages)
     # Sanitize visited_pages: only count valid, in-range page numbers
