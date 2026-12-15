@@ -218,17 +218,17 @@ export const NotesBoard = forwardRef<NotesBoardRef, NotesBoardProps>(
                     {saveStatus !== "idle" && (
                         <div className="flex justify-end mb-2">
                             {saveStatus === "saving" && (
-                                <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold flex items-center gap-1">
+                                <span className="text-xs text-muted-foreground uppercase tracking-wider font-semibold flex items-center gap-1">
                                     <Loader2 className="h-3 w-3 animate-spin" />{t("assistant.notes.saving")}
                                 </span>
                             )}
                             {saveStatus === "saved" && (
-                                <span className="text-[10px] text-emerald-400 uppercase tracking-wider font-semibold flex items-center gap-1">
+                                <span className="text-xs text-emerald-400 uppercase tracking-wider font-semibold flex items-center gap-1">
                                     <CheckCircle className="h-3 w-3" />{t("assistant.notes.saved")}
                                 </span>
                             )}
                             {saveStatus === "error" && (
-                                <span className="text-[10px] text-red-400 uppercase tracking-wider font-semibold flex items-center gap-1">
+                                <span className="text-xs text-red-400 uppercase tracking-wider font-semibold flex items-center gap-1">
                                     <AlertCircle className="h-3 w-3" />{t("assistant.notes.failed")}
                                 </span>
                             )}
@@ -241,7 +241,7 @@ export const NotesBoard = forwardRef<NotesBoardRef, NotesBoardProps>(
                             maxLength={500}
                             className="flex-1 min-h-[60px] max-h-[120px] resize-none bg-foreground/5 border border-border
                                        focus-visible:ring-1 focus-visible:ring-yellow-500/50
-                                       rounded-2xl text-[13px] text-foreground placeholder:text-muted-foreground/50 transition-all"
+                                       rounded-2xl text-[13px] text-foreground placeholder:text-muted-foreground transition-all"
                             value={noteInput}
                             onChange={(e) => setNoteInput(e.target.value)}
                             onKeyDown={onNoteKey}
@@ -255,11 +255,11 @@ export const NotesBoard = forwardRef<NotesBoardRef, NotesBoardProps>(
                             title={t("assistant.notes.pin")}
                             aria-label={t("assistant.notes.pin")}
                         >
-                            <Plus className={`h-5 w-5 ${noteInput.trim() ? "text-yellow-900" : "text-muted-foreground/50"}`} />
+                            <Plus className={`h-5 w-5 ${noteInput.trim() ? "text-yellow-900" : "text-muted-foreground/70"}`} />
                         </button>
                     </div>
 
-                    <p className="text-[10px] text-muted-foreground/50 mt-3 text-center uppercase tracking-widest font-medium">
+                    <p className="text-xs text-muted-foreground mt-3 text-center uppercase tracking-wider font-medium">
                         {t("assistant.notes.notesFor")} <span className="font-bold text-muted-foreground" dir="auto">{fileTitle}</span>
                     </p>
                 </div>

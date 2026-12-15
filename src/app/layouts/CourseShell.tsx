@@ -29,7 +29,7 @@ export default function CourseShell() {
     if (isLoading) {
         return (
             <div className="flex items-center justify-center p-12">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <Loader2 className="h-8 w-8 animate-spin text-primary-ink" />
             </div>
         )
     }
@@ -40,7 +40,7 @@ export default function CourseShell() {
                 <h2 className="text-xl font-bold">{t("course.notFound.title")}</h2>
                 <p>{t("course.notFound.body", { id: courseId })}</p>
                 <div className="mt-4">
-                    <Link to="/courses" className="text-primary hover:underline">{t("course.backToCourses")}</Link>
+                    <Link to="/courses" className="text-primary-ink hover:underline">{t("course.backToCourses")}</Link>
                 </div>
             </div>
         )

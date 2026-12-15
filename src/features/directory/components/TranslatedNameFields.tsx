@@ -64,7 +64,7 @@ export function TranslationsLine({ nameHe, nameAr }: { nameHe?: string | null; n
     ].filter(Boolean);
     if (parts.length === 0) return null;
     return (
-        <p className="truncate text-[11px] text-muted-foreground/70">
+        <p className="truncate text-xs text-muted-foreground">
             {parts.length === 2 ? <>{parts[0]} · {parts[1]}</> : parts[0]}
         </p>
     );

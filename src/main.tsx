@@ -28,8 +28,11 @@ import { ApiError } from "@/lib/apiClient"
 import { MouseGlow } from "@/shared/components/MouseGlow"
 import { Analytics } from '@vercel/analytics/react'
 import { initSentry } from "@/lib/sentry"
+import { applyStoredDisplayPreferences } from "@/shared/lib/displayPreferences"
 
 initSentry()
+// Reduce motion / compact mode must hold from the first paint, on every page.
+applyStoredDisplayPreferences()
 
 const queryClient = new QueryClient({
     defaultOptions: {

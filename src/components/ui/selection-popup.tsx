@@ -55,7 +55,7 @@ export function SelectionPopup({ containerRef, onPinToNotes, onAskAI }: Selectio
                     setMenu(null);
                     window.getSelection()?.removeAllRanges();
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-background/20 text-[11px] font-medium transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-background/20 text-xs font-medium transition-colors"
             >
                 <BookOpen className="h-3 w-3" /> {t("files.viewer.addToNotes")}
             </button>
@@ -69,7 +69,7 @@ export function SelectionPopup({ containerRef, onPinToNotes, onAskAI }: Selectio
                             setMenu(null);
                             window.getSelection()?.removeAllRanges();
                         }}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-background/20 text-[11px] font-medium transition-colors"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-background/20 text-xs font-medium transition-colors"
                     >
                         <Bot className="h-3 w-3" /> {t("files.viewer.askAi")}
                     </button>

@@ -59,7 +59,7 @@ export function FeedbackResponsesList({
                         <div className="flex items-center gap-2 flex-wrap">
                             <span
                                 className={cn(
-                                    "inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-medium",
+                                    "inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs font-medium",
                                     meta.className,
                                 )}
                             >
@@ -69,7 +69,7 @@ export function FeedbackResponsesList({
                             {item.score !== null && (
                                 <span
                                     className={cn(
-                                        "inline-flex items-center rounded-md border px-1.5 py-0.5 text-[11px] font-semibold",
+                                        "inline-flex items-center rounded-md border px-1.5 py-0.5 text-xs font-semibold",
                                         scoreClass(item.score),
                                     )}
                                 >
@@ -77,13 +77,13 @@ export function FeedbackResponsesList({
                                 </span>
                             )}
                             <span className="text-[12px] font-medium text-foreground">{item.userName}</span>
-                            <span className="ms-auto text-[11px] text-muted-foreground/60">{formatWhen(item.createdAt)}</span>
+                            <span className="ms-auto text-xs text-muted-foreground">{formatWhen(item.createdAt)}</span>
                         </div>
                         {item.comment && (
                             <p className="mt-2 text-[13px] text-foreground/90 whitespace-pre-wrap break-words">{item.comment}</p>
                         )}
                         {item.page && (
-                            <p className="mt-1 text-[11px] text-muted-foreground/50">on {sanitizePagePath(item.page)}</p>
+                            <p className="mt-1 text-xs text-muted-foreground">on {sanitizePagePath(item.page)}</p>
                         )}
                     </div>
                 );

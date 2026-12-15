@@ -329,7 +329,7 @@ export interface ActivitySummary {
 // ============================================================================
 
 /** Actions that can be performed by admins */
-export type AuditAction = "approve" | "reject" | "bulk_approve" | "bulk_reject" | "withdraw" | "undo_approve" | "undo_reject" | "rename" | "Update" | "Delete" | "grant_subscription" | "revoke_subscription" | "resolve_report" | "dismiss_report";
+export type AuditAction = "approve" | "reject" | "bulk_approve" | "bulk_reject" | "withdraw" | "undo_approve" | "undo_reject" | "rename" | "Update" | "Delete" | "grant_subscription" | "revoke_subscription" | "resolve_report" | "dismiss_report" | "change_role" | "delete_user";
 
 /** Standardized rejection reasons */
 export type RejectReason = "DUPLICATE" | "OUTDATED" | "INCORRECT_COURSE" | "BAD_QUALITY" | "OTHER";
@@ -341,7 +341,8 @@ export type RejectReason = "DUPLICATE" | "OUTDATED" | "INCORRECT_COURSE" | "BAD_
 export interface AuditLogEntry {
     id: string;
     timestamp: string; // ISO
-    actorId: string;
+    /** null once the staff account that acted has been deleted; actorName stays. */
+    actorId: string | null;
     actorName: string;
     action: AuditAction;
     targetType: string;
@@ -352,8 +353,8 @@ export interface AuditLogEntry {
         pointsAwarded?: number;
         previousStatus?: FileStatus;
         newStatus?: FileStatus;
-        from?: string; // rename: previous title
-        to?: string;   // rename: new title
+        from?: string; // rename: previous title; change_role: previous role
+        to?: string;   // rename: new title; change_role: new role
         targetName?: string;
         courseName?: string;
         lecturerName?: string;
@@ -385,6 +386,8 @@ export interface RequestStats {
     pending: number;
     approvedToday: number;
     rejectedToday: number;
+    /** ISO time of the oldest pending request; null when the queue is empty. */
+    oldestPendingAt: string | null;
 }
 
 // ============================================================================

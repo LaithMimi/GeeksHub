@@ -27,7 +27,7 @@ export default function Recent() {
         return (
             <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-4 animate-fade-in">
                 <div className="w-16 h-16 rounded-2xl liquid-glass flex items-center justify-center">
-                    <History className="h-7 w-7 text-muted-foreground/50" />
+                    <History className="h-7 w-7 text-muted-foreground/70" />
                 </div>
                 <div className="space-y-2">
                     <h2 className="text-2xl font-display font-bold text-foreground">{t("recent.empty.title")}</h2>
@@ -78,12 +78,12 @@ export default function Recent() {
                                         {file.title}
                                     </p>
                                 </div>
-                                <p className="text-[12px] text-muted-foreground/70 flex items-center gap-2">
+                                <p className="text-[12px] text-muted-foreground flex items-center gap-2">
                                     <BookOpen className="h-3 w-3" />
                                     <span dir="auto" className="truncate">{localName(courses?.find(c => c.id === file.courseId)) ?? file.courseId}</span>
                                 </p>
                             </div>
-                            <div className="text-[12px] text-muted-foreground/50 flex items-center gap-1.5 whitespace-nowrap">
+                            <div className="text-[12px] text-muted-foreground flex items-center gap-1.5 whitespace-nowrap">
                                 <Clock className="h-3 w-3" />
                                 {safeDistanceToNow(file.viewedAt, locale)}
                             </div>

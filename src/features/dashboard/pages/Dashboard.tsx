@@ -191,13 +191,13 @@ export default function Dashboard() {
                             <PlayCircle className="h-7 w-7 text-foreground" />
                         </div>
                         <div className="flex-1 min-w-0">
-                            <p className="text-[11px] font-display font-semibold text-blue-400 uppercase tracking-[0.15em] mb-1">
+                            <p className="text-xs font-display font-semibold text-blue-400 uppercase tracking-[0.1em] mb-1">
                                 {t("dashboard.continue.label")}
                             </p>
                             <h2 className="text-[20px] font-display font-bold text-foreground leading-tight truncate group-hover:text-blue-200 transition-colors">
                                 {lastFile.title}
                             </h2>
-                            <p className="text-[12px] text-muted-foreground/70 mt-1 flex items-center gap-2">
+                            <p className="text-[12px] text-muted-foreground mt-1 flex items-center gap-2">
                                 <span className="truncate max-w-[150px]">{localName(lastFileCourse) ?? lastFile.courseId}</span>
                                 <span>•</span>
                                 <Clock className="h-3 w-3" />
@@ -305,7 +305,7 @@ export default function Dashboard() {
                                             </h3>
                                             <p className="text-[12px] text-muted-foreground">{course.meta}</p>
                                             {course.lastAccess && (
-                                                <p className="text-[11px] text-muted-foreground/50 flex items-center gap-1.5">
+                                                <p className="text-xs text-muted-foreground flex items-center gap-1.5">
                                                     <Clock className="h-3 w-3" />
                                                     {t("dashboard.opened", { when: formatDistanceToNow(new Date(course.lastAccess), { addSuffix: true, locale: dateLocale }) })}
                                                 </p>
@@ -386,7 +386,7 @@ export default function Dashboard() {
                             <div className="flex items-center gap-2">
                                 <button
                                     onClick={() => setShowCompleted(!showCompleted)}
-                                    className={`text-[11px] px-2 py-1.5 rounded-md transition-all ${showCompleted ? "bg-foreground/10 text-foreground" : "text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5"
+                                    className={`text-xs px-2 py-1.5 rounded-md transition-all ${showCompleted ? "bg-foreground/10 text-foreground" : "text-muted-foreground hover:text-foreground/70 hover:bg-foreground/5"
                                         }`}
                                 >
                                     {showCompleted ? t("dashboard.tasks.hideDone") : t("dashboard.tasks.showDone")}
@@ -394,7 +394,7 @@ export default function Dashboard() {
                                 {selectedDate && (
                                     <button
                                         onClick={() => setSelectedDate(null)}
-                                        className="text-[11px] text-muted-foreground hover:text-foreground/70 px-2 py-1 rounded-md hover:bg-foreground/5 transition-all"
+                                        className="text-xs text-muted-foreground hover:text-foreground/70 px-2 py-1 rounded-md hover:bg-foreground/5 transition-all"
                                     >
                                         {t("common.clear")}
                                     </button>
@@ -412,8 +412,8 @@ export default function Dashboard() {
 
                         {displayTasks.length === 0 ? (
                             <div className="px-6 py-8 text-center">
-                                <Calendar className="h-8 w-8 text-muted-foreground/30 mx-auto mb-2" />
-                                <p className="text-[13px] text-muted-foreground/50">
+                                <Calendar className="h-8 w-8 text-muted-foreground/70 mx-auto mb-2" />
+                                <p className="text-[13px] text-muted-foreground">
                                     {selectedDate ? t("dashboard.tasks.noneOnDate") : t("dashboard.tasks.none")}
                                 </p>
                                 <button
@@ -447,7 +447,7 @@ export default function Dashboard() {
                                                     }`}>
                                                     {task.title}
                                                 </p>
-                                                <p className={`text-[11px] mt-0.5 ${deadline.urgent && !task.completed ? "text-red-400" : "text-muted-foreground/70"
+                                                <p className={`text-xs mt-0.5 ${deadline.urgent && !task.completed ? "text-red-400" : "text-muted-foreground"
                                                     }`}>
                                                     {deadline.label}
                                                 </p>
@@ -456,7 +456,7 @@ export default function Dashboard() {
                                                 {!task.completed && <PriorityBadge priority={task.priority} />}
                                                 <button
                                                     onClick={() => deleteTask(task.id)}
-                                                    className="min-w-[44px] min-h-[44px] rounded-md flex items-center justify-center text-transparent group-hover:text-muted-foreground/50 hover:!text-red-400 hover:bg-red-500/10 transition-all"
+                                                    className="min-w-[44px] min-h-[44px] rounded-md flex items-center justify-center text-transparent group-hover:text-muted-foreground hover:!text-red-400 hover:bg-red-500/10 transition-all"
                                                     aria-label={t("dashboard.tasks.delete", { title: task.title })}
                                                 >
                                                     <Trash2 className="h-3 w-3" />
@@ -475,13 +475,13 @@ export default function Dashboard() {
                             <h3 className="text-[16px] font-display font-bold text-foreground">
                                 {t("dashboard.weekly.title")}
                             </h3>
-                            <span className="text-[11px] text-muted-foreground/70 px-3 py-1 rounded-lg border border-border">
+                            <span className="text-xs text-muted-foreground px-3 py-1 rounded-lg border border-border">
                                 {t("dashboard.weekly.thisWeek")}
                             </span>
                         </div>
                         {!isLoadingRecent && !weeklyActivity.some(d => d.value > 0) ? (
                             <div className="h-[120px] border-b border-border flex items-center justify-center">
-                                <p className="text-[12px] text-muted-foreground/50 text-center">
+                                <p className="text-[12px] text-muted-foreground text-center">
                                     {t("dashboard.weekly.empty")}
                                 </p>
                             </div>
@@ -491,7 +491,7 @@ export default function Dashboard() {
                                     DAY_LABELS.map((day, i) => (
                                         <div key={day} className="flex-1 flex flex-col items-center justify-end gap-2 h-full">
                                             <Skeleton className="w-full rounded-md bg-foreground/5" style={{ height: `${[40, 70, 30, 80, 50, 90, 60][i]}%` }} />
-                                            <span className="text-[11px] text-muted-foreground/70 opacity-50">{t(`dashboard.days.${i}`)}</span>
+                                            <span className="text-xs text-muted-foreground opacity-50">{t(`dashboard.days.${i}`)}</span>
                                         </div>
                                     ))
                                 ) : (
@@ -506,7 +506,7 @@ export default function Dashboard() {
                                                         }`}
                                                     style={{ height: `${Math.max(day.value, 4)}%` }}
                                                 />
-                                                <span className={`text-[11px] ${isToday ? "text-blue-400 font-semibold" : "text-muted-foreground/70"}`}>{t(`dashboard.days.${i}`)}</span>
+                                                <span className={`text-xs ${isToday ? "text-blue-400 font-semibold" : "text-muted-foreground"}`}>{t(`dashboard.days.${i}`)}</span>
                                             </div>
                                         );
                                     })

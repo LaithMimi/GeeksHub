@@ -63,7 +63,7 @@ export default function FilesPage() {
             {/* Toolbar */}
             <div className="flex gap-3 mb-5">
                 <div className="relative flex-1">
-                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40 pointer-events-none" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/70 pointer-events-none" />
                     <Input
                         placeholder={t("directory.files.search")}
                         value={search}
@@ -91,7 +91,7 @@ export default function FilesPage() {
                                     </span>
                                 </div>
                                 <div className="shrink-0 hidden sm:flex items-center gap-2">
-                                    <Badge variant="outline" className="text-[10px]">
+                                    <Badge variant="outline" className="text-xs">
                                         {getTypeName(file.typeId)}
                                     </Badge>
                                 </div>
@@ -216,11 +216,11 @@ function EditFileModal({
                     className="space-y-4 py-2"
                 >
                     <div className="space-y-1.5">
-                        <Label htmlFor="file-title">{t("directory.files.fileTitle")} <span className="text-destructive">*</span></Label>
+                        <Label htmlFor="file-title">{t("directory.files.fileTitle")} <span className="text-destructive-ink">*</span></Label>
                         <Input id="file-title" value={title} onChange={(e) => setTitle(e.target.value)} required aria-required="true" />
                     </div>
                     <div className="space-y-1.5">
-                        <Label>{t("courses.filters.course")} <span className="text-destructive">*</span></Label>
+                        <Label>{t("courses.filters.course")} <span className="text-destructive-ink">*</span></Label>
                         <Select value={courseId} onValueChange={setCourseId} aria-required="true">
                             <SelectTrigger>
                                 <SelectValue placeholder={t("requestModal.course.placeholder")} />
@@ -231,7 +231,7 @@ function EditFileModal({
                         </Select>
                     </div>
                     <div className="space-y-1.5">
-                        <Label>{t("courses.filters.lecturer")} <span className="text-destructive">*</span></Label>
+                        <Label>{t("courses.filters.lecturer")} <span className="text-destructive-ink">*</span></Label>
                         <Select value={lecturerId} onValueChange={setLecturerId} aria-required="true">
                             <SelectTrigger>
                                 <SelectValue placeholder={t("directory.files.selectLecturer")} />
@@ -242,7 +242,7 @@ function EditFileModal({
                         </Select>
                     </div>
                     <div className="space-y-1.5">
-                        <Label>{t("directory.files.materialType")} <span className="text-destructive">*</span></Label>
+                        <Label>{t("directory.files.materialType")} <span className="text-destructive-ink">*</span></Label>
                         <Select value={typeId} onValueChange={setTypeId} aria-required="true">
                             <SelectTrigger>
                                 <SelectValue placeholder={t("directory.files.selectType")} />

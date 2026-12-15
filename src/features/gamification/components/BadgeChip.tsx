@@ -20,7 +20,7 @@ export function BadgeChip({ tier, className = "" }: { tier: BadgeTier; className
     const style = TIER[key];
     const Icon = style.icon;
     return (
-        <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-medium ${style.className} ${className}`}>
+        <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-xs font-medium ${style.className} ${className}`}>
             <Icon className="h-3 w-3" />
             {t(`gamification.tiers.${key}`, { defaultValue: style.label })}
         </span>

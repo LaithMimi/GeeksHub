@@ -133,7 +133,7 @@ function FilterBar({ filter, onChange, total, unanswered }: {
                         )}
                     >
                         {o.label}
-                        <span className={cn("tabular-nums", active ? "text-foreground/70" : "text-muted-foreground/80")}>{o.count}</span>
+                        <span className={cn("tabular-nums", active ? "text-foreground/70" : "text-muted-foreground")}>{o.count}</span>
                     </button>
                 );
             })}
@@ -168,7 +168,7 @@ function Question({ fileId, question }: { fileId: string; question: FileComment 
                     <button
                         type="button"
                         onClick={() => setAnswering(true)}
-                        className="ms-auto rounded-md px-2 py-1 font-medium text-primary transition-colors duration-150 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                        className="ms-auto rounded-md px-2 py-1 font-medium text-primary-ink transition-colors duration-150 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                     >
                         {t("discussion.answer")}
                     </button>
@@ -334,7 +334,7 @@ function PostMenu({ canEdit, canDelete, onEdit, onDelete }: {
                     </DropdownMenuItem>
                 )}
                 {canDelete && (
-                    <DropdownMenuItem onSelect={onDelete} className="text-destructive focus:text-destructive">
+                    <DropdownMenuItem onSelect={onDelete} className="text-destructive-ink focus:text-destructive-ink">
                         <Trash2 className="h-3.5 w-3.5" aria-hidden />{t("discussion.delete")}
                     </DropdownMenuItem>
                 )}
@@ -345,7 +345,7 @@ function PostMenu({ canEdit, canDelete, onEdit, onDelete }: {
 
 function RoleChip({ label }: { label: string }) {
     return (
-        <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-px text-[10px] font-semibold text-primary">
+        <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-px text-xs font-semibold text-primary-ink">
             {label}
         </span>
     );
@@ -364,8 +364,8 @@ function Avatar({ name, trusted, small }: { name: string; trusted: boolean; smal
             aria-hidden
             className={cn(
                 "inline-flex shrink-0 select-none items-center justify-center rounded-full font-semibold",
-                small ? "h-6 w-6 text-[10px]" : "h-7 w-7 text-[11px]",
-                trusted ? "bg-primary/20 text-primary" : "bg-foreground/10 text-foreground/70",
+                small ? "h-6 w-6 text-xs" : "h-7 w-7 text-xs",
+                trusted ? "bg-primary/20 text-primary-ink" : "bg-foreground/10 text-foreground/70",
             )}
         >
             {initials}
@@ -479,11 +479,11 @@ function Composer({ initialValue = "", placeholder, submitLabel, pending, onSubm
             {open && (
                 <div className="flex items-center justify-end gap-2">
                     {value.length > COMMENT_MAX_LENGTH * 0.8 ? (
-                        <span className={cn("me-auto text-[11px] tabular-nums", tooLong ? "text-destructive" : "text-muted-foreground")}>
+                        <span className={cn("me-auto text-xs tabular-nums", tooLong ? "text-destructive-ink" : "text-muted-foreground")}>
                             {value.length}/{COMMENT_MAX_LENGTH}
                         </span>
                     ) : (
-                        <span className="me-auto text-[11px] text-muted-foreground">{t("discussion.shortcutHint")}</span>
+                        <span className="me-auto text-xs text-muted-foreground">{t("discussion.shortcutHint")}</span>
                     )}
                     {(onCancel || compact) && (
                         // onMouseDown keeps the field from blurring (and closing) before the click lands

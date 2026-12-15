@@ -5,6 +5,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useDirectoryStats } from "@/features/directory/hooks/useDirectory";
 import { useFeedbackStats } from "@/features/feedback/hooks/useFeedback";
 import { useTranslation } from "react-i18next";
+import { NeedsAttention } from "@/features/moderator/components/NeedsAttention";
+import { StaffActivity } from "@/features/moderator/components/StaffActivity";
 
 const KPI = ({
     label, value, hint, icon: Icon, loading,
@@ -18,7 +20,7 @@ const KPI = ({
 }) => (
     <div className="liquid-glass-subtle rounded-xl px-5 py-4 flex items-center justify-between">
         <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
                 {label}
             </p>
             {loading ? (
@@ -26,7 +28,7 @@ const KPI = ({
             ) : (
                 <div className="text-2xl font-bold text-foreground">{value ?? 0}</div>
             )}
-            <p className="text-[12px] text-muted-foreground/60 mt-0.5">{hint}</p>
+            <p className="text-[12px] text-muted-foreground mt-0.5">{hint}</p>
         </div>
         <Icon className="h-8 w-8 text-amber-400/60" />
     </div>
@@ -52,12 +54,16 @@ export default function ModeratorHome() {
                 </p>
             </div>
 
+            <NeedsAttention />
+
             {/* KPIs */}
             <div className="grid gap-4 sm:grid-cols-3 mb-6">
                 <KPI label={t("modHome.kpi.totalUsers")} value={stats?.totalUsers} hint={t("modHome.kpi.totalUsersHint")} icon={Users} loading={isLoading} />
                 <KPI label={t("modHome.kpi.newThisWeek")} value={stats?.newUsersThisWeek} hint={t("modHome.kpi.newThisWeekHint")} icon={UserPlus} loading={isLoading} />
                 <KPI label={t("modHome.kpi.nps")} value={feedback?.npsScore ?? "—"} hint={t("modHome.kpi.npsHint", { count: feedback?.responded ?? 0 })} icon={TrendingUp} loading={feedbackLoading} />
             </div>
+
+            <StaffActivity />
 
             {/* Quick links */}
             <div className="grid gap-4 sm:grid-cols-2">

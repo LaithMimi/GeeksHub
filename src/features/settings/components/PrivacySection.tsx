@@ -56,7 +56,7 @@ export function PrivacySection() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-0.5 min-w-0">
-                    <span className="text-[14px] font-medium text-destructive">{t("settings.privacy.delete.label")}</span>
+                    <span className="text-[14px] font-medium text-destructive-ink">{t("settings.privacy.delete.label")}</span>
                     <p className="text-[12px] text-muted-foreground">{t("settings.privacy.delete.desc")}</p>
                 </div>
                 <Button variant="destructive" onClick={() => setDeleteOpen(true)} className="shrink-0">
@@ -162,7 +162,7 @@ function DeleteAccountDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                                 ? t("settings.privacy.delete.emailHint", { email: user?.email ?? "" })
                                 : t("settings.privacy.delete.passwordHint")}
                         </p>
-                        {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
+                        {error && <p role="alert" className="text-[12px] text-destructive-ink">{error}</p>}
                     </div>
 
                     <DialogFooter className="gap-2 sm:gap-0">

@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { brand } from "@/config/brand";
 
 /** Bump when the text of either document changes meaningfully. */
-const LEGAL_LAST_UPDATED = "2026-12-13";
+const LEGAL_LAST_UPDATED = "2026-12-15";
 
 interface LegalPageProps {
     /** i18n namespace under `legal`, e.g. "privacy" → legal.privacy.* */
@@ -54,7 +54,7 @@ export default function LegalPage({ doc, sections }: LegalPageProps) {
 
                 <h1 className="mt-8 text-4xl font-display font-bold tracking-tight">{title}</h1>
                 <p className="mt-2 text-sm text-muted-foreground">{t("legal.updated", { date: updated })}</p>
-                <p className="mt-6 text-base leading-relaxed text-foreground/80">{t(`legal.${doc}.intro`)}</p>
+                <p className="mt-6 max-w-prose text-base leading-relaxed text-foreground/80">{t(`legal.${doc}.intro`)}</p>
 
                 {sections.map((id) => (
                     <section key={id} aria-labelledby={`legal-${id}`} className="mt-10">
@@ -62,10 +62,10 @@ export default function LegalPage({ doc, sections }: LegalPageProps) {
                             {t(`legal.${doc}.sections.${id}.title`)}
                         </h2>
                         {t(`legal.${doc}.sections.${id}.body`).split("\n\n").map((para, i) => (
-                            <p key={i} className="mt-3 text-[15px] leading-relaxed text-foreground/80">{para}</p>
+                            <p key={i} className="mt-3 max-w-prose text-base leading-relaxed text-foreground/80">{para}</p>
                         ))}
                         {id === "contact" && brand.contactEmail && (
-                            <p className="mt-3 text-[15px] leading-relaxed text-foreground/80">
+                            <p className="mt-3 max-w-prose text-base leading-relaxed text-foreground/80">
                                 {t("legal.contactEmail", { email: brand.contactEmail })}
                             </p>
                         )}

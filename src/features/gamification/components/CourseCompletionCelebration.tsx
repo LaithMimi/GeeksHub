@@ -66,7 +66,7 @@ export default function CourseCompletionCelebration({
 
                 {/* Content */}
                 <div className="text-center space-y-4">
-                    <h2 className="text-3xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-amber-300">
+                    <h2 className="text-3xl font-display font-bold text-primary-ink">
                         {t("gamification.celebration.title")}
                     </h2>
                     
@@ -102,7 +102,7 @@ export default function CourseCompletionCelebration({
                             setShow(false);
                             setTimeout(onClose, 300);
                         }}
-                        className="w-full sm:w-auto px-8 py-6 rounded-2xl gradient-bg text-foreground font-display font-bold text-[16px] glow-blue-soft hover:-translate-y-1 transition-transform"
+                        className="w-full sm:w-auto px-8 py-6 rounded-2xl gradient-bg text-white font-display font-bold text-[16px] glow-blue-soft hover:-translate-y-1 transition-transform"
                     >
                         {t("gamification.celebration.cta")}
                     </Button>

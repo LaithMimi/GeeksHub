@@ -26,7 +26,7 @@ const rankStyle = (index: number): string => {
     if (index === 0) return "bg-amber-400/25 text-amber-600 dark:bg-yellow-400/15 dark:text-yellow-300";
     if (index === 1) return "bg-slate-400/25 text-slate-600 dark:bg-slate-300/15 dark:text-slate-200";
     if (index === 2) return "bg-amber-600/20 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400";
-    return "bg-foreground/5 text-muted-foreground/60";
+    return "bg-foreground/5 text-muted-foreground";
 };
 
 export default function Courses() {
@@ -133,7 +133,7 @@ export default function Courses() {
                 </div>
                 <button
                     onClick={() => setIsRequestOpen(true)}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-foreground text-[13px] font-display font-semibold hover:opacity-90 transition-all"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-[13px] font-display font-semibold hover:opacity-90 transition-all"
                     aria-label={t("courses.requestUploadAria")}
                 >
                     <Plus className="h-4 w-4" />
@@ -157,7 +157,7 @@ export default function Courses() {
                     <div className="flex items-center gap-2 mb-3">
                         <Star className="h-4 w-4 text-amber-400 fill-amber-400" />
                         <h2 className="text-[14px] font-display font-semibold text-foreground/70">{t("courses.pinned")}</h2>
-                        <span className="text-[11px] text-muted-foreground/50">({pinnedCourses.length})</span>
+                        <span className="text-xs text-muted-foreground">({pinnedCourses.length})</span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
                         {pinnedCourses.map(course => (
@@ -189,7 +189,7 @@ export default function Courses() {
                                         <p dir="auto" className="text-[12px] text-muted-foreground mt-0.5 truncate text-start">
                                             {localName(course)}
                                         </p>
-                                        <p className="text-[11px] text-muted-foreground/50 mt-1">
+                                        <p className="text-xs text-muted-foreground mt-1">
                                             {course.term}
                                         </p>
                                     </div>
@@ -224,7 +224,7 @@ export default function Courses() {
 
                     return (
                         <div key={field.key} className="space-y-2">
-                            <label className={`text-[11px] font-display font-bold uppercase tracking-wider flex items-center gap-2 transition-colors ${hasValue ? "text-blue-300" : "text-foreground/80"}`}>
+                            <label className={`text-xs font-display font-bold uppercase tracking-wider flex items-center gap-2 transition-colors ${hasValue ? "text-blue-300" : "text-foreground/80"}`}>
                                 {field.label} {field.loading && <Loader2 className="h-3 w-3 animate-spin text-blue-400" />}
                             </label>
                             <Select
@@ -267,7 +267,7 @@ export default function Courses() {
                                 aria-label={isPinned(selections.course) ? t("courses.unpinShort") : t("courses.pin")}
                                 className={`p-1.5 rounded-md transition-colors ${isPinned(selections.course)
                                     ? "text-amber-400 hover:text-amber-300"
-                                    : "text-muted-foreground/30 hover:text-amber-400"
+                                    : "text-muted-foreground hover:text-amber-400"
                                     }`}
                             >
                                 <Star className={isPinned(selections.course) ? "fill-current h-4 w-4" : "h-4 w-4"} />
@@ -311,7 +311,7 @@ export default function Courses() {
                                             <p dir="auto" className="font-medium text-[14px] text-foreground group-hover:text-blue-300 transition-colors text-start">
                                                 {file.title}
                                             </p>
-                                            <div className="flex items-center gap-2 text-[12px] text-muted-foreground/70 mt-0.5">
+                                            <div className="flex items-center gap-2 text-[12px] text-muted-foreground mt-0.5">
                                                 <span>{materialTypeLabel(types?.find(ty => ty.id === file.typeId)?.displayName)}</span>
                                                 <span>•</span>
                                                 <span dir="auto">{localName(lecturers?.find(l => l.id === file.lecturerId)) || t("course.list.unknownLecturer")}</span>
@@ -325,7 +325,7 @@ export default function Courses() {
                                     </div>
                                     <Link
                                         to={`/courses/${file.courseId}/files/${file.id}`}
-                                        className="flex items-center gap-1.5 px-4 py-2 rounded-xl gradient-bg text-[13px] text-foreground font-medium hover:opacity-90 transition-opacity"
+                                        className="flex items-center gap-1.5 px-4 py-2 rounded-xl gradient-bg text-[13px] text-white font-medium hover:opacity-90 transition-opacity"
                                     >
                                         {file.status === "approved" ? t("courses.open") : t("courses.viewDetails")}
                                         <ChevronRight className="h-3.5 w-3.5" />
@@ -334,7 +334,7 @@ export default function Courses() {
                             ))}
                         </div>
                     ) : (
-                        <div className="p-12 text-center text-muted-foreground/50">
+                        <div className="p-12 text-center text-muted-foreground">
                             <FolderOpen className="h-10 w-10 mx-auto mb-3 opacity-40" />
                             <p className="font-display font-semibold text-foreground/60 mb-2">{t("courses.empty.title")}</p>
                             <button onClick={() => setRequestFilesOpen(true)} className="text-blue-400 text-[13px] hover:underline">
@@ -370,7 +370,7 @@ export default function Courses() {
                         ) : (
                             <div className="liquid-glass rounded-2xl divide-y divide-border overflow-hidden">
                                 {topContributors?.length === 0 ? (
-                                    <p className="px-5 py-9 text-center text-[14px] text-muted-foreground/60">
+                                    <p className="px-5 py-9 text-center text-[14px] text-muted-foreground">
                                         {t("courses.noContributors")}
                                     </p>
                                 ) : topContributors?.map((c, i) => (
@@ -389,7 +389,7 @@ export default function Courses() {
                                         </div>
                                         <span className="text-[16px] font-display font-bold text-foreground shrink-0 tabular-nums">
                                             {c.points}
-                                            <span className="text-[11px] text-muted-foreground/60 font-normal ms-0.5">{t("courses.pts")}</span>
+                                            <span className="text-xs text-muted-foreground font-normal ms-0.5">{t("courses.pts")}</span>
                                         </span>
                                     </div>
                                 ))}

@@ -94,7 +94,7 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                             : <StickyNote className="h-4 w-4 text-foreground" />}
                     </div>
                     <span
-                        className="text-[11px] font-medium text-muted-foreground select-none uppercase tracking-widest"
+                        className="text-xs font-medium text-muted-foreground select-none uppercase tracking-wider"
                         style={{ writingMode: "vertical-rl" }}
                     >
                         {hasAiAccess ? t("assistant.title") : t("assistant.tabs.notes")}
@@ -122,7 +122,7 @@ const AssistantPanel = forwardRef<AssistantPanelRef, AssistantPanelProps>(functi
                             >
                                 <StickyNote className="h-3.5 w-3.5" />{t("assistant.tabs.notes")}
                                 {noteCount > 0 && (
-                                    <span className="ms-1 text-[10px] bg-yellow-400/80 text-yellow-900 rounded-full px-1.5 font-semibold">
+                                    <span className="ms-1 text-xs bg-yellow-400/80 text-yellow-900 rounded-full px-1.5 font-semibold">
                                         {noteCount}
                                     </span>
                                 )}

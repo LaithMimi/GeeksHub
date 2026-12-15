@@ -71,7 +71,7 @@ export default function ReportsPage() {
                     >
                         {t(`reports.filters.${f}`)}
                         {f === "open" && openCount ? (
-                            <span className="ms-1.5 rounded-full bg-amber-500/15 px-1.5 text-[11px] text-amber-400 [.light_&]:text-amber-700 tabular-nums">
+                            <span className="ms-1.5 rounded-full bg-amber-500/15 px-1.5 text-xs text-amber-400 [.light_&]:text-amber-700 tabular-nums">
                                 {openCount}
                             </span>
                         ) : null}
@@ -95,7 +95,7 @@ export default function ReportsPage() {
                 </p>
             ) : !reports || reports.length === 0 ? (
                 <div className="text-center py-16">
-                    <Flag className="h-10 w-10 mx-auto text-muted-foreground/30 mb-3" />
+                    <Flag className="h-10 w-10 mx-auto text-muted-foreground/70 mb-3" />
                     <p className="text-[14px] text-muted-foreground">
                         {filter === "open" ? t("reports.emptyOpen") : t("reports.empty")}
                     </p>
@@ -242,7 +242,7 @@ function ReportCard({ report }: { report: FileReport }) {
                         {t("reports.actions.resolve")}
                     </Button>
                     <Button size="sm" variant="outline" onClick={() => setDecision("delete")}
-                        className="gap-1.5 text-destructive hover:text-destructive border-destructive/40 hover:bg-destructive/10">
+                        className="gap-1.5 text-destructive-ink hover:text-destructive-ink border-destructive/40 hover:bg-destructive/10">
                         <Trash2 className="h-4 w-4" />
                         {t("reports.actions.delete")}
                     </Button>

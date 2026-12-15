@@ -92,7 +92,7 @@ export function ScoreSelector({
                     );
                 })}
             </div>
-            <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground/70">
+            <div className="mt-1.5 flex justify-between text-xs text-muted-foreground">
                 <span>{t("feedback.score.notLikely")}</span>
                 <span>{t("feedback.score.veryLikely")}</span>
             </div>

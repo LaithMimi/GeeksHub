@@ -63,6 +63,8 @@ export const useUpdateUser = () => {
         onSuccess: () => {
             qc.invalidateQueries({ queryKey: k.usersRoot() });
             qc.invalidateQueries({ queryKey: k.stats() });
+            // Role changes and deletions write audit entries.
+            qc.invalidateQueries({ queryKey: queryKeys.audit.all() });
             toast.success("User updated");
         },
         onError: (err) => toast.error(errMessage(err, "Failed to update user")),
@@ -76,6 +78,8 @@ export const useDeleteUser = () => {
         onSuccess: () => {
             qc.invalidateQueries({ queryKey: k.usersRoot() });
             qc.invalidateQueries({ queryKey: k.stats() });
+            // Role changes and deletions write audit entries.
+            qc.invalidateQueries({ queryKey: queryKeys.audit.all() });
             toast.success("User deleted");
         },
         onError: (err) => toast.error(errMessage(err, "Failed to delete user")),
