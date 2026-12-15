@@ -63,4 +63,37 @@ describe("useSyncLanguageFromSettings", () => {
 
         expect(i18n.language).toBe("ar");
     });
+
+    it("ignores a slow response for an account that was switched away from", async () => {
+        const first = deferredSettings();
+        const second = deferredSettings();
+        const { rerender } = renderHook(({ id }) => useSyncLanguageFromSettings(id), {
+            initialProps: { id: "user-a" },
+        });
+        rerender({ id: "user-b" });
+
+        // B's settings land first, then A's stale response arrives.
+        await second.resolve({ language: "en", reduceMotion: false, compactMode: true });
+        await first.resolve({ language: "he", reduceMotion: true, compactMode: false });
+
+        expect(i18n.language).toBe("en");
+        expect(document.body).not.toHaveClass("reduce-motion");
+        expect(document.body).toHaveClass("compact");
+    });
+
+    it("applies the new account's settings when the old response lands first", async () => {
+        const first = deferredSettings();
+        const second = deferredSettings();
+        const { rerender } = renderHook(({ id }) => useSyncLanguageFromSettings(id), {
+            initialProps: { id: "user-a" },
+        });
+        rerender({ id: "user-b" });
+
+        await first.resolve({ language: "he", reduceMotion: true, compactMode: false });
+        await second.resolve({ language: "en", reduceMotion: false, compactMode: true });
+
+        expect(i18n.language).toBe("en");
+        expect(document.body).not.toHaveClass("reduce-motion");
+        expect(document.body).toHaveClass("compact");
+    });
 });

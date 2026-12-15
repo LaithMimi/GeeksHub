@@ -24,7 +24,11 @@ export function useLanguage() {
  */
 export function useSyncLanguageFromSettings(userId: string | null | undefined) {
     const syncedFor = useRef<string | null>(null);
+    // The account the hook currently serves. A response that arrives after the
+    // user signed out or switched accounts belongs to someone else: drop it.
+    const activeUser = useRef<string | null | undefined>(userId);
     useEffect(() => {
+        activeUser.current = userId;
         if (!userId || syncedFor.current === userId) return;
         syncedFor.current = userId;
         // Anything the user changes while the request is in flight is newer than
@@ -33,6 +37,7 @@ export function useSyncLanguageFromSettings(userId: string | null | undefined) {
         const prefsAtRequest = displayPreferencesRevision();
         getSettings()
             .then((s) => {
+                if (activeUser.current !== userId) return;
                 if (i18n.language === languageAtRequest && isSupportedLanguage(s.language) && s.language !== i18n.language) {
                     void i18n.changeLanguage(s.language);
                 }
