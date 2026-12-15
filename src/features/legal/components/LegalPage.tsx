@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { brand } from "@/config/brand";
 
 /** Bump when the text of either document changes meaningfully. */
-const LEGAL_LAST_UPDATED = "2026-12-13";
+const LEGAL_LAST_UPDATED = "2026-12-15";
 
 interface LegalPageProps {
     /** i18n namespace under `legal`, e.g. "privacy" → legal.privacy.* */

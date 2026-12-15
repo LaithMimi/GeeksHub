@@ -1387,7 +1387,7 @@
         },
         "retention": {
           "title": "How long we keep it",
-          "body": "We keep your data while your account exists. Approved uploads are shown to other students as course material. When you delete your account, we delete your profile, uploads, notes, tasks, activity and feedback. Your comments are emptied and no longer linked to you, so replies under them still make sense."
+          "body": "We keep your data while your account exists. Approved uploads are shown to other students as course material. When you delete your account, we delete your profile, uploads, notes, tasks, activity and feedback. Your comments are emptied and no longer linked to you, so replies under them still make sense. The audit log keeps the names of staff who took moderation actions, and of accounts a moderator removed, even after those accounts are deleted."
         },
         "rights": {
           "title": "Your choices",
