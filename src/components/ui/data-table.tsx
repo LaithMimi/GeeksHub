@@ -4,11 +4,13 @@
  * A reusable table component built on TanStack Table with:
  * - Row selection (page-only by default)
  * - Sorting
- * - Pagination
+ * - Pagination: client-side by default, or server-side via `serverPagination`
  * - Integration with bulk action bar
  */
 
 import * as React from "react";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 import type {
     ColumnDef,
     ColumnFiltersState,
@@ -42,6 +44,19 @@ interface DataTableProps<TData, TValue> {
     onRowClick?: (row: TData) => void;
     onSelectionChange?: (selectedRows: TData[]) => void;
     pageSize?: number;
+    /** Stable row id (e.g. the entity id). Recommended with serverPagination so
+     *  selection never maps onto a different row after a page change. */
+    getRowId?: (row: TData) => string;
+    /**
+     * Server-side paging: `data` is already the current page. The table shows
+     * these controls instead of slicing `data`, and clears its selection
+     * whenever `data` changes (a new page, search or refetch).
+     */
+    serverPagination?: {
+        pageIndex: number;   // 0-based
+        pageCount: number;
+        onPageChange: (pageIndex: number) => void;
+    };
 }
 
 // Helper to create a selection column
@@ -55,14 +70,14 @@ export function createSelectColumn<TData>(): ColumnDef<TData> {
                     (table.getIsSomePageRowsSelected() && "indeterminate")
                 }
                 onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-                aria-label="Select all on page"
+                aria-label={i18n.t("dataTable.selectAll")}
             />
         ),
         cell: ({ row }) => (
             <Checkbox
                 checked={row.getIsSelected()}
                 onCheckedChange={(value) => row.toggleSelected(!!value)}
-                aria-label="Select row"
+                aria-label={i18n.t("dataTable.selectRow")}
                 onClick={(e) => e.stopPropagation()}
             />
         ),
@@ -77,7 +92,10 @@ export function DataTable<TData, TValue>({
     onRowClick,
     onSelectionChange,
     pageSize = 10,
+    getRowId,
+    serverPagination,
 }: DataTableProps<TData, TValue>) {
+    const { t } = useTranslation();
     const [sorting, setSorting] = React.useState<SortingState>([]);
     const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
     const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
@@ -94,6 +112,9 @@ export function DataTable<TData, TValue>({
         getFilteredRowModel: getFilteredRowModel(),
         onColumnVisibilityChange: setColumnVisibility,
         onRowSelectionChange: setRowSelection,
+        getRowId: getRowId ? (row) => getRowId(row) : undefined,
+        manualPagination: !!serverPagination,
+        pageCount: serverPagination?.pageCount,
         initialState: {
             pagination: {
                 pageSize,
@@ -104,8 +125,25 @@ export function DataTable<TData, TValue>({
             columnFilters,
             columnVisibility,
             rowSelection,
+            ...(serverPagination && {
+                pagination: { pageIndex: serverPagination.pageIndex, pageSize },
+            }),
         },
     });
+
+    // In server mode every `data` change is a different set of rows, so a kept
+    // selection could point at rows the admin never saw.
+    const isServerPaged = !!serverPagination;
+    React.useEffect(() => {
+        if (isServerPaged) setRowSelection({});
+    }, [data, isServerPaged]);
+
+    const pageIndex = serverPagination ? serverPagination.pageIndex : table.getState().pagination.pageIndex;
+    const pageCount = Math.max(1, serverPagination ? serverPagination.pageCount : table.getPageCount());
+    const canPrevious = pageIndex > 0;
+    const canNext = pageIndex < pageCount - 1;
+    const goTo = (index: number) =>
+        serverPagination ? serverPagination.onPageChange(index) : table.setPageIndex(index);
 
     // Notify parent of selection changes
     React.useEffect(() => {
@@ -122,7 +160,7 @@ export function DataTable<TData, TValue>({
             {/* Selection info */}
             {selectedCount > 0 && (
                 <div className="text-sm text-foreground/60">
-                    {selectedCount} of {table.getFilteredRowModel().rows.length} row(s) selected.
+                    {t("dataTable.selected", { count: selectedCount, total: table.getFilteredRowModel().rows.length })}
                 </div>
             )}
 
@@ -170,7 +208,7 @@ export function DataTable<TData, TValue>({
                                     colSpan={columns.length}
                                     className="h-24 text-center"
                                 >
-                                    No results.
+                                    {t("dataTable.noResults")}
                                 </TableCell>
                             </TableRow>
                         )}
@@ -181,27 +219,26 @@ export function DataTable<TData, TValue>({
             {/* Pagination */}
             <div className="flex items-center justify-between px-2">
                 <div className="text-sm text-foreground/60">
-                    Page {table.getState().pagination.pageIndex + 1} of{" "}
-                    {table.getPageCount()}
+                    {t("dataTable.page", { page: pageIndex + 1, pages: pageCount })}
                 </div>
                 <div className="flex items-center gap-2">
                     <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => table.previousPage()}
-                        disabled={!table.getCanPreviousPage()}
+                        onClick={() => goTo(pageIndex - 1)}
+                        disabled={!canPrevious}
                     >
-                        <ChevronLeft className="h-4 w-4" />
-                        Previous
+                        <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
+                        {t("dataTable.previous")}
                     </Button>
                     <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => table.nextPage()}
-                        disabled={!table.getCanNextPage()}
+                        onClick={() => goTo(pageIndex + 1)}
+                        disabled={!canNext}
                     >
-                        Next
-                        <ChevronRight className="h-4 w-4" />
+                        {t("dataTable.next")}
+                        <ChevronRight className="h-4 w-4 rtl:rotate-180" />
                     </Button>
                 </div>
             </div>

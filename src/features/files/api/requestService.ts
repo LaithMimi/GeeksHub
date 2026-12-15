@@ -1,5 +1,5 @@
 import { api, apiFetch } from "@/lib/apiClient";
-import type { FileRequest, RejectReason, RequestStats, FileStatus } from "@/types/domain";
+import type { FileRequest, Paginated, RejectReason, RequestPageQuery, RequestStats, FileStatus } from "@/types/domain";
 
 // ============================================================================
 // USER FUNCTIONS
@@ -70,6 +70,22 @@ export const listAllRequests = async (filters?: { status?: FileStatus }): Promis
     if (filters?.status) params.append("status", filters.status);
     const qs = params.toString();
     return api<FileRequest[]>(`/admin/requests${qs ? `?${qs}` : ""}`);
+};
+
+/**
+ * Fetches one page of the moderation queue, searched and sorted on the server.
+ * @backend GET /api/v1/admin/requests?status=&page=&limit=&search=&order=
+ */
+export const listRequestsPage = async (query: RequestPageQuery): Promise<Paginated<FileRequest>> => {
+    const params = new URLSearchParams({
+        status: query.status,
+        page: String(query.page),
+        limit: String(query.limit),
+    });
+    const search = query.search?.trim();
+    if (search) params.append("search", search);
+    if (query.order) params.append("order", query.order);
+    return api<Paginated<FileRequest>>(`/admin/requests?${params.toString()}`);
 };
 
 /**

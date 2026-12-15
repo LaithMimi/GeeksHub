@@ -557,7 +557,7 @@
   "queue": {
     "title": "Moderation Queue",
     "subtitle": "Review and approve file requests from students.",
-    "search": "Search by title, user, or course...",
+    "search": "Search by title, course, lecturer, or uploader…",
     "bulkReject": "Bulk Reject",
     "openMenu": "Open menu",
     "viewDetails": "View Details",
@@ -567,7 +567,9 @@
       "actions": "Actions"
     },
     "batchLimit_one": "Select at most {{max}} files at a time. You selected {{count}}. Wait {{seconds}}s between batches.",
-    "batchLimit_other": "Select at most {{max}} files at a time. You selected {{count}}. Wait {{seconds}}s between batches."
+    "batchLimit_other": "Select at most {{max}} files at a time. You selected {{count}}. Wait {{seconds}}s between batches.",
+    "sortedOldestFirst": "Submitted: oldest first. Click for newest first.",
+    "sortedNewestFirst": "Submitted: newest first. Click for oldest first."
   },
   "audit": {
     "title": "Audit Log",
@@ -1414,5 +1416,14 @@
         }
       }
     }
+  },
+  "dataTable": {
+    "selected": "{{count}} of {{total}} selected",
+    "noResults": "No results.",
+    "page": "Page {{page}} of {{pages}}",
+    "previous": "Previous",
+    "next": "Next",
+    "selectAll": "Select all on page",
+    "selectRow": "Select row"
   }
 }
