@@ -33,7 +33,7 @@ const Tile = ({ label, value, hint, icon: Icon, loading, error, href }: TileProp
                 {loading ? (
                     <Skeleton className="h-8 w-12" />
                 ) : (
-                    <div className={`text-2xl font-bold ${pending ? "text-amber-300" : "text-foreground"}`}>
+                    <div className={`text-2xl font-bold ${pending ? "text-amber-700 dark:text-amber-300" : "text-foreground"}`}>
                         {error ? "—" : value ?? 0}
                     </div>
                 )}

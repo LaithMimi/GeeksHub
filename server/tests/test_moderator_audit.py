@@ -2,7 +2,7 @@
 audit trail survives deleting the staff member who wrote it, and two moderators
 acting on each other at once cannot leave the platform without a moderator.
 """
-from sqlmodel import select
+from sqlmodel import Session, select
 
 import database
 from main import app
@@ -37,6 +37,32 @@ def test_same_role_is_not_audited(client, seed, as_user, db):
     as_user(seed.moderator_id)
     r = client.put(f"/api/v1/directory/users/{seed.student_a_id}", json={"role": "STUDENT"})
     assert r.status_code == 200
+    assert _user_logs(db, "change_role") == []
+
+
+def test_role_already_changed_concurrently_is_not_audited(client, seed, as_user, db, monkeypatch):
+    """Two moderators promote the same user at once: the second request reads
+    STUDENT, then finds ADMIN once it holds the lock. It must not audit
+    "ADMIN → ADMIN"."""
+    import routers.directory as directory
+
+    real_lock = directory._lock_actor_and_target
+
+    def lock_after_concurrent_promotion(session, mod, target_id):
+        # The other moderator's request commits while this one waits for the lock.
+        with Session(database.engine) as other:
+            target = other.get(User, target_id)
+            target.role = "ADMIN"
+            other.add(target)
+            other.commit()
+        return real_lock(session, mod, target_id)
+
+    monkeypatch.setattr(directory, "_lock_actor_and_target", lock_after_concurrent_promotion)
+
+    as_user(seed.moderator_id)
+    r = client.put(f"/api/v1/directory/users/{seed.student_a_id}", json={"role": "ADMIN"})
+    assert r.status_code == 200, r.text
+    assert r.json()["role"] == "ADMIN"
     assert _user_logs(db, "change_role") == []
 
 

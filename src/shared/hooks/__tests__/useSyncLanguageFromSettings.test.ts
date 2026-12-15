@@ -1,0 +1,66 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { renderHook, waitFor } from "@testing-library/react";
+import i18n from "@/i18n";
+import { applyDisplayPreferences } from "@/shared/lib/displayPreferences";
+import { useSyncLanguageFromSettings } from "../useLanguage";
+
+const getSettings = vi.fn();
+vi.mock("@/features/settings/services/settingsService", () => ({
+    getSettings: () => getSettings(),
+}));
+
+type ServerSettings = { language: string; reduceMotion: boolean; compactMode: boolean };
+
+/** A getSettings() call the test resolves by hand, to simulate a slow response. */
+function deferredSettings() {
+    let resolve!: (s: ServerSettings) => void;
+    const promise = new Promise<ServerSettings>((r) => { resolve = r; });
+    getSettings.mockReturnValueOnce(promise);
+    return { resolve: async (s: ServerSettings) => { resolve(s); await promise; await Promise.resolve(); } };
+}
+
+beforeEach(async () => {
+    localStorage.clear();
+    document.body.className = "";
+    getSettings.mockReset();
+    await i18n.changeLanguage("en");
+});
+
+afterEach(async () => {
+    await i18n.changeLanguage("en");
+});
+
+describe("useSyncLanguageFromSettings", () => {
+    it("adopts the server's language and display preferences", async () => {
+        const request = deferredSettings();
+        renderHook(() => useSyncLanguageFromSettings("user-1"));
+
+        await request.resolve({ language: "he", reduceMotion: true, compactMode: true });
+
+        await waitFor(() => expect(i18n.language).toBe("he"));
+        expect(document.body).toHaveClass("reduce-motion");
+        expect(document.body).toHaveClass("compact");
+    });
+
+    it("keeps a display preference changed while the request was in flight", async () => {
+        const request = deferredSettings();
+        renderHook(() => useSyncLanguageFromSettings("user-1"));
+
+        // The user turns Reduce motion on in Settings before the slow response lands.
+        applyDisplayPreferences({ reduceMotion: true, compactMode: false });
+        await request.resolve({ language: "en", reduceMotion: false, compactMode: false });
+
+        expect(document.body).toHaveClass("reduce-motion");
+        expect(localStorage.getItem("geekshub-reduce-motion")).toBe("true");
+    });
+
+    it("keeps a language changed while the request was in flight", async () => {
+        const request = deferredSettings();
+        renderHook(() => useSyncLanguageFromSettings("user-1"));
+
+        await i18n.changeLanguage("ar");
+        await request.resolve({ language: "he", reduceMotion: false, compactMode: false });
+
+        expect(i18n.language).toBe("ar");
+    });
+});

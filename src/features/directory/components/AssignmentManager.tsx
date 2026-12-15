@@ -112,7 +112,7 @@ export function AssignmentManager<A, P>({
                                 key={poolId(item)}
                                 onClick={() => onAdd(poolId(item))}
                                 disabled={assigning}
-                                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border/60 text-[13px] text-muted-foreground hover:text-white hover:border-blue-500/40 hover:bg-blue-500/5 transition-colors disabled:opacity-50"
+                                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border/60 text-[13px] text-muted-foreground hover:text-foreground hover:border-blue-500/40 hover:bg-blue-500/5 transition-colors disabled:opacity-50"
                             >
                                 <Plus className="h-3 w-3 shrink-0" />
                                 {renderPoolItem(item)}

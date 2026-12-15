@@ -34,8 +34,17 @@ export function getStoredDisplayPreferences(): DisplayPreferences {
     return { reduceMotion: readStored("reduceMotion"), compactMode: readStored("compactMode") };
 }
 
+// Bumped on every apply, so an async loader can tell whether the preferences
+// changed (e.g. the user flipped a switch) while its request was in flight.
+let revision = 0;
+
+export function displayPreferencesRevision(): number {
+    return revision;
+}
+
 /** Applies the given preferences to <body>, caches them, and notifies listeners. */
 export function applyDisplayPreferences(prefs: Partial<DisplayPreferences>): void {
+    revision += 1;
     for (const key of Object.keys(prefs) as (keyof DisplayPreferences)[]) {
         const value = prefs[key];
         if (typeof value !== "boolean") continue;

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import i18n, { isSupportedLanguage, languageDir, LANGUAGES, type LanguageCode } from "@/i18n";
 import { getSettings } from "@/features/settings/services/settingsService";
-import { applyDisplayPreferences } from "@/shared/lib/displayPreferences";
+import { applyDisplayPreferences, displayPreferencesRevision } from "@/shared/lib/displayPreferences";
 
 /** Active language, its direction, and a setter. */
 export function useLanguage() {
@@ -27,12 +27,18 @@ export function useSyncLanguageFromSettings(userId: string | null | undefined) {
     useEffect(() => {
         if (!userId || syncedFor.current === userId) return;
         syncedFor.current = userId;
+        // Anything the user changes while the request is in flight is newer than
+        // the response: keep it rather than overwrite it with stale values.
+        const languageAtRequest = i18n.language;
+        const prefsAtRequest = displayPreferencesRevision();
         getSettings()
             .then((s) => {
-                if (isSupportedLanguage(s.language) && s.language !== i18n.language) {
+                if (i18n.language === languageAtRequest && isSupportedLanguage(s.language) && s.language !== i18n.language) {
                     void i18n.changeLanguage(s.language);
                 }
-                applyDisplayPreferences({ reduceMotion: s.reduceMotion, compactMode: s.compactMode });
+                if (displayPreferencesRevision() === prefsAtRequest) {
+                    applyDisplayPreferences({ reduceMotion: s.reduceMotion, compactMode: s.compactMode });
+                }
             })
             .catch(() => { /* keep local choice */ });
     }, [userId]);

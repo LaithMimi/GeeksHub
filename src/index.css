@@ -795,8 +795,9 @@ body {
 
   /* Entrances keep their fade but lose travel and zoom. */
   .animate-fade-in-up { animation-name: fadeIn !important; }
-  .animate-in,
-  .animate-out {
+  /* [class*=]: shadcn applies them as data-[state=open]:animate-in etc. */
+  [class*="animate-in"],
+  [class*="animate-out"] {
     --tw-enter-translate-x: 0 !important; --tw-enter-translate-y: 0 !important;
     --tw-enter-scale: 1 !important; --tw-enter-rotate: 0 !important;
     --tw-exit-translate-x: 0 !important; --tw-exit-translate-y: 0 !important;
@@ -816,7 +817,7 @@ body {
 body.reduce-motion { scroll-behavior: auto; }
 body.reduce-motion :is(.auth-success-pulse, .skeleton-shimmer, .animate-bounce) { animation: none !important; }
 body.reduce-motion .animate-fade-in-up { animation-name: fadeIn !important; }
-body.reduce-motion :is(.animate-in, .animate-out) {
+body.reduce-motion :is([class*="animate-in"], [class*="animate-out"]) {
   --tw-enter-translate-x: 0 !important; --tw-enter-translate-y: 0 !important;
   --tw-enter-scale: 1 !important; --tw-enter-rotate: 0 !important;
   --tw-exit-translate-x: 0 !important; --tw-exit-translate-y: 0 !important;

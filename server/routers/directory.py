@@ -160,6 +160,9 @@ def update_user(
     role_change = payload.role is not None and payload.role != user.role
     if role_change:
         user = _lock_actor_and_target(session, mod, user_id)
+        # Re-check against the row read under the lock: a concurrent request may
+        # already have made this change, and auditing "ADMIN → ADMIN" is wrong.
+        role_change = payload.role != user.role
 
     old_role = user.role
     old_name = user.name
