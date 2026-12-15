@@ -5,7 +5,7 @@
  * Features:
  * - Status tabs (Pending, Approved, Rejected)
  * - DataTable with row selection
- * - Filters (Major, Type, Search)
+ * - Server-side paging, search and submission-time order
  * - Bulk action bar
  * - Request detail sheet on row click
  */
@@ -33,9 +33,12 @@ import {
 import { BulkActionBar } from "@/features/admin/components/BulkActionBar";
 import { RejectDialog } from "@/features/admin/components/RejectDialog";
 import { RequestDetailSheet } from "@/features/admin/components/RequestDetailSheet";
-import { useAllRequests, useApproveRequest, useRejectRequest, useRenameRequest, useBulkApprove, useBulkReject, useRequestStats } from "@/features/files/hooks/useRequests";
+import { useRequestsPage, useApproveRequest, useRejectRequest, useRenameRequest, useBulkApprove, useBulkReject, useRequestStats } from "@/features/files/hooks/useRequests";
 import type { FileRequest, FileStatus, RejectReason } from "@/types/domain";
 import { useLocalizedName } from "@/i18n/catalogName";
+import { useDebounce } from "@/shared/hooks/useDebounce";
+
+const QUEUE_PAGE_SIZE = 25;
 
 export default function ModerationQueue() {
     const { t } = useTranslation();
@@ -44,6 +47,10 @@ export default function ModerationQueue() {
     // State
     const [statusFilter, setStatusFilter] = React.useState<FileStatus>("pending");
     const [searchQuery, setSearchQuery] = React.useState("");
+    const debouncedSearch = useDebounce(searchQuery.trim(), 300);
+    const [pageIndex, setPageIndex] = React.useState(0);
+    // undefined = server default (pending oldest first, history newest first)
+    const [order, setOrder] = React.useState<"asc" | "desc" | undefined>(undefined);
     const [selectedRows, setSelectedRows] = React.useState<FileRequest[]>([]);
     const [selectedRequest, setSelectedRequest] = React.useState<FileRequest | null>(null);
     const [detailSheetOpen, setDetailSheetOpen] = React.useState(false);
@@ -58,7 +65,16 @@ export default function ModerationQueue() {
     }, [cooldownSeconds]);
 
     // Queries & Mutations
-    const { data: requests, isLoading } = useAllRequests({ status: statusFilter });
+    const { data: page, isLoading } = useRequestsPage({
+        status: statusFilter,
+        page: pageIndex + 1,
+        limit: QUEUE_PAGE_SIZE,
+        search: debouncedSearch || undefined,
+        order,
+    });
+    const rows = page?.data ?? [];
+    const total = page?.total ?? 0;
+    const pageCount = Math.max(1, Math.ceil(total / QUEUE_PAGE_SIZE));
     const { data: stats } = useRequestStats();
     const approveMutation = useApproveRequest();
     const rejectMutation = useRejectRequest();
@@ -66,17 +82,25 @@ export default function ModerationQueue() {
     const bulkApproveMutation = useBulkApprove();
     const bulkRejectMutation = useBulkReject();
 
-    // Filter data by search
-    const filteredData = React.useMemo(() => {
-        if (!requests) return [];
-        if (!searchQuery) return requests;
-        const query = searchQuery.toLowerCase();
-        return requests.filter(r =>
-            r.title.toLowerCase().includes(query) ||
-            r.uploaderName?.toLowerCase().includes(query) ||
-            r.courseId.toLowerCase().includes(query)
-        );
-    }, [requests, searchQuery]);
+    // A new tab, search or order starts from the first page.
+    React.useEffect(() => {
+        setPageIndex(0);
+    }, [statusFilter, debouncedSearch, order]);
+
+    // Approving the last rows of the last page leaves it empty: step back to
+    // the new last page instead of showing "no results".
+    React.useEffect(() => {
+        if (page && page.data.length === 0 && pageIndex > 0) {
+            setPageIndex(Math.max(0, Math.ceil(page.total / QUEUE_PAGE_SIZE) - 1));
+        }
+    }, [page, pageIndex]);
+
+    // The table drops its selection when the rows change; keep ours in step.
+    React.useEffect(() => {
+        setSelectedRows([]);
+    }, [pageIndex, statusFilter, debouncedSearch, order]);
+
+    const effectiveOrder = order ?? (statusFilter === "pending" ? "asc" : "desc");
 
     // Handlers
     const handleRowClick = (request: FileRequest) => {
@@ -170,16 +194,8 @@ export default function ModerationQueue() {
         },
         {
             accessorKey: "courseId",
-            header: ({ column }) => (
-                <Button
-                    variant="ghost"
-                    onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-                    className="gap-1 -ms-3"
-                >
-                    {t("courses.filters.course")}
-                    <ArrowUpDown className="h-3 w-3" />
-                </Button>
-            ),
+            header: t("courses.filters.course"),
+            enableSorting: false,
             cell: ({ row }) => (
                 <span className="font-medium" dir="auto">
                     {row.original.courseName
@@ -218,11 +234,13 @@ export default function ModerationQueue() {
         },
         {
             accessorKey: "createdAt",
-            header: ({ column }) => (
+            enableSorting: false,
+            header: () => (
                 <Button
                     variant="ghost"
-                    onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+                    onClick={() => setOrder(effectiveOrder === "asc" ? "desc" : "asc")}
                     className="gap-1 -ms-3"
+                    aria-label={t(effectiveOrder === "asc" ? "queue.sortedOldestFirst" : "queue.sortedNewestFirst")}
                 >
                     {t("requestSheet.submitted")}
                     <ArrowUpDown className="h-3 w-3" />
@@ -324,9 +342,12 @@ export default function ModerationQueue() {
             ) : (
                 <DataTable
                     columns={columns}
-                    data={filteredData}
+                    data={rows}
                     onRowClick={handleRowClick}
                     onSelectionChange={setSelectedRows}
+                    getRowId={(r) => r.id}
+                    pageSize={QUEUE_PAGE_SIZE}
+                    serverPagination={{ pageIndex, pageCount, onPageChange: setPageIndex }}
                 />
             )}
 

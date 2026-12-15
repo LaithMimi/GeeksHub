@@ -79,7 +79,14 @@ def list_files(
         safe_search = sanitize_like(search)
         statement = statement.where(Material.title.ilike(f"%{safe_search}%"))
 
-    statement = statement.offset((page - 1) * page_size).limit(page_size)
+    # Paging needs a total order: without ORDER BY, Postgres may return rows in
+    # a different order per query, so pages could repeat or skip files. id breaks
+    # ties between materials created in the same instant.
+    statement = (
+        statement.order_by(Material.created_at.desc(), Material.id)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    )
 
     materials = session.exec(statement).all()
 

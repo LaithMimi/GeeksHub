@@ -187,7 +187,7 @@ export function AssistantChat({ fileId, fileTitle, selectedText, pinToNotes }: A
                             <div className={`flex-1 space-y-1.5 max-w-[85%] ${msg.role === "user" ? "min-w-0" : ""}`}>
                                 {msg.role === "assistant" && (
                                     <div className="flex items-center gap-2 mb-1">
-                                        <span className="font-semibold text-[13px] text-foreground/90">GeeksHub AI</span>
+                                        <span className="font-semibold text-[13px] text-foreground/90">{t("assistant.botName")}</span>
                                         <Badge variant="secondary" className="text-[10px] px-1.5 py-0 bg-blue-500/20 text-blue-300 border-none">
                                             <Sparkles className="h-3 w-3 me-1" />AI
                                         </Badge>

@@ -13,6 +13,8 @@ import { initReactI18next } from "react-i18next";
 import en from "./locales/en.json";
 import he from "./locales/he.json";
 import ar from "./locales/ar.json";
+import { brand } from "@/config/brand";
+import { institutionFor } from "@/config/brandDefaults";
 
 export const LANGUAGES = [
     { code: "en", name: "English", dir: "ltr" },
@@ -44,6 +46,17 @@ function detectInitialLanguage(): LanguageCode {
     return "en";
 }
 
+/**
+ * {{brand}}, {{institution}} and {{domain}} resolve in every t() call without
+ * passing them in. i18next reads this object on each interpolation, so
+ * institution is updated in place when the language changes.
+ */
+export const brandVariables = {
+    brand: brand.name,
+    institution: institutionFor(brand, detectInitialLanguage()),
+    domain: brand.emailDomain,
+};
+
 function applyDocumentLanguage(code: string) {
     if (typeof document === "undefined") return;
     document.documentElement.lang = code;
@@ -51,6 +64,7 @@ function applyDocumentLanguage(code: string) {
 }
 
 i18n.on("languageChanged", (code) => {
+    brandVariables.institution = institutionFor(brand, code);
     applyDocumentLanguage(code);
     try { localStorage.setItem(STORAGE_KEY, code); } catch { /* ignore */ }
 });
@@ -64,7 +78,10 @@ void i18n.use(initReactI18next).init({
     lng: detectInitialLanguage(),
     fallbackLng: "en",
     supportedLngs: LANGUAGES.map((l) => l.code),
-    interpolation: { escapeValue: false }, // React already escapes
+    interpolation: {
+        escapeValue: false, // React already escapes
+        defaultVariables: brandVariables,
+    },
     returnNull: false,
 });
 

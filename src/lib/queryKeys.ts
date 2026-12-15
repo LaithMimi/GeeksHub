@@ -11,6 +11,7 @@ export const queryKeys = {
         mine:     () => ["my-requests"] as const,
         all:      () => ["admin-requests"] as const,
         filtered: (f?: object) => ["admin-requests", f] as const,
+        page:     (q: object) => ["admin-requests", "page", q] as const,
         stats:    () => ["admin-request-stats"] as const,
         preview:  (id?: string) => ["admin-request-preview-url", id] as const,
     },

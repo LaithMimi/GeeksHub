@@ -359,6 +359,23 @@ export interface AuditLogEntry {
     };
 }
 
+/** One page of a server-paginated list (`page` is 1-based, `limit` is the page size). */
+export interface Paginated<T> {
+    data: T[];
+    total: number;
+    page: number;
+    limit: number;
+}
+
+/** Query for one page of the admin moderation queue. */
+export interface RequestPageQuery {
+    status: FileStatus;
+    page: number;          // 1-based
+    limit: number;
+    search?: string;
+    order?: "asc" | "desc"; // by submission time; server default: pending asc, else desc
+}
+
 /**
  * Stats for admin dashboard KPIs.
  */

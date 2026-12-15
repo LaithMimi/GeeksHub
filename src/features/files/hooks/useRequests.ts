@@ -26,11 +26,12 @@
  */
 
 import i18n from "@/i18n";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
     createFileRequest,
     listMyRequests,
     listAllRequests,
+    listRequestsPage,
     listPendingRequests,
     approveRequest,
     rejectRequest,
@@ -45,7 +46,7 @@ import {
 } from "@/features/files/api/requestService";
 import { toast } from "sonner";
 import { toastError } from "@/lib/errors";
-import type { RejectReason, FileStatus } from "@/types/domain";
+import type { RejectReason, FileStatus, RequestPageQuery } from "@/types/domain";
 import { queryKeys } from "@/lib/queryKeys";
 
 function invalidateAdmin(qc: ReturnType<typeof useQueryClient>): void {
@@ -131,6 +132,19 @@ export const useAllRequests = (filters?: { status?: FileStatus }) =>
     useQuery({
         queryKey: queryKeys.requests.filtered(filters),
         queryFn: () => listAllRequests(filters),
+    });
+
+/**
+ * Fetches one server-side page of the moderation queue (admin only).
+ * Keeps the previous page on screen while the next one loads, so paging and
+ * typing in search don't flash a skeleton. Mutations invalidate it through
+ * the shared "admin-requests" prefix.
+ */
+export const useRequestsPage = (query: RequestPageQuery) =>
+    useQuery({
+        queryKey: queryKeys.requests.page(query),
+        queryFn: () => listRequestsPage(query),
+        placeholderData: keepPreviousData,
     });
 
 /**

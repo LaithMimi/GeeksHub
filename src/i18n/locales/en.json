@@ -80,7 +80,7 @@
     "subtitle": "Manage your preferences and defaults",
     "theme": {
       "title": "Theme",
-      "desc": "Choose how GeeksHub looks for you.",
+      "desc": "Choose how {{brand}} looks for you.",
       "light": "Light",
       "dark": "Dark",
       "system": "System",
@@ -133,7 +133,7 @@
         "desc": "Permanently delete your account and everything tied to it.",
         "button": "Delete account",
         "dialogTitle": "Delete your account?",
-        "dialogDesc": "This permanently deletes your GeeksHub account and signs you out.",
+        "dialogDesc": "This permanently deletes your {{brand}} account and signs you out.",
         "whatGoes": "Your profile, settings, notes, tasks, points, notifications, activity history and every file you uploaded (including pending uploads) will be deleted. This can't be undone.",
         "exportHint": "Want a copy first? Cancel and use \"Download my data\" before you continue.",
         "passwordLabel": "Password",
@@ -182,13 +182,13 @@
     "signUp": {
       "tab": "Sign Up",
       "title": "Create account",
-      "subtitle": "Join Azrieli's student community — it's free.",
+      "subtitle": "Join the {{institution}} student community — it's free.",
       "submit": "Sign Up",
       "created": "Account created!",
       "createdDesc": "Check your email to verify your account, then sign in.",
       "failed": "We couldn't create your account. Please try again.",
       "errors": {
-        "email": "Use your Azrieli College email — it ends in @post.jce.ac.il.",
+        "email": "Use your {{institution}} email — it ends in @{{domain}}.",
         "passwordLength": "Your password must be at least 8 characters.",
         "passwordMatch": "Both passwords need to match. Re-enter them to be sure.",
         "major": "Choose your major to continue."
@@ -197,7 +197,7 @@
     },
     "forgot": {
       "title": "Forgot password?",
-      "subtitle": "We'll send a reset link to your Azrieli email.",
+      "subtitle": "We'll send a reset link to your {{institution}} email.",
       "submit": "Send Reset Link",
       "sentTitle": "Check your email",
       "sentBody": "We've sent a password reset link to your email address.",
@@ -207,7 +207,7 @@
       "signInTitle": "Welcome back!",
       "signInBody": "Your courses, notes, and study groups are waiting. Pick up right where you left off.",
       "signUpTitle": "Hello, friend!",
-      "signUpBody": "Join Azrieli's student community. Share notes, ace your courses, and level up together."
+      "signUpBody": "Join the {{institution}} student community. Share notes, ace your courses, and level up together."
     },
     "reset": {
       "title": "Reset Password",
@@ -557,7 +557,7 @@
   "queue": {
     "title": "Moderation Queue",
     "subtitle": "Review and approve file requests from students.",
-    "search": "Search by title, user, or course...",
+    "search": "Search by title, course, lecturer, or uploader…",
     "bulkReject": "Bulk Reject",
     "openMenu": "Open menu",
     "viewDetails": "View Details",
@@ -567,7 +567,9 @@
       "actions": "Actions"
     },
     "batchLimit_one": "Select at most {{max}} files at a time. You selected {{count}}. Wait {{seconds}}s between batches.",
-    "batchLimit_other": "Select at most {{max}} files at a time. You selected {{count}}. Wait {{seconds}}s between batches."
+    "batchLimit_other": "Select at most {{max}} files at a time. You selected {{count}}. Wait {{seconds}}s between batches.",
+    "sortedOldestFirst": "Submitted: oldest first. Click for newest first.",
+    "sortedNewestFirst": "Submitted: newest first. Click for oldest first."
   },
   "audit": {
     "title": "Audit Log",
@@ -665,11 +667,6 @@
     "previewFailed": "Failed to load preview. Ensure the file stream is valid.",
     "rendering": "Rendering page...",
     "noPreview": "No preview available",
-    "duplicate": {
-      "title": "Possible Duplicate Check",
-      "detected": "Similar files detected:",
-      "body": "This feature will check for duplicates when connected to backend."
-    },
     "rejectionReason": "Rejection Reason",
     "reviewedOn": "on {{date}}",
     "approving": "Approving...",
@@ -986,7 +983,7 @@
       "title": "Send feedback",
       "description": "Tell us what's working, what's not, or what you'd love to see.",
       "category": "Category",
-      "scoreLabel": "How likely are you to recommend GeeksHub?",
+      "scoreLabel": "How likely are you to recommend {{brand}}?",
       "comment": "Comment",
       "commentPlaceholder": "Share the details...",
       "submit": "Send feedback"
@@ -1002,7 +999,7 @@
       },
       "praise": {
         "label": "Praise",
-        "hint": "Something you love about GeeksHub."
+        "hint": "Something you love about {{brand}}."
       },
       "other": {
         "label": "Other",
@@ -1011,7 +1008,7 @@
     },
     "nps": {
       "title": "Quick question",
-      "question": "How likely are you to recommend GeeksHub to a friend or classmate?",
+      "question": "How likely are you to recommend {{brand}} to a friend or classmate?",
       "reason": "What's the main reason?",
       "placeholder": "Tell us more...",
       "later": "Maybe later",
@@ -1024,6 +1021,7 @@
   },
   "assistant": {
     "title": "AI Assistant",
+    "botName": "{{brand}} AI",
     "open": "Open AI Assistant",
     "collapse": "Collapse assistant",
     "thisFile": "this file",
@@ -1101,7 +1099,7 @@
     },
     "reputation": {
       "title": "Reputation & Activity",
-      "description": "Your contributions and progress across GeeksHub.",
+      "description": "Your contributions and progress across {{brand}}.",
       "totalPoints": "Total Points",
       "xp": "XP",
       "pointsHint": "Earn XP by completing courses and contributing files!",
@@ -1126,7 +1124,7 @@
       "reset": "Reset Password",
       "resetBody": "Send a secure password reset link to your email",
       "signOutBody": "Securely sign out of your current session",
-      "confirmBody": "Are you sure you want to securely sign out of GeeksHub? You will need your credentials to log back in.",
+      "confirmBody": "Are you sure you want to securely sign out of {{brand}}? You will need your credentials to log back in.",
       "confirm": "Sign out securely"
     }
   },
@@ -1184,7 +1182,7 @@
     },
     "updating": {
       "title": "Updating to the latest version…",
-      "body": "A new version of GeeksHub was just released. Reloading now."
+      "body": "A new version of {{brand}} was just released. Reloading now."
     },
     "route": {
       "title": "This {{name}} didn't load",
@@ -1418,5 +1416,14 @@
         }
       }
     }
+  },
+  "dataTable": {
+    "selected": "{{count}} of {{total}} selected",
+    "noResults": "No results.",
+    "page": "Page {{page}} of {{pages}}",
+    "previous": "Previous",
+    "next": "Next",
+    "selectAll": "Select all on page",
+    "selectRow": "Select row"
   }
 }

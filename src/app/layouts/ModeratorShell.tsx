@@ -39,6 +39,7 @@ import { NotificationsMenu } from "@/shared/components/NotificationsMenu";
 import { isMac } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { useFeedbackWidget } from "@/features/feedback/context/FeedbackContext";
+import { brand } from "@/config/brand";
 
 // -- Static config -------------------------------------------------------------
 
@@ -166,7 +167,7 @@ function ModeratorGlassSidebar({
                                 <BrandLogo className="w-8 h-8 glow-blue-soft group-hover:scale-105 transition-transform" />
                                 <div className="flex items-center gap-2">
                                     <span className="font-display text-[14px] font-bold text-foreground tracking-[0.15em] uppercase">
-                                        GeeksHub
+                                        {brand.name}
                                     </span>
                                     <Badge
                                         variant="outline"
