@@ -2,7 +2,7 @@ import os
 import datetime
 import logging
 from uuid import UUID
-from typing import List, Optional
+from typing import List, Literal, Optional
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends, Query, Response
 from fastapi.responses import StreamingResponse
 from sqlmodel import Session, select, func
@@ -13,6 +13,7 @@ from schemas import AdminRejectPayload, AdminRequestUpdatePayload, BulkActionPay
 from utils.auth_utils import get_admin_user
 from utils.shared import storage_client, BUCKET_NAME
 from utils.notify import names_of, notify
+from utils.sql_utils import sanitize_like
 from utils.ai_utils import process_and_embed_pdf
 from utils.pptx_utils import convert_pptx_to_pdf
 
@@ -146,13 +147,64 @@ def _delete_blobs_quietly(bucket, paths: list[str], context: str) -> None:
 
 # --- Endpoints ---
 
+# Moderation-queue paging. Pending is a work queue, so it reads oldest first;
+# approved/rejected are history, so newest first.
+QUEUE_DEFAULT_PAGE_SIZE = 25
+QUEUE_MAX_PAGE_SIZE = 100
+QUEUE_STATUSES = ("pending", "approved", "rejected")
+
+
+def _admin_request_row(req, course, lecturer, uploader, material_type) -> dict:
+    return {
+        "id": req.id,
+        "user_id": req.user_id,
+        "uploader_name": uploader.name,
+        "course_id": req.course_id,
+        "course_name": course.name,
+        "course_name_he": course.name_he,
+        "course_name_ar": course.name_ar,
+        "lecturer_id": req.lecturer_id,
+        "lecturer_name": lecturer.name,
+        "lecturer_name_he": lecturer.name_he,
+        "lecturer_name_ar": lecturer.name_ar,
+        "type": material_type.display_name,
+        "type_id": req.type_id,
+        "title": req.title,
+        "academic_year": req.academic_year,
+        "material_year": req.material_year,
+        "status": req.status,
+        "notes": req.notes,
+        "admin_note": req.admin_note,
+        "file_url": req.file_url,
+        "created_at": req.created_at,
+    }
+
+
 @router.get("/api/v1/admin/requests")
 def list_admin_requests(
     status: Optional[str] = Query(None),
+    page: Optional[int] = Query(None, ge=1),
+    limit: int = Query(QUEUE_DEFAULT_PAGE_SIZE, ge=1, le=QUEUE_MAX_PAGE_SIZE),
+    search: Optional[str] = Query(None, max_length=200),
+    order: Optional[Literal["asc", "desc"]] = Query(None),
     session: Session = Depends(get_session),
     admin: User = Depends(get_admin_user)
 ):
-    """Returns all file requests with enriched names for the admin moderation UI."""
+    """File requests with enriched names for the admin moderation UI.
+
+    With `page`, returns one page: {data, total, page, limit}, filtered by
+    `search` (title, uploader, type, course code/names and lecturer names in
+    every language) and sorted by submission time. `order` defaults to oldest
+    first for pending and newest first otherwise; id breaks ties so pages never
+    repeat or skip rows.
+
+    Without `page`, returns the legacy unpaged list, so a frontend that
+    predates paging keeps working while the two deploy separately.
+    """
+    status_value = status.lower() if status else None
+    if status_value and status_value not in QUEUE_STATUSES:
+        raise HTTPException(status_code=422, detail="Unknown status.")
+
     statement = (
         select(FileRequest, Course, Lecturer, User, MaterialType)
         .join(Course, FileRequest.course_id == Course.id)
@@ -160,37 +212,41 @@ def list_admin_requests(
         .join(User, FileRequest.user_id == User.id)
         .join(MaterialType, FileRequest.type_id == MaterialType.id)
     )
-    if status:
-        statement = statement.where(FileRequest.status == status.lower())
+    if status_value:
+        statement = statement.where(FileRequest.status == status_value)
 
-    results = session.exec(statement).all()
+    if page is None:
+        results = session.exec(statement).all()
+        return [_admin_request_row(*row) for row in results]
 
-    return [
-        {
-            "id": req.id,
-            "user_id": req.user_id,
-            "uploader_name": uploader.name,
-            "course_id": req.course_id,
-            "course_name": course.name,
-            "course_name_he": course.name_he,
-            "course_name_ar": course.name_ar,
-            "lecturer_id": req.lecturer_id,
-            "lecturer_name": lecturer.name,
-            "lecturer_name_he": lecturer.name_he,
-            "lecturer_name_ar": lecturer.name_ar,
-            "type": material_type.display_name,
-            "type_id": req.type_id,
-            "title": req.title,
-            "academic_year": req.academic_year,
-            "material_year": req.material_year,
-            "status": req.status,
-            "notes": req.notes,
-            "admin_note": req.admin_note,
-            "file_url": req.file_url,
-            "created_at": req.created_at,
-        }
-        for req, course, lecturer, uploader, material_type in results
-    ]
+    needle = (search or "").strip()
+    if needle:
+        pattern = f"%{sanitize_like(needle)}%"
+        statement = statement.where(or_(*(
+            column.ilike(pattern)
+            for column in (
+                FileRequest.title, User.name, MaterialType.display_name,
+                Course.code, Course.name, Course.name_he, Course.name_ar,
+                Lecturer.name, Lecturer.name_he, Lecturer.name_ar,
+            )
+        )))
+
+    total = session.exec(select(func.count()).select_from(statement.subquery())).one()
+
+    direction = order or ("asc" if status_value == "pending" else "desc")
+    created = FileRequest.created_at.asc() if direction == "asc" else FileRequest.created_at.desc()
+    rows = session.exec(
+        statement.order_by(created, FileRequest.id)
+        .offset((page - 1) * limit)
+        .limit(limit)
+    ).all()
+
+    return {
+        "data": [_admin_request_row(*row) for row in rows],
+        "total": total,
+        "page": page,
+        "limit": limit,
+    }
 
 @router.post("/api/v1/admin/requests/{request_id}/approve")
 def approve_file(
