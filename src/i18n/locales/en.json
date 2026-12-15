@@ -665,11 +665,6 @@
     "previewFailed": "Failed to load preview. Ensure the file stream is valid.",
     "rendering": "Rendering page...",
     "noPreview": "No preview available",
-    "duplicate": {
-      "title": "Possible Duplicate Check",
-      "detected": "Similar files detected:",
-      "body": "This feature will check for duplicates when connected to backend."
-    },
     "rejectionReason": "Rejection Reason",
     "reviewedOn": "on {{date}}",
     "approving": "Approving...",

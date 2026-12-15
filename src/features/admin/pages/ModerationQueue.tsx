@@ -36,6 +36,7 @@ import { RequestDetailSheet } from "@/features/admin/components/RequestDetailShe
 import { useAllRequests, useApproveRequest, useRejectRequest, useRenameRequest, useBulkApprove, useBulkReject, useRequestStats } from "@/features/files/hooks/useRequests";
 import type { FileRequest, FileStatus, RejectReason } from "@/types/domain";
 import { useLocalizedName } from "@/i18n/catalogName";
+import { matchesQueueSearch } from "@/features/admin/lib/queueSearch";
 
 export default function ModerationQueue() {
     const { t } = useTranslation();
@@ -70,12 +71,7 @@ export default function ModerationQueue() {
     const filteredData = React.useMemo(() => {
         if (!requests) return [];
         if (!searchQuery) return requests;
-        const query = searchQuery.toLowerCase();
-        return requests.filter(r =>
-            r.title.toLowerCase().includes(query) ||
-            r.uploaderName?.toLowerCase().includes(query) ||
-            r.courseId.toLowerCase().includes(query)
-        );
+        return requests.filter(r => matchesQueueSearch(r, searchQuery));
     }, [requests, searchQuery]);
 
     // Handlers
