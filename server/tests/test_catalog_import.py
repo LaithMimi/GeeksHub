@@ -57,6 +57,17 @@ def test_shared_course_lists_every_department_and_homes_at_the_first():
     assert course["home_major"] == "software-engineering"
 
 
+def test_home_is_the_first_department_of_the_most_common_cell():
+    se_cs = 'הנדסת תוכנה + מדעי המחשב'
+    cs_se = 'מדעי המחשב + הנדסת תוכנה'
+    course = build_catalog(
+        [row(department=se_cs)] * 2 + [row(department="הנדסת תוכנה")] * 2 + [row(department=cs_se)] * 3,
+        TRANSLATIONS,
+    )["courses"][0]
+    # Software Engineering leads 4 rows, but the modal cell starts with Computer Science.
+    assert course["home_major"] == "computer-science"
+
+
 def test_college_wide_course_homes_in_general_studies():
     course = courses_by_code(build_catalog([
         row(code="90023", name="אנגלית - בסיסי - חלק א'", department="הנדסת תעשייה וניהול"),
