@@ -159,7 +159,7 @@ class Row:
 @dataclass
 class _Acc:
     names: Counter = field(default_factory=Counter)
-    departments: Counter = field(default_factory=Counter)
+    cells: Counter = field(default_factory=Counter)  # department cell (as majors tuple) -> rows
     majors: list = field(default_factory=list)
     years: set = field(default_factory=set)
     semesters: Counter = field(default_factory=Counter)
@@ -189,7 +189,7 @@ def build_catalog(rows: Iterable[Row], translations: dict) -> dict:
             continue
         if not majors:
             majors = [SHEET_MAJORS[row.sheet]]
-        a.departments[majors[0]] += 1
+        a.cells[tuple(majors)] += 1
         for slug in majors:
             if slug not in a.majors:
                 a.majors.append(slug)
@@ -219,11 +219,12 @@ def build_catalog(rows: Iterable[Row], translations: dict) -> dict:
         # Most common semester; ties go to the earlier one.
         semester = min(a.semesters, key=lambda s: (-a.semesters[s], s)) if a.semesters else 1
         # College-wide courses live under General Studies even when a
-        # department also lists them; otherwise the most common department.
+        # department also lists them; otherwise the first department of the
+        # most common department cell (ties go to the cell seen first).
         if GENERAL_MAJOR in a.majors:
             home = GENERAL_MAJOR
         else:
-            home = max(a.departments, key=lambda s: (a.departments[s], -a.majors.index(s)))
+            home = a.cells.most_common(1)[0][0][0]
         courses.append({
             "code": code,
             "name": course_names[code],
