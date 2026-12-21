@@ -135,7 +135,10 @@ export function DataTable<TData, TValue>({
     // selection could point at rows the admin never saw.
     const isServerPaged = !!serverPagination;
     React.useEffect(() => {
-        if (isServerPaged) setRowSelection({});
+        // Keep the same object when nothing is selected: a fresh {} would
+        // re-run the selection notifier, and a parent that re-renders with a
+        // new (even empty) data array would loop.
+        if (isServerPaged) setRowSelection((prev) => (Object.keys(prev).length ? {} : prev));
     }, [data, isServerPaged]);
 
     const pageIndex = serverPagination ? serverPagination.pageIndex : table.getState().pagination.pageIndex;

@@ -39,6 +39,8 @@ import { useLocalizedName } from "@/i18n/catalogName";
 import { useDebounce } from "@/shared/hooks/useDebounce";
 
 const QUEUE_PAGE_SIZE = 25;
+/** Stable fallback: a new [] each render would look like new rows to DataTable. */
+const NO_ROWS: FileRequest[] = [];
 
 export default function ModerationQueue() {
     const { t } = useTranslation();
@@ -48,9 +50,24 @@ export default function ModerationQueue() {
     const [statusFilter, setStatusFilter] = React.useState<FileStatus>("pending");
     const [searchQuery, setSearchQuery] = React.useState("");
     const debouncedSearch = useDebounce(searchQuery.trim(), 300);
-    const [pageIndex, setPageIndex] = React.useState(0);
     // undefined = server default (pending oldest first, history newest first)
     const [order, setOrder] = React.useState<"asc" | "desc" | undefined>(undefined);
+    // The page belongs to one tab/search/order. Storing it with that key means
+    // a filter change reads as page 0 in the same render: no effect-based
+    // reset, so no stale page request and no late update can override it.
+    // The reset is also persisted (React's adjust-state-during-render pattern),
+    // otherwise returning to an earlier filter would match its old key and
+    // reopen its old page.
+    const filterKey = `${statusFilter}|${debouncedSearch}|${order ?? ""}`;
+    const [pageState, setPageState] = React.useState({ key: filterKey, index: 0 });
+    if (pageState.key !== filterKey) {
+        setPageState({ key: filterKey, index: 0 });
+    }
+    const pageIndex = pageState.key === filterKey ? pageState.index : 0;
+    const setPageIndex = React.useCallback(
+        (index: number) => setPageState({ key: filterKey, index }),
+        [filterKey],
+    );
     const [selectedRows, setSelectedRows] = React.useState<FileRequest[]>([]);
     const [selectedRequest, setSelectedRequest] = React.useState<FileRequest | null>(null);
     const [detailSheetOpen, setDetailSheetOpen] = React.useState(false);
@@ -65,14 +82,14 @@ export default function ModerationQueue() {
     }, [cooldownSeconds]);
 
     // Queries & Mutations
-    const { data: page, isLoading } = useRequestsPage({
+    const { data: page, isLoading, isPlaceholderData } = useRequestsPage({
         status: statusFilter,
         page: pageIndex + 1,
         limit: QUEUE_PAGE_SIZE,
         search: debouncedSearch || undefined,
         order,
     });
-    const rows = page?.data ?? [];
+    const rows = page?.data ?? NO_ROWS;
     const total = page?.total ?? 0;
     const pageCount = Math.max(1, Math.ceil(total / QUEUE_PAGE_SIZE));
     const { data: stats } = useRequestStats();
@@ -82,23 +99,21 @@ export default function ModerationQueue() {
     const bulkApproveMutation = useBulkApprove();
     const bulkRejectMutation = useBulkReject();
 
-    // A new tab, search or order starts from the first page.
-    React.useEffect(() => {
-        setPageIndex(0);
-    }, [statusFilter, debouncedSearch, order]);
-
     // Approving the last rows of the last page leaves it empty: step back to
-    // the new last page instead of showing "no results".
+    // the new last page instead of showing "no results". Only for the page
+    // actually requested: a placeholder (the previous query's rows) or a late
+    // response for another page must not move us.
     React.useEffect(() => {
-        if (page && page.data.length === 0 && pageIndex > 0) {
+        if (!page || isPlaceholderData || page.page !== pageIndex + 1) return;
+        if (page.data.length === 0 && pageIndex > 0) {
             setPageIndex(Math.max(0, Math.ceil(page.total / QUEUE_PAGE_SIZE) - 1));
         }
-    }, [page, pageIndex]);
+    }, [page, pageIndex, isPlaceholderData, setPageIndex]);
 
     // The table drops its selection when the rows change; keep ours in step.
     React.useEffect(() => {
-        setSelectedRows([]);
-    }, [pageIndex, statusFilter, debouncedSearch, order]);
+        setSelectedRows((prev) => (prev.length ? [] : prev));
+    }, [pageIndex, filterKey]);
 
     const effectiveOrder = order ?? (statusFilter === "pending" ? "asc" : "desc");
 
