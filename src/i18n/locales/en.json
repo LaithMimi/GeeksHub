@@ -575,7 +575,7 @@
   "audit": {
     "title": "Audit Log",
     "subtitle": "Every admin action is recorded here. This log is immutable.",
-    "search": "Search by file name, admin, or action…",
+    "search": "Search by name, course, file or staff member…",
     "allActions": "All Actions",
     "loadFailed": "Failed to load audit logs.",
     "noMatch": "No entries match your search.",

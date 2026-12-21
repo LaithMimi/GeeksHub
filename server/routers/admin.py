@@ -752,62 +752,100 @@ def get_request_stats(
         "oldestPendingAt": _iso_utc(oldest_pending_at) if oldest_pending_at else None,
     }
 
+AUDIT_DEFAULT_PAGE_SIZE = 25
+AUDIT_MAX_PAGE_SIZE = 100
+# Free-text audit search: the actor plus every name we snapshot into meta_data.
+AUDIT_SEARCH_META_KEYS = ("targetName", "title", "from", "to", "courseName", "lecturerName", "filename")
+
+
+def _audit_row(log: AuditLog) -> dict:
+    meta = log.meta_data or {}
+    # Derive the best human-readable target name from whatever we stored
+    target_name = (
+        meta.get("targetName")
+        or meta.get("title")
+        or meta.get("to")  # rename: new title
+        or (f"{len(log.target_ids)} items" if len(log.target_ids) > 1 else None)
+        or None
+    )
+    return {
+        "id": str(log.id),
+        "timestamp": _iso_utc(log.timestamp),
+        "actorId": str(log.actor_id) if log.actor_id else None,
+        "actorName": log.actor_name,
+        "action": log.action,
+        "targetType": log.target_type,
+        "targetIds": log.target_ids,
+        "metaData": {
+            "targetName": target_name,
+            "courseName": meta.get("courseName"),
+            "lecturerName": meta.get("lecturerName"),
+            "reason": meta.get("reason"),
+            "note": meta.get("note"),
+            "pointsAwarded": meta.get("pointsAwarded"),
+            "from": meta.get("from"),
+            "to": meta.get("to"),
+            "filename": meta.get("filename"),
+        },
+    }
+
+
 @router.get("/api/v1/admin/audit-logs")
 def list_audit_logs(
-    action: Optional[str] = Query(None),
+    action: Optional[str] = Query(None, max_length=50),
     actorId: Optional[UUID] = Query(None),
-    limit: int = Query(default=100, ge=1, le=200),
+    page: Optional[int] = Query(None, ge=1),
+    limit: Optional[int] = Query(None, ge=1, le=200),
+    search: Optional[str] = Query(None, max_length=200),
     session: Session = Depends(get_session),
     admin: User = Depends(get_admin_user)
 ):
-    """Returns enriched audit log entries with human-readable names."""
-    statement = select(AuditLog).order_by(AuditLog.timestamp.desc())
-    
+    """Audit log entries with human-readable names, newest first.
+
+    With `page`, returns one page: {data, total, page, limit} (limit defaults
+    to 25, at most 100), optionally narrowed by `search` over the actor's name
+    and the target names stored with each entry. id breaks timestamp ties so
+    pages never repeat or skip rows.
+
+    Without `page`, returns the latest `limit` entries (default 100) as a bare
+    list: the moderator dashboard's recent-activity card uses it, and an older
+    frontend keeps working while the two deploy separately.
+    """
+    statement = select(AuditLog)
     if action:
         statement = statement.where(AuditLog.action == action)
     if actorId:
         statement = statement.where(AuditLog.actor_id == actorId)
-        
-    statement = statement.limit(limit)
-    logs = session.exec(statement).all()
 
-    enriched = []
-    for log in logs:
-        meta = log.meta_data or {}
+    newest_first = (AuditLog.timestamp.desc(), AuditLog.id)
 
-        # Derive the best human-readable target name from whatever we stored
-        target_name = (
-            meta.get("targetName")
-            or meta.get("title")
-            or meta.get("to")  # rename: new title
-            or (f"{len(log.target_ids)} items" if len(log.target_ids) > 1 else None)
-            or None
-        )
+    if page is None:
+        logs = session.exec(statement.order_by(*newest_first).limit(limit or 100)).all()
+        return [_audit_row(log) for log in logs]
 
-        iso_ts = _iso_utc(log.timestamp)
+    page_size = limit or AUDIT_DEFAULT_PAGE_SIZE
+    if page_size > AUDIT_MAX_PAGE_SIZE:
+        raise HTTPException(status_code=422, detail=f"limit must be at most {AUDIT_MAX_PAGE_SIZE}.")
 
-        enriched.append({
-            "id": str(log.id),
-            "timestamp": iso_ts,
-            "actorId": str(log.actor_id) if log.actor_id else None,
-            "actorName": log.actor_name,
-            "action": log.action,
-            "targetType": log.target_type,
-            "targetIds": log.target_ids,
-            "metaData": {
-                "targetName": target_name,
-                "courseName": meta.get("courseName"),
-                "lecturerName": meta.get("lecturerName"),
-                "reason": meta.get("reason"),
-                "note": meta.get("note"),
-                "pointsAwarded": meta.get("pointsAwarded"),
-                "from": meta.get("from"),
-                "to": meta.get("to"),
-                "filename": meta.get("filename"),
-            },
-        })
+    needle = (search or "").strip()
+    if needle:
+        pattern = f"%{sanitize_like(needle)}%"
+        statement = statement.where(or_(
+            AuditLog.actor_name.ilike(pattern),
+            *(AuditLog.meta_data[key].as_string().ilike(pattern) for key in AUDIT_SEARCH_META_KEYS),
+        ))
 
-    return enriched
+    total = session.exec(select(func.count()).select_from(statement.subquery())).one()
+    logs = session.exec(
+        statement.order_by(*newest_first).offset((page - 1) * page_size).limit(page_size)
+    ).all()
+
+    return {
+        "data": [_audit_row(log) for log in logs],
+        "total": total,
+        "page": page,
+        "limit": page_size,
+    }
 
 @router.get("/api/v1/admin/requests/{request_id}/url")
 def get_admin_request_preview_url(

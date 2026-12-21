@@ -5,18 +5,24 @@
  * human-readable descriptions instead of raw IDs.
  */
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { safeFormat, safeDistanceToNow, useDateLocale } from "@/i18n/dateLocale";
-import { FileSearch, Search, Filter } from "lucide-react";
+import { ChevronLeft, ChevronRight, FileSearch, Search, Filter } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import {
     Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import { useAuditLogs } from "@/features/admin/hooks/useAudit";
+import { useAuditLogsPage } from "@/features/admin/hooks/useAudit";
+import { useDebounce } from "@/shared/hooks/useDebounce";
+import { useClampToLastPage, useFilterKeyedPage } from "@/shared/hooks/useServerPaging";
+import type { AuditAction } from "@/types/domain";
 import { actionConfig, actionLabel, buildDescription, fallbackConfig } from "@/features/admin/lib/auditFormat";
+
+const AUDIT_PAGE_SIZE = 25;
 
 /* ------------------------------------------------------------------ */
 /* Component                                                           */
@@ -27,21 +33,22 @@ export default function AuditLog() {
     const dateLocale = useDateLocale();
     const [searchQuery, setSearchQuery] = useState("");
     const [actionFilter, setActionFilter] = useState<string>("all");
-    const { data: logs, isLoading, error } = useAuditLogs();
+    const debouncedSearch = useDebounce(searchQuery.trim(), 300);
+    const isFiltered = debouncedSearch !== "" || actionFilter !== "all";
 
-    const filtered = useMemo(() => {
-        if (!logs) return [];
-        return logs.filter(log => {
-            if (actionFilter !== "all" && log.action !== actionFilter) return false;
-            if (searchQuery) {
-                const q = searchQuery.toLowerCase();
-                const description = buildDescription(t, log).toLowerCase();
-                const actorName = log.actorName?.toLowerCase() || "";
-                return description.includes(q) || actorName.includes(q);
-            }
-            return true;
-        });
-    }, [logs, searchQuery, actionFilter, t]);
+    // A new search or action filter starts from the first page.
+    const [pageIndex, setPageIndex] = useFilterKeyedPage(`${actionFilter}|${debouncedSearch}`);
+    const { data: page, isLoading, isPlaceholderData, error } = useAuditLogsPage({
+        page: pageIndex + 1,
+        limit: AUDIT_PAGE_SIZE,
+        search: debouncedSearch || undefined,
+        action: actionFilter === "all" ? undefined : (actionFilter as AuditAction),
+    });
+    // New entries arriving can shift the list; never strand the user past the end.
+    useClampToLastPage(page, isPlaceholderData, pageIndex, AUDIT_PAGE_SIZE, setPageIndex);
+
+    const logs = page?.data ?? [];
+    const pageCount = Math.max(1, Math.ceil((page?.total ?? 0) / AUDIT_PAGE_SIZE));
 
     return (
         <div className="animate-fade-in pb-20">
@@ -104,18 +111,16 @@ export default function AuditLog() {
                 <div className="text-center py-16 text-muted-foreground text-[14px]">
                     {t("audit.loadFailed")}
                 </div>
-            ) : filtered.length === 0 ? (
+            ) : logs.length === 0 ? (
                 <div className="text-center py-16">
                     <FileSearch className="h-10 w-10 mx-auto text-muted-foreground/70 mb-3" />
                     <p className="text-[14px] text-muted-foreground">
-                        {logs && logs.length > 0
-                            ? t("audit.noMatch")
-                            : t("audit.empty")}
+                        {isFiltered ? t("audit.noMatch") : t("audit.empty")}
                     </p>
                 </div>
             ) : (
                 <div className="space-y-2">
-                    {filtered.map((log) => {
+                    {logs.map((log) => {
                         const config = actionConfig[log.action] ?? fallbackConfig;
                         const Icon = config.icon;
                         const description = buildDescription(t, log);
@@ -180,6 +185,33 @@ export default function AuditLog() {
                             </div>
                         );
                     })}
+                </div>
+            )}
+
+            {/* Pagination */}
+            {!isLoading && !error && pageCount > 1 && (
+                <div className="flex items-center justify-end gap-2 mt-5">
+                    <span className="text-xs text-muted-foreground me-2">
+                        {t("dataTable.page", { page: pageIndex + 1, pages: pageCount })}
+                    </span>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setPageIndex(pageIndex - 1)}
+                        disabled={pageIndex === 0}
+                    >
+                        <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
+                        {t("dataTable.previous")}
+                    </Button>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setPageIndex(pageIndex + 1)}
+                        disabled={pageIndex + 1 >= pageCount}
+                    >
+                        {t("dataTable.next")}
+                        <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+                    </Button>
                 </div>
             )}
         </div>

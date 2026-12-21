@@ -29,6 +29,7 @@ export const queryKeys = {
     audit:      {
         all:      () => ["audit-logs"] as const,
         filtered: (f?: object) => ["audit-logs", f] as const,
+        page:     (q: object) => ["audit-logs", "page", q] as const,
     },
     reputation: {
         mine: () => ["my-reputation"] as const,
