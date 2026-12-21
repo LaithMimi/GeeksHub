@@ -1,0 +1,6602 @@
+{
+ "majors": {
+  "biotechnology-engineering": {
+   "en": "Biotechnology Engineering",
+   "he": "הנדסת ביוטכנולוגיה"
+  },
+  "civil-engineering": {
+   "en": "Civil Engineering",
+   "he": "הנדסה אזרחית"
+  },
+  "computer-science": {
+   "en": "Computer Science",
+   "he": "מדעי המחשב"
+  },
+  "electrical-electronics": {
+   "en": "Electrical and Electronics Engineering",
+   "he": "הנדסת חשמל ואלקטרוניקה"
+  },
+  "electronics-computer-science": {
+   "en": "Electronics Engineering and Computer Science",
+   "he": "הנדסת אלקטרוניקה ומדעי המחשב"
+  },
+  "general-studies": {
+   "en": "General Studies",
+   "he": "לימודים כלליים"
+  },
+  "industrial-engineering-management": {
+   "en": "Industrial Engineering and Management",
+   "he": "הנדסת תעשייה וניהול"
+  },
+  "materials-engineering": {
+   "en": "Materials Engineering",
+   "he": "הנדסת חומרים"
+  },
+  "mechanical-engineering": {
+   "en": "Mechanical Engineering",
+   "he": "הנדסת מכונות"
+  },
+  "pharmaceutical-engineering": {
+   "en": "Pharmaceutical Engineering",
+   "he": "הנדסה פרמצבטית"
+  },
+  "software-engineering": {
+   "en": "Software Engineering",
+   "he": "הנדסת תוכנה"
+  },
+  "software-information-systems": {
+   "en": "Software and Information Systems Engineering",
+   "he": "הנדסת תוכנה ומערכות מידע"
+  },
+  "technological-entrepreneurship": {
+   "en": "Technological Entrepreneurship",
+   "he": "יזמות טכנולוגית"
+  }
+ },
+ "lecturers": {
+  "אבו חגלה סמא": {
+   "en": "Sama Abu Hagla"
+  },
+  "אבו חרב אסיל": {
+   "en": "Aseel Abu Harb"
+  },
+  "אבו עמאר איימן": {
+   "en": "Ayman Abu Ammar"
+  },
+  "אבידן ניב": {
+   "en": "Niv Avidan"
+  },
+  "אבירם רועי": {
+   "en": "Roy Aviram"
+  },
+  "אבישי דוד": {
+   "en": "David Avishai"
+  },
+  "אדלר אלידעת": {
+   "en": "Elidaat Adler"
+  },
+  "אדרי רותם": {
+   "en": "Rotem Edri"
+  },
+  "אוברוצקי אושרית": {
+   "en": "Oshrit Obrotsky"
+  },
+  "אופק אלמוג רקפת": {
+   "en": "Rakefet Ofek Almog"
+  },
+  "אזולאי דורון": {
+   "en": "Doron Azoulay"
+  },
+  "אזולאי עמית": {
+   "en": "Amit Azoulay"
+  },
+  "אייזנר נעמה": {
+   "en": "Naama Eisner"
+  },
+  "אינבינדר אינסה": {
+   "en": "Inessa Einbinder"
+  },
+  "אליה יונה": {
+   "en": "Yona Elia"
+  },
+  "אללוף מרים": {
+   "en": "Miriam Alaluf"
+  },
+  "אלקיים איתי": {
+   "en": "Itai Elkayam"
+  },
+  "אמיתי אסתר": {
+   "en": "Esther Amitai"
+  },
+  "אנגלברג אלי": {
+   "en": "Eli Engelberg"
+  },
+  "ארז גל": {
+   "en": "Gal Erez"
+  },
+  "בארי מתניה": {
+   "en": "Matanya Be'eri"
+  },
+  "באש תמר": {
+   "en": "Tamar Bash"
+  },
+  "בבוך דמיטרי": {
+   "en": "Dmitry Babukh"
+  },
+  "בוברוב דניאל": {
+   "en": "Daniel Bobrov"
+  },
+  "בוכנר אפרת": {
+   "en": "Efrat Buchner"
+  },
+  "בונז'ק מעיין": {
+   "en": "Maayan Bonjack"
+  },
+  "בוף יוג'ין": {
+   "en": "Eugene Buff"
+  },
+  "בורלא אברהם": {
+   "en": "Avraham Burla"
+  },
+  "ביידרמן יבגני": {
+   "en": "Evgeny Beiderman"
+  },
+  "ביתאן אהובה": {
+   "en": "Ahuva Bitan"
+  },
+  "בלוך מירון": {
+   "en": "Miron Bloch"
+  },
+  "בלושטיין מירי": {
+   "en": "Miri Blaustein"
+  },
+  "בלנסי דבורה": {
+   "en": "Devorah Belansy"
+  },
+  "בן ארויה אברהם": {
+   "en": "Avraham Ben Aroya"
+  },
+  "בן זאב טל": {
+   "en": "Tal Ben Zeev"
+  },
+  "בן טולילה משה": {
+   "en": "Moshe Ben Tolila"
+  },
+  "בן נריה אסף": {
+   "en": "Asaf Ben Neria"
+  },
+  "בן צבי דניאל": {
+   "en": "Daniel Ben Zvi"
+  },
+  "בנגיגי נתנאל": {
+   "en": "Netanel Bengigi"
+  },
+  "בנק מרים": {
+   "en": "Miriam Bank"
+  },
+  "בסיס עודד": {
+   "en": "Oded Basis"
+  },
+  "בסקין אהרון שמואל": {
+   "en": "Aharon Shmuel Baskin"
+  },
+  "בר אלווירה": {
+   "en": "Elvira Bar"
+  },
+  "בראון צחי": {
+   "en": "Tzachi Braun"
+  },
+  "ברכץ דידיה": {
+   "en": "Didia Berkatz"
+  },
+  "ברמן אורי": {
+   "en": "Uri Berman"
+  },
+  "ברנר מאיה": {
+   "en": "Maya Brenner"
+  },
+  "ברסקי בנימין": {
+   "en": "Binyamin Barsky"
+  },
+  "בש הלל": {
+   "en": "Hillel Bash"
+  },
+  "ג'ולאני מחמוד": {
+   "en": "Mahmoud Jolani"
+  },
+  "ג'לג'ולה רובא": {
+   "en": "Ruba Jaljuli"
+  },
+  "גבר ראמז": {
+   "en": "Ramez Gaber"
+  },
+  "גוטמן אמיר": {
+   "en": "Amir Gutman"
+  },
+  "גולדברגר בועז": {
+   "en": "Boaz Goldberger"
+  },
+  "גולדשטיין מיכל": {
+   "en": "Michal Goldstein"
+  },
+  "גור ערן": {
+   "en": "Eran Gur"
+  },
+  "גורליק בוריס": {
+   "en": "Boris Gorelik"
+  },
+  "גילון תמר": {
+   "en": "Tamar Gilon"
+  },
+  "גלעדי חן": {
+   "en": "Chen Giladi"
+  },
+  "גרגר סרגיי": {
+   "en": "Sergey Greger"
+  },
+  "גרימברג הדר": {
+   "en": "Hadar Grimberg"
+  },
+  "דאונינג אנט": {
+   "en": "Annette Downing"
+  },
+  "דוידוב פיני": {
+   "en": "Pini Davidov"
+  },
+  "דומניס אלון": {
+   "en": "Alon Domanis"
+  },
+  "דורון פנחס": {
+   "en": "Pinchas Doron"
+  },
+  "דנן יוסי": {
+   "en": "Yossi Danan"
+  },
+  "הורוביץ רוני": {
+   "en": "Roni Horowitz"
+  },
+  "הילמן יעל": {
+   "en": "Yael Hillman"
+  },
+  "הכסטר אלעד": {
+   "en": "Elad Hechster"
+  },
+  "הראל ניסים": {
+   "en": "Nissim Harel"
+  },
+  "וויצמן רוני": {
+   "en": "Roni Weizman"
+  },
+  "ויצטום דוד": {
+   "en": "David Weitztum"
+  },
+  "ויצמן גיא": {
+   "en": "Guy Weizman"
+  },
+  "ולך הראל": {
+   "en": "Harel Wallach"
+  },
+  "וסרבלט אילה": {
+   "en": "Ayala Wasserblat"
+  },
+  "וקנין יצחק": {
+   "en": "Yitzhak Vaknin"
+  },
+  "זילברמן משה": {
+   "en": "Moshe Zilberman"
+  },
+  "זילברשיין אלון": {
+   "en": "Alon Zilberstein"
+  },
+  "זיסמן פיליפ": {
+   "en": "Philip Zisman"
+  },
+  "זלכה מאיר": {
+   "en": "Meir Zalka"
+  },
+  "זעפרן אילן": {
+   "en": "Ilan Zafran"
+  },
+  "חזות אילנית": {
+   "en": "Ilanit Hazut"
+  },
+  "חזן יורם": {
+   "en": "Yoram Hazan"
+  },
+  "חסיד איתן": {
+   "en": "Eitan Hasid"
+  },
+  "חסין יהודה": {
+   "en": "Yehuda Chassin"
+  },
+  "חסלבסקי ויטלי": {
+   "en": "Vitaly Haslavsky"
+  },
+  "טויטו לואיז": {
+   "en": "Louise Toito"
+  },
+  "טפליה גלי": {
+   "en": "Gali Tafalia"
+  },
+  "טרבלסי נוה": {
+   "en": "Nava Trabelsi"
+  },
+  "טרבלסי קרן": {
+   "en": "Keren Trabelsi"
+  },
+  "טריגר לואיס": {
+   "en": "Louis Trigger"
+  },
+  "טרייטל נח": {
+   "en": "Noah Treitel"
+  },
+  "יאנקונסקו ראובן": {
+   "en": "Reuven Iancovescu"
+  },
+  "יגל ראובן": {
+   "en": "Reuven Yagel"
+  },
+  "יובל ריקי": {
+   "en": "Riki Yuval"
+  },
+  "יונסי קובי": {
+   "en": "Kobi Younesi"
+  },
+  "יפרח יצחק": {
+   "en": "Yitzhak Yifrach"
+  },
+  "ישי אפלבוים בתאל": {
+   "en": "Batel Yishai Applebaum"
+  },
+  "כהן איתן": {
+   "en": "Eitan Cohen"
+  },
+  "כהן אמיר": {
+   "en": "Amir Cohen"
+  },
+  "כהן דוד": {
+   "en": "David Cohen"
+  },
+  "כהן הראל": {
+   "en": "Harel Cohen"
+  },
+  "כהן מאיר": {
+   "en": "Meir Cohen"
+  },
+  "כהן נועה": {
+   "en": "Noa Cohen"
+  },
+  "כהן עידית": {
+   "en": "Idit Cohen"
+  },
+  "כהנא אביב": {
+   "en": "Aviv Kahana"
+  },
+  "כץ בקרמן קרן": {
+   "en": "Keren Katz Bekerman"
+  },
+  "כץ צביקה": {
+   "en": "Tzvika Katz"
+  },
+  "לבובסקי יורה": {
+   "en": "Yura Lvovsky",
+   "existing": "Yora"
+  },
+  "לוי אבי": {
+   "en": "Avi Levi"
+  },
+  "לוי יואב": {
+   "en": "Yoav Levi"
+  },
+  "לוין לביאה": {
+   "en": "Levia Levin"
+  },
+  "לוריא צור": {
+   "en": "Tzur Luria"
+  },
+  "לנדיס חנה": {
+   "en": "Hannah Landis"
+  },
+  "לסט חגית": {
+   "en": "Hagit Last"
+  },
+  "לצטר יעל": {
+   "en": "Yael Letzter"
+  },
+  "לרר תומר": {
+   "en": "Tomer Lerer"
+  },
+  "לשם גיא": {
+   "en": "Guy Leshem"
+  },
+  "מורדוך אברהם": {
+   "en": "Avraham Mordoch"
+  },
+  "מורוז בוריס": {
+   "en": "Boris Moroz"
+  },
+  "מרגוליס גנאדי": {
+   "en": "Gennady Margolis"
+  },
+  "מרצבך חגי": {
+   "en": "Hagai Merzbach"
+  },
+  "נאור מיכאל": {
+   "en": "Michael Naor"
+  },
+  "נבו עוזיאל": {
+   "en": "Uziel Nevo"
+  },
+  "נבון זאב": {
+   "en": "Zeev Navon"
+  },
+  "נורני בן": {
+   "en": "Ben Nurani"
+  },
+  "נחום רויטל": {
+   "en": "Revital Nahum"
+  },
+  "ניאזוב שירן": {
+   "en": "Shiran Niazov"
+  },
+  "נתנזון מרים": {
+   "en": "Miriam Natanzon"
+  },
+  "סגרון יהודה": {
+   "en": "Yehuda Segron"
+  },
+  "סדובסקי ערן": {
+   "en": "Eran Sadovsky"
+  },
+  "סלוצקי מרק": {
+   "en": "Mark Slutsky"
+  },
+  "סנדיק מאיר": {
+   "en": "Meir Sandik"
+  },
+  "ספדי מחמוד": {
+   "en": "Mahmoud Safadi"
+  },
+  "ספז רות": {
+   "en": "Ruth Sapaz"
+  },
+  "סרף שמעון": {
+   "en": "Shimon Serf"
+  },
+  "ענבר קובי": {
+   "en": "Kobi Inbar"
+  },
+  "פורטמן דניאל": {
+   "en": "Daniel Portman"
+  },
+  "פורמן איתי": {
+   "en": "Itai Forman"
+  },
+  "פושקרב דניאל": {
+   "en": "Daniel Pushkarev"
+  },
+  "פיטוסי איתן": {
+   "en": "Eitan Pitusi"
+  },
+  "פינטו גבי": {
+   "en": "Gabi Pinto"
+  },
+  "פיש כץ אליסון": {
+   "en": "Alison Fish Katz"
+  },
+  "פיש ענבל": {
+   "en": "Inbal Fish"
+  },
+  "פלדמן דוד": {
+   "en": "David Feldman"
+  },
+  "פלדפוגל שי": {
+   "en": "Shai Feldfogel"
+  },
+  "פלסיו חורחה": {
+   "en": "Jorge Palacio"
+  },
+  "פנחסי עדאל": {
+   "en": "Adal Pinchasi"
+  },
+  "פרופוס אפי": {
+   "en": "Efi Propus"
+  },
+  "פרידלנדר מרסלו": {
+   "en": "Marcelo Friedlander"
+  },
+  "פרידמן טל": {
+   "en": "Tal Friedman"
+  },
+  "פרייב בוריס": {
+   "en": "Boris Freiv"
+  },
+  "פרימן גלעד": {
+   "en": "Gilad Freeman"
+  },
+  "פרץ אילן": {
+   "en": "Ilan Peretz"
+  },
+  "פרץ שחר": {
+   "en": "Shahar Peretz"
+  },
+  "צדקני נחום אלינור": {
+   "en": "Elinor Tzadkani Nahum"
+  },
+  "צוויגנבאום מתיה": {
+   "en": "Matya Zweigenbaum"
+  },
+  "צור דוד שמרית": {
+   "en": "Shimrit Tzur David"
+  },
+  "צסטר עוזי": {
+   "en": "Uzi Tzester"
+  },
+  "קאסם היתם": {
+   "en": "Haitham Qasem"
+  },
+  "קבושיאן גארו": {
+   "en": "Garo Kabushian"
+  },
+  "קופר ג'רי": {
+   "en": "Jerry Cooper"
+  },
+  "קורדובה יוסף": {
+   "en": "Yosef Cordova"
+  },
+  "קושניר אורי": {
+   "en": "Uri Kushnir"
+  },
+  "קזנסקי ברברה": {
+   "en": "Barbara Kazansky"
+  },
+  "קטמירה זין אלדין": {
+   "en": "Zein Aldin Katamira"
+  },
+  "קיטרוסר דניאל": {
+   "en": "Daniel Kitrosser"
+  },
+  "קסל דוד": {
+   "en": "David Kessel"
+  },
+  "קרביץ אשר": {
+   "en": "Asher Kravitz"
+  },
+  "קריגר דוד": {
+   "en": "David Krieger"
+  },
+  "קרניאל נועה": {
+   "en": "Noa Karniel"
+  },
+  "קשי גיא": {
+   "en": "Guy Kashi"
+  },
+  "רביב מיכאל": {
+   "en": "Michael Raviv"
+  },
+  "רביד ארז": {
+   "en": "Erez Ravid"
+  },
+  "רגב דלית": {
+   "en": "Dalit Regev"
+  },
+  "רוזנברג טוביה": {
+   "en": "Tuvia Rosenberg"
+  },
+  "רוזנפלד טטיאנה": {
+   "en": "Tatiana Rosenfeld"
+  },
+  "רז נחום תמר": {
+   "en": "Tamar Raz Nahum"
+  },
+  "רז שרה": {
+   "en": "Sarah Raz"
+  },
+  "ריבניקוב פרידה טטיאנה": {
+   "en": "Frida Tatiana Rybnikov"
+  },
+  "ריפס אהרן": {
+   "en": "Aharon Rips"
+  },
+  "רסין עמנואל": {
+   "en": "Emmanuel Rassin"
+  },
+  "רסקין ארתור": {
+   "en": "Arthur Raskin"
+  },
+  "שוורץ אביב": {
+   "en": "Aviv Schwartz"
+  },
+  "שוורצמן אסיה": {
+   "en": "Asya Schwartzman"
+  },
+  "שורץ אריאל": {
+   "en": "Ariel Schwartz"
+  },
+  "שטאל מיכאל": {
+   "en": "Michael Stahl"
+  },
+  "שטיינבוך ביאנה": {
+   "en": "Biana Steinbuch"
+  },
+  "שטיינר דור": {
+   "en": "Dor Steiner"
+  },
+  "שטינמץ אורית": {
+   "en": "Orit Steinmetz"
+  },
+  "שטראוס פוריה": {
+   "en": "Poriya Strauss"
+  },
+  "שטרן כרמית": {
+   "en": "Carmit Stern"
+  },
+  "שטרנבך הלן": {
+   "en": "Helen Sternbach"
+  },
+  "שילט יעל": {
+   "en": "Yael Shilat"
+  },
+  "שישוב סבטלנה": {
+   "en": "Svetlana Shishov"
+  },
+  "שלו דבי": {
+   "en": "Debby Shalev"
+  },
+  "שמר אמיר": {
+   "en": "Amir Shemer"
+  },
+  "שנער שושי": {
+   "en": "Shoshi Shinar"
+  },
+  "שפירא אורן": {
+   "en": "Oren Shapira"
+  },
+  "שפנייר אסף": {
+   "en": "Asaf Spanier"
+  },
+  "שר ערן": {
+   "en": "Eran Sher"
+  },
+  "תבור ראם טלי": {
+   "en": "Tali Tabor Ram"
+  }
+ },
+ "courses": [
+  {
+   "code": "10003",
+   "name": "Linear Algebra 1",
+   "name_he": "אלגברה לינארית 1",
+   "year": 1,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "ברכץ דידיה",
+    "ויצטום דוד",
+    "מרגוליס גנאדי"
+   ]
+  },
+  {
+   "code": "10004",
+   "name": "Linear Algebra 2",
+   "name_he": "אלגברה לינארית 2",
+   "year": 1,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "אוברוצקי אושרית",
+    "ברכץ דידיה",
+    "ויצטום דוד",
+    "צוויגנבאום מתיה"
+   ]
+  },
+  {
+   "code": "10007",
+   "name": "Algorithms 1",
+   "name_he": "אלגוריתמיקה 1",
+   "year": 2,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "גולדשטיין מיכל",
+    "חסין יהודה"
+   ]
+  },
+  {
+   "code": "10008",
+   "name": "Algorithms 2",
+   "name_he": "אלגוריתמיקה 2",
+   "year": 2,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בן ארויה אברהם"
+   ]
+  },
+  {
+   "code": "10014",
+   "name": "Planning and Managing Software Projects",
+   "name_he": "תכנון וניהול פרויקטי תוכנה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "software-engineering"
+   ],
+   "lecturers": [
+    "לשם גיא",
+    "קרניאל נועה"
+   ]
+  },
+  {
+   "code": "10015",
+   "name": "Probability and Statistics 1",
+   "name_he": "הסתברות וסטטיסטיקה 1",
+   "year": 2,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "אייזנר נעמה"
+   ]
+  },
+  {
+   "code": "10016",
+   "name": "Probability and Statistics 2",
+   "name_he": "הסתברות וסטטיסטיקה 2",
+   "year": 2,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בראון צחי",
+    "סנדיק מאיר",
+    "ריבניקוב פרידה טטיאנה",
+    "רסין עמנואל"
+   ]
+  },
+  {
+   "code": "10017",
+   "name": "Differential and Integral Calculus 1",
+   "name_he": "חדו\"א 1",
+   "year": 1,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "ברכץ דידיה",
+    "טפליה גלי",
+    "ישי אפלבוים בתאל",
+    "לסט חגית",
+    "מרגוליס גנאדי"
+   ]
+  },
+  {
+   "code": "10018",
+   "name": "Differential and Integral Calculus 2",
+   "name_he": "חדו\"א 2",
+   "year": 2,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "ויצטום דוד",
+    "ישי אפלבוים בתאל",
+    "קיטרוסר דניאל"
+   ]
+  },
+  {
+   "code": "10030",
+   "name": "Computer Structure and Architecture",
+   "name_he": "מבנה וארגון המחשב",
+   "year": 1,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בן צבי דניאל",
+    "גולדשטיין מיכל",
+    "מרצבך חגי"
+   ]
+  },
+  {
+   "code": "10031",
+   "name": "Data Structures",
+   "name_he": "מבני נתונים",
+   "year": 1,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "electronics-computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בן צבי דניאל",
+    "גולדשטיין מיכל",
+    "לוריא צור",
+    "פרופוס אפי"
+   ]
+  },
+  {
+   "code": "10034",
+   "name": "Microprocessors",
+   "name_he": "מיקרופרוססורים",
+   "year": 2,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "דנן יוסי",
+    "זילברשיין אלון",
+    "מרצבך חגי"
+   ]
+  },
+  {
+   "code": "10036",
+   "name": "Database Systems",
+   "name_he": "מסדי נתונים",
+   "year": 2,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "electronics-computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "גולדשטיין מיכל"
+   ]
+  },
+  {
+   "code": "10039",
+   "name": "Computer Communication Applications",
+   "name_he": "יישומי תקשורת מחשבים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "אדלר אלידעת",
+    "צור דוד שמרית",
+    "שטיינר דור"
+   ]
+  },
+  {
+   "code": "10041",
+   "name": "Distributed Systems",
+   "name_he": "מערכות מבוזרות",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "אללוף מרים",
+    "נתנזון מרים"
+   ]
+  },
+  {
+   "code": "10054",
+   "name": "Object Oriented Design",
+   "name_he": "תיכון מונחה עצמים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "software-engineering"
+   ],
+   "lecturers": [
+    "רוזנברג טוביה"
+   ]
+  },
+  {
+   "code": "10061",
+   "name": "Computer Communication",
+   "name_he": "תקשורת מחשבים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "electronics-computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "אללוף מרים",
+    "זלכה מאיר",
+    "נתנזון מרים"
+   ]
+  },
+  {
+   "code": "10064",
+   "name": "The C and C++ Programming Language",
+   "name_he": "תכנות בשפת C ו-C++",
+   "year": 2,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "electronics-computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "באש תמר",
+    "בן צבי דניאל",
+    "רוזנברג טוביה"
+   ]
+  },
+  {
+   "code": "10076",
+   "name": "Computability and Complexity",
+   "name_he": "חישוביות וסיבוכיות",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "גולדשטיין מיכל",
+    "לוריא צור"
+   ]
+  },
+  {
+   "code": "10077",
+   "name": "Introduction to Scientific Computing",
+   "name_he": "מבוא לתכנות מדעי",
+   "year": 2,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בן ארויה אברהם"
+   ]
+  },
+  {
+   "code": "10083",
+   "name": "Computer Laboratory – Hardware to Software",
+   "name_he": "מעבדת מחשבים - מחומרה לתוכנה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "software-engineering"
+   ],
+   "lecturers": [
+    "וקנין יצחק",
+    "יגל ראובן"
+   ]
+  },
+  {
+   "code": "10087",
+   "name": "Automata and Formal Languages",
+   "name_he": "אוטומטים ושפות פורמליות",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "אמיתי אסתר",
+    "בן ארויה אברהם",
+    "גולדשטיין מיכל"
+   ]
+  },
+  {
+   "code": "10091",
+   "name": "Programming over the Internet",
+   "name_he": "תכנות בסביבת אינטרנט",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בן צבי דניאל",
+    "זלכה מאיר",
+    "רוזנברג טוביה"
+   ]
+  },
+  {
+   "code": "10093",
+   "name": "Android Mobile App Development Workshop",
+   "name_he": "סדנא בתכנות יישומים ניידים באנדרואיד",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "פרץ אילן"
+   ]
+  },
+  {
+   "code": "10094",
+   "name": "Software Testing",
+   "name_he": "בדיקת תוכנה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "שטאל מיכאל"
+   ]
+  },
+  {
+   "code": "10097",
+   "name": "Advanced Topics in Communication Systems",
+   "name_he": "נושאים מתקדמים במערכות תקשורת",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "צור דוד שמרית"
+   ]
+  },
+  {
+   "code": "10099",
+   "name": "Enterprise Management",
+   "name_he": "ניהול מיזמים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "software-engineering"
+   ],
+   "lecturers": [
+    "בר אלווירה",
+    "פיטוסי איתן"
+   ]
+  },
+  {
+   "code": "10106",
+   "name": "Introduction to Software Engineering",
+   "name_he": "מבוא להנדסת תוכנה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "הראל ניסים",
+    "קרניאל נועה"
+   ]
+  },
+  {
+   "code": "10111",
+   "name": "Software Systems Security",
+   "name_he": "אבטחת מערכות תוכנה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "הראל ניסים",
+    "צור דוד שמרית"
+   ]
+  },
+  {
+   "code": "10115",
+   "name": "Software Engineering for Community",
+   "name_he": "הנדסת תוכנה בשירות הקהילה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "software-engineering"
+   ],
+   "lecturers": [
+    "אבידן ניב",
+    "אדלר אלידעת"
+   ]
+  },
+  {
+   "code": "10123",
+   "name": "Machine Learning",
+   "name_he": "למידה חישובית",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "לוריא צור"
+   ]
+  },
+  {
+   "code": "10124",
+   "name": "Introduction to Calculus",
+   "name_he": "מבוא לחדו\"א",
+   "year": 1,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "ברכץ דידיה",
+    "ישי אפלבוים בתאל",
+    "צוויגנבאום מתיה",
+    "רסין עמנואל"
+   ]
+  },
+  {
+   "code": "10130",
+   "name": "Parallel and Distributed Computing (MLP)",
+   "name_he": "חישוב מקבילי ומבוזר MLP",
+   "year": 1,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "מורוז בוריס"
+   ]
+  },
+  {
+   "code": "10132",
+   "name": "Web Systems Security",
+   "name_he": "אבטחת מערכות WEB",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "באש תמר",
+    "שטיינר דור"
+   ]
+  },
+  {
+   "code": "10133",
+   "name": "DevOps",
+   "name_he": "סביבת DevOps",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "שפנייר אסף"
+   ]
+  },
+  {
+   "code": "10136",
+   "name": "Introduction to Machine Learning",
+   "name_he": "מבוא ללמידת מכונה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בארי מתניה",
+    "גורליק בוריס",
+    "גרימברג הדר"
+   ]
+  },
+  {
+   "code": "10138",
+   "name": "Quantum Algorithms",
+   "name_he": "אלגוריתמים קוונטים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בן ארויה אברהם"
+   ]
+  },
+  {
+   "code": "10140",
+   "name": "Advanced C++ Programming",
+   "name_he": "תכנות מתקדם ב-C++",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "ולך הראל"
+   ]
+  },
+  {
+   "code": "10141",
+   "name": "Physics for Software Engineers",
+   "name_he": "פיסיקה למהנדסי תוכנה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "software-engineering"
+   ],
+   "lecturers": [
+    "אנגלברג אלי"
+   ]
+  },
+  {
+   "code": "10148",
+   "name": "Ciphers and Keys: Foundations of Modern Cryptography",
+   "name_he": "צפנים ומפתחות: יסודות הקריפטוגרפיה המודרנית",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בנגיגי נתנאל"
+   ]
+  },
+  {
+   "code": "10150",
+   "name": "Switching and Digital Systems",
+   "name_he": "מיתוג ומערכות ספרתיות",
+   "year": 1,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "גולדשטיין מיכל",
+    "הראל ניסים"
+   ]
+  },
+  {
+   "code": "10151",
+   "name": "Introduction to Programming",
+   "name_he": "מבוא לתכנות",
+   "year": 1,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "electronics-computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בלנסי דבורה",
+    "שטיינר דור"
+   ]
+  },
+  {
+   "code": "10152",
+   "name": "Discrete Mathematics 1",
+   "name_he": "מתמטיקה בדידה 1",
+   "year": 1,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "electronics-computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "אייזנר נעמה"
+   ]
+  },
+  {
+   "code": "10153",
+   "name": "Object-Oriented Software Development",
+   "name_he": "פיתוח תוכנה מונחה עצמים",
+   "year": 1,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "electronics-computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בן צבי דניאל",
+    "וקנין יצחק",
+    "כהן נועה"
+   ]
+  },
+  {
+   "code": "10154",
+   "name": "Discrete Mathematics 2",
+   "name_he": "מתמטיקה בדידה 2",
+   "year": 1,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "electronics-computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "אייזנר נעמה",
+    "ריפס אהרן"
+   ]
+  },
+  {
+   "code": "10155",
+   "name": "Interactive 3D Development and Game Design",
+   "name_he": "פיתוח אינטראקטיבי תלת-ממדי ועיצוב משחקים",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "בן צבי דניאל"
+   ]
+  },
+  {
+   "code": "10156",
+   "name": "Topics in Artificial Intelligence",
+   "name_he": "נושאים בבינה מלאכותית",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "10157",
+   "name": "Introduction to Cryptocurrencies",
+   "name_he": "מבוא למטבעות קריפטוגרפים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "10160",
+   "name": "Operating Systems",
+   "name_he": "מערכות הפעלה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "electronics-computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "אללוף מרים",
+    "באש תמר",
+    "שפנייר אסף"
+   ]
+  },
+  {
+   "code": "10162",
+   "name": "Regular Expressions",
+   "name_he": "ביטויים רגולריים",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "כהן נועה"
+   ]
+  },
+  {
+   "code": "10166",
+   "name": "Mathematical Logic",
+   "name_he": "לוגיקה מתמטית",
+   "year": 2,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "קרביץ אשר",
+    "שטרנבך הלן"
+   ]
+  },
+  {
+   "code": "10168",
+   "name": "Algorithms for LiDAR Point Clouds",
+   "name_he": "אלגוריתמים בנקודות ענן מחיישן לידר",
+   "year": 4,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "software-engineering"
+   ],
+   "lecturers": [
+    "חסין יהודה"
+   ]
+  },
+  {
+   "code": "10169",
+   "name": "AI Agents",
+   "name_he": "AiAgents",
+   "year": 3,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "גורליק בוריס"
+   ]
+  },
+  {
+   "code": "10554",
+   "name": "Computational Biology",
+   "name_he": "ביולוגיה חישובית",
+   "year": 1,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "computer-science",
+    "software-engineering",
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "כהן נועה"
+   ]
+  },
+  {
+   "code": "11012",
+   "name": "Frontiers of Computer Science",
+   "name_he": "נושאים בחזית מדעי המחשב",
+   "year": 2,
+   "semester": 2,
+   "home_major": "computer-science",
+   "majors": [
+    "computer-science"
+   ],
+   "lecturers": [
+    "לוריא צור"
+   ]
+  },
+  {
+   "code": "11031",
+   "name": "Annual Research Project",
+   "name_he": "עבודת מחקר שנתית",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-information-systems",
+   "majors": [
+    "software-information-systems"
+   ],
+   "lecturers": [
+    "שפנייר אסף"
+   ]
+  },
+  {
+   "code": "20006",
+   "name": "Ceramic Materials",
+   "name_he": "חומרים קרמיים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "קזנסקי ברברה"
+   ]
+  },
+  {
+   "code": "20010",
+   "name": "Probability and Statistics",
+   "name_he": "הסתברות וסטטיסטיקה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "שטיינבוך ביאנה"
+   ]
+  },
+  {
+   "code": "20011",
+   "name": "Semiconductor Devices",
+   "name_he": "התקנים של מוליכים למחצה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "סרף שמעון"
+   ]
+  },
+  {
+   "code": "20012",
+   "name": "Materials for Electro-Optical Devices",
+   "name_he": "חומרים להתקנים אלקטרואופטיים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "סרף שמעון"
+   ]
+  },
+  {
+   "code": "20013",
+   "name": "Vacuum, Flow and Plasma",
+   "name_he": "ואקום, זרימה ופלסמה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "כהן הראל"
+   ]
+  },
+  {
+   "code": "20014",
+   "name": "Materials and Their Characterization – Lab 1",
+   "name_he": "חומרים ואפיונם - מעבדה 1",
+   "year": 3,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "קזנסקי ברברה"
+   ]
+  },
+  {
+   "code": "20015",
+   "name": "Materials and Their Characterization – Lab 2",
+   "name_he": "חומרים ואפיונם - מעבדה 2",
+   "year": 3,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "קזנסקי ברברה"
+   ]
+  },
+  {
+   "code": "20018",
+   "name": "Materials and Processes in Microelectronics 2",
+   "name_he": "חומרים ותהליכים במיקרואלקטרוניקה 2",
+   "year": 4,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "אופק אלמוג רקפת"
+   ]
+  },
+  {
+   "code": "20019",
+   "name": "Materials and Processes in Microelectronics 1",
+   "name_he": "חומרים ותהליכים במיקרואלקטרוניקה 1",
+   "year": 3,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "אופק אלמוג רקפת"
+   ]
+  },
+  {
+   "code": "20023",
+   "name": "Introduction to Modern Optics",
+   "name_he": "מבוא לאופטיקה מודרנית",
+   "year": 3,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "פורמן איתי"
+   ]
+  },
+  {
+   "code": "20024",
+   "name": "Introduction to Electrical and Electronics Engineering",
+   "name_he": "מבוא להנדסת חשמל ואלקטרוניקה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "רוזנפלד טטיאנה"
+   ]
+  },
+  {
+   "code": "20035",
+   "name": "Physics Lab 2",
+   "name_he": "פיסיקה מעבדה 2",
+   "year": 3,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "בלוך מירון"
+   ]
+  },
+  {
+   "code": "20037",
+   "name": "Electronic Circuits and Control",
+   "name_he": "מעגלים אלקטרוניים ובקרה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "רוזנפלד טטיאנה"
+   ]
+  },
+  {
+   "code": "20038",
+   "name": "Differential Equations",
+   "name_he": "משוואות דיפרנציאליות",
+   "year": 2,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "לבובסקי יורה",
+    "צוויגנבאום מתיה"
+   ]
+  },
+  {
+   "code": "20042",
+   "name": "Polymeric Materials",
+   "name_he": "חומרים פולימרים",
+   "year": 2,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "20045",
+   "name": "Waves and Optics",
+   "name_he": "גלים ואופטיקה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "בסיס עודד",
+    "פורמן איתי"
+   ]
+  },
+  {
+   "code": "20046",
+   "name": "Semiconductor Physics",
+   "name_he": "פיסיקה של מוליכים למחצה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "אופק אלמוג רקפת",
+    "סרף שמעון"
+   ]
+  },
+  {
+   "code": "20051",
+   "name": "Physical Methods for Materials Characterization",
+   "name_he": "שיטות פיסיקליות לאפיון חומרים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "קזנסקי ברברה"
+   ]
+  },
+  {
+   "code": "20052",
+   "name": "Advanced Processing and Manufacturing and Non-Destructive Testing",
+   "name_he": "תהליכי עיבוד וייצור מתקדמים ובדיקות אל-הרס",
+   "year": 4,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "קזנסקי ברברה"
+   ]
+  },
+  {
+   "code": "20053",
+   "name": "Manufacturing Processes and Technologies",
+   "name_he": "תהליכים וטכנולוגיות ייצור",
+   "year": 3,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "צדקני נחום אלינור"
+   ]
+  },
+  {
+   "code": "20056",
+   "name": "Solid State Physics",
+   "name_he": "פיסיקה של מצב מוצק",
+   "year": 3,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "בסיס עודד",
+    "שילט יעל"
+   ]
+  },
+  {
+   "code": "20059",
+   "name": "Advanced Semiconductor Devices",
+   "name_he": "התקנים מתקדמים של מוליכים למחצה",
+   "year": 4,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "אופק אלמוג רקפת"
+   ]
+  },
+  {
+   "code": "20064",
+   "name": "Electronics Lab",
+   "name_he": "אלקטרוניקה - מעבדה",
+   "year": 4,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "רוזנפלד טטיאנה"
+   ]
+  },
+  {
+   "code": "20069",
+   "name": "Nanotechnology – Materials and Processes",
+   "name_he": "ננוטכנולוגיה - חומרים ותהליכים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "כהן הראל"
+   ]
+  },
+  {
+   "code": "20081",
+   "name": "Composite Materials",
+   "name_he": "חומרים מרוכבים",
+   "year": 3,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "צדקני נחום אלינור"
+   ]
+  },
+  {
+   "code": "20082",
+   "name": "Introduction to Materials Engineering",
+   "name_he": "מבוא להנדסת חומרים",
+   "year": 1,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "וסרבלט אילה"
+   ]
+  },
+  {
+   "code": "20087",
+   "name": "Materials and Their Characterization – Lab 4",
+   "name_he": "חומרים ואפיונם - מעבדה 4",
+   "year": 4,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "אופק אלמוג רקפת"
+   ]
+  },
+  {
+   "code": "20090",
+   "name": "Materials Science and Engineering 1",
+   "name_he": "מדע והנדסה של חומרים 1",
+   "year": 2,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "כהן הראל",
+    "קזנסקי ברברה"
+   ]
+  },
+  {
+   "code": "20091",
+   "name": "Materials Science and Engineering 2",
+   "name_he": "מדע והנדסה של חומרים 2",
+   "year": 2,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "כהן הראל",
+    "קזנסקי ברברה"
+   ]
+  },
+  {
+   "code": "20092",
+   "name": "Physical Metallurgy",
+   "name_he": "מטלורגיה פיסיקלית",
+   "year": 3,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "וסרבלט אילה"
+   ]
+  },
+  {
+   "code": "20095",
+   "name": "Fluid Mechanics",
+   "name_he": "מכניקת זורמים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "בן נריה אסף"
+   ]
+  },
+  {
+   "code": "20112",
+   "name": "Physics Lab",
+   "name_he": "פיסיקה מעבדה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "אזולאי דורון"
+   ]
+  },
+  {
+   "code": "20114",
+   "name": "Corrosion Engineering",
+   "name_he": "הנדסת קורוזיה",
+   "year": 4,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "כהן הראל",
+    "קזנסקי ברברה"
+   ]
+  },
+  {
+   "code": "20119",
+   "name": "Scientific and Technical Writing",
+   "name_he": "כתיבה מדעית וטכנולוגית",
+   "year": 2,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "לצטר יעל"
+   ]
+  },
+  {
+   "code": "20120",
+   "name": "Reliability and Quality Assurance",
+   "name_he": "אמינות ואבטחת איכות",
+   "year": 4,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "בוברוב דניאל"
+   ]
+  },
+  {
+   "code": "20121",
+   "name": "Materials and Their Characterization – Lab 3",
+   "name_he": "חומרים ואפיונם - מעבדה 3",
+   "year": 4,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "אופק אלמוג רקפת"
+   ]
+  },
+  {
+   "code": "20122",
+   "name": "Polymeric Materials Lab",
+   "name_he": "מעבדה בחומרים פולימרים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "צדקני נחום אלינור"
+   ]
+  },
+  {
+   "code": "20125",
+   "name": "Advanced Chemistry Laboratory",
+   "name_he": "Laboratory Advanced - Chemistry",
+   "year": 3,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "טרייטל נח"
+   ]
+  },
+  {
+   "code": "20126",
+   "name": "Quantum Theory for Materials Engineering",
+   "name_he": "תורת הקוונטים להנדסת חומרים",
+   "year": 2,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "בסיס עודד",
+    "כהן מאיר"
+   ]
+  },
+  {
+   "code": "20955",
+   "name": "Departmental Seminar – Materials",
+   "name_he": "סמינר מחלקתי - חומרים",
+   "year": 1,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "אופק אלמוג רקפת"
+   ]
+  },
+  {
+   "code": "20956",
+   "name": "Organic Chemistry",
+   "name_he": "כימיה אורגנית",
+   "year": 1,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "בונז'ק מעיין",
+    "טרייטל נח"
+   ]
+  },
+  {
+   "code": "30001",
+   "name": "Engineering Optimization",
+   "name_he": "אופטימיזציה הנדסית",
+   "year": 3,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "ברסקי בנימין",
+    "גולדשטיין מיכל"
+   ]
+  },
+  {
+   "code": "30009",
+   "name": "Process and Productivity Improvement in Organizations",
+   "name_he": "שיפור תהליכים ופריון בארגונים",
+   "year": 2,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "דוידוב פיני",
+    "נחום רויטל"
+   ]
+  },
+  {
+   "code": "30010",
+   "name": "Probability",
+   "name_he": "הסתברות",
+   "year": 1,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "בראון צחי",
+    "סנדיק מאיר",
+    "צוויגנבאום מתיה",
+    "רסין עמנואל",
+    "שטרן כרמית"
+   ]
+  },
+  {
+   "code": "30011",
+   "name": "Organizational Behavior",
+   "name_he": "התנהגות ארגונית",
+   "year": 1,
+   "semester": 3,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "טויטו לואיז"
+   ]
+  },
+  {
+   "code": "30015",
+   "name": "Programming Fundamentals",
+   "name_he": "יסודות התכנות",
+   "year": 1,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "הראל ניסים",
+    "כהן עידית",
+    "כץ בקרמן קרן"
+   ]
+  },
+  {
+   "code": "30017",
+   "name": "Engineering Economics",
+   "name_he": "כלכלה הנדסית",
+   "year": 2,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "רביב מיכאל"
+   ]
+  },
+  {
+   "code": "30020",
+   "name": "Introduction to Business Process Engineering",
+   "name_he": "מבוא להנדסת תהליכים עסקיים",
+   "year": 1,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "גולדברגר בועז",
+    "פינטו גבי"
+   ]
+  },
+  {
+   "code": "30023",
+   "name": "Introduction to Economics",
+   "name_he": "מבוא לכלכלה",
+   "year": 2,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "רביב מיכאל"
+   ]
+  },
+  {
+   "code": "30030",
+   "name": "Database Systems",
+   "name_he": "מסדי נתונים",
+   "year": 2,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "הורוביץ רוני",
+    "כהן דוד"
+   ]
+  },
+  {
+   "code": "30036",
+   "name": "Project Management",
+   "name_he": "ניהול פרויקטים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "דוידוב פיני",
+    "פושקרב דניאל"
+   ]
+  },
+  {
+   "code": "30037",
+   "name": "Information Systems Analysis and Design A",
+   "name_he": "ניתוח ותכנון מערכות מידע א'",
+   "year": 3,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "בן זאב טל",
+    "פינטו גבי"
+   ]
+  },
+  {
+   "code": "30047",
+   "name": "Object-Oriented Programming",
+   "name_he": "תכנות מונחה עצמים",
+   "year": 1,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "אמיתי אסתר",
+    "בלנסי דבורה",
+    "בן צבי דניאל",
+    "כץ בקרמן קרן"
+   ]
+  },
+  {
+   "code": "30049",
+   "name": "Information Systems Analysis and Design B",
+   "name_he": "ניתוח ותכנון מערכות מידע ב'",
+   "year": 3,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "הורוביץ רוני"
+   ]
+  },
+  {
+   "code": "30051",
+   "name": "Cost Accounting and Pricing",
+   "name_he": "חשבונאות תמחיר והמחרה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "בש הלל"
+   ]
+  },
+  {
+   "code": "30067",
+   "name": "Statistical Design of Experiments",
+   "name_he": "תכנון ניסויים סטטיסטיים",
+   "year": 2,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "ברסקי בנימין"
+   ]
+  },
+  {
+   "code": "30075",
+   "name": "Discrete Mathematics",
+   "name_he": "מתמטיקה בדידה",
+   "year": 1,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "בורלא אברהם",
+    "ברכץ דידיה",
+    "ויצטום דוד"
+   ]
+  },
+  {
+   "code": "30077",
+   "name": "Programming over the Internet",
+   "name_he": "תכנות בסביבת אינטרנט",
+   "year": 2,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "פיטוסי איתן"
+   ]
+  },
+  {
+   "code": "30088",
+   "name": "Enterprise Resource Planning (ERP)",
+   "name_he": "ניהול משאבי ארגון ERP",
+   "year": 3,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "שישוב סבטלנה"
+   ]
+  },
+  {
+   "code": "30090",
+   "name": "Introduction to Information Systems",
+   "name_he": "מבוא למערכות מידע",
+   "year": 1,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "חסיד איתן",
+    "שנער שושי"
+   ]
+  },
+  {
+   "code": "30093",
+   "name": "Advanced Excel Applications",
+   "name_he": "יישומים מתקדמים באקסל",
+   "year": 2,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "קשי גיא"
+   ]
+  },
+  {
+   "code": "30094",
+   "name": "Applied Statistics",
+   "name_he": "סטטיסטיקה יישומית",
+   "year": 2,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "ברסקי בנימין",
+    "סנדיק מאיר",
+    "שפירא אורן"
+   ]
+  },
+  {
+   "code": "30095",
+   "name": "Operations Research 1",
+   "name_he": "חקר ביצועים 1",
+   "year": 2,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "פושקרב דניאל",
+    "פינטו גבי"
+   ]
+  },
+  {
+   "code": "30096",
+   "name": "Production Planning and Control 1",
+   "name_he": "תכנון פיקוח על היצור 1",
+   "year": 2,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "אינבינדר אינסה",
+    "פושקרב דניאל"
+   ]
+  },
+  {
+   "code": "30097",
+   "name": "Operations Research 2",
+   "name_he": "חקר ביצועים 2",
+   "year": 2,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "נחום רויטל",
+    "פינטו גבי",
+    "שישוב סבטלנה"
+   ]
+  },
+  {
+   "code": "30098",
+   "name": "Human Factors Engineering",
+   "name_he": "הנדסת אנוש",
+   "year": 1,
+   "semester": 3,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "טויטו לואיז",
+    "כץ צביקה"
+   ]
+  },
+  {
+   "code": "30099",
+   "name": "Production Planning and Control 2",
+   "name_he": "תכנון פיקוח על היצור 2",
+   "year": 3,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "דוידוב פיני",
+    "נחום רויטל"
+   ]
+  },
+  {
+   "code": "30100",
+   "name": "Industrial Discrete-Event Simulation",
+   "name_he": "סימולציה ספרתית תעשייתית",
+   "year": 3,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "אינבינדר אינסה"
+   ]
+  },
+  {
+   "code": "30101",
+   "name": "Quality Management and Improvement",
+   "name_he": "ניהול ושיפור איכות",
+   "year": 3,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "אינבינדר אינסה"
+   ]
+  },
+  {
+   "code": "30102",
+   "name": "Marketing, Advertising and Sales",
+   "name_he": "שיווק, פרסום ומכירות",
+   "year": 3,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "גרגר סרגיי"
+   ]
+  },
+  {
+   "code": "30103",
+   "name": "Business Intelligence",
+   "name_he": "בינה עסקית",
+   "year": 3,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "וויצמן רוני"
+   ]
+  },
+  {
+   "code": "30105",
+   "name": "Differential and Integral Calculus 1",
+   "name_he": "חדו\"א 1",
+   "year": 1,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "ויצטום דוד",
+    "ישי אפלבוים בתאל",
+    "לבובסקי יורה",
+    "מרגוליס גנאדי",
+    "סנדיק מאיר",
+    "רסין עמנואל"
+   ]
+  },
+  {
+   "code": "30106",
+   "name": "Differential and Integral Calculus 2",
+   "name_he": "חדו\"א 2",
+   "year": 1,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "ישי אפלבוים בתאל",
+    "מרגוליס גנאדי",
+    "סנדיק מאיר",
+    "רסין עמנואל"
+   ]
+  },
+  {
+   "code": "30110",
+   "name": "Artificial Intelligence in Decision Making",
+   "name_he": "בינה מלאכותית בקבלת החלטות",
+   "year": 4,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "וויצמן רוני"
+   ]
+  },
+  {
+   "code": "30111",
+   "name": "Behavioral Economics",
+   "name_he": "כלכלה התנהגותית",
+   "year": 5,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "דוידוב פיני"
+   ]
+  },
+  {
+   "code": "30112",
+   "name": "IoT Applications in Data Science",
+   "name_he": "שימושי IOT במדע נתונים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "ויצמן גיא"
+   ]
+  },
+  {
+   "code": "30117",
+   "name": "Industry 4.0",
+   "name_he": "industry 4",
+   "year": 3,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "אבישי דוד"
+   ]
+  },
+  {
+   "code": "30118",
+   "name": "Computer-Integrated Manufacturing Systems",
+   "name_he": "מערכות יצור ממוחשבות",
+   "year": 3,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "אבישי דוד",
+    "פיש ענבל"
+   ]
+  },
+  {
+   "code": "30119",
+   "name": "Differential Equations",
+   "name_he": "משוואות דיפרנציאליות",
+   "year": 2,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "לבובסקי יורה",
+    "לוי אבי"
+   ]
+  },
+  {
+   "code": "30120",
+   "name": "Makers for Good",
+   "name_he": "מייקרס לטובה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "קבושיאן גארו",
+    "קשי גיא"
+   ]
+  },
+  {
+   "code": "30121",
+   "name": "Physics Lab",
+   "name_he": "פיסיקה מעבדה",
+   "year": 2,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "הילמן יעל",
+    "כהנא אביב",
+    "שילט יעל"
+   ]
+  },
+  {
+   "code": "30511",
+   "name": "Engineering and Entrepreneurial Economics",
+   "name_he": "כלכלה הנדסית ויזמית",
+   "year": 1,
+   "semester": 1,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "רביד ארז"
+   ]
+  },
+  {
+   "code": "30512",
+   "name": "Business Strategy for Ventures",
+   "name_he": "אסטרטגיה עסקית של יזמויות",
+   "year": 1,
+   "semester": 2,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "פינטו גבי"
+   ]
+  },
+  {
+   "code": "30513",
+   "name": "Marketing for Technology Ventures",
+   "name_he": "שיווק למיזמים טכנולוגיים",
+   "year": 2,
+   "semester": 1,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "הורוביץ רוני"
+   ]
+  },
+  {
+   "code": "30514",
+   "name": "Artificial Intelligence and Its Applications in Tech Entrepreneurship",
+   "name_he": "בינה מלאכותית ויישומיה ביזמות טכנולוגית",
+   "year": 2,
+   "semester": 2,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "הורוביץ רוני"
+   ]
+  },
+  {
+   "code": "30515",
+   "name": "Introduction to Technological Entrepreneurship",
+   "name_he": "מבוא ליזמות טכנולוגית",
+   "year": 1,
+   "semester": 2,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "ענבר קובי"
+   ]
+  },
+  {
+   "code": "30521",
+   "name": "Game Theory in Negotiation",
+   "name_he": "תורת המשחקים במשא ומתן",
+   "year": 1,
+   "semester": 2,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "לוין לביאה"
+   ]
+  },
+  {
+   "code": "30524",
+   "name": "R&D Management in Engineering Companies",
+   "name_he": "ניהול מחקר ופיתוח בחברות הנדסיות",
+   "year": 2,
+   "semester": 2,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "ענבר קובי"
+   ]
+  },
+  {
+   "code": "30525",
+   "name": "Integration and Organizational Excellence",
+   "name_he": "אינטגרציה ומצוינות ארגונית",
+   "year": 2,
+   "semester": 2,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "ענבר קובי"
+   ]
+  },
+  {
+   "code": "30526",
+   "name": "Managing Entrepreneurial Projects under Uncertainty",
+   "name_he": "ניהול פרויטים יזמיים בתנאי אי ודאות",
+   "year": 1,
+   "semester": 1,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "ענבר קובי"
+   ]
+  },
+  {
+   "code": "30531",
+   "name": "Inventive Thinking in Engineering Problems",
+   "name_he": "חשיבה המצאתית בבעיות הנדסיות",
+   "year": 1,
+   "semester": 1,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "הורוביץ רוני"
+   ]
+  },
+  {
+   "code": "30532",
+   "name": "Financial Aspects of Entrepreneurship",
+   "name_he": "היבטים מימוניים ביזמות",
+   "year": 2,
+   "semester": 1,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "גוטמן אמיר"
+   ]
+  },
+  {
+   "code": "30533",
+   "name": "Legal Aspects of Startup Business Activity",
+   "name_he": "היבטים משפטיים בפעילות עסקית של חברות הזנק",
+   "year": 1,
+   "semester": 1,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "לרר תומר",
+    "פרידלנדר מרסלו"
+   ]
+  },
+  {
+   "code": "30551",
+   "name": "Seminar in Technological Entrepreneurship",
+   "name_he": "סמינר ביזמות טכנולוגית",
+   "year": 2,
+   "semester": 1,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "ענבר קובי"
+   ]
+  },
+  {
+   "code": "30552",
+   "name": "Final Project",
+   "name_he": "פרויקט גמר",
+   "year": 1,
+   "semester": 2,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "דומניס אלון",
+    "ענבר קובי"
+   ]
+  },
+  {
+   "code": "30553",
+   "name": "Departmental Seminar – Industrial Engineering and Management",
+   "name_he": "סמינר מחלקתי - תעשייה וניהול",
+   "year": 1,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "30556",
+   "name": "Systems Engineering in Technological Entrepreneurship",
+   "name_he": "הנדסת מערכת ביזמות טכנולוגית",
+   "year": 2,
+   "semester": 1,
+   "home_major": "technological-entrepreneurship",
+   "majors": [
+    "technological-entrepreneurship"
+   ],
+   "lecturers": [
+    "סדובסקי ערן"
+   ]
+  },
+  {
+   "code": "31007",
+   "name": "Human-Computer Interface Development",
+   "name_he": "פיתוח מנשקי אדם מחשב",
+   "year": 3,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "computer-science",
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "רז שרה"
+   ]
+  },
+  {
+   "code": "31010",
+   "name": "Data Mining and Machine Learning",
+   "name_he": "כריית ידע ולמידת מכונה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "הורוביץ רוני"
+   ]
+  },
+  {
+   "code": "31024",
+   "name": "Cloud Systems Management",
+   "name_he": "ניהול מערכות ענן",
+   "year": 4,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "computer-science",
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "ברמן אורי"
+   ]
+  },
+  {
+   "code": "31025",
+   "name": "Software Quality Engineering",
+   "name_he": "הנדסת איכות בתוכנה",
+   "year": 4,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "יונסי קובי"
+   ]
+  },
+  {
+   "code": "31026",
+   "name": "Internet Marketing and Advertising",
+   "name_he": "שיווק ופרסום באינטרנט",
+   "year": 4,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "הורוביץ רוני"
+   ]
+  },
+  {
+   "code": "31029",
+   "name": "Specifying and Developing AI Agents",
+   "name_he": "אפיון ופיתוח סוכני AI",
+   "year": 4,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "computer-science",
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "הורוביץ רוני"
+   ]
+  },
+  {
+   "code": "32032",
+   "name": "Data Science Applications in Operational Excellence",
+   "name_he": "יישומי מדע נתונים במצוינות תפעולית",
+   "year": 3,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "מורדוך אברהם"
+   ]
+  },
+  {
+   "code": "32037",
+   "name": "Engineering-Management Integration",
+   "name_he": "אינטגרציה הנדסית ניהולית",
+   "year": 4,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "קשי גיא"
+   ]
+  },
+  {
+   "code": "32039",
+   "name": "Data Science with R",
+   "name_he": "מדע נתונים באמצעות R",
+   "year": 3,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "וויצמן רוני"
+   ]
+  },
+  {
+   "code": "32043",
+   "name": "Augmented Reality",
+   "name_he": "מציאות רבודה",
+   "year": 4,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "ברמן אורי"
+   ]
+  },
+  {
+   "code": "32045",
+   "name": "Cloud Technologies in Data Science",
+   "name_he": "שימושי טכנולוגיות ענן במדע נתונים",
+   "year": 4,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "סגרון יהודה"
+   ]
+  },
+  {
+   "code": "40009",
+   "name": "Probability and Statistics",
+   "name_he": "הסתברות וסטטיסטיקה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "אייזנר נעמה",
+    "שטיינבוך ביאנה"
+   ]
+  },
+  {
+   "code": "40012",
+   "name": "Differential and Integral Calculus 2",
+   "name_he": "חדו\"א 2",
+   "year": 1,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "טפליה גלי",
+    "לוי אבי",
+    "צוויגנבאום מתיה"
+   ]
+  },
+  {
+   "code": "40019",
+   "name": "Switching and Digital Systems",
+   "name_he": "מיתוג ומערכות ספרתיות",
+   "year": 1,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "מרצבך חגי"
+   ]
+  },
+  {
+   "code": "40020",
+   "name": "Differential Equations",
+   "name_he": "משוואות דיפרנציאליות",
+   "year": 1,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "לבובסקי יורה",
+    "לוי אבי"
+   ]
+  },
+  {
+   "code": "40029",
+   "name": "Random Signals and Noise",
+   "name_he": "אותות אקראיים ורעש",
+   "year": 3,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "שמר אמיר"
+   ]
+  },
+  {
+   "code": "40031",
+   "name": "Digital Electronics",
+   "name_he": "אלקטרוניקה ספרתית",
+   "year": 3,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "רוזנפלד טטיאנה",
+    "שורץ אריאל"
+   ]
+  },
+  {
+   "code": "40038",
+   "name": "Microcomputers",
+   "name_he": "מיקרו מחשבים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "מרצבך חגי",
+    "שמר אמיר"
+   ]
+  },
+  {
+   "code": "40042",
+   "name": "Computer Structure and Architecture",
+   "name_he": "מבנה וארגון המחשב",
+   "year": 1,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "מרצבך חגי"
+   ]
+  },
+  {
+   "code": "40043",
+   "name": "Physics Lab",
+   "name_he": "פיסיקה מעבדה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "בסיס עודד",
+    "כהנא אביב"
+   ]
+  },
+  {
+   "code": "40048",
+   "name": "Digital Image Processing",
+   "name_he": "עיבוד ספרתי של תמונות",
+   "year": 4,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "דנן יוסי"
+   ]
+  },
+  {
+   "code": "40050",
+   "name": "Electromagnetic Fields",
+   "name_he": "שדות אלקטרומגנטים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "יאנקונסקו ראובן"
+   ]
+  },
+  {
+   "code": "40054",
+   "name": "Advanced Logic Design",
+   "name_he": "תכן לוגי מתקדם",
+   "year": 2,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "מרצבך חגי",
+    "שמר אמיר"
+   ]
+  },
+  {
+   "code": "40055",
+   "name": "Communication Laboratory",
+   "name_he": "מעבדת תקשורת",
+   "year": 3,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "קריגר דוד"
+   ]
+  },
+  {
+   "code": "40056",
+   "name": "Energy Conversion",
+   "name_he": "המרת אנרגיה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "שורץ אריאל"
+   ]
+  },
+  {
+   "code": "40058",
+   "name": "Optical Communication",
+   "name_he": "תקשורת אופטית",
+   "year": 4,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "שורץ אריאל"
+   ]
+  },
+  {
+   "code": "40059",
+   "name": "Computer Communication",
+   "name_he": "תקשורת מחשבים",
+   "year": 4,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "זלכה מאיר",
+    "נתנזון מרים"
+   ]
+  },
+  {
+   "code": "40062",
+   "name": "Waves and Optics",
+   "name_he": "גלים ואופטיקה",
+   "year": 2,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "בסיס עודד",
+    "פורמן איתי"
+   ]
+  },
+  {
+   "code": "40063",
+   "name": "Digital Signal Processing",
+   "name_he": "עיבוד ספרתי של אותות",
+   "year": 3,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "ביידרמן יבגני",
+    "פלדמן דוד"
+   ]
+  },
+  {
+   "code": "40064",
+   "name": "DSP of Random Signals",
+   "name_he": "DSP של אותות אקראיים",
+   "year": 4,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "צסטר עוזי"
+   ]
+  },
+  {
+   "code": "40065",
+   "name": "Signals and Systems",
+   "name_he": "אותות ומערכות",
+   "year": 2,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "גור ערן"
+   ]
+  },
+  {
+   "code": "40067",
+   "name": "Communication Systems",
+   "name_he": "מערכות תקשורת",
+   "year": 3,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "קופר ג'רי"
+   ]
+  },
+  {
+   "code": "40081",
+   "name": "Waves and Distributed Systems",
+   "name_he": "גלים ומערכות מפולגות",
+   "year": 3,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "שורץ אריאל"
+   ]
+  },
+  {
+   "code": "40091",
+   "name": "Computer Architecture",
+   "name_he": "ארכיטקטורה של מחשבים",
+   "year": 3,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "שמר אמיר"
+   ]
+  },
+  {
+   "code": "40103",
+   "name": "Vector Analysis",
+   "name_he": "אנליזה וקטורית",
+   "year": 2,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "אוברוצקי אושרית",
+    "לבובסקי יורה"
+   ]
+  },
+  {
+   "code": "40104",
+   "name": "Semiconductors",
+   "name_he": "מוליכים למחצה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "אזולאי דורון",
+    "כהן מאיר"
+   ]
+  },
+  {
+   "code": "40106",
+   "name": "Analog Electronics",
+   "name_he": "אלקטרוניקה תקבילית",
+   "year": 3,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "רוזנפלד טטיאנה",
+    "שורץ אריאל"
+   ]
+  },
+  {
+   "code": "40107",
+   "name": "Control Theory",
+   "name_he": "תורת הבקרה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "שורץ אריאל"
+   ]
+  },
+  {
+   "code": "40110",
+   "name": "Computer Vision",
+   "name_he": "ראייה ממוחשבת",
+   "year": 4,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "דנן יוסי"
+   ]
+  },
+  {
+   "code": "40111",
+   "name": "Complex Functions and Harmonic Analysis",
+   "name_he": "פונקציות מרוכבות ואנליזה הרמונית",
+   "year": 2,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "אוברוצקי אושרית",
+    "לבובסקי יורה"
+   ]
+  },
+  {
+   "code": "40112",
+   "name": "Advanced Mathematical Methods in Engineering",
+   "name_he": "שיטות מתמטיות מתקדמות בהנדסה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "אוברוצקי אושרית",
+    "לבובסקי יורה"
+   ]
+  },
+  {
+   "code": "40113",
+   "name": "Introduction to Electrical Engineering",
+   "name_he": "מבוא להנדסת חשמל",
+   "year": 1,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "גור ערן"
+   ]
+  },
+  {
+   "code": "40114",
+   "name": "Electrical Engineering 1",
+   "name_he": "הנדסת חשמל 1",
+   "year": 2,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "רוזנפלד טטיאנה"
+   ]
+  },
+  {
+   "code": "40115",
+   "name": "Electrical Engineering 2",
+   "name_he": "הנדסת חשמל 2",
+   "year": 2,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "רוזנפלד טטיאנה"
+   ]
+  },
+  {
+   "code": "40117",
+   "name": "Linux and Python with Raspberry Pi",
+   "name_he": "לינוקס ופייתון עם רסברי פי",
+   "year": 4,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "בבוך דמיטרי",
+    "דנן יוסי",
+    "זילברשיין אלון"
+   ]
+  },
+  {
+   "code": "40121",
+   "name": "Electro-Optics Laboratory",
+   "name_he": "מעבדה באלקטרואופטיקה",
+   "year": 4,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "הכסטר אלעד"
+   ]
+  },
+  {
+   "code": "40122",
+   "name": "Fundamentals of Biomedical Optics",
+   "name_he": "יסודות אופטיקה ביו-רפואית",
+   "year": 4,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "הכסטר אלעד"
+   ]
+  },
+  {
+   "code": "40123",
+   "name": "Optical Image Processing",
+   "name_he": "עיבוד אופטי של תמונות",
+   "year": 4,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "דנן יוסי"
+   ]
+  },
+  {
+   "code": "40126",
+   "name": "Python Programming",
+   "name_he": "תכנות בשפת פיית'ון",
+   "year": 1,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "שטיינר דור"
+   ]
+  },
+  {
+   "code": "40129",
+   "name": "Quantum Theory",
+   "name_he": "תורת הקוונטים",
+   "year": 2,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science"
+   ],
+   "lecturers": [
+    "בסיס עודד",
+    "פורמן איתי"
+   ]
+  },
+  {
+   "code": "40135",
+   "name": "Modern Optics and Lasers",
+   "name_he": "אופטיקה מודרנית ולייזרים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "גור ערן"
+   ]
+  },
+  {
+   "code": "41004",
+   "name": "Introduction to VLSI",
+   "name_he": "מבוא ל- VLSI",
+   "year": 3,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "ביידרמן יבגני",
+    "שוורץ אביב"
+   ]
+  },
+  {
+   "code": "50017",
+   "name": "Advanced Chemistry Laboratory",
+   "name_he": "כימיה מעבדה מתקדמת",
+   "year": 3,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "טרייטל נח"
+   ]
+  },
+  {
+   "code": "50025",
+   "name": "Physiology",
+   "name_he": "פיסיולוגיה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "אבו עמאר איימן"
+   ]
+  },
+  {
+   "code": "50030",
+   "name": "Fundamentals of Pharmacology",
+   "name_he": "יסודות בפרמקולוגיה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "זעפרן אילן"
+   ]
+  },
+  {
+   "code": "50031",
+   "name": "Industrial Pharmaceutical Technology",
+   "name_he": "טכנולוגיה פרמצבטית תעשייתית",
+   "year": 4,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "אבו עמאר איימן"
+   ]
+  },
+  {
+   "code": "50032",
+   "name": "Immunology",
+   "name_he": "אימונולוגיה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "שטינמץ אורית"
+   ]
+  },
+  {
+   "code": "50033",
+   "name": "Fundamentals of Pharmacokinetics",
+   "name_he": "יסודות בפרמקוקינטיקה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "בסקין אהרון שמואל"
+   ]
+  },
+  {
+   "code": "50037",
+   "name": "Industrial Pharmaceutical Technology",
+   "name_he": "טכנולוגיה פרמצבטית תעשייתית",
+   "year": 4,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "אבו עמאר איימן"
+   ]
+  },
+  {
+   "code": "50038",
+   "name": "Polymers and Their Applications in the Pharmaceutical Industry",
+   "name_he": "פולימרים ויישומיהם בתעשיה הפרמצבטית",
+   "year": 3,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "פנחסי עדאל"
+   ]
+  },
+  {
+   "code": "50040",
+   "name": "Fundamentals of Molecular Biology and Genetic Engineering – Lab",
+   "name_he": "יסודות הביולוגיה המולקולרית וההנדסה הגנטית - מעבדה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "גילון תמר"
+   ]
+  },
+  {
+   "code": "50045",
+   "name": "Heat Transfer",
+   "name_he": "מעבר חום",
+   "year": 3,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "בסקין אהרון שמואל",
+    "זעפרן אילן"
+   ]
+  },
+  {
+   "code": "50048",
+   "name": "Mass Transfer",
+   "name_he": "מעבר חומר",
+   "year": 3,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "בסקין אהרון שמואל"
+   ]
+  },
+  {
+   "code": "50049",
+   "name": "Polymers Laboratory",
+   "name_he": "מעבדה בפולימרים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "אדרי רותם",
+    "פנחסי עדאל"
+   ]
+  },
+  {
+   "code": "50053",
+   "name": "Reactors",
+   "name_he": "ראקטורים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "בן טולילה משה",
+    "שטראוס פוריה"
+   ]
+  },
+  {
+   "code": "50076",
+   "name": "Process Engineering Laboratory",
+   "name_he": "מעבדה להנדסת תהליכים",
+   "year": 3,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "תבור ראם טלי"
+   ]
+  },
+  {
+   "code": "50081",
+   "name": "Industrial Microbiology and Biopharmaceutical Drugs",
+   "name_he": "מיקרוביולוגיה תעשייתית ותרופות ביופרמצבטיות",
+   "year": 4,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "גילון תמר"
+   ]
+  },
+  {
+   "code": "50083",
+   "name": "Drug Dosage Forms",
+   "name_he": "צורות מתן של תרופות",
+   "year": 4,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "אבו עמאר איימן"
+   ]
+  },
+  {
+   "code": "50086",
+   "name": "Biotechnology and Bioreactors",
+   "name_he": "ביוטכנולוגיה וביוראקטורים",
+   "year": 4,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "גילון תמר"
+   ]
+  },
+  {
+   "code": "50088",
+   "name": "Pharmacotherapy of Diseases",
+   "name_he": "הטיפול התרופתי במחלות",
+   "year": 4,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "אבו עמאר איימן"
+   ]
+  },
+  {
+   "code": "50096",
+   "name": "Quality Systems, GMP and Regulation",
+   "name_he": "מערכת האיכות, GMP ורגולציה",
+   "year": 4,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "רסקין ארתור"
+   ]
+  },
+  {
+   "code": "50098",
+   "name": "Process Simulation",
+   "name_he": "סימולציית תהליכים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "בן טולילה משה"
+   ]
+  },
+  {
+   "code": "50100",
+   "name": "Analytical Pharmaceutical Chemistry",
+   "name_he": "Analytical Pharmaceutical Chemistry",
+   "year": 3,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "שלו דבי"
+   ]
+  },
+  {
+   "code": "50104",
+   "name": "Analytical Pharmaceutical Chemistry – Lab",
+   "name_he": "כימיה אנליטית פרמצבטית - מעבדה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "אדרי רותם"
+   ]
+  },
+  {
+   "code": "50113",
+   "name": "Rafa Program (Shmaryahu Levin)",
+   "name_he": "תכנית רפא - ע\"ש שמריהו לוין",
+   "year": 1,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "תבור ראם טלי"
+   ]
+  },
+  {
+   "code": "50123",
+   "name": "Introduction to Microbiology",
+   "name_he": "מבוא למיקרוביולוגיה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "שטינמץ אורית"
+   ]
+  },
+  {
+   "code": "50124",
+   "name": "Introduction to Microbiology – Lab",
+   "name_he": "מבוא למיקרוביולוגיה - מעבדה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "זיסמן פיליפ"
+   ]
+  },
+  {
+   "code": "50129",
+   "name": "Statistics and Biostatistics",
+   "name_he": "סטטיסטיקה וביוסטטיסטיקה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "בסקין אהרון שמואל"
+   ]
+  },
+  {
+   "code": "50130",
+   "name": "Dynamics and Control",
+   "name_he": "דינמיקה ובקרה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "בסקין אהרון שמואל",
+    "תבור ראם טלי"
+   ]
+  },
+  {
+   "code": "50131",
+   "name": "Introduction to Quality Engineering",
+   "name_he": "מבוא להנדסת איכות",
+   "year": 3,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "בן טולילה משה"
+   ]
+  },
+  {
+   "code": "50133",
+   "name": "Process Scale-Up",
+   "name_he": "גמלון תהליכים",
+   "year": 4,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "בן טולילה משה"
+   ]
+  },
+  {
+   "code": "50134",
+   "name": "Bioprocess Engineering",
+   "name_he": "הנדסה ביו - תהליכית",
+   "year": 4,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "בסקין אהרון שמואל",
+    "תבור ראם טלי"
+   ]
+  },
+  {
+   "code": "51001",
+   "name": "Linear Algebra",
+   "name_he": "אלגברה לינארית",
+   "year": 1,
+   "semester": 1,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "אוברוצקי אושרית",
+    "אייזנר נעמה"
+   ]
+  },
+  {
+   "code": "51004",
+   "name": "Introduction to Cell Biology",
+   "name_he": "מבוא לביולוגיה של התא",
+   "year": 1,
+   "semester": 1,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "גילון תמר"
+   ]
+  },
+  {
+   "code": "51006",
+   "name": "Differential and Integral Calculus 2",
+   "name_he": "חדו\"א 2",
+   "year": 1,
+   "semester": 2,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "אוברוצקי אושרית",
+    "ויצטום דוד"
+   ]
+  },
+  {
+   "code": "51010",
+   "name": "Organic Chemistry",
+   "name_he": "כימיה אורגנית",
+   "year": 1,
+   "semester": 2,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "בונז'ק מעיין",
+    "טרייטל נח"
+   ]
+  },
+  {
+   "code": "51011",
+   "name": "Biochemistry A",
+   "name_he": "ביוכימיה א'",
+   "year": 2,
+   "semester": 1,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "זיסמן פיליפ",
+    "שטראוס פוריה"
+   ]
+  },
+  {
+   "code": "51012",
+   "name": "Introduction to Process Engineering",
+   "name_he": "מבוא להנדסת תהליכים",
+   "year": 1,
+   "semester": 2,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "בסקין אהרון שמואל",
+    "תבור ראם טלי"
+   ]
+  },
+  {
+   "code": "51013",
+   "name": "Differential Equations",
+   "name_he": "משוואות דיפרנציאליות",
+   "year": 2,
+   "semester": 1,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "לבובסקי יורה",
+    "לוי אבי"
+   ]
+  },
+  {
+   "code": "51014",
+   "name": "Advanced Chemistry Laboratory",
+   "name_he": "כימיה -מעבדה מתקדמת",
+   "year": 2,
+   "semester": 2,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "טרייטל נח"
+   ]
+  },
+  {
+   "code": "51017",
+   "name": "Physics 2 – Electricity and Magnetism",
+   "name_he": "פיסיקה 2-חשמל ומגנטיות",
+   "year": 2,
+   "semester": 1,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "קורדובה יוסף",
+    "קרביץ אשר"
+   ]
+  },
+  {
+   "code": "51018",
+   "name": "Biochemistry B",
+   "name_he": "ביוכימיה ב'",
+   "year": 2,
+   "semester": 2,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "אדרי רותם"
+   ]
+  },
+  {
+   "code": "51019",
+   "name": "Energy Balances",
+   "name_he": "מאזני אנרגיה",
+   "year": 2,
+   "semester": 1,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "בסקין אהרון שמואל",
+    "תבור ראם טלי"
+   ]
+  },
+  {
+   "code": "51021",
+   "name": "Introduction to Probability and Statistics",
+   "name_he": "מבוא להסתברות וססטיסטיקה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "אייזנר נעמה",
+    "בראון צחי"
+   ]
+  },
+  {
+   "code": "51022",
+   "name": "Biochemistry Lab",
+   "name_he": "ביוכמיה-מעבדה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "זיסמן פיליפ"
+   ]
+  },
+  {
+   "code": "51025",
+   "name": "Principles of Fluid Flow",
+   "name_he": "עקרונות הזרימה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "בסקין אהרון שמואל",
+    "זעפרן אילן"
+   ]
+  },
+  {
+   "code": "51026",
+   "name": "Introduction to Engineering Drawing – Lab",
+   "name_he": "מבוא לסרטוט הנדסי - מעבדה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "pharmaceutical-engineering",
+   "majors": [
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "סלוצקי מרק"
+   ]
+  },
+  {
+   "code": "51034",
+   "name": "Molecular Biology and Genetic Engineering",
+   "name_he": "ביולוגיה מולקולרית והנדסה גנטית",
+   "year": 2,
+   "semester": 2,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "גילון תמר"
+   ]
+  },
+  {
+   "code": "51035",
+   "name": "Introduction to Programming",
+   "name_he": "מבוא לתכנות",
+   "year": 2,
+   "semester": 2,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "כהן נועה"
+   ]
+  },
+  {
+   "code": "51043",
+   "name": "Physiology",
+   "name_he": "פיסיולוגיה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "אבו עמאר איימן"
+   ]
+  },
+  {
+   "code": "51048",
+   "name": "Artificial Intelligence – Tools and Uses",
+   "name_he": "כלים ושימושים - בינה מלאכותית",
+   "year": 1,
+   "semester": 1,
+   "home_major": "biotechnology-engineering",
+   "majors": [
+    "biotechnology-engineering"
+   ],
+   "lecturers": [
+    "שלו דבי",
+    "תבור ראם טלי"
+   ]
+  },
+  {
+   "code": "60003",
+   "name": "Introduction to Chemistry",
+   "name_he": "מבוא לכימיה",
+   "year": 1,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "טרייטל נח",
+    "ספז רות",
+    "צדקני נחום אלינור"
+   ]
+  },
+  {
+   "code": "60007",
+   "name": "Introduction to Electricity and Electronics",
+   "name_he": "מבוא לחשמל ואלקטרוניקה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "גור ערן"
+   ]
+  },
+  {
+   "code": "60008",
+   "name": "Engineering Graphics 1",
+   "name_he": "גרפיקה הנדסית 1",
+   "year": 2,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "סלוצקי מרק"
+   ]
+  },
+  {
+   "code": "60010",
+   "name": "Mechanics",
+   "name_he": "מכניקה",
+   "year": 1,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "פורמן איתי",
+    "שילט יעל"
+   ]
+  },
+  {
+   "code": "60011",
+   "name": "Physics Lab",
+   "name_he": "פיסיקה מעבדה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "רביד ארז",
+    "שילט יעל"
+   ]
+  },
+  {
+   "code": "60012",
+   "name": "Differential and Integral Calculus 2",
+   "name_he": "חדו\"א 2",
+   "year": 1,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "טפליה גלי",
+    "לוי אבי",
+    "קיטרוסר דניאל"
+   ]
+  },
+  {
+   "code": "60013",
+   "name": "Probability and Statistics",
+   "name_he": "הסתברות וסטטיסטיקה",
+   "year": 1,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "בראון צחי",
+    "שטרן כרמית"
+   ]
+  },
+  {
+   "code": "60014",
+   "name": "Experimentation and Measurement Lab",
+   "name_he": "מעבדת ניסוי ומדידה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "זילברמן משה"
+   ]
+  },
+  {
+   "code": "60015",
+   "name": "Engineering Graphics 2",
+   "name_he": "גרפיקה הנדסית 2",
+   "year": 2,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "סלוצקי מרק"
+   ]
+  },
+  {
+   "code": "60016",
+   "name": "Vector Analysis",
+   "name_he": "אנליזה וקטורית",
+   "year": 2,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "אוברוצקי אושרית",
+    "לבובסקי יורה"
+   ]
+  },
+  {
+   "code": "60018",
+   "name": "Differential Equations 1",
+   "name_he": "משוואות דיפרנציאליות 1",
+   "year": 2,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "לוי אבי",
+    "קרביץ אשר"
+   ]
+  },
+  {
+   "code": "60020",
+   "name": "Statics",
+   "name_he": "סטטיקה",
+   "year": 1,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "אלקיים איתי",
+    "סרף שמעון"
+   ]
+  },
+  {
+   "code": "60021",
+   "name": "Thermodynamics",
+   "name_he": "תרמודינמיקה",
+   "year": 2,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "קרביץ אשר",
+    "שר ערן"
+   ]
+  },
+  {
+   "code": "60025",
+   "name": "Differential Equations 2",
+   "name_he": "משוואות דיפרנציאליות 2",
+   "year": 2,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "בנק מרים"
+   ]
+  },
+  {
+   "code": "60027",
+   "name": "Dynamics",
+   "name_he": "דינמיקה",
+   "year": 2,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "ספדי מחמוד",
+    "קטמירה זין אלדין"
+   ]
+  },
+  {
+   "code": "60028",
+   "name": "Fluid Mechanics",
+   "name_he": "מכניקת זורמים",
+   "year": 2,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "בן נריה אסף"
+   ]
+  },
+  {
+   "code": "60029",
+   "name": "Fluid Flow and Heat Transfer Lab",
+   "name_he": "מעבדת זרימה ומעבר חום",
+   "year": 3,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "חסלבסקי ויטלי"
+   ]
+  },
+  {
+   "code": "60031",
+   "name": "Strength of Materials 1",
+   "name_he": "חוזק חומרים 1",
+   "year": 2,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "סרף שמעון"
+   ]
+  },
+  {
+   "code": "60032",
+   "name": "Numerical Methods",
+   "name_he": "שיטות נומריות",
+   "year": 3,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "ספדי מחמוד",
+    "קטמירה זין אלדין"
+   ]
+  },
+  {
+   "code": "60033",
+   "name": "Control Theory",
+   "name_he": "תורת הבקרה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "קטמירה זין אלדין",
+    "שורץ אריאל"
+   ]
+  },
+  {
+   "code": "60034",
+   "name": "Solid Mechanics Lab",
+   "name_he": "מעבדת מוצקים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "קאסם היתם"
+   ]
+  },
+  {
+   "code": "60036",
+   "name": "Mechanical Design",
+   "name_he": "תכן מכני",
+   "year": 3,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "יפרח יצחק"
+   ]
+  },
+  {
+   "code": "60037",
+   "name": "Mechanics of Vibrations and Waves",
+   "name_he": "מכניקת תנודות וגלים",
+   "year": 3,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "ספדי מחמוד"
+   ]
+  },
+  {
+   "code": "60051",
+   "name": "Applied Fluid Mechanics",
+   "name_he": "מכניקת זורמים יישומית",
+   "year": 3,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "חסלבסקי ויטלי"
+   ]
+  },
+  {
+   "code": "60052",
+   "name": "Tribology",
+   "name_he": "טריבולוגיה",
+   "year": 4,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "קאסם היתם"
+   ]
+  },
+  {
+   "code": "60053",
+   "name": "Structural Analysis",
+   "name_he": "אנליזת מבנים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "ספדי מחמוד"
+   ]
+  },
+  {
+   "code": "60054",
+   "name": "Robotics",
+   "name_he": "רובוטיקה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "גלעדי חן"
+   ]
+  },
+  {
+   "code": "60055",
+   "name": "Design of Machine Elements",
+   "name_he": "תכן רכיבים מכניים",
+   "year": 4,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "יפרח יצחק"
+   ]
+  },
+  {
+   "code": "60066",
+   "name": "Theory of Experimentation and Measurement",
+   "name_he": "תורת הניסוי והמדידה",
+   "year": 2,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "זילברמן משה"
+   ]
+  },
+  {
+   "code": "60068",
+   "name": "Strength of Materials 2",
+   "name_he": "חוזק חומרים 2",
+   "year": 2,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "סרף שמעון"
+   ]
+  },
+  {
+   "code": "60069",
+   "name": "Linear Systems",
+   "name_he": "מערכות לינאריות",
+   "year": 3,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "ספדי מחמוד",
+    "קטמירה זין אלדין"
+   ]
+  },
+  {
+   "code": "60070",
+   "name": "Compressible Flow",
+   "name_he": "זרימה דחיסה",
+   "year": 4,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "זילברמן משה"
+   ]
+  },
+  {
+   "code": "60075",
+   "name": "Renewable Energy",
+   "name_he": "אנרגיה מתחדשת",
+   "year": 4,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "חסלבסקי ויטלי"
+   ]
+  },
+  {
+   "code": "60081",
+   "name": "Experimental Mechanics",
+   "name_he": "מכניקה ניסויית",
+   "year": 3,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "דורון פנחס"
+   ]
+  },
+  {
+   "code": "60084",
+   "name": "Heat Transfer",
+   "name_he": "מעבר חום",
+   "year": 3,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "בסיס עודד",
+    "חסלבסקי ויטלי"
+   ]
+  },
+  {
+   "code": "60086",
+   "name": "Turbomachinery",
+   "name_he": "טורבו מכונות",
+   "year": 4,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "דורון פנחס"
+   ]
+  },
+  {
+   "code": "60087",
+   "name": "Thermodynamics 2",
+   "name_he": "תרמודינמיקה 2",
+   "year": 4,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "דורון פנחס"
+   ]
+  },
+  {
+   "code": "60088",
+   "name": "Wind Turbine Aerodynamics",
+   "name_he": "אוירודינמיקה של טורבינות רוח",
+   "year": 4,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "זילברמן משה"
+   ]
+  },
+  {
+   "code": "60090",
+   "name": "Theory of Elasticity",
+   "name_he": "תורת האלסטיות",
+   "year": 4,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "ספדי מחמוד"
+   ]
+  },
+  {
+   "code": "60091",
+   "name": "Materials Selection in Mechanical Design",
+   "name_he": "בחירת חומרים בתכן מכאני",
+   "year": 3,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "materials-engineering",
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "צדקני נחום אלינור"
+   ]
+  },
+  {
+   "code": "60092",
+   "name": "Flight Mechanics",
+   "name_he": "מכניקת טיס",
+   "year": 4,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "זילברמן משה"
+   ]
+  },
+  {
+   "code": "60095",
+   "name": "Kinematics of Mechanisms",
+   "name_he": "קינמטיקה של מנגנונים מכניים",
+   "year": 3,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "יפרח יצחק"
+   ]
+  },
+  {
+   "code": "60096",
+   "name": "Materials and Process Engineering",
+   "name_he": "הנדסת חומרים ותהליכים",
+   "year": 2,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "כהן הראל",
+    "צדקני נחום אלינור"
+   ]
+  },
+  {
+   "code": "60103",
+   "name": "Finite Elements",
+   "name_he": "Finite Elements",
+   "year": 3,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "ספדי מחמוד"
+   ]
+  },
+  {
+   "code": "60106",
+   "name": "Machine Learning",
+   "name_he": "למידת מכונה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "גלעדי חן"
+   ]
+  },
+  {
+   "code": "69550",
+   "name": "Horizons in Chemistry Seminar",
+   "name_he": "אופקים בכימיה סמינריון",
+   "year": 3,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "69975",
+   "name": "Photoelectrochemistry",
+   "name_he": "פוטואלקרטוכימיה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "71000",
+   "name": "Introduction to Engineering Mechanics",
+   "name_he": "מבוא למכניקה הנדסית",
+   "year": 1,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "אליה יונה",
+    "ג'ולאני מחמוד",
+    "גבר ראמז",
+    "פלדפוגל שי",
+    "קושניר אורי"
+   ]
+  },
+  {
+   "code": "71001",
+   "name": "Mathematical Tools",
+   "name_he": "כלים מתמטיים",
+   "year": 1,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "אייזנר נעמה",
+    "ויצטום דוד",
+    "טפליה גלי"
+   ]
+  },
+  {
+   "code": "71002",
+   "name": "Introduction to Surveying and Mapping",
+   "name_he": "מבוא לתורת המדידה והמיפוי",
+   "year": 2,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "ג'לג'ולה רובא"
+   ]
+  },
+  {
+   "code": "71003",
+   "name": "Strength of Materials 1",
+   "name_he": "תורת החוזק 1",
+   "year": 1,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "נורני בן",
+    "קושניר אורי"
+   ]
+  },
+  {
+   "code": "71006",
+   "name": "Fluid Mechanics",
+   "name_he": "מכניקת זורמים",
+   "year": 2,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "בן נריה אסף"
+   ]
+  },
+  {
+   "code": "71008",
+   "name": "Structural Statics",
+   "name_he": "סטטיקת מבנים",
+   "year": 2,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "טרבלסי נוה",
+    "נורני בן"
+   ]
+  },
+  {
+   "code": "71010",
+   "name": "Engineering Geology",
+   "name_he": "גאולוגיה הנדסית",
+   "year": 1,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "כהן איתן"
+   ]
+  },
+  {
+   "code": "71011",
+   "name": "Introduction to Numerical Methods",
+   "name_he": "מבוא לשיטות נומריות",
+   "year": 2,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "אבו חגלה סמא",
+    "ספדי מחמוד"
+   ]
+  },
+  {
+   "code": "71012",
+   "name": "Introduction to Hydraulics and Hydrology",
+   "name_he": "מבוא להידרוליקה והידרולוגיה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "בן נריה אסף"
+   ]
+  },
+  {
+   "code": "71013",
+   "name": "Concrete Structures 1",
+   "name_he": "מבני בטון 1",
+   "year": 2,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "נבון זאב"
+   ]
+  },
+  {
+   "code": "71015",
+   "name": "Introduction to Operations Research",
+   "name_he": "מבוא לחקר ביצועים",
+   "year": 4,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "וויצמן רוני"
+   ]
+  },
+  {
+   "code": "71016",
+   "name": "Introduction to Materials Engineering",
+   "name_he": "מבוא להנדסת חומרים",
+   "year": 1,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "כהן הראל",
+    "קזנסקי ברברה"
+   ]
+  },
+  {
+   "code": "71017",
+   "name": "Strength of Materials 2",
+   "name_he": "תורת החוזק 2",
+   "year": 2,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "נורני בן",
+    "פלדפוגל שי",
+    "קושניר אורי"
+   ]
+  },
+  {
+   "code": "71018",
+   "name": "Geomechanics",
+   "name_he": "גאומכניקה",
+   "year": 3,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "אלקיים איתי"
+   ]
+  },
+  {
+   "code": "71019",
+   "name": "Construction Methods",
+   "name_he": "שיטות ביצוע בבניה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "אליה יונה"
+   ]
+  },
+  {
+   "code": "71022",
+   "name": "Steel Structures",
+   "name_he": "מבני פלדה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "לוי יואב",
+    "נבון זאב"
+   ]
+  },
+  {
+   "code": "71025",
+   "name": "Engineering Graphic Information",
+   "name_he": "מידע גרפי הנדסי",
+   "year": 1,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "אזולאי עמית",
+    "חזות אילנית"
+   ]
+  },
+  {
+   "code": "71028",
+   "name": "Introduction to Building Information Modeling (BIM)",
+   "name_he": "מבוא למידול מידע בניין BIM",
+   "year": 3,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "פרידמן טל"
+   ]
+  },
+  {
+   "code": "71029",
+   "name": "Differential and Integral Calculus 1",
+   "name_he": "חדו\"א 1",
+   "year": 1,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "לסט חגית",
+    "צוויגנבאום מתיה",
+    "רסין עמנואל"
+   ]
+  },
+  {
+   "code": "71031",
+   "name": "Statistics",
+   "name_he": "סטטיסטיקה",
+   "year": 2,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "בראון צחי",
+    "סנדיק מאיר"
+   ]
+  },
+  {
+   "code": "71033",
+   "name": "Linear Algebra",
+   "name_he": "אלגברה לינארית",
+   "year": 1,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "אייזנר נעמה",
+    "ברכץ דידיה",
+    "ויצטום דוד",
+    "קיטרוסר דניאל"
+   ]
+  },
+  {
+   "code": "71034",
+   "name": "Differential and Integral Calculus 2",
+   "name_he": "חדו\"א 2",
+   "year": 1,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "טפליה גלי",
+    "לסט חגית"
+   ]
+  },
+  {
+   "code": "71035",
+   "name": "Introduction to Programming",
+   "name_he": "מבוא לתכנות",
+   "year": 1,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "באש תמר",
+    "כהן עידית",
+    "כץ בקרמן קרן"
+   ]
+  },
+  {
+   "code": "71039",
+   "name": "Engineering Economics",
+   "name_he": "כלכלה הנדסית",
+   "year": 2,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "רגב דלית",
+    "שישוב סבטלנה"
+   ]
+  },
+  {
+   "code": "71040",
+   "name": "Building Materials Lab 1",
+   "name_he": "מעבדה לחומרי בנייה 1",
+   "year": 3,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "שוורצמן אסיה"
+   ]
+  },
+  {
+   "code": "71041",
+   "name": "Introduction to Chemistry – Lab",
+   "name_he": "מבוא לכימיה - מעבדה",
+   "year": 1,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "טרייטל נח",
+    "ספז רות"
+   ]
+  },
+  {
+   "code": "71042",
+   "name": "Introduction to Chemistry",
+   "name_he": "מבוא לכימיה",
+   "year": 1,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "אבו חרב אסיל",
+    "בונז'ק מעיין",
+    "כהן הראל",
+    "ניאזוב שירן"
+   ]
+  },
+  {
+   "code": "71044",
+   "name": "Mechanics",
+   "name_he": "מכניקה",
+   "year": 1,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "בסיס עודד",
+    "כהנא אביב",
+    "שילט יעל"
+   ]
+  },
+  {
+   "code": "71045",
+   "name": "Differential Equations for Civil Engineers",
+   "name_he": "משוואות דיפרנציאליות למהנדסי בניין",
+   "year": 2,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "לבובסקי יורה",
+    "לסט חגית"
+   ]
+  },
+  {
+   "code": "71046",
+   "name": "Electricity and Magnetism",
+   "name_he": "חשמל ומגנטיות",
+   "year": 2,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "פלסיו חורחה",
+    "קרביץ אשר",
+    "רביד ארז"
+   ]
+  },
+  {
+   "code": "71047",
+   "name": "Construction Management and Safety",
+   "name_he": "ניהול הבנייה ובטיחות",
+   "year": 3,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "פרידמן טל"
+   ]
+  },
+  {
+   "code": "71048",
+   "name": "Introduction to Transportation Engineering and Pavement Design",
+   "name_he": "מבוא להנדסת תחבורה ותכנון מיסעות",
+   "year": 4,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "71052",
+   "name": "Engineering Laboratory",
+   "name_he": "מעבדה הנדסית",
+   "year": 3,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "פלדפוגל שי"
+   ]
+  },
+  {
+   "code": "71053",
+   "name": "Introduction to Bridge and Road Structure Design",
+   "name_he": "מבוא לתכנון גשרים ומבני דרך",
+   "year": 4,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "פרץ שחר"
+   ]
+  },
+  {
+   "code": "71056",
+   "name": "Building Materials Lab 1",
+   "name_he": "מעבדה לחומרי בנייה 1",
+   "year": 2,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "שוורצמן אסיה"
+   ]
+  },
+  {
+   "code": "71203",
+   "name": "Computer Methods in Structural Statics",
+   "name_he": "שיטות מחשב בסטטיקת מבנים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "גבר ראמז",
+    "ספדי מחמוד"
+   ]
+  },
+  {
+   "code": "71205",
+   "name": "Prestressed Concrete",
+   "name_he": "בטון דרוך",
+   "year": 4,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "פרץ שחר"
+   ]
+  },
+  {
+   "code": "71206",
+   "name": "Introduction to Finite Elements",
+   "name_he": "מבוא לאלמנטים סופיים",
+   "year": 3,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "ספדי מחמוד"
+   ]
+  },
+  {
+   "code": "71208",
+   "name": "The Engineer's Building",
+   "name_he": "בניית המהנדס",
+   "year": 4,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "פרימן גלעד"
+   ]
+  },
+  {
+   "code": "71209",
+   "name": "Earthquake-Resistant Structural Design",
+   "name_he": "תכן בניה לרעידות אדמה",
+   "year": 4,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "ארז גל"
+   ]
+  },
+  {
+   "code": "71210",
+   "name": "Spatial Structures",
+   "name_he": "מבנים מרחביים",
+   "year": 4,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "פלדפוגל שי"
+   ]
+  },
+  {
+   "code": "71211",
+   "name": "Soil Engineering",
+   "name_he": "הנדסת קרקע",
+   "year": 3,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "אלקיים איתי"
+   ]
+  },
+  {
+   "code": "71212",
+   "name": "Structural Design",
+   "name_he": "תכן מבנים",
+   "year": 3,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "פרייב בוריס"
+   ]
+  },
+  {
+   "code": "71213",
+   "name": "Structural Dynamics",
+   "name_he": "דינמיקת מבנים",
+   "year": 3,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "ארז גל",
+    "כהן איתן"
+   ]
+  },
+  {
+   "code": "71214",
+   "name": "Concrete Structures 2",
+   "name_he": "מבני בטון 2",
+   "year": 3,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "פרייב בוריס"
+   ]
+  },
+  {
+   "code": "71215",
+   "name": "Foundation Design",
+   "name_he": "תכן יסודות",
+   "year": 4,
+   "semester": 1,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": [
+    "אלקיים איתי"
+   ]
+  },
+  {
+   "code": "71220",
+   "name": "Design of High-Rise Buildings",
+   "name_he": "תכן מבנים רבי קומות",
+   "year": 4,
+   "semester": 2,
+   "home_major": "civil-engineering",
+   "majors": [
+    "civil-engineering"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "90023",
+   "name": "English – Basic",
+   "name_he": "אנגלית - בסיסי",
+   "year": 1,
+   "semester": 1,
+   "home_major": "general-studies",
+   "majors": [
+    "computer-science",
+    "general-studies",
+    "industrial-engineering-management",
+    "software-engineering"
+   ],
+   "lecturers": [
+    "ברנר מאיה",
+    "דאונינג אנט",
+    "יובל ריקי"
+   ]
+  },
+  {
+   "code": "90024",
+   "name": "English – Advanced A",
+   "name_he": "אנגלית - מתקדמים א'",
+   "year": 1,
+   "semester": 2,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies",
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "לנדיס חנה",
+    "פורטמן דניאל",
+    "פיש כץ אליסון"
+   ]
+  },
+  {
+   "code": "90025",
+   "name": "English – Advanced B",
+   "name_he": "אנגלית - מתקדמים ב'",
+   "year": 1,
+   "semester": 1,
+   "home_major": "general-studies",
+   "majors": [
+    "computer-science",
+    "general-studies",
+    "industrial-engineering-management",
+    "software-engineering"
+   ],
+   "lecturers": [
+    "לנדיס חנה",
+    "פורטמן דניאל"
+   ]
+  },
+  {
+   "code": "90500",
+   "name": "Hebrew – Advanced A",
+   "name_he": "עברית - מתקדמים א",
+   "year": 1,
+   "semester": 1,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": [
+    "ביתאן אהובה",
+    "נבו עוזיאל"
+   ]
+  },
+  {
+   "code": "90501",
+   "name": "Hebrew – Advanced B",
+   "name_he": "עברית - מתקדמים ב",
+   "year": 1,
+   "semester": 2,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": [
+    "בוכנר אפרת",
+    "נבו עוזיאל"
+   ]
+  },
+  {
+   "code": "90502",
+   "name": "Hebrew – Basic",
+   "name_he": "עברית - בסיסית",
+   "year": 1,
+   "semester": 1,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": [
+    "ביתאן אהובה"
+   ]
+  },
+  {
+   "code": "92048",
+   "name": "The Economy of Words – Writing for Business (Workshop)",
+   "name_he": "The economy of words - Writing for business - סדנא",
+   "year": 3,
+   "semester": 1,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": [
+    "לנדיס חנה"
+   ]
+  },
+  {
+   "code": "92075",
+   "name": "Popular Music Past and Present",
+   "name_he": "מוזיקה פופולרית בעבר ובהווה",
+   "year": 1,
+   "semester": 1,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies",
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "בלושטיין מירי"
+   ]
+  },
+  {
+   "code": "92076",
+   "name": "Professional Presentations in English (Workshop)",
+   "name_he": "Professional Presentations in English - סדנא",
+   "year": 3,
+   "semester": 1,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": [
+    "פורטמן דניאל"
+   ]
+  },
+  {
+   "code": "92077",
+   "name": "Language, Culture and Communication in the Global Era",
+   "name_he": "Language, Culture and Communication in the Global Era",
+   "year": 3,
+   "semester": 2,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": [
+    "פורטמן דניאל"
+   ]
+  },
+  {
+   "code": "92081",
+   "name": "Introduction to Innovation and Entrepreneurship 101",
+   "name_he": "Introduction to Innovation and Entrepreneurship 101",
+   "year": 3,
+   "semester": 2,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": [
+    "ענבר קובי"
+   ]
+  },
+  {
+   "code": "92083",
+   "name": "Spoken Arabic for Beginners",
+   "name_he": "ערבית מדוברת למתחילים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": [
+    "כהן אמיר"
+   ]
+  },
+  {
+   "code": "92085",
+   "name": "Annual Research Project",
+   "name_he": "עבודת מחקר שנתית",
+   "year": 4,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management",
+    "mechanical-engineering"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "92098",
+   "name": "New Product and Service Development",
+   "name_he": "New Product and Service Development",
+   "year": 3,
+   "semester": 2,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": [
+    "נאור מיכאל"
+   ]
+  },
+  {
+   "code": "92101",
+   "name": "Negotiation Management",
+   "name_he": "Negotiation Management",
+   "year": 3,
+   "semester": 2,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": [
+    "חזן יורם"
+   ]
+  },
+  {
+   "code": "92102",
+   "name": "AI, Society & Innovation: Human Perspectives in the Age of Intelligent Systems",
+   "name_he": "AI, Society & Innovation: Human Perspectives in the Age of Intelligent Systems",
+   "year": 3,
+   "semester": 1,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": [
+    "בוף יוג'ין"
+   ]
+  },
+  {
+   "code": "92998",
+   "name": "Credits for Social Involvement",
+   "name_he": "נ\"ז תמורת מעורבות חברתית",
+   "year": 3,
+   "semester": 1,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "92999",
+   "name": "Credits for Social Involvement",
+   "name_he": "נ\"ז תמורת מעורבות חברתית",
+   "year": 3,
+   "semester": 2,
+   "home_major": "general-studies",
+   "majors": [
+    "general-studies"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "95002",
+   "name": "Jewish Studies",
+   "name_he": "שיעורי קודש",
+   "year": 3,
+   "semester": 1,
+   "home_major": "software-engineering",
+   "majors": [
+    "software-engineering"
+   ],
+   "lecturers": []
+  },
+  {
+   "code": "96000",
+   "name": "Introduction to Chemistry",
+   "name_he": "מבוא לכימיה",
+   "year": 1,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "biotechnology-engineering",
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "אדרי רותם",
+    "ספז רות",
+    "שטראוס פוריה"
+   ]
+  },
+  {
+   "code": "96001",
+   "name": "Introduction to Programming",
+   "name_he": "מבוא לתכנות",
+   "year": 1,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics"
+   ],
+   "lecturers": [
+    "בלנסי דבורה",
+    "רוזנברג טוביה"
+   ]
+  },
+  {
+   "code": "96002",
+   "name": "Differential and Integral Calculus 1",
+   "name_he": "חדו\"א 1",
+   "year": 1,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "biotechnology-engineering",
+    "electrical-electronics",
+    "electronics-computer-science",
+    "materials-engineering",
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "ויצטום דוד",
+    "טפליה גלי",
+    "לוי אבי",
+    "שטיינבוך ביאנה"
+   ]
+  },
+  {
+   "code": "96003",
+   "name": "Differential and Integral Calculus 2",
+   "name_he": "חדו\"א 2",
+   "year": 1,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "ויצטום דוד",
+    "לסט חגית"
+   ]
+  },
+  {
+   "code": "96004",
+   "name": "Linear Algebra",
+   "name_he": "אלגברה לינארית",
+   "year": 1,
+   "semester": 1,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science",
+    "industrial-engineering-management",
+    "materials-engineering",
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "אייזנר נעמה",
+    "ברכץ דידיה",
+    "ויצטום דוד",
+    "מרגוליס גנאדי",
+    "צוויגנבאום מתיה",
+    "קיטרוסר דניאל",
+    "רסין עמנואל"
+   ]
+  },
+  {
+   "code": "96005",
+   "name": "Analytical Chemistry 1",
+   "name_he": "כימיה אנליטית 1",
+   "year": 1,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "biotechnology-engineering",
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "טרייטל נח",
+    "ניאזוב שירן"
+   ]
+  },
+  {
+   "code": "96006",
+   "name": "Analytical Chemistry 1 – Lab",
+   "name_he": "כימיה אנליטית 1 - מעבדה",
+   "year": 1,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "biotechnology-engineering",
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "טרייטל נח"
+   ]
+  },
+  {
+   "code": "96008",
+   "name": "Physical Chemistry",
+   "name_he": "כימיה פיסיקלית",
+   "year": 1,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "biotechnology-engineering",
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "ספז רות",
+    "שטראוס פוריה"
+   ]
+  },
+  {
+   "code": "96009",
+   "name": "Analytical Chemistry 2",
+   "name_he": "כימיה אנליטית 2",
+   "year": 2,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "biotechnology-engineering",
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "טרייטל נח",
+    "שטראוס פוריה"
+   ]
+  },
+  {
+   "code": "96010",
+   "name": "Analytical Chemistry 2 – Lab",
+   "name_he": "כימיה אנליטית 2 - מעבדה",
+   "year": 2,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "biotechnology-engineering",
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "טרייטל נח"
+   ]
+  },
+  {
+   "code": "96011",
+   "name": "Thermodynamics",
+   "name_he": "תרמודינמיקה",
+   "year": 2,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "biotechnology-engineering",
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "בונז'ק מעיין",
+    "רז נחום תמר"
+   ]
+  },
+  {
+   "code": "96014",
+   "name": "Mechanics",
+   "name_he": "מכניקה",
+   "year": 1,
+   "semester": 2,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "biotechnology-engineering",
+    "electrical-electronics",
+    "electronics-computer-science",
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "הילמן יעל",
+    "קורדובה יוסף",
+    "קרביץ אשר"
+   ]
+  },
+  {
+   "code": "96019",
+   "name": "Electricity and Magnetism",
+   "name_he": "חשמל ומגנטיות",
+   "year": 1,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "electrical-electronics",
+    "electronics-computer-science",
+    "materials-engineering",
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "אזולאי דורון",
+    "בלוך מירון",
+    "פורמן איתי",
+    "רביד ארז",
+    "שילט יעל"
+   ]
+  },
+  {
+   "code": "96021",
+   "name": "Project Management – Engineering Leadership",
+   "name_he": "ניהול פרויקטים - מנהיגות הנדסית",
+   "year": 2,
+   "semester": 2,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "electrical-electronics",
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "טריגר לואיס"
+   ]
+  },
+  {
+   "code": "96022",
+   "name": "Introduction to Engineering Drawing – Lab",
+   "name_he": "מבוא לסרטוט הנדסי - מעבדה",
+   "year": 1,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "סלוצקי מרק"
+   ]
+  },
+  {
+   "code": "96030",
+   "name": "Vector Analysis for Engineering",
+   "name_he": "אנליזה וקטורית להנדסה",
+   "year": 2,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "אוברוצקי אושרית",
+    "מרגוליס גנאדי"
+   ]
+  },
+  {
+   "code": "96035",
+   "name": "Introduction to Programming",
+   "name_he": "מבוא לתכנות",
+   "year": 1,
+   "semester": 1,
+   "home_major": "mechanical-engineering",
+   "majors": [
+    "materials-engineering",
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "באש תמר",
+    "בלנסי דבורה",
+    "כהן עידית",
+    "כץ בקרמן קרן"
+   ]
+  },
+  {
+   "code": "96038",
+   "name": "Physics 1",
+   "name_he": "פיסיקה 1",
+   "year": 1,
+   "semester": 2,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "industrial-engineering-management"
+   ],
+   "lecturers": [
+    "בסיס עודד",
+    "כהנא אביב",
+    "קורדובה יוסף",
+    "קסל דוד",
+    "שילט יעל"
+   ]
+  },
+  {
+   "code": "96039",
+   "name": "Mathematical Tools",
+   "name_he": "כלים מתמטיים",
+   "year": 1,
+   "semester": 1,
+   "home_major": "electrical-electronics",
+   "majors": [
+    "biotechnology-engineering",
+    "electrical-electronics",
+    "electronics-computer-science",
+    "industrial-engineering-management",
+    "materials-engineering",
+    "mechanical-engineering"
+   ],
+   "lecturers": [
+    "אייזנר נעמה",
+    "ויצטום דוד",
+    "טפליה גלי",
+    "ישי אפלבוים בתאל"
+   ]
+  },
+  {
+   "code": "96040",
+   "name": "Engineering Economics",
+   "name_he": "כלכלה הנדסית",
+   "year": 4,
+   "semester": 2,
+   "home_major": "software-engineering",
+   "majors": [
+    "mechanical-engineering",
+    "software-engineering"
+   ],
+   "lecturers": [
+    "רגב דלית"
+   ]
+  },
+  {
+   "code": "96044",
+   "name": "Industry Experience – Engineering Leadership",
+   "name_he": "התנסות בתעשייה - מנהיגות הנדסית",
+   "year": 3,
+   "semester": 3,
+   "home_major": "industrial-engineering-management",
+   "majors": [
+    "electrical-electronics",
+    "industrial-engineering-management",
+    "materials-engineering",
+    "pharmaceutical-engineering"
+   ],
+   "lecturers": [
+    "אבירם רועי"
+   ]
+  },
+  {
+   "code": "96045",
+   "name": "Environmental Chemistry",
+   "name_he": "כימיה סביבתית",
+   "year": 3,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "טרבלסי קרן",
+    "לצטר יעל"
+   ]
+  },
+  {
+   "code": "96046",
+   "name": "Environmental Biochemistry and Microbiology",
+   "name_he": "ביוכימיה ומיקרוביולוגיה סביבתיים",
+   "year": 3,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "גילון תמר"
+   ]
+  },
+  {
+   "code": "96047",
+   "name": "Water, Wastewater and Sludge Treatment",
+   "name_he": "טיפול במים, שפכים ובוצה",
+   "year": 3,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "לצטר יעל"
+   ]
+  },
+  {
+   "code": "96048",
+   "name": "Water and Wastewater Systems Design",
+   "name_he": "תכנון מערכות מים ושפכים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "בן נריה אסף",
+    "לצטר יעל"
+   ]
+  },
+  {
+   "code": "96050",
+   "name": "Soil and Groundwater Contamination",
+   "name_he": "זיהומי קרקע ומי תהום",
+   "year": 4,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "בן נריה אסף"
+   ]
+  },
+  {
+   "code": "96052",
+   "name": "Solid Waste Management and Recycling Technologies",
+   "name_he": "ניהול פסולת מוצקה וטכנולוגיות מיחזור",
+   "year": 4,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "שוורצמן אסיה"
+   ]
+  },
+  {
+   "code": "96055",
+   "name": "GIS as a Tool for Environmental Planning",
+   "name_he": "שימוש במערכות מידע גאוגרפיות ככלי לתכנון סביבתי",
+   "year": 4,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "ג'לג'ולה רובא"
+   ]
+  },
+  {
+   "code": "96056",
+   "name": "Air Pollution",
+   "name_he": "זיהום אויר",
+   "year": 4,
+   "semester": 2,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "לצטר יעל"
+   ]
+  },
+  {
+   "code": "96057",
+   "name": "Seawater and Brackish Water Desalination",
+   "name_he": "התפלת מי ים ומים מליחים",
+   "year": 4,
+   "semester": 1,
+   "home_major": "materials-engineering",
+   "majors": [
+    "materials-engineering"
+   ],
+   "lecturers": [
+    "לצטר יעל",
+    "צדקני נחום אלינור"
+   ]
+  }
+ ],
+ "source": "clali.xlsx"
+}

@@ -3,7 +3,7 @@ from sqlmodel import Session, select
 from typing import List, Optional
 from uuid import UUID
 from database import get_session
-from models import Major, Course, Lecturer, MaterialType, User, CourseLecturer
+from models import Major, Course, CourseMajor, Lecturer, MaterialType, User, CourseLecturer
 from utils.auth_utils import get_verified_user
 
 router = APIRouter(tags=["Catalog"])
@@ -71,7 +71,9 @@ def search_courses(
 
     # Apply filters if provided
     if major_id:
-        statement = statement.where(Course.major_id == major_id)
+        # Home-major courses plus ones shared into this major.
+        shared = select(CourseMajor.course_code).where(CourseMajor.major_id == major_id)
+        statement = statement.where((Course.major_id == major_id) | Course.code.in_(shared))
     if year_id:
         statement = statement.where(Course.year_id == year_id)
     if query:

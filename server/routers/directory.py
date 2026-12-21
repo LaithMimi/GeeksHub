@@ -25,6 +25,7 @@ from models import (
     Major,
     MaterialReport,
     Course,
+    CourseMajor,
     Lecturer,
     CourseLecturer,
     Material,
@@ -375,9 +376,15 @@ def list_majors(
     mod: User = Depends(get_admin_user),
 ):
     """All majors with how many courses each contains."""
+    # Home-major courses plus courses shared into the major (course_majors).
+    shared = select(CourseMajor.course_code).where(CourseMajor.major_id == Major.id)
     rows = session.exec(
         select(Major, func.count(Course.id))
-        .join(Course, Course.major_id == Major.id, isouter=True)
+        .join(
+            Course,
+            (Course.major_id == Major.id) | Course.code.in_(shared),
+            isouter=True,
+        )
         .group_by(Major.id)
         .order_by(Major.name)
     ).all()
