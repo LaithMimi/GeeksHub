@@ -55,8 +55,14 @@ export default function ModerationQueue() {
     // The page belongs to one tab/search/order. Storing it with that key means
     // a filter change reads as page 0 in the same render: no effect-based
     // reset, so no stale page request and no late update can override it.
+    // The reset is also persisted (React's adjust-state-during-render pattern),
+    // otherwise returning to an earlier filter would match its old key and
+    // reopen its old page.
     const filterKey = `${statusFilter}|${debouncedSearch}|${order ?? ""}`;
     const [pageState, setPageState] = React.useState({ key: filterKey, index: 0 });
+    if (pageState.key !== filterKey) {
+        setPageState({ key: filterKey, index: 0 });
+    }
     const pageIndex = pageState.key === filterKey ? pageState.index : 0;
     const setPageIndex = React.useCallback(
         (index: number) => setPageState({ key: filterKey, index }),

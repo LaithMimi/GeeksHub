@@ -147,6 +147,28 @@ describe("ModerationQueue server paging", () => {
         expect(approvedCalls.every((c) => c.get("page") === "1")).toBe(true);
     });
 
+    it("starts from page 1 again when returning to a tab paged earlier", async () => {
+        const calls = mockQueue(30, { approved: 3 });
+        const user = userEvent.setup();
+        renderQueue();
+
+        await screen.findByText("Request 1");
+        await user.click(screen.getByRole("button", { name: /next/i }));
+        await screen.findByText("Request 26");
+
+        await user.click(screen.getByRole("tab", { name: /approved/i }));
+        expect(await screen.findByText("Page 1 of 1")).toBeInTheDocument();
+
+        const before = calls.length;
+        await user.click(screen.getByRole("tab", { name: /pending/i }));
+
+        expect(await screen.findByText("Page 1 of 2")).toBeInTheDocument();
+        expect(screen.getByText("Request 1")).toBeInTheDocument();
+        const pendingAfterReturn = calls.slice(before).filter((c) => c.get("status") === "pending");
+        // Never asks for the pending tab's old page 2 again.
+        expect(pendingAfterReturn.every((c) => c.get("page") === "1")).toBe(true);
+    });
+
     it("stays usable when the first fetch fails (no render loop)", async () => {
         const errors = vi.spyOn(console, "error").mockImplementation(() => {});
         server.use(
