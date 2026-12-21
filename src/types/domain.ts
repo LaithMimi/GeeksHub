@@ -370,6 +370,14 @@ export interface Paginated<T> {
     limit: number;
 }
 
+/** Query for one page of the audit log (newest first). */
+export interface AuditPageQuery {
+    page: number;          // 1-based
+    limit: number;
+    search?: string;       // actor name and stored target/course/lecturer/file names
+    action?: AuditAction;
+}
+
 /** Query for one page of the admin moderation queue. */
 export interface RequestPageQuery {
     status: FileStatus;

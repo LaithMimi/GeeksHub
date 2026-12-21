@@ -37,6 +37,7 @@ import { useRequestsPage, useApproveRequest, useRejectRequest, useRenameRequest,
 import type { FileRequest, FileStatus, RejectReason } from "@/types/domain";
 import { useLocalizedName } from "@/i18n/catalogName";
 import { useDebounce } from "@/shared/hooks/useDebounce";
+import { useClampToLastPage, useFilterKeyedPage } from "@/shared/hooks/useServerPaging";
 
 const QUEUE_PAGE_SIZE = 25;
 /** Stable fallback: a new [] each render would look like new rows to DataTable. */
@@ -52,22 +53,9 @@ export default function ModerationQueue() {
     const debouncedSearch = useDebounce(searchQuery.trim(), 300);
     // undefined = server default (pending oldest first, history newest first)
     const [order, setOrder] = React.useState<"asc" | "desc" | undefined>(undefined);
-    // The page belongs to one tab/search/order. Storing it with that key means
-    // a filter change reads as page 0 in the same render: no effect-based
-    // reset, so no stale page request and no late update can override it.
-    // The reset is also persisted (React's adjust-state-during-render pattern),
-    // otherwise returning to an earlier filter would match its old key and
-    // reopen its old page.
+    // A new tab, search or order starts from the first page.
     const filterKey = `${statusFilter}|${debouncedSearch}|${order ?? ""}`;
-    const [pageState, setPageState] = React.useState({ key: filterKey, index: 0 });
-    if (pageState.key !== filterKey) {
-        setPageState({ key: filterKey, index: 0 });
-    }
-    const pageIndex = pageState.key === filterKey ? pageState.index : 0;
-    const setPageIndex = React.useCallback(
-        (index: number) => setPageState({ key: filterKey, index }),
-        [filterKey],
-    );
+    const [pageIndex, setPageIndex] = useFilterKeyedPage(filterKey);
     const [selectedRows, setSelectedRows] = React.useState<FileRequest[]>([]);
     const [selectedRequest, setSelectedRequest] = React.useState<FileRequest | null>(null);
     const [detailSheetOpen, setDetailSheetOpen] = React.useState(false);
@@ -99,16 +87,8 @@ export default function ModerationQueue() {
     const bulkApproveMutation = useBulkApprove();
     const bulkRejectMutation = useBulkReject();
 
-    // Approving the last rows of the last page leaves it empty: step back to
-    // the new last page instead of showing "no results". Only for the page
-    // actually requested: a placeholder (the previous query's rows) or a late
-    // response for another page must not move us.
-    React.useEffect(() => {
-        if (!page || isPlaceholderData || page.page !== pageIndex + 1) return;
-        if (page.data.length === 0 && pageIndex > 0) {
-            setPageIndex(Math.max(0, Math.ceil(page.total / QUEUE_PAGE_SIZE) - 1));
-        }
-    }, [page, pageIndex, isPlaceholderData, setPageIndex]);
+    // Approving the last rows of the last page leaves it empty: step back.
+    useClampToLastPage(page, isPlaceholderData, pageIndex, QUEUE_PAGE_SIZE, setPageIndex);
 
     // The table drops its selection when the rows change; keep ours in step.
     React.useEffect(() => {
