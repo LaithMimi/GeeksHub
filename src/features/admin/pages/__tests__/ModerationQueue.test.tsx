@@ -34,7 +34,7 @@ function req(i: number): Wire {
 }
 
 /** Serves a fake queue of `total` rows, paged like the backend, and records every query. */
-function mockQueue(total: number) {
+function mockQueue(total: number, totalsByStatus: Record<string, number> = {}) {
     const calls: URLSearchParams[] = [];
     server.use(
         http.get("/api/v1/admin/requests/stats", () =>
@@ -45,7 +45,8 @@ function mockQueue(total: number) {
             const page = Number(params.get("page"));
             const limit = Number(params.get("limit"));
             const search = params.get("search")?.toLowerCase();
-            let rows = Array.from({ length: total }, (_, i) => req(i + 1));
+            const status = params.get("status") ?? "pending";
+            let rows = Array.from({ length: totalsByStatus[status] ?? total }, (_, i) => req(i + 1));
             if (search) rows = rows.filter((r) => String(r.title).toLowerCase().includes(search));
             return HttpResponse.json({
                 data: rows.slice((page - 1) * limit, page * limit),
@@ -126,5 +127,42 @@ describe("ModerationQueue server paging", () => {
 
         await waitFor(() => expect(calls.at(-1)?.get("order")).toBe("desc"));
         expect(screen.getByRole("button", { name: /newest first/i })).toBeInTheDocument();
+    });
+
+    it("opens a new tab on page 1 even after paging deep into another", async () => {
+        const calls = mockQueue(30, { approved: 3 });
+        const user = userEvent.setup();
+        renderQueue();
+
+        await screen.findByText("Request 1");
+        await user.click(screen.getByRole("button", { name: /next/i }));
+        await screen.findByText("Request 26");
+
+        await user.click(screen.getByRole("tab", { name: /approved/i }));
+
+        expect(await screen.findByText("Page 1 of 1")).toBeInTheDocument();
+        const approvedCalls = calls.filter((c) => c.get("status") === "approved");
+        expect(approvedCalls.length).toBeGreaterThan(0);
+        // Never asks for the pending tab's page 2 under the new filter.
+        expect(approvedCalls.every((c) => c.get("page") === "1")).toBe(true);
+    });
+
+    it("stays usable when the first fetch fails (no render loop)", async () => {
+        const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+        server.use(
+            http.get("/api/v1/admin/requests/stats", () =>
+                HttpResponse.json({ pending: 0, approvedToday: 0, rejectedToday: 0 })),
+            http.get("/api/v1/admin/requests", () => HttpResponse.json({ detail: "boom" }, { status: 500 })),
+        );
+        renderQueue();
+
+        expect(await screen.findByText("No results.")).toBeInTheDocument();
+        // Give a would-be update loop time to blow up.
+        await new Promise((r) => setTimeout(r, 100));
+        const loopErrors = errors.mock.calls.filter((args) =>
+            args.some((a) => String(a).includes("Maximum update depth")));
+        expect(loopErrors).toEqual([]);
+        expect(screen.getByPlaceholderText(/search/i)).toBeEnabled();
+        errors.mockRestore();
     });
 });
