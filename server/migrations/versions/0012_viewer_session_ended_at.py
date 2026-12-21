@@ -3,14 +3,14 @@
 IF NOT EXISTS because 0001_baseline runs create_all from the current models,
 so a fresh database already has this column by the time this runs.
 
-Revision ID: 0011_viewer_session_ended_at
-Revises: 0010_institution_licenses
+Revision ID: 0012_viewer_session_ended_at
+Revises: 0011_audit_log_keeps_actor
 Create Date: 2026-12-15
 """
 from alembic import op
 
-revision = "0011_viewer_session_ended_at"
-down_revision = "0010_institution_licenses"
+revision = "0012_viewer_session_ended_at"
+down_revision = "0011_audit_log_keeps_actor"
 branch_labels = None
 depends_on = None
 
