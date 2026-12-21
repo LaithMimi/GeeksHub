@@ -34,6 +34,7 @@ def test_cat_001_courses_filtered_by_major(client, seed, as_user):
     assert r.status_code == 200
     majors = {c["major_id"] for c in r.json()}
     assert majors == {str(seed.major_id)}, f"cross-major leakage: {majors}"
+    assert str(seed.other_course_id) not in {c["id"] for c in r.json()}
 
 
 # --- TASK-001 (P1) — task CRUD ownership isolation ---

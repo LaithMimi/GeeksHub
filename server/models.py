@@ -2,7 +2,8 @@ from typing import Optional
 from uuid import UUID, uuid4
 from datetime import date, datetime, timezone
 from sqlmodel import Relationship, SQLModel, Field, UniqueConstraint
-from sqlalchemy import Column, JSON, Index, text
+import sqlalchemy as sa
+from sqlalchemy import Column, ForeignKey, JSON, Index, String, text
 from pgvector.sqlalchemy import Vector
 from typing import List, Dict, Any
 
@@ -258,6 +259,33 @@ class CourseLecturer(SQLModel, table=True):
 
     course_id: UUID = Field(foreign_key="courses.id", primary_key=True)
     lecturer_id: UUID = Field(foreign_key="lecturers.id", primary_key=True)
+
+
+class CourseMajor(SQLModel, table=True):
+    """Junction table: other majors that also take a course.
+
+    A course's home major stays in Course.major_id; a course shared across
+    majors (Calculus 1 for Software, CS and Info Systems) gets one row here per
+    additional major. Keyed by course code, the college's identity for a course,
+    so a renamed code carries its links with it.
+    """
+    __tablename__ = "course_majors"
+
+    course_code: str = Field(
+        sa_column=Column(
+            String,
+            ForeignKey("courses.code", onupdate="CASCADE", ondelete="CASCADE"),
+            primary_key=True,
+        )
+    )
+    major_id: UUID = Field(
+        sa_column=Column(
+            sa.Uuid,
+            ForeignKey("majors.id", ondelete="CASCADE"),
+            primary_key=True,
+            index=True,
+        )
+    )
 
 
 class UserNotification(SQLModel, table=True):
