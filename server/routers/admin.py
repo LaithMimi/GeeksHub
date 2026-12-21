@@ -17,6 +17,7 @@ from utils.embed_queue import find_embeddings_to_retry, requeue
 from utils.sql_utils import sanitize_like
 from utils.ai_utils import process_and_embed_pdf
 from utils.pptx_utils import convert_pptx_to_pdf
+from utils.upload_utils import media_type_for_path
 
 router = APIRouter(tags=["Admin Moderation"])
 logger = logging.getLogger("geekshub.admin")
@@ -851,7 +852,7 @@ def proxy_admin_request_preview(
             with blob.open("rb") as f:
                 while chunk := f.read(256 * 1024):  # 256 KB chunks
                     yield chunk
-        return StreamingResponse(iter_blob(), media_type="application/pdf")
+        return StreamingResponse(iter_blob(), media_type=media_type_for_path(request.file_url))
     except Exception as e:
         logger.exception(f"GCS Admin Preview Proxy Error: {e}")
         raise HTTPException(status_code=500, detail="Failed to fetch preview.")

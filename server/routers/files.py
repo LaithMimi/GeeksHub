@@ -11,7 +11,7 @@ from database import get_session
 from models import Material, FileRequest, Course, Lecturer, User, PointsTransaction, MaterialRequest, MaterialType, UserSettings, AuditLog
 from schemas import FileRequestEnriched, MaterialRequestCreate, MaterialUpdatePayload
 from utils.auth_utils import get_verified_user, get_admin_user
-from utils.upload_utils import validate_uploaded_file
+from utils.upload_utils import validate_uploaded_file, media_type_for_path
 from utils.shared import storage_client, BUCKET_NAME
 from utils.notify import names_of, notify, settings_map
 import logging
@@ -138,6 +138,7 @@ def get_single_file(
     response_data["courseId"] = material.course_id
     response_data["typeId"] = material.type_id
     response_data["lecturerId"] = material.lecturer_id
+    response_data["contentType"] = media_type_for_path(material.file_url)
 
     return response_data
 
@@ -158,7 +159,7 @@ def stream_file(
             with blob.open("rb") as f:
                 while chunk := f.read(256 * 1024):  # 256 KB chunks
                     yield chunk
-        return StreamingResponse(iter_blob(), media_type="application/pdf")
+        return StreamingResponse(iter_blob(), media_type=media_type_for_path(material.file_url))
     except HTTPException:
         raise
     except Exception as e:
