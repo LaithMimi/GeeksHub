@@ -1,6 +1,7 @@
 import path from "path"
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { sentryVitePlugin } from "@sentry/vite-plugin"
 import { resolveBrand } from "./src/config/brandDefaults"
 
 const escapeHtml = (s: string) =>
@@ -35,9 +36,36 @@ function brandHtml(env: Record<string, string>): Plugin {
   }
 }
 
+/**
+ * Uploads source maps so Sentry shows real files and lines instead of minified
+ * code. On only when all three variables are set (Vercel), so local and CI
+ * builds don't need Sentry.
+ */
+const { SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT } = process.env
+const uploadSourceMaps = Boolean(SENTRY_AUTH_TOKEN && SENTRY_ORG && SENTRY_PROJECT)
+
+function sentrySourceMaps() {
+  return sentryVitePlugin({
+    authToken: SENTRY_AUTH_TOKEN,
+    org: SENTRY_ORG,
+    project: SENTRY_PROJECT,
+    telemetry: false,
+    // Maps contain our source code: never deploy them, even if the upload fails.
+    sourcemaps: { delete: true },
+    // A Sentry outage or expired token must not block a deploy.
+    errorHandler: (error) => console.warn(`[sentry] Source map upload failed: ${error.message}`),
+  })
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), brandHtml(loadEnv(mode, process.cwd(), "VITE_"))],
+  plugins: [
+    react(),
+    brandHtml(loadEnv(mode, process.cwd(), "VITE_")),
+    ...(uploadSourceMaps ? [sentrySourceMaps()] : []),
+  ],
+  // "hidden": no sourceMappingURL comment in the served files.
+  build: { sourcemap: uploadSourceMaps ? "hidden" : false },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
