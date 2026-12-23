@@ -18,7 +18,7 @@ Covers PRA-010. Keep this next to `PRODUCTION_READINESS_AUDIT.md` and update it 
 
 **Render (API):** (set in the Render dashboard → service → Environment; `render.yaml` lists them) `DATABASE_URL`, `AUTH0_DOMAIN`, `AUTH0_AUDIENCE`, `AUTH0_M2M_ID`, `AUTH0_M2M_SECRET`, `BUCKET_NAME`, `GEMINI_API_KEY`, `GCP_KEY_JSON` (the whole service-account JSON), `FRONTEND_URL` (exact Vercel origin, for CORS), `ENVIRONMENT=production`, `SENTRY_DSN`. Optional: `LOG_LEVEL`, `SENTRY_TRACES_SAMPLE_RATE`, `COOKIE_SAMESITE`.
 
-**Vercel (frontend):** `VITE_SENTRY_DSN`. Leave `VITE_API_URL` **unset** so the SPA calls `/api/v1` on its own origin. This is required for the `SameSite=Lax` cookie. Preview environment: `STAGING_API_URL`.
+**Vercel (frontend):** `VITE_SENTRY_DSN`. Leave `VITE_API_URL` **unset** so the SPA calls `/api/v1` on its own origin. This is required for the `SameSite=Lax` cookie. Preview environment: `STAGING_API_URL`. Optional: `SENTRY_AUTH_TOKEN` (organization token), `SENTRY_ORG` and `SENTRY_PROJECT` upload source maps during the build, so Sentry shows real file names and lines. All three must belong to the same Sentry organization as `VITE_SENTRY_DSN`. If the upload fails, the build log says `[sentry] Source map upload failed` and the deploy continues.
 
 ## 3. Deploy
 
