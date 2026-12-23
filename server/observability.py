@@ -17,6 +17,9 @@ from datetime import datetime, timezone
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 
+# Tracebacks from the catch-all handler. Not sent to Sentry as log events.
+UNHANDLED_LOGGER = "geekshub.unhandled"
+
 request_id_var: ContextVar[str] = ContextVar("request_id", default="-")
 
 
@@ -70,6 +73,7 @@ def init_sentry() -> None:
     if not dsn:
         return
     import sentry_sdk
+    from sentry_sdk.integrations.logging import ignore_logger
 
     sentry_sdk.init(
         dsn=dsn,
@@ -78,3 +82,5 @@ def init_sentry() -> None:
         traces_sample_rate=float(os.getenv("SENTRY_TRACES_SAMPLE_RATE", "0.1")),
         send_default_pii=False,
     )
+    # Each unhandled error would otherwise open two issues: exception + log line.
+    ignore_logger(UNHANDLED_LOGGER)
