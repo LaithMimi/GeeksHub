@@ -75,4 +75,4 @@ websockets==14.2
 wrapt==2.2.1
 yarl==1.25.1
 alembic==1.16.5
-sentry-sdk[fastapi]==2.42.0
+sentry-sdk[fastapi]==2.78.0

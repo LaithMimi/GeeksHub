@@ -6,8 +6,6 @@ resolve_gcp_credentials()
 
 import os
 import logging
-import sentry_sdk
-import traceback
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
@@ -18,13 +16,14 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from sqlmodel import Session, select
 from contextlib import asynccontextmanager
 from database import get_session
-from observability import configure_logging, init_sentry, RequestIdMiddleware
+from observability import UNHANDLED_LOGGER, configure_logging, init_sentry, RequestIdMiddleware
 from utils.proxy_guard import ProxySecretMiddleware, warn_if_unconfigured
 from routers import auth, catalog, files, admin, gamification, activity, viewer, ai, tasks, settings, pinned_courses, notifications, directory, feedback, account, unsubscribe, comments, reports, licenses
 
 configure_logging()
 init_sentry()
 logger = logging.getLogger("geekshub")
+unhandled_logger = logging.getLogger(UNHANDLED_LOGGER)
 
 limiter = Limiter(key_func=get_remote_address)
 
@@ -64,14 +63,11 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 # still run first, so intentional 4xx responses keep their specific messages.
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception):
-    logger.error(
-        "Unhandled error on %s %s: %s\n%s",
-        request.method,
-        request.url.path,
-        exc,
-        "".join(traceback.format_exception(type(exc), exc, exc.__traceback__)),
+    # For our own logs only: Sentry's FastAPI integration reports the exception
+    # itself, so this logger is ignored there (see observability.init_sentry).
+    unhandled_logger.error(
+        "Unhandled error on %s %s", request.method, request.url.path, exc_info=exc,
     )
-    sentry_sdk.capture_exception(exc)  # no-op unless SENTRY_DSN is set
     return JSONResponse(
         status_code=500,
         content={
