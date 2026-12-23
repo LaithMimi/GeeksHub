@@ -7,7 +7,7 @@ Covers PRA-010. Keep this next to `PRODUCTION_READINESS_AUDIT.md` and update it 
 | Piece | Where | Notes |
 |---|---|---|
 | Frontend (React SPA) | Vercel | `vercel.ts` sends `/api/v1/*` to Render (`PRODUCTION_API_URL`, default `https://geekshub-api.onrender.com`). Production uses the prod API; Preview uses `STAGING_API_URL`. |
-| API (FastAPI) | Render, web service `geekshub-api` (`render.yaml`, Frankfurt) | `Dockerfile.backend` → `start.sh` runs `alembic upgrade head`, then uvicorn. Health check: `GET /api/v1/health` (503 when the DB is down). |
+| API (FastAPI) | Render, web service `geekshub-api` (`render.yaml`, Frankfurt) | `Dockerfile.backend` → `start.sh` runs `alembic upgrade head`, then uvicorn. Health check: `GET /api/v1/health` (process only, no DB query, so Neon can sleep). Database check: `GET /api/v1/health/db` (503 when the DB is down; don't poll it). |
 | Database | Neon Postgres + pgvector | Schema is managed by Alembic (`server/migrations`). |
 | Files | GCS bucket `$BUCKET_NAME` | `pending_uploads/` → `<Course_Name>/` on approval. Rejected files go to `trash_bin/`. |
 | Auth | Auth0 | JWT in an httpOnly cookie `auth_token`. |
@@ -25,7 +25,7 @@ Covers PRA-010. Keep this next to `PRODUCTION_READINESS_AUDIT.md` and update it 
 1. Open a PR. CI (`.github/workflows/ci.yml`) must be green: pytest against pgvector, a migration check, then the frontend tests and build.
 2. Merge to `main`. Vercel and Render auto-deploy.
 3. Render runs `alembic upgrade head` (in `start.sh`) before starting. **If a migration fails, the container exits and Render keeps the previous deployment serving.** Read the deploy logs, fix, and redeploy.
-4. Smoke test: `curl -i https://<prod-domain>/api/v1/health` should return 200 `{"database":"connected"}`. Then sign in, open a PDF, and ask the AI chat one question.
+4. Smoke test: `curl -i https://<prod-domain>/api/v1/health/db` should return 200 `{"database":"connected"}`. Then sign in, open a PDF, and ask the AI chat one question.
 
 ### Schema changes
 ```bash

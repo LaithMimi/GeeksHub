@@ -118,10 +118,17 @@ app.include_router(licenses.router)
 
 # --- Base System Routes ---
 @app.get("/api/v1/health", tags=["System"])
-def health_check(session: Session = Depends(get_session)):
+def health_check():
+    # Liveness only. Render calls this every few seconds: a query here would keep
+    # Neon's compute awake around the clock and burn through its monthly quota.
+    return {"status": "online"}
+
+
+@app.get("/api/v1/health/db", tags=["System"])
+def database_health_check(session: Session = Depends(get_session)):
+    """On-demand database check (smoke tests). Don't poll it: it wakes Neon."""
     try:
         session.exec(select(1)).first()
         return {"status": "online", "database": "connected"}
     except Exception:
-        # 503 so Render's health check marks the instance unhealthy and restarts it.
         return JSONResponse(status_code=503, content={"status": "degraded", "database": "disconnected"})

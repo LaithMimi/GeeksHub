@@ -237,6 +237,23 @@ def test_worker_loop_survives_unexpected_errors(monkeypatch):
     assert len(calls) == 2
 
 
+def test_worker_idle_wait_doubles_to_cap_and_resets_after_work(monkeypatch):
+    results = iter([False, False, False, False, True, False, False])
+    waits = []
+
+    class FakeStop:
+        def is_set(self):
+            return len(waits) == 6
+
+        def wait(self, seconds):
+            waits.append(seconds)
+
+    monkeypatch.setattr(embed_worker, "process_next_job", lambda session: next(results))
+    embed_worker.run(FakeStop(), 5, 15)
+
+    assert waits == [5, 10, 15, 15, 5, 10]
+
+
 # --- lease and fencing (a claim is identified by its attempt number) --------
 
 def _fresh(material_id):
